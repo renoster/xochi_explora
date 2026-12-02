@@ -87,6 +87,9 @@ export const ui = {
     update: 'Neue Version verfügbar – jetzt laden',
     upToDate: 'Version',
     speechDebug: 'Sprach-Diagnose',
+    audioMode: 'Audio-Modus (iOS)',
+    audioAuto: 'Automatisch (System)',
+    audioPlayback: 'Wiedergabe – ignoriert Stummschaltung',
     clearLog: 'Log leeren',
     speechDebugHint: 'RAW = einfachster Sprachtest ohne Stimmenwahl. Hörst du RAW, aber nicht Xochi, liegt es an der Stimmenwahl. Hörst du gar nichts: Lautstärke, Stummschaltung im Kontrollzentrum und „Gesprochene Inhalte“ prüfen.',
     airplaneHint: 'Test: Flugmodus an → App schließen → vom Home-Bildschirm neu öffnen. Alles muss funktionieren.'
@@ -135,6 +138,9 @@ export const ui = {
     update: 'Nueva versión disponible – cargar ahora',
     upToDate: 'Versión',
     speechDebug: 'Diagnóstico de voz',
+    audioMode: 'Modo de audio (iOS)',
+    audioAuto: 'Automático (sistema)',
+    audioPlayback: 'Reproducción – ignora el modo silencio',
     clearLog: 'Borrar registro',
     speechDebugHint: 'RAW = prueba de voz más simple, sin elegir voz. Si oyes RAW pero no a Xochi, el problema es la voz elegida. Si no oyes nada: revisa volumen, silencio en el Centro de control y “Contenido leído”.',
     airplaneHint: 'Prueba: modo avión → cerrar la app → abrirla de nuevo desde la pantalla de inicio. Todo debe funcionar.'

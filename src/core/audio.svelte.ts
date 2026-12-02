@@ -215,7 +215,10 @@ export function rawSpeechTest(lang: Lang, text: string) {
     log('✖ speechSynthesis nicht verfügbar');
     return;
   }
-  speechSynthesis.cancel();
+  if (speechSynthesis.speaking || speechSynthesis.pending) {
+    log('⏹ RAW bricht laufende Sprache ab');
+    speechSynthesis.cancel();
+  }
   const u = new SpeechSynthesisUtterance(text);
   u.lang = LOCALES[lang][0];
   u.onstart = () => log('RAW ▶ start');
@@ -244,6 +247,7 @@ function playLine(l: Line): Promise<void> {
 export async function sayAll(lines: Line[], opts: { delay?: number } = {}): Promise<boolean> {
   const my = ++token;
   if (hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending)) {
+    log('⏹ App bricht laufende Sprache ab (neuer Satz)');
     speechSynthesis.cancel();
     await sleep(80); // iOS can swallow an utterance queued right after cancel()
   }
@@ -257,23 +261,37 @@ export async function sayAll(lines: Line[], opts: { delay?: number } = {}): Prom
 
 export function stopAll() {
   token++;
-  if (hasSpeech) speechSynthesis.cancel();
+  if (hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending)) {
+    log('⏹ App stoppt Sprache (Elternbereich)');
+    speechSynthesis.cancel();
+  }
   for (const a of pool.values()) if (!a.paused) a.pause();
+}
+
+// ---------- audio session ----------
+/**
+ * Safari 17+ navigator.audioSession. 'playback' lets audio files play even when the iPad is muted,
+ * but speech synthesis may not follow it (it then stays silent while sound effects play).
+ * 'auto' leaves the system default. Switchable in the parent tech check for testing.
+ */
+export function applyAudioSession() {
+  try {
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (!session) {
+      log('audioSession: nicht unterstützt');
+      return;
+    }
+    session.type = settings.audioSession;
+    log(`audioSession = ${session.type}`);
+  } catch (e) {
+    log(`audioSession Fehler: ${String(e)}`);
+  }
 }
 
 // ---------- unlock (must run inside a click/touchend handler) ----------
 /** Unlocks the audio files. Speech is unlocked by speaking the first real line in the same tap (see App). */
 export function unlockAudio() {
-  try {
-    // Safari 17+: play even when the iPad's silent switch / mute is on.
-    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-    if (session) {
-      session.type = 'playback';
-      log('audioSession = playback');
-    }
-  } catch {
-    /* not supported */
-  }
+  applyAudioSession();
   for (const path of Object.values(SFX)) {
     const a = audioEl(base + path);
     a.muted = true;

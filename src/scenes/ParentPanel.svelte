@@ -4,6 +4,7 @@
   import { settings, type Lang, type Narration } from '../core/settings.svelte';
   import { ui, xochi } from '../core/i18n';
   import {
+    applyAudioSession,
     hasExactLocale,
     playSfx,
     rawSpeechTest,
@@ -44,6 +45,11 @@
   }
 
   onMount(runDiag);
+
+  function setSession(v: 'auto' | 'playback') {
+    settings.audioSession = v;
+    applyAudioSession();
+  }
 
   function testVoice(lang: Lang) {
     void sayAll([{ key: 'test', lang, text: xochi.voiceTest[lang] }]);
@@ -185,6 +191,11 @@
           {#if !diag.persisted}<button class="btn" onclick={requestPersist}>💾 {t.persist}</button>{/if}
         </div>
         <h3>🔊 {t.speechDebug}</h3>
+        <p class="label">{t.audioMode}</p>
+        <div class="seg">
+          <button class:active={settings.audioSession === 'auto'} onclick={() => setSession('auto')}>{t.audioAuto}</button>
+          <button class:active={settings.audioSession === 'playback'} onclick={() => setSession('playback')}>{t.audioPlayback}</button>
+        </div>
         <div class="btn-row">
           <button class="btn" onclick={() => rawSpeechTest('de', 'Hallo, das ist ein Test.')}>RAW 🇩🇪</button>
           <button class="btn" onclick={() => rawSpeechTest('es', 'Hola, esto es una prueba.')}>RAW 🇲🇽</button>
@@ -424,6 +435,10 @@
     gap: 8px;
     flex-wrap: wrap;
     margin-top: 14px;
+  }
+  .label {
+    font-size: 15px;
+    margin: 4px 0 6px;
   }
   .hint {
     font-size: 14px;
