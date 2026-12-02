@@ -55,12 +55,24 @@ if (hasSpeech) {
   speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
 }
 
-/** Voices for a language, best first: exact locale order (es-MX before es-US…), on-device before network. */
+// iOS ships novelty voices (Eloquence engine + effect voices) next to the natural ones.
+const NOVELTY =
+  /eloquence|speech\.synthesis\.voice|\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred)\b/i;
+
+function quality(v: VoiceInfo): number {
+  const id = `${v.uri} ${v.name}`.toLowerCase();
+  if (NOVELTY.test(id)) return 3;
+  if (/premium/.test(id)) return 0;
+  if (/enhanced|erweitert|mejorad/.test(id)) return 1;
+  return 2;
+}
+
+/** Voices for a language, best first: exact locale (es-MX before es-US…), natural quality, on-device. */
 export function voicesFor(lang: Lang): VoiceInfo[] {
   const order = LOCALES[lang];
   const rank = (v: VoiceInfo) => {
     const i = order.findIndex((l) => l.toLowerCase() === v.lang.toLowerCase());
-    return (i === -1 ? order.length : i) * 2 + (v.local ? 0 : 1);
+    return (i === -1 ? order.length : i) * 100 + quality(v) * 10 + (v.local ? 0 : 1);
   };
   return voiceState.list.filter((v) => v.lang.toLowerCase().startsWith(lang)).sort((a, b) => rank(a) - rank(b));
 }
@@ -105,7 +117,10 @@ function playFile(url: string): Promise<void> {
     a.addEventListener('error', done);
     a.muted = false;
     a.currentTime = 0;
-    a.play().catch(done);
+    a.play().catch((e: unknown) => {
+      log(`✖ Audiodatei: ${e instanceof Error ? e.name : String(e)}`);
+      done();
+    });
   });
 }
 
@@ -114,13 +129,25 @@ export function playSfx(name: Sfx): Promise<void> {
 }
 
 // ---------- speech ----------
-let keepAlive: SpeechSynthesisUtterance | null = null; // iOS may garbage-collect utterances mid-speech
+// iOS rules learned the hard way:
+//  - the FIRST speechSynthesis.speak() must happen synchronously inside a tap handler,
+//    with real text (no silent/whitespace "unlock" utterance that is cancelled right after);
+//  - a chosen voice that is listed but not downloaded can fail silently -> retry with the default voice.
 
-function speak(text: string, lang: Lang): Promise<void> {
-  if (!hasSpeech) return Promise.resolve();
+/** On-screen speech log for the parent tech check (iPad has no dev console). */
+export const speechLog = $state({ lines: [] as string[] });
+
+export function log(msg: string) {
+  const t = new Date().toLocaleTimeString();
+  speechLog.lines = [`${t}  ${msg}`, ...speechLog.lines].slice(0, 40);
+}
+
+let keepAlive: SpeechSynthesisUtterance[] = []; // iOS may garbage-collect utterances mid-speech
+
+function speakOnce(text: string, lang: Lang, useVoice: boolean): Promise<'ok' | 'failed'> {
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
-    const v = pickVoice(lang);
+    const v = useVoice ? pickVoice(lang) : null;
     if (v) {
       u.voice = v;
       u.lang = v.lang;
@@ -129,21 +156,74 @@ function speak(text: string, lang: Lang): Promise<void> {
     }
     u.rate = settings.rate;
     u.pitch = 1.05;
+    let started = false;
     let finished = false;
-    const done = () => {
+    const t0 = performance.now();
+    const done = (r: 'ok' | 'failed') => {
       if (finished) return;
       finished = true;
       clearTimeout(timer);
-      if (keepAlive === u) keepAlive = null;
-      resolve();
+      keepAlive = keepAlive.filter((x) => x !== u);
+      resolve(r);
     };
-    u.onend = done;
-    u.onerror = done;
+    u.onstart = () => {
+      started = true;
+      log(`▶ start (${u.lang}${v ? ', ' + v.name : ', Standardstimme'})`);
+    };
+    u.onend = () => {
+      const ms = Math.round(performance.now() - t0);
+      // Ended without ever starting, almost instantly: the voice didn't really speak.
+      if (!started && ms < 400) {
+        log(`✖ beendet ohne Start nach ${ms} ms`);
+        done('failed');
+      } else {
+        log(`■ ende (${ms} ms)`);
+        done('ok');
+      }
+    };
+    u.onerror = (e) => {
+      log(`✖ Fehler: ${e.error}`);
+      done(e.error === 'interrupted' || e.error === 'canceled' ? 'ok' : 'failed');
+    };
     // Safety net: some iOS versions occasionally never fire onend.
-    const timer = setTimeout(done, 2500 + (text.length * 110) / settings.rate);
-    keepAlive = u;
+    const timer = setTimeout(() => {
+      log(started ? '⏱ kein onend (Timeout)' : '⏱ nie gestartet (Timeout)');
+      done(started ? 'ok' : 'failed');
+    }, 2500 + (text.length * 110) / settings.rate);
+    keepAlive.push(u);
+    log(`speak ${lang}: „${text.slice(0, 32)}${text.length > 32 ? '…' : ''}“`);
+    if (speechSynthesis.paused) speechSynthesis.resume();
     speechSynthesis.speak(u);
   });
+}
+
+async function speak(text: string, lang: Lang): Promise<void> {
+  if (!hasSpeech) {
+    log('✖ speechSynthesis nicht verfügbar');
+    return;
+  }
+  const r = await speakOnce(text, lang, true);
+  if (r === 'failed') {
+    log('↻ neuer Versuch mit Standardstimme');
+    await speakOnce(text, lang, false);
+  }
+}
+
+/** Diagnostic: the simplest possible utterance, no voice, no settings. Call from a click. */
+export function rawSpeechTest(lang: Lang, text: string) {
+  if (!hasSpeech) {
+    log('✖ speechSynthesis nicht verfügbar');
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = LOCALES[lang][0];
+  u.onstart = () => log('RAW ▶ start');
+  u.onend = () => log('RAW ■ ende');
+  u.onerror = (e) => log(`RAW ✖ ${e.error}`);
+  keepAlive.push(u);
+  log(`RAW speak ${u.lang}`);
+  speechSynthesis.speak(u);
 }
 
 // ---------- sequencing ----------
@@ -156,11 +236,18 @@ function playLine(l: Line): Promise<void> {
   return speak(l.text, l.lang);
 }
 
-/** Speak lines one after another. A newer call (or stopAll) cancels this one. Resolves true if completed. */
+/**
+ * Speak lines one after another. A newer call (or stopAll) cancels this one. Resolves true if completed.
+ * If nothing is playing and no delay is given, the first line starts synchronously, so calling this
+ * directly from a tap handler satisfies iOS's "user gesture" rule.
+ */
 export async function sayAll(lines: Line[], opts: { delay?: number } = {}): Promise<boolean> {
   const my = ++token;
-  if (hasSpeech) speechSynthesis.cancel();
-  await sleep(opts.delay ?? 60); // iOS can swallow an utterance queued right after cancel()
+  if (hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending)) {
+    speechSynthesis.cancel();
+    await sleep(80); // iOS can swallow an utterance queued right after cancel()
+  }
+  if (opts.delay) await sleep(opts.delay);
   for (const l of lines) {
     if (my !== token) return false;
     await playLine(l);
@@ -175,11 +262,15 @@ export function stopAll() {
 }
 
 // ---------- unlock (must run inside a click/touchend handler) ----------
+/** Unlocks the audio files. Speech is unlocked by speaking the first real line in the same tap (see App). */
 export function unlockAudio() {
   try {
     // Safari 17+: play even when the iPad's silent switch / mute is on.
     const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-    if (session) session.type = 'playback';
+    if (session) {
+      session.type = 'playback';
+      log('audioSession = playback');
+    }
   } catch {
     /* not supported */
   }
@@ -196,12 +287,8 @@ export function unlockAudio() {
         a.muted = false;
       });
   }
-  if (hasSpeech) {
-    const u = new SpeechSynthesisUtterance(' ');
-    u.volume = 0;
-    speechSynthesis.speak(u);
-    refreshVoices();
-    setTimeout(refreshVoices, 600);
-  }
+  refreshVoices();
+  setTimeout(refreshVoices, 600);
+  log(`Stimmen: ${voiceState.list.length} (de ${voicesFor('de').length}, es ${voicesFor('es').length})`);
   navigator.storage?.persist?.().catch(() => {});
 }

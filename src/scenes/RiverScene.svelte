@@ -7,7 +7,8 @@
   import { playSfx, sayAll, stopAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
 
-  let { paused = false }: { paused?: boolean } = $props();
+  /** intro: Xochi's greeting, already started by App inside the start tap (iOS gesture rule). */
+  let { paused = false, intro }: { paused?: boolean; intro: Promise<boolean> } = $props();
 
   let found = $state(false);
   let hint = $state(false);
@@ -88,7 +89,9 @@
   }
 
   onMount(async () => {
-    await speak(lines('xochi.greet', xochi.greet, 'both'), { delay: 400 });
+    mood = 'talk';
+    const completed = await intro;
+    if (completed) mood = 'idle';
     scheduleHint();
   });
 

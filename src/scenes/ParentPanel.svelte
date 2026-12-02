@@ -3,7 +3,16 @@
   import species from '../../content/species/eisvogel.json';
   import { settings, type Lang, type Narration } from '../core/settings.svelte';
   import { ui, xochi } from '../core/i18n';
-  import { hasExactLocale, playSfx, refreshVoices, sayAll, voiceState, voicesFor } from '../core/audio.svelte';
+  import {
+    hasExactLocale,
+    playSfx,
+    rawSpeechTest,
+    refreshVoices,
+    sayAll,
+    speechLog,
+    voiceState,
+    voicesFor
+  } from '../core/audio.svelte';
   import { applyUpdate, pwa } from '../core/pwa.svelte';
 
   let { onclose }: { onclose: () => void } = $props();
@@ -175,6 +184,15 @@
           <button class="btn" onclick={() => void sayAll([{ key: 't', lang: 'de', text: xochi.voiceTest.de }, { key: 't', lang: 'es', text: xochi.voiceTest.es }])}>🗣 {t.testBoth}</button>
           {#if !diag.persisted}<button class="btn" onclick={requestPersist}>💾 {t.persist}</button>{/if}
         </div>
+        <h3>🔊 {t.speechDebug}</h3>
+        <div class="btn-row">
+          <button class="btn" onclick={() => rawSpeechTest('de', 'Hallo, das ist ein Test.')}>RAW 🇩🇪</button>
+          <button class="btn" onclick={() => rawSpeechTest('es', 'Hola, esto es una prueba.')}>RAW 🇲🇽</button>
+          <button class="btn" onclick={() => (speechLog.lines = [])}>🧹 {t.clearLog}</button>
+        </div>
+        <p class="hint">{t.speechDebugHint}</p>
+        <pre class="log">{speechLog.lines.join('\n') || '–'}</pre>
+
         <p class="note">✈️ {t.airplaneHint}</p>
       {/if}
     </section>
@@ -406,6 +424,24 @@
     gap: 8px;
     flex-wrap: wrap;
     margin-top: 14px;
+  }
+  .hint {
+    font-size: 14px;
+    color: #5c7378;
+    margin: 8px 0;
+  }
+  .log {
+    background: #22343a;
+    color: #d8f3f1;
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 10px 12px;
+    border-radius: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    user-select: text;
+    -webkit-user-select: text;
   }
   .update {
     width: 100%;

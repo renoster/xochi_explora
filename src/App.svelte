@@ -3,13 +3,17 @@
   import RiverScene from './scenes/RiverScene.svelte';
   import ParentPanel from './scenes/ParentPanel.svelte';
   import HoldGate from './ui/HoldGate.svelte';
-  import { stopAll, unlockAudio } from './core/audio.svelte';
+  import { sayAll, stopAll, unlockAudio } from './core/audio.svelte';
+  import { lines, xochi } from './core/i18n';
 
   let started = $state(false);
   let parentOpen = $state(false);
+  let intro: Promise<boolean> = $state.raw(Promise.resolve(true));
 
   function start() {
-    unlockAudio(); // must run synchronously inside the tap (iOS)
+    // Both must run synchronously inside the tap, or iOS blocks audio and speech.
+    unlockAudio();
+    intro = sayAll(lines('xochi.greet', xochi.greet, 'both'));
     started = true;
   }
 
@@ -22,7 +26,7 @@
 {#if !started}
   <Splash onstart={start} />
 {:else}
-  <RiverScene paused={parentOpen} />
+  <RiverScene paused={parentOpen} {intro} />
 {/if}
 
 {#if !parentOpen}
