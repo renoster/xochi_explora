@@ -1,0 +1,24 @@
+{
+  "name": "xochi-explora",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Xochi Explora – offline bilingual (DE / ES-MX) nature exploration game for young children. M0 tech spike.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "assets": "node scripts/gen-assets.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tsconfig/svelte": "^5.0.9",
+    "sharp": "^0.35.6",
+    "svelte": "^5.60.0",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

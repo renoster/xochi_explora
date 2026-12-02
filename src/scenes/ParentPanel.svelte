@@ -1,0 +1,417 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import species from '../../content/species/eisvogel.json';
+  import { settings, type Lang, type Narration } from '../core/settings.svelte';
+  import { ui, xochi } from '../core/i18n';
+  import { hasExactLocale, playSfx, refreshVoices, sayAll, voiceState, voicesFor } from '../core/audio.svelte';
+  import { applyUpdate, pwa } from '../core/pwa.svelte';
+
+  let { onclose }: { onclose: () => void } = $props();
+
+  let tab = $state<'card' | 'voice' | 'tech'>('card');
+  let open = $state<number | null>(0);
+  const t = $derived(ui[settings.parentLang]);
+  const L = $derived(settings.parentLang);
+  const card = species.parentCard;
+  const langs: Lang[] = ['de', 'es'];
+
+  // ---------- tech check ----------
+  let diag = $state({ standalone: false, online: true, controlled: false, persisted: false, usage: '' });
+
+  async function runDiag() {
+    refreshVoices();
+    const nav = navigator as Navigator & { standalone?: boolean };
+    diag.standalone = matchMedia('(display-mode: standalone)').matches || nav.standalone === true;
+    diag.online = navigator.onLine;
+    diag.controlled = !!navigator.serviceWorker?.controller;
+    diag.persisted = (await navigator.storage?.persisted?.()) ?? false;
+    const est = await navigator.storage?.estimate?.();
+    diag.usage = est?.usage != null ? `${(est.usage / 1024 / 1024).toFixed(1)} MB` : '–';
+  }
+
+  async function requestPersist() {
+    await navigator.storage?.persist?.();
+    await runDiag();
+  }
+
+  onMount(runDiag);
+
+  function testVoice(lang: Lang) {
+    void sayAll([{ key: 'test', lang, text: xochi.voiceTest[lang] }]);
+  }
+
+  const narrationOptions: { v: Narration; label: () => string }[] = [
+    { v: 'de', label: () => '🇩🇪 Deutsch' },
+    { v: 'es', label: () => '🇲🇽 Español' },
+    { v: 'both', label: () => `🇩🇪🇲🇽 ${t.both}` }
+  ];
+</script>
+
+<div class="backdrop" role="presentation">
+  <div class="panel" role="dialog" aria-modal="true" aria-label={t.title}>
+    <header>
+      <h1>{t.title}</h1>
+      <div class="lang-switch">
+        <button class:active={L === 'de'} onclick={() => (settings.parentLang = 'de')}>🇩🇪</button>
+        <button class:active={L === 'es'} onclick={() => (settings.parentLang = 'es')}>🇲🇽</button>
+      </div>
+      <button class="close" onclick={onclose}>{t.close} ✕</button>
+    </header>
+
+    <nav>
+      <button class:active={tab === 'card'} onclick={() => (tab = 'card')}>{t.tabCard}</button>
+      <button class:active={tab === 'voice'} onclick={() => (tab = 'voice')}>{t.tabVoice}</button>
+      <button class:active={tab === 'tech'} onclick={() => (tab = 'tech')}>{t.tabTech}</button>
+    </nav>
+
+    <section class="content">
+      {#if tab === 'card'}
+        <div class="card-head">
+          <div>
+            <h2>{species.names[L]}</h2>
+            <p class="sub">{species.names[L === 'de' ? 'es' : 'de']} · <i>{species.names.sci}</i></p>
+          </div>
+          <dl class="profile">
+            <dt>{t.size}</dt><dd>{card.profile.size[L]}</dd>
+            <dt>{t.status}</dt><dd>{card.profile.status[L]}</dd>
+          </dl>
+        </div>
+
+        <h3>{t.facts}</h3>
+        <ol class="facts">
+          {#each card.facts as f, i (f.key)}
+            <li class:open={open === i}>
+              <button class="hook" onclick={() => (open = open === i ? null : i)}>
+                <span class="num">{i + 1}</span>
+                <span>{f.hook[L]}</span>
+                <span class="chev">{open === i ? '−' : '+'}</span>
+              </button>
+              {#if open === i}
+                <div class="deeper">
+                  <p>{f.deeper[L]}</p>
+                  {#if f.connection}
+                    <p class="conn">🔗 <b>{t.connection}:</b> {f.connection[L]}</p>
+                  {/if}
+                </div>
+              {/if}
+            </li>
+          {/each}
+        </ol>
+
+        <div class="two">
+          <div class="box">
+            <h3>💬 {t.talk}</h3>
+            <ul>
+              {#each card.talkPrompts[L] as p (p)}<li>{p}</li>{/each}
+            </ul>
+          </div>
+          <div class="box">
+            <h3>🌿 {t.real}</h3>
+            <p>{card.realWorld[L]}</p>
+          </div>
+        </div>
+        {#if species.factChecked.sources.length === 0}
+          <p class="note">⚠️ {t.unchecked}</p>
+        {/if}
+      {:else if tab === 'voice'}
+        <h3>{t.narration}</h3>
+        <div class="seg">
+          {#each narrationOptions as o (o.v)}
+            <button class:active={settings.narration === o.v} onclick={() => (settings.narration = o.v)}>{o.label()}</button>
+          {/each}
+        </div>
+
+        {#if settings.narration === 'both'}
+          <h3>{t.primary}</h3>
+          <div class="seg">
+            <button class:active={settings.primary === 'de'} onclick={() => (settings.primary = 'de')}>🇩🇪 Deutsch</button>
+            <button class:active={settings.primary === 'es'} onclick={() => (settings.primary = 'es')}>🇲🇽 Español</button>
+          </div>
+        {/if}
+
+        {#each langs as lang (lang)}
+          {@const list = voicesFor(lang)}
+          <h3>{lang === 'de' ? t.voiceDe : t.voiceEs}</h3>
+          <div class="voice-row">
+            <select bind:value={settings.voiceURI[lang]}>
+              <option value={null}>{t.auto}{list[0] ? ` – ${list[0].name} (${list[0].lang})` : ''}</option>
+              {#each list as v (v.uri)}
+                <option value={v.uri}>{v.name} ({v.lang}){v.local ? '' : ` – ${t.network}`}</option>
+              {/each}
+            </select>
+            <button class="btn" onclick={() => testVoice(lang)}>▶ {t.test}</button>
+          </div>
+          {#if list.length === 0}
+            <p class="note">⚠️ {t.noVoice}</p>
+          {/if}
+          {#if lang === 'es' && voiceState.list.length > 0 && !hasExactLocale('es')}
+            <p class="note">⚠️ {t.noMx}</p>
+          {/if}
+        {/each}
+
+        <h3>{t.rate}: {settings.rate.toFixed(2)}</h3>
+        <input type="range" min="0.6" max="1.2" step="0.05" bind:value={settings.rate} />
+      {:else}
+        {#if pwa.needRefresh}
+          <button class="btn update" onclick={applyUpdate}>⬇ {t.update}</button>
+        {/if}
+        <table class="diag">
+          <tbody>
+            <tr><td>{t.standalone}</td><td>{diag.standalone ? '✅' : '⚠️'} {diag.standalone ? t.yes : t.no}</td></tr>
+            <tr><td>{t.offlineReady}</td><td>{diag.controlled || pwa.offlineReady ? '✅' : '⚠️'} {diag.controlled || pwa.offlineReady ? t.yes : t.no}</td></tr>
+            <tr><td>{t.online}</td><td>{diag.online ? '🌐 ' + t.yes : '✈️ ' + t.no}</td></tr>
+            <tr><td>{t.persisted}</td><td>{diag.persisted ? '✅' : '⚠️'} {diag.persisted ? t.yes : t.no}</td></tr>
+            <tr><td>{t.usage}</td><td>{diag.usage}</td></tr>
+            <tr><td>{t.voicesDe}</td><td>{voicesFor('de').length} {voicesFor('de').filter((v) => v.local).length ? '✅' : '⚠️'}</td></tr>
+            <tr><td>{t.voicesEs}</td><td>{voicesFor('es').length} {hasExactLocale('es') ? '✅ es-MX' : `⚠️ ${t.withoutMx}`}</td></tr>
+            <tr><td>{t.upToDate}</td><td>{__APP_VERSION__}</td></tr>
+          </tbody>
+        </table>
+        {#if pwa.error}<p class="note">⚠️ {pwa.error}</p>{/if}
+
+        <div class="btn-row">
+          <button class="btn" onclick={runDiag}>↻ {t.refresh}</button>
+          <button class="btn" onclick={() => void playSfx('chirp')}>🐦 {t.testSfx}</button>
+          <button class="btn" onclick={() => void sayAll([{ key: 't', lang: 'de', text: xochi.voiceTest.de }, { key: 't', lang: 'es', text: xochi.voiceTest.es }])}>🗣 {t.testBoth}</button>
+          {#if !diag.persisted}<button class="btn" onclick={requestPersist}>💾 {t.persist}</button>{/if}
+        </div>
+        <p class="note">✈️ {t.airplaneHint}</p>
+      {/if}
+    </section>
+  </div>
+</div>
+
+<style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 40, 50, 0.45);
+    display: grid;
+    place-items: center;
+    z-index: 100;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .panel {
+    background: #fffdf7;
+    color: #22343a;
+    width: min(980px, 100%);
+    height: 100%;
+    max-height: 760px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px 8px;
+  }
+  h1 {
+    font-size: 24px;
+    margin: 0;
+    flex: 1;
+  }
+  .lang-switch button,
+  .close,
+  nav button,
+  .seg button,
+  .btn {
+    border: 2px solid #cfe3e4;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 17px;
+    color: inherit;
+    min-height: 44px;
+  }
+  .lang-switch {
+    display: flex;
+    gap: 6px;
+  }
+  .lang-switch button {
+    font-size: 22px;
+    padding: 4px 10px;
+  }
+  .active {
+    background: #2bb5b8 !important;
+    border-color: #2bb5b8 !important;
+    color: #fff !important;
+  }
+  nav {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 10px;
+    border-bottom: 1px solid #e6eeee;
+  }
+  .content {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 20px 24px;
+    flex: 1;
+  }
+  h2 {
+    margin: 4px 0 0;
+    font-size: 28px;
+  }
+  h3 {
+    font-size: 17px;
+    margin: 18px 0 8px;
+    color: #1d8fa3;
+  }
+  .sub {
+    margin: 2px 0 0;
+    color: #5c7378;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .profile {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 15px;
+    background: #f1f8f7;
+    padding: 10px 14px;
+    border-radius: 12px;
+  }
+  .profile dt {
+    font-weight: 700;
+  }
+  .profile dd {
+    margin: 0;
+  }
+  .facts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .facts li {
+    border: 2px solid #e3eeee;
+    border-radius: 14px;
+    background: #fff;
+  }
+  .facts li.open {
+    border-color: #2bb5b8;
+  }
+  .hook {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 12px 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: inherit;
+  }
+  .hook span:nth-child(2) {
+    flex: 1;
+  }
+  .num {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ffd34d;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+  }
+  .chev {
+    font-size: 24px;
+    color: #2bb5b8;
+  }
+  .deeper {
+    padding: 0 16px 12px 56px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .deeper p {
+    margin: 0 0 8px;
+  }
+  .conn {
+    color: #5c7378;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .box {
+    background: #f1f8f7;
+    border-radius: 14px;
+    padding: 2px 14px 10px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .box ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .note {
+    font-size: 15px;
+    color: #8a5a00;
+    background: #fff6dc;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+  .seg {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .voice-row {
+    display: flex;
+    gap: 8px;
+  }
+  select {
+    flex: 1;
+    font-size: 17px;
+    padding: 8px;
+    border-radius: 12px;
+    border: 2px solid #cfe3e4;
+    background: #fff;
+    min-height: 44px;
+  }
+  input[type='range'] {
+    width: 100%;
+  }
+  .diag {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  .diag td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #e6eeee;
+  }
+  .diag td:last-child {
+    text-align: right;
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .update {
+    width: 100%;
+    background: #ffd34d;
+    border-color: #ffd34d;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+</style>
