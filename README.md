@@ -32,7 +32,8 @@ npm run assets     # regenerate icons + placeholder sounds (outputs are committe
 4. Download the voices: **Settings › Accessibility › Spoken Content › Voices**
    - German › e.g. "Anna" (choose an *Enhanced/Premium* version)
    - Spanish (Mexico) › e.g. "Paulina" (*Enhanced/Premium*)
-5. For trips: **Settings › Accessibility › Guided Access** on → in the app triple-click to lock the child into the game.
+5. **Turn off silent mode** (bell icon in Control Center). iOS mutes the speech voices in silent mode, even though sound effects can still play.
+6. For trips: **Settings › Accessibility › Guided Access** on → in the app triple-click to lock the child into the game.
 
 ## M0 acceptance test (on the real iPad)
 
@@ -47,12 +48,19 @@ Parent area: hold the ⚙ button in the top-right corner for **3 seconds**.
 | 5 | Parent area › Sprache & Stimmen › switch 🇲🇽 / Beide | Xochi speaks Spanish / both; test buttons work |
 | 6 | Tech-Check | "Home-Bildschirm ✅", "Offline bereit ✅", "es-MX ✅" |
 | 7 | **Airplane mode on**, swipe the app closed, reopen from home screen | Everything above still works |
-| 8 | iPad silent switch / mute on | Sounds and speech still play (Safari 17+) |
+| 8 | iPad silent mode on | Known: speech is muted by iOS (sound effects may still play). Keep silent mode off while playing |
 | 9 | Rotate to portrait | "Please rotate" screen |
 | 10 | Quick tap on ⚙ | Nothing happens (only a 3 s hold opens it) |
 | 11 | Push a new version, open the app online | Parent area shows "Neue Version verfügbar"; nothing reloads during play |
 
 Note your results (and how the voices sound to your daughter) — they decide whether M1 keeps the on-device voices or switches to pre-generated audio files.
+
+## Troubleshooting: no voice
+
+1. **Silent mode** (bell in Control Center) is the usual cause: iOS mutes speech synthesis in silent mode. Confirmed on the iPad, 2026-12-02.
+2. Parent area › Technik-Check › **Sprach-Diagnose**: the log shows whether speech starts (`▶ start`), is blocked (`not-allowed`), or fails.
+3. **RAW** buttons test speech without any voice selection.
+4. "Audio-Modus" switch: *Automatisch* (default) or *Wiedergabe* (sound files ignore silent mode, speech does not).
 
 ## Project structure
 

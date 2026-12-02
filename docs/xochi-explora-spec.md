@@ -372,7 +372,8 @@ A simple page showing which animals she discovered, which ones she knows in whic
 ### 13.2 iOS / PWA Constraints & Mitigations
 | Constraint | Mitigation |
 |---|---|
-| Audio needs a user gesture to start | A "Tap Xochi to start" splash screen unlocks the audio context |
+| Audio needs a user gesture to start | A "Tap Xochi to start" splash screen unlocks audio. Xochi's first sentence must start **synchronously inside that tap**. |
+| **Silent mode mutes speech synthesis** (confirmed in M0) | Setup checklist: silent mode off. Pre-recorded voice files (family or pre-generated) can play regardless of silent mode. |
 | Text-to-speech offline needs installed voices | Setup checklist: download the German and Mexican Spanish (Enhanced) voices in iOS settings |
 | Storage may be cleared for websites not on the home screen | **Always install to the home screen**, and request persistent storage |
 | App size | Keep the MVP **under about 150 MB**: WebP images, AAC/MP3 audio |
