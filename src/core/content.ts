@@ -21,6 +21,8 @@ export interface Species {
   region: string;
   kind: 'animal' | 'plant';
   habitats: string[];
+  /** Homes for the sorting game, when the habitat mapping alone would be wrong or missing. */
+  sortHomes?: Home[];
   status: string;
   names: Bi & { sci: string };
   media: { illustration: string; photo: string | null; photoCredit: string | null; sound: string };
@@ -76,3 +78,26 @@ const GENERIC_SOUNDS = new Set(['sparkle', 'pop', 'splash', 'whoosh', 'bubbles']
 /** Species with a call of their own: the "Wer macht dieses Geräusch?" game uses only these. */
 export const voicedOf = (regionId: string): Species[] =>
   speciesOf(regionId).filter((s) => !GENERIC_SOUNDS.has(s.media.sound));
+
+// ---------- habitat sorting ("Wer wohnt wo?") ----------
+/** The simple "homes" a 3-year-old can tell apart (spec §8: water / tree / mountain). */
+export type Home = 'water' | 'forest' | 'jungle' | 'mountain' | 'desert' | 'beach';
+export const HOMES: Home[] = ['water', 'forest', 'jungle', 'mountain', 'desert', 'beach'];
+
+/** Detailed habitat -> home. Habitats not listed here (moor, cenote) need `sortHomes` in the JSON or are left out. */
+const HOME_OF: Record<string, Home> = {
+  sea: 'water', reef: 'water', river: 'water', water: 'water', lagoon: 'water',
+  forest: 'forest', jungle: 'jungle', mountain: 'mountain', sky: 'mountain',
+  desert: 'desert', beach: 'beach', coast: 'beach'
+};
+
+/** Every home where this species is right (an optional `sortHomes` in the JSON overrides the mapping). */
+export const homesOf = (s: Species): Home[] =>
+  s.sortHomes ?? [...new Set(s.habitats.map((h) => HOME_OF[h]).filter(Boolean))];
+
+/** The sorting game of a region: its species with a home, and the homes they need (in a fixed order). */
+export function sortingOf(regionId: string): { pool: Species[]; homes: Home[] } {
+  const pool = speciesOf(regionId).filter((s) => homesOf(s).length > 0);
+  const used = new Set(pool.flatMap(homesOf));
+  return { pool, homes: HOMES.filter((h) => used.has(h)) };
+}

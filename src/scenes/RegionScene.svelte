@@ -19,7 +19,8 @@
     intro,
     onfind,
     onpuzzle,
-    onsound
+    onsound,
+    onsort
   }: {
     region: Region;
     paused?: boolean;
@@ -27,6 +28,7 @@
     onfind: () => void;
     onpuzzle: () => void;
     onsound: () => void;
+    onsort: () => void;
   } = $props();
 
   const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg };
@@ -165,6 +167,7 @@
       <button class="game-btn sound" onclick={onsound} aria-label="Hörspiel / Juego de sonidos">👂</button>
     {/if}
     {#if foundCount >= 3}
+      <button class="game-btn sort" onclick={onsort} aria-label="Wer wohnt wo? / ¿Quién vive dónde?">🏡</button>
       <button class="game-btn" class:ready={allFound} onclick={onfind} aria-label="Suchspiel / Juego de buscar">🔍</button>
     {/if}
   </div>
@@ -216,6 +219,9 @@
   }
   .game-btn.sound {
     background: #ffb27a;
+  }
+  .game-btn.sort {
+    background: #9fd8f2;
   }
   .game-btn.ready {
     animation: pulse 1.6s ease-in-out infinite;

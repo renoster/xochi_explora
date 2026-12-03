@@ -5,6 +5,7 @@
   "habitats": [
     "coast"
   ],
+  "sortHomes": ["beach", "water"],
   "status": "protected",
   "names": {
     "de": "Kalifornischer Seelöwe",

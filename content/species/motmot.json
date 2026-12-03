@@ -3,6 +3,7 @@
   "region": "cancun",
   "kind": "animal",
   "habitats": ["cenote"],
+  "sortHomes": ["jungle"],
   "status": "least-concern",
   "names": { "de": "Brauenmotmot", "es": "Momoto cejiturquesa", "sci": "Eumomota superciliosa" },
   "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "toh" },

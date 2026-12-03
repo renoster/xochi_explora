@@ -86,5 +86,49 @@
   "soundDone": {
     "de": "Bravo! Du hast richtig gute Ohren!",
     "es": "¡Bravo! ¡Tienes muy buen oído!"
+  },
+  "sortIntro": {
+    "de": "Jedes Tier und jede Pflanze hat ein Zuhause. Hilfst du mir?",
+    "es": "Cada animal y cada planta tiene su casa. ¿Me ayudas?"
+  },
+  "sortAsk": {
+    "de": "Wer wohnt wo? Zieh das Bild an den richtigen Platz!",
+    "es": "¿Dónde vive? ¡Arrastra la imagen a su lugar!"
+  },
+  "sortAgain": {
+    "de": "Wo passt das Bild hin? Zieh es mit dem Finger!",
+    "es": "¿Dónde va la imagen? ¡Arrástrala con el dedo!"
+  },
+  "sortWrong": {
+    "de": "Hmm, das passt hier nicht. Hör mal:",
+    "es": "Mmm, aquí no va. Escucha:"
+  },
+  "sortDone": {
+    "de": "Bravo! Jetzt sind alle zuhause!",
+    "es": "¡Bravo! ¡Ya todos están en su casa!"
+  },
+  "homeWater": {
+    "de": "Im Wasser!",
+    "es": "¡En el agua!"
+  },
+  "homeForest": {
+    "de": "Im Wald!",
+    "es": "¡En el bosque!"
+  },
+  "homeJungle": {
+    "de": "Im Dschungel!",
+    "es": "¡En la selva!"
+  },
+  "homeMountain": {
+    "de": "In den Bergen!",
+    "es": "¡En las montañas!"
+  },
+  "homeDesert": {
+    "de": "In der Wüste!",
+    "es": "¡En el desierto!"
+  },
+  "homeBeach": {
+    "de": "Am Strand!",
+    "es": "¡En la playa!"
   }
 }

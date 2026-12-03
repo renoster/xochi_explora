@@ -5,6 +5,7 @@
   "habitats": [
     "beach"
   ],
+  "sortHomes": ["beach", "water"],
   "status": "endangered",
   "names": {
     "de": "Oliv-Bastardschildkröte",
