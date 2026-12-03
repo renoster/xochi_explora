@@ -1,0 +1,28 @@
+{
+  "_comment": "Voice used for all generated lines per language. Pick after comparing samples (npm run voice:samples). rate/pitch are SSML prosody values; style is an Azure speaking style (e.g. cheerful) or null.",
+  "outputFormat": "audio-24khz-48kbitrate-mono-mp3",
+  "de": { "voice": null, "style": null, "rate": "-5%", "pitch": "+0%", "langTag": null },
+  "es": { "voice": null, "style": null, "rate": "-5%", "pitch": "+0%", "langTag": null },
+  "samples": {
+    "text": {
+      "de": "Servus! Ich bin Xochi, das Axolotl. Komm, wir suchen Tiere am Fluss! Super, du hast genau hingeschaut! Das ist der Eisvogel. Er taucht kopfüber ins Wasser und fängt Fische!",
+      "es": "¡Hola! Soy Xochi, el ajolote. ¡Vamos a buscar animales en el río! ¡Qué padre, te fijaste muy bien! Es el martín pescador. ¡Se clava de cabeza al agua y atrapa peces!"
+    },
+    "candidates": {
+      "de": [
+        { "voice": "de-DE-GiselaNeural" },
+        { "voice": "de-DE-KatjaNeural" },
+        { "voice": "de-DE-AmalaNeural" },
+        { "voice": "de-DE-MajaNeural" },
+        { "voice": "de-DE-SeraphinaMultilingualNeural" }
+      ],
+      "es": [
+        { "voice": "es-MX-MarinaNeural" },
+        { "voice": "es-MX-DaliaNeural" },
+        { "voice": "es-MX-RenataNeural" },
+        { "voice": "es-MX-LarissaNeural" },
+        { "voice": "de-DE-SeraphinaMultilingualNeural", "langTag": "es-MX", "note": "same voice as German Seraphina: one Xochi voice in both languages" }
+      ]
+    }
+  }
+}

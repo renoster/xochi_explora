@@ -11,6 +11,7 @@
     refreshVoices,
     sayAll,
     speechLog,
+    voiceFileCount,
     voiceState,
     voicesFor
   } from '../core/audio.svelte';
@@ -47,12 +48,12 @@
   onMount(runDiag);
 
   function setSession(v: 'auto' | 'playback') {
-    settings.audioSession = v;
+    settings.audioMode = v;
     applyAudioSession();
   }
 
   function testVoice(lang: Lang) {
-    void sayAll([{ key: 'test', lang, text: xochi.voiceTest[lang] }]);
+    void sayAll([{ key: 'xochi.voiceTest', lang, text: xochi.voiceTest[lang] }]);
   }
 
   const narrationOptions: { v: Narration; label: () => string }[] = [
@@ -177,6 +178,7 @@
             <tr><td>{t.online}</td><td>{diag.online ? '🌐 ' + t.yes : '✈️ ' + t.no}</td></tr>
             <tr><td>{t.persisted}</td><td>{diag.persisted ? '✅' : '⚠️'} {diag.persisted ? t.yes : t.no}</td></tr>
             <tr><td>{t.usage}</td><td>{diag.usage}</td></tr>
+            <tr><td>{t.voiceFiles}</td><td>{voiceFileCount} {voiceFileCount > 0 ? '✅' : '⚠️'}</td></tr>
             <tr><td>{t.voicesDe}</td><td>{voicesFor('de').length} {voicesFor('de').filter((v) => v.local).length ? '✅' : '⚠️'}</td></tr>
             <tr><td>{t.voicesEs}</td><td>{voicesFor('es').length} {hasExactLocale('es') ? '✅ es-MX' : `⚠️ ${t.withoutMx}`}</td></tr>
             <tr><td>{t.upToDate}</td><td>{__APP_VERSION__}</td></tr>
@@ -187,14 +189,14 @@
         <div class="btn-row">
           <button class="btn" onclick={runDiag}>↻ {t.refresh}</button>
           <button class="btn" onclick={() => void playSfx('chirp')}>🐦 {t.testSfx}</button>
-          <button class="btn" onclick={() => void sayAll([{ key: 't', lang: 'de', text: xochi.voiceTest.de }, { key: 't', lang: 'es', text: xochi.voiceTest.es }])}>🗣 {t.testBoth}</button>
+          <button class="btn" onclick={() => void sayAll([{ key: 'xochi.voiceTest', lang: 'de', text: xochi.voiceTest.de }, { key: 'xochi.voiceTest', lang: 'es', text: xochi.voiceTest.es }])}>🗣 {t.testBoth}</button>
           {#if !diag.persisted}<button class="btn" onclick={requestPersist}>💾 {t.persist}</button>{/if}
         </div>
         <h3>🔊 {t.speechDebug}</h3>
         <p class="label">{t.audioMode}</p>
         <div class="seg">
-          <button class:active={settings.audioSession === 'auto'} onclick={() => setSession('auto')}>{t.audioAuto}</button>
-          <button class:active={settings.audioSession === 'playback'} onclick={() => setSession('playback')}>{t.audioPlayback}</button>
+          <button class:active={settings.audioMode === 'auto'} onclick={() => setSession('auto')}>{t.audioAuto}</button>
+          <button class:active={settings.audioMode === 'playback'} onclick={() => setSession('playback')}>{t.audioPlayback}</button>
         </div>
         <div class="btn-row">
           <button class="btn" onclick={() => rawSpeechTest('de', 'Hallo, das ist ein Test.')}>RAW 🇩🇪</button>

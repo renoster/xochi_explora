@@ -16,7 +16,6 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt', // a parent confirms updates (spec §13.2)
       injectRegister: false, // registered manually in src/core/pwa.svelte.ts
-      includeAssets: ['favicon.svg', 'icons/*.png', 'audio/**/*'],
       manifest: {
         name: 'Xochi Explora',
         short_name: 'Xochi',
@@ -37,6 +36,7 @@ export default defineConfig({
       workbox: {
         // Precache everything: the game must work fully offline (airplane mode).
         globPatterns: ['**/*.{js,css,html,svg,png,webp,wav,mp3,m4a,json}'],
+        globIgnores: ['voice-samples/**'], // comparison page, not part of the offline game
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         cleanupOutdatedCaches: true
       }

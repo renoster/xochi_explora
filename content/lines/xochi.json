@@ -1,0 +1,22 @@
+{
+  "greet": {
+    "de": "Servus! Ich bin Xochi. Komm, wir suchen Tiere am Fluss! Wer versteckt sich da?",
+    "es": "¡Hola! Soy Xochi. ¡Vamos a buscar animales en el río! ¿Quién se esconde ahí?"
+  },
+  "search": {
+    "de": "Wer versteckt sich am Fluss? Such mal gut!",
+    "es": "¿Quién se esconde en el río? ¡Busca bien!"
+  },
+  "again": {
+    "de": "Tipp nochmal auf den Eisvogel!",
+    "es": "¡Toca otra vez al martín pescador!"
+  },
+  "praise": {
+    "de": "Super! Du hast genau hingeschaut!",
+    "es": "¡Qué padre! ¡Te fijaste muy bien!"
+  },
+  "voiceTest": {
+    "de": "Hallo! Ich bin Xochi, das Axolotl.",
+    "es": "¡Hola! Soy Xochi, el ajolote."
+  }
+}

@@ -1,5 +1,6 @@
 import type { Line } from './audio.svelte';
 import { settings, otherLang } from './settings.svelte';
+import xochiLines from '../../content/lines/xochi.json';
 
 export type Bi = { de: string; es: string };
 
@@ -17,29 +18,11 @@ export function lines(key: string, t: Bi, mode: 'both' | 'primary' = 'primary'):
   return out;
 }
 
-/** Xochi's lines (keys allow family recordings to replace them later). */
-export const xochi = {
-  greet: {
-    de: 'Servus! Ich bin Xochi. Komm, wir suchen Tiere am Fluss! Wer versteckt sich da?',
-    es: '¡Hola! Soy Xochi. ¡Vamos a buscar animales en el río! ¿Quién se esconde ahí?'
-  },
-  search: {
-    de: 'Wer versteckt sich am Fluss? Such mal gut!',
-    es: '¿Quién se esconde en el río? ¡Busca bien!'
-  },
-  again: {
-    de: 'Tipp nochmal auf den Eisvogel!',
-    es: '¡Toca otra vez al martín pescador!'
-  },
-  praise: {
-    de: 'Super! Du hast genau hingeschaut!',
-    es: '¡Qué padre! ¡Te fijaste muy bien!'
-  },
-  voiceTest: {
-    de: 'Hallo! Ich bin Xochi, das Axolotl.',
-    es: '¡Hola! Soy Xochi, el ajolote.'
-  }
-} satisfies Record<string, Bi>;
+/**
+ * Xochi's spoken lines live in content/lines/xochi.json, shared with the voice generator
+ * (scripts/gen-voice.mjs). Audio key = "xochi.<name>".
+ */
+export const xochi = xochiLines satisfies Record<string, Bi>;
 
 /** Parent-area UI labels. */
 export const ui = {
@@ -77,6 +60,7 @@ export const ui = {
     usage: 'Speicher belegt',
     voicesDe: 'Deutsche Stimmen',
     voicesEs: 'Spanische Stimmen',
+    voiceFiles: 'Erzeugte Sprachdateien',
     withoutMx: 'ohne es-MX',
     yes: 'ja',
     no: 'nein',
@@ -128,6 +112,7 @@ export const ui = {
     usage: 'Almacenamiento usado',
     voicesDe: 'Voces en alemán',
     voicesEs: 'Voces en español',
+    voiceFiles: 'Archivos de voz generados',
     withoutMx: 'sin es-MX',
     yes: 'sí',
     no: 'no',

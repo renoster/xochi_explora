@@ -11,7 +11,7 @@ export interface Settings {
   voiceURI: Record<Lang, string | null>;
   rate: number;
   /** iOS audio session type (see audio.svelte.ts applyAudioSession). */
-  audioSession: 'playback' | 'auto';
+  audioMode: 'playback' | 'auto';
 }
 
 const KEY = 'xochi.settings.v1';
@@ -22,7 +22,7 @@ const defaults: Settings = {
   parentLang: 'de',
   voiceURI: { de: null, es: null },
   rate: 0.9,
-  audioSession: 'auto'
+  audioMode: 'playback'
 };
 
 function load(): Settings {

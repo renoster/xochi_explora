@@ -66,13 +66,36 @@ Note your results (and how the voices sound to your daughter) — they decide wh
 
 ```
 content/species/     one JSON per species (bilingual facts, parent card)
-content/recordings.json   list of recorded voice lines ("<lang>/<key>") that override TTS
+content/voice-manifest.json  generated / recorded voice files per line ("<lang>/<key>")
 src/core/            audio + speech service, settings, i18n, PWA registration
 src/scenes/          Splash, RiverScene, ParentPanel
 src/ui/, src/species/  Xochi, parental gate, animal artwork (SVG)
 scripts/             asset generator (icons, placeholder sounds)
 ```
 
-## Adding family voice recordings later
+## Voice lines (Azure AI Speech)
 
-Save a recording as `public/audio/voice/<lang>/<key>.m4a` (e.g. `public/audio/voice/es/eisvogel.intro.m4a`) and add `"es/eisvogel.intro"` to `content/recordings.json`. The recording then replaces the synthetic voice for that line. Keep personal recordings out of public repositories.
+All spoken lines are generated once on the PC as MP3 files and shipped with the app (they play offline and even in silent mode). Without a file, the app falls back to the iPad's built-in voice.
+
+**One-time setup**
+1. In the Azure portal create a **Speech service** resource, pricing tier **Free F0**, region e.g. *West Europe*.
+2. Under *Keys and Endpoint* copy **Key 1** and the **Location/Region**.
+3. Create the file `.env.local` in the project folder (it is git-ignored, never commit it):
+   ```
+   AZURE_SPEECH_KEY=<key 1>
+   AZURE_SPEECH_REGION=westeurope
+   ```
+
+**Workflow**
+```bash
+npm run voice:list      # available de-DE / es-MX voices and styles
+npm run voice:samples   # comparison page -> public/voice-samples/ (published at <site>/voice-samples/)
+# pick a voice per language in content/voice/config.json
+npm run voice           # generate all lines (only changed lines are regenerated)
+```
+
+- Spoken texts: `content/lines/*.json` (Xochi) and `content/species/*.json` (`kid.intro`, `kid.hint`, `facts`).
+- Pronunciation fixes (Xochi, Axolotl, later Nahuatl names): `content/voice/lexicon.json` (IPA or respelling).
+- The app reads `content/voice-manifest.json` (`"<lang>/<key>" → file`).
+
+**Family recordings later:** save e.g. `public/audio/voice/es/eisvogel.intro.m4a` and add `"es/eisvogel.intro": "audio/voice/es/eisvogel.intro.m4a"` to `content/voice-manifest.json`. The generator never overwrites entries it didn't create. Keep personal recordings out of public repositories.
