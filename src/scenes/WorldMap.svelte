@@ -25,6 +25,7 @@
   let bubble: HTMLElement | undefined = $state();
   const islandEls: Record<string, HTMLElement> = {};
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
+  let alive = true;
   let flyTimer: ReturnType<typeof setTimeout> | undefined;
 
   async function speak(ls: Line[]) {
@@ -36,6 +37,7 @@
 
   function scheduleHint() {
     clearTimeout(hintTimer);
+    if (!alive) return; // the intro can end after the map was left
     hintTimer = setTimeout(() => {
       if (!paused && !flight) void speak(lines('xochi.mapHint', xochi.mapHint));
     }, 12000);
@@ -73,6 +75,7 @@
   });
 
   onDestroy(() => {
+    alive = false;
     clearTimeout(hintTimer);
     clearTimeout(flyTimer);
   });

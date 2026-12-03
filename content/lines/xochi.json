@@ -70,5 +70,21 @@
   "voiceTest": {
     "de": "Hallo! Ich bin Xochi, das Axolotl.",
     "es": "¡Hola! Soy Xochi, el ajolote."
+  },
+  "soundIntro": {
+    "de": "Wir spielen ein Hörspiel. Mach deine Ohren ganz weit auf!",
+    "es": "Vamos a jugar a escuchar. ¡Abre bien las orejas!"
+  },
+  "soundAsk": {
+    "de": "Hör mal! Wer macht dieses Geräusch?",
+    "es": "¡Escucha! ¿Quién hace este sonido?"
+  },
+  "soundAgain": {
+    "de": "Hör nochmal ganz genau hin!",
+    "es": "¡Escucha otra vez con mucha atención!"
+  },
+  "soundDone": {
+    "de": "Bravo! Du hast richtig gute Ohren!",
+    "es": "¡Bravo! ¡Tienes muy buen oído!"
   }
 }

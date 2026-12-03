@@ -69,3 +69,10 @@ export const speciesOf = (regionId: string): Species[] =>
   (regionById(regionId)?.species ?? []).map((p) => species[p.id]).filter(Boolean);
 
 export const isPlayable = (r: Region) => r.species.length > 0;
+
+/** Placeholder sounds that are not a real animal call (used for plants and silent animals). */
+const GENERIC_SOUNDS = new Set(['sparkle', 'pop', 'splash', 'whoosh', 'bubbles']);
+
+/** Species with a call of their own: the "Wer macht dieses Geräusch?" game uses only these. */
+export const voicedOf = (regionId: string): Species[] =>
+  speciesOf(regionId).filter((s) => !GENERIC_SOUNDS.has(s.media.sound));

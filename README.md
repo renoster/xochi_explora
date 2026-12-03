@@ -15,7 +15,7 @@ Full specification: [docs/xochi-explora-spec.md](docs/xochi-explora-spec.md)
 - Together Mode (parent setting): after each discovery a small card with a surprising fact and a question slides in; a flag button switches Xochi's language.
 - Session timer (default 15 min): Xochi warns a minute before, then says goodbye and falls asleep.
 
-Next parts: sound game, habitat sorting, real photos and sounds.
+Next parts: habitat sorting, real photos and sounds.
 
 ## Develop (Windows)
 
@@ -62,6 +62,7 @@ Parent area: hold the ⚙ button in the top-right corner for **3 seconds**.
 | 9c | Spiel & Zeit › 5 min | After 4 min Xochi says she's getting tired, after 5 min goodbye + night screen; parent area › "Weiterspielen" continues |
 | 9d | Tap Cancún | Jungle, pyramid, cenote, lagoon and underwater sea; 8 species; journal shows region tabs 🇩🇪 / 🇲🇽 |
 | 9e | Tap Los Cabos | Desert, beach, El Arco and Sea of Cortez with an underwater part; 8 species; third journal tab |
+| 9f | In a region after finding 2 animals with a call: 👂 | Xochi plays a sound, 2 cards; wrong card plays its own call, then the riddle again; 🔊 repeats; after 8 s the sound repeats, then the right card glows; 4 stars → 🔁 / 🏞️ |
 | 10 | Airplane mode, close and reopen the app | Everything still works, voices included |
 | 11 | Technik-Check › "Entdeckungen zurücksetzen" (tap twice) | Journal empty again |
 

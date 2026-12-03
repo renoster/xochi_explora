@@ -8,7 +8,7 @@
   import LosCabosBg from './bg/LosCabosBg.svelte';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
-  import { species, type Anim, type Region } from '../core/content';
+  import { species, voicedOf, type Anim, type Region } from '../core/content';
   import { discover, isFound, progress } from '../core/progress.svelte';
   import { praise } from '../core/praise';
   import { showPeek } from '../core/together.svelte';
@@ -18,8 +18,16 @@
     paused = false,
     intro,
     onfind,
-    onpuzzle
-  }: { region: Region; paused?: boolean; intro: Promise<boolean>; onfind: () => void; onpuzzle: () => void } = $props();
+    onpuzzle,
+    onsound
+  }: {
+    region: Region;
+    paused?: boolean;
+    intro: Promise<boolean>;
+    onfind: () => void;
+    onpuzzle: () => void;
+    onsound: () => void;
+  } = $props();
 
   const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg };
   const Bg = $derived(backgrounds[region.id]);
@@ -27,10 +35,13 @@
   let glowId = $state<string | null>(null);
   let mood = $state<'idle' | 'talk' | 'happy'>('idle');
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
+  let alive = true;
   let moodTimer: ReturnType<typeof setTimeout> | undefined;
 
   const foundCount = $derived(region.species.filter((p) => p.id in progress.found).length);
   const allFound = $derived(foundCount === region.species.length);
+  // The sound game needs two animals with a call of their own that she has already met.
+  const voicedFound = $derived(voicedOf(region.id).filter((s) => s.id in progress.found).length);
 
   async function speak(ls: Line[], opts: { delay?: number; happyFirst?: boolean } = {}) {
     clearTimeout(moodTimer);
@@ -62,6 +73,8 @@
 
   function scheduleHint(ms = 8000) {
     clearTimeout(hintTimer);
+    // The arrival speech can end after she already left for a game: no hints from a closed scene.
+    if (!alive) return;
     if (!nextHidden()) return;
     hintTimer = setTimeout(showHint, ms);
   }
@@ -104,6 +117,7 @@
   });
 
   onDestroy(() => {
+    alive = false;
     clearTimeout(hintTimer);
     clearTimeout(moodTimer);
   });
@@ -147,6 +161,9 @@
 
   <div class="games">
     <button class="game-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas">🧩</button>
+    {#if voicedFound >= 2}
+      <button class="game-btn sound" onclick={onsound} aria-label="Hörspiel / Juego de sonidos">👂</button>
+    {/if}
     {#if foundCount >= 3}
       <button class="game-btn" class:ready={allFound} onclick={onfind} aria-label="Suchspiel / Juego de buscar">🔍</button>
     {/if}
@@ -196,6 +213,9 @@
   }
   .game-btn.puzzle {
     background: #8fd3a4;
+  }
+  .game-btn.sound {
+    background: #ffb27a;
   }
   .game-btn.ready {
     animation: pulse 1.6s ease-in-out infinite;

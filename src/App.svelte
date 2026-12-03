@@ -5,6 +5,7 @@
   import Journal from './scenes/Journal.svelte';
   import FindIt from './games/FindIt.svelte';
   import Puzzle from './games/Puzzle.svelte';
+  import SoundGame from './games/SoundGame.svelte';
   import Goodbye from './scenes/Goodbye.svelte';
   import TogetherCard from './ui/TogetherCard.svelte';
   import ParentPanel from './scenes/ParentPanel.svelte';
@@ -22,6 +23,7 @@
     | { name: 'region'; id: string }
     | { name: 'find'; id: string }
     | { name: 'puzzle'; id: string }
+    | { name: 'sound'; id: string }
     | { name: 'goodbye' }
     | { name: 'journal'; back: Screen };
 
@@ -31,7 +33,8 @@
   let intro: Promise<boolean> = $state.raw(Promise.resolve(true));
 
   const region = $derived(
-    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' ? regionById(screen.id) : undefined
+    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound'
+      ? regionById(screen.id) : undefined
   );
   const foundTotal = $derived(Object.keys(progress.found).length);
 
@@ -103,10 +106,16 @@
     go({ name: 'find', id: screen.id }, lines('xochi.findIntro', xochi.findIntro));
   }
 
+  function openSound() {
+    if (screen.name !== 'region') return;
+    void playSfx('pop');
+    go({ name: 'sound', id: screen.id }, lines('xochi.soundIntro', xochi.soundIntro));
+  }
+
   function back() {
     void playSfx('pop');
     if (screen.name === 'journal') go(screen.back);
-    else if (screen.name === 'find' || screen.name === 'puzzle') go({ name: 'region', id: screen.id });
+    else if (screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound') go({ name: 'region', id: screen.id });
     else go({ name: 'map' });
   }
 
@@ -123,11 +132,13 @@
     {#if screen.name === 'map'}
       <WorldMap paused={parentOpen} {intro} onpick={(id, p) => go({ name: 'region', id }, p)} />
     {:else if screen.name === 'region' && region}
-      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} />
+      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} onsound={openSound} />
     {:else if screen.name === 'find' && region}
       <FindIt {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'puzzle' && region}
       <Puzzle {region} paused={parentOpen} {intro} onback={back} />
+    {:else if screen.name === 'sound' && region}
+      <SoundGame {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'goodbye'}
       <Goodbye />
     {:else if screen.name === 'journal'}
