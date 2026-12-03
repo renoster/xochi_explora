@@ -9,13 +9,15 @@
   import { species, type Anim, type Region } from '../core/content';
   import { discover, isFound, progress } from '../core/progress.svelte';
   import { praise } from '../core/praise';
+  import { showPeek } from '../core/together.svelte';
 
   let {
     region,
     paused = false,
     intro,
-    onfind
-  }: { region: Region; paused?: boolean; intro: Promise<boolean>; onfind: () => void } = $props();
+    onfind,
+    onpuzzle
+  }: { region: Region; paused?: boolean; intro: Promise<boolean>; onfind: () => void; onpuzzle: () => void } = $props();
 
   const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg };
   const Bg = $derived(backgrounds[region.id]);
@@ -68,6 +70,7 @@
     const sp = species[id];
     const { first, tap: n } = discover(id);
     const fact = sp.facts[n % sp.facts.length];
+    showPeek(id, n);
     const ls: Line[] = [
       ...(first ? praise() : []),
       ...lines(`${id}.intro`, sp.kid.intro, 'both'),
@@ -140,9 +143,12 @@
     <Xochi {mood} />
   </button>
 
-  {#if foundCount >= 3}
-    <button class="find-btn" class:ready={allFound} onclick={onfind} aria-label="Suchspiel / Juego de buscar">🔍</button>
-  {/if}
+  <div class="games">
+    <button class="game-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas">🧩</button>
+    {#if foundCount >= 3}
+      <button class="game-btn" class:ready={allFound} onclick={onfind} aria-label="Suchspiel / Juego de buscar">🔍</button>
+    {/if}
+  </div>
 </div>
 
 <style>
@@ -168,10 +174,14 @@
   .xochi-btn:active {
     transform: scale(0.96);
   }
-  .find-btn {
+  .games {
     position: fixed;
     right: max(2vw, env(safe-area-inset-right));
     bottom: max(2vh, env(safe-area-inset-bottom));
+    display: flex;
+    gap: 14px;
+  }
+  .game-btn {
     width: 96px;
     height: 96px;
     border-radius: 50%;
@@ -182,10 +192,13 @@
     box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
     animation: pop-in 0.5s ease-out;
   }
-  .find-btn.ready {
+  .game-btn.puzzle {
+    background: #8fd3a4;
+  }
+  .game-btn.ready {
     animation: pulse 1.6s ease-in-out infinite;
   }
-  .find-btn:active {
+  .game-btn:active {
     transform: scale(0.93);
   }
   @keyframes pop-in {

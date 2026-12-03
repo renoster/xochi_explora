@@ -4,9 +4,15 @@
   import RegionScene from './scenes/RegionScene.svelte';
   import Journal from './scenes/Journal.svelte';
   import FindIt from './games/FindIt.svelte';
+  import Puzzle from './games/Puzzle.svelte';
+  import Goodbye from './scenes/Goodbye.svelte';
+  import TogetherCard from './ui/TogetherCard.svelte';
   import ParentPanel from './scenes/ParentPanel.svelte';
   import HoldGate from './ui/HoldGate.svelte';
-  import { playSfx, sayAll, stopAll, unlockAudio, type Line } from './core/audio.svelte';
+  import { audioBusy, playSfx, sayAll, stopAll, unlockAudio, type Line } from './core/audio.svelte';
+  import { settings, type Narration } from './core/settings.svelte';
+  import { session } from './core/session.svelte';
+  import { hidePeek } from './core/together.svelte';
   import { lines, xochi } from './core/i18n';
   import { regionById } from './core/content';
   import { progress } from './core/progress.svelte';
@@ -15,6 +21,8 @@
     | { name: 'map' }
     | { name: 'region'; id: string }
     | { name: 'find'; id: string }
+    | { name: 'puzzle'; id: string }
+    | { name: 'goodbye' }
     | { name: 'journal'; back: Screen };
 
   let started = $state(false);
@@ -22,7 +30,9 @@
   let screen = $state<Screen>({ name: 'map' });
   let intro: Promise<boolean> = $state.raw(Promise.resolve(true));
 
-  const region = $derived(screen.name === 'region' || screen.name === 'find' ? regionById(screen.id) : undefined);
+  const region = $derived(
+    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' ? regionById(screen.id) : undefined
+  );
   const foundTotal = $derived(Object.keys(progress.found).length);
 
   function start() {
@@ -40,12 +50,51 @@
       stopAll();
       intro = Promise.resolve(true);
     }
+    hidePeek();
     screen = next;
+  }
+
+  // ---------- session timer (spec §15) ----------
+  $effect(() => {
+    if (!started) return;
+    const id = setInterval(() => {
+      if (parentOpen || session.ended) return;
+      session.elapsed++;
+      const limit = settings.sessionMinutes * 60;
+      if (!limit) return;
+      // Wait for a quiet moment so Xochi never cuts herself off.
+      if (!session.warned && session.elapsed >= limit - 60 && !audioBusy()) {
+        session.warned = true;
+        void sayAll(lines('xochi.soonSleep', xochi.soonSleep));
+      } else if (session.elapsed >= limit && !audioBusy()) {
+        session.ended = true;
+        go({ name: 'goodbye' });
+      }
+    }, 1000);
+    return () => clearInterval(id);
+  });
+
+  // Parent pressed "continue" in the parent area.
+  $effect(() => {
+    if (!session.ended && screen.name === 'goodbye') screen = { name: 'map' };
+  });
+
+  const narrations: Narration[] = ['de', 'es', 'both'];
+  const flag: Record<Narration, string> = { de: '🇩🇪', es: '🇲🇽', both: '🇩🇪🇲🇽' };
+  function cycleNarration() {
+    settings.narration = narrations[(narrations.indexOf(settings.narration) + 1) % narrations.length];
+    void sayAll(lines('xochi.voiceTest', xochi.voiceTest, 'both'));
   }
 
   function openJournal() {
     void playSfx('pop');
     go({ name: 'journal', back: screen.name === 'journal' ? screen.back : screen }, lines('xochi.journal', xochi.journal));
+  }
+
+  function openPuzzle() {
+    if (screen.name !== 'region') return;
+    void playSfx('pop');
+    go({ name: 'puzzle', id: screen.id }, lines('xochi.puzzleIntro', xochi.puzzleIntro));
   }
 
   function openFind() {
@@ -57,7 +106,7 @@
   function back() {
     void playSfx('pop');
     if (screen.name === 'journal') go(screen.back);
-    else if (screen.name === 'find') go({ name: 'region', id: screen.id });
+    else if (screen.name === 'find' || screen.name === 'puzzle') go({ name: 'region', id: screen.id });
     else go({ name: 'map' });
   }
 
@@ -74,14 +123,19 @@
     {#if screen.name === 'map'}
       <WorldMap paused={parentOpen} {intro} onpick={(id, p) => go({ name: 'region', id }, p)} />
     {:else if screen.name === 'region' && region}
-      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} />
+      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} />
     {:else if screen.name === 'find' && region}
       <FindIt {region} paused={parentOpen} {intro} onback={back} />
+    {:else if screen.name === 'puzzle' && region}
+      <Puzzle {region} paused={parentOpen} {intro} onback={back} />
+    {:else if screen.name === 'goodbye'}
+      <Goodbye />
     {:else if screen.name === 'journal'}
       <Journal start={screen.back.name === 'region' ? screen.back.id : undefined} />
     {/if}
   {/key}
 
+  {#if screen.name !== 'goodbye'}
   <div class="nav">
     {#if screen.name !== 'map'}
       <button class="nav-btn" onclick={back} aria-label="Zurück / Regresar">
@@ -93,7 +147,12 @@
         <button class="nav-btn journal" class:bump={foundTotal > 0} onclick={openJournal} aria-label="Forschertagebuch / Diario">📖</button>
       {/key}
     {/if}
+    {#if settings.together}
+      <button class="nav-btn lang" onclick={cycleNarration} aria-label="Sprache / Idioma">{flag[settings.narration]}</button>
+    {/if}
   </div>
+  {/if}
+  <TogetherCard />
 {/if}
 
 {#if !parentOpen}
@@ -133,6 +192,13 @@
   }
   .journal {
     background: #ffd34d;
+  }
+  .lang {
+    width: auto;
+    min-width: 88px;
+    padding: 0 12px;
+    border-radius: 44px;
+    font-size: 38px;
   }
   .bump {
     animation: bump 0.7s ease-out;

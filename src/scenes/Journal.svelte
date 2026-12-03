@@ -5,6 +5,7 @@
   import { lines, xochi } from '../core/i18n';
   import { isPlayable, regions, speciesOf, type Species } from '../core/content';
   import { discover, progress } from '../core/progress.svelte';
+  import { showPeek } from '../core/together.svelte';
 
   let { start }: { start?: string } = $props();
 
@@ -23,6 +24,7 @@
     }
     const { tap: n } = discover(sp.id);
     const fact = sp.facts[n % sp.facts.length];
+    showPeek(sp.id, n);
     void playSfx(sp.media.sound);
     void sayAll([...lines(`${sp.id}.intro`, sp.kid.intro, 'both'), ...lines(fact.key, fact)]);
   }

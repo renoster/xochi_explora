@@ -1,6 +1,6 @@
 <script lang="ts">
-  /** Xochi the axolotl. mood: idle (breathing, blinking), talk (bobbing, mouth moving), happy (jump). */
-  let { mood = 'idle' }: { mood?: 'idle' | 'talk' | 'happy' } = $props();
+  /** Xochi the axolotl. mood: idle (breathing, blinking), talk (bobbing, mouth moving), happy (jump), sleepy (eyes closed). */
+  let { mood = 'idle' }: { mood?: 'idle' | 'talk' | 'happy' | 'sleepy' } = $props();
 </script>
 
 <svg class="xochi {mood}" viewBox="0 0 300 210" role="img" aria-label="Xochi">
@@ -53,6 +53,10 @@
       <ellipse class="mouth-open" cx="180" cy="134" rx="10" ry="7" fill="#9b2c5a" />
     </g>
   </g>
+  <g class="zzz" fill="#fff3c4" font-weight="800" font-family="ui-rounded, system-ui, sans-serif">
+    <text x="236" y="40" font-size="22">z</text>
+    <text x="256" y="20" font-size="28">z</text>
+  </g>
 </svg>
 
 <style>
@@ -101,11 +105,33 @@
   .happy .body-all {
     animation: jump 0.6s ease-out 2;
   }
+  .zzz {
+    opacity: 0;
+  }
+  .sleepy .zzz {
+    opacity: 1;
+    animation: zzz 3s ease-in-out infinite;
+  }
+  .sleepy .eyes {
+    animation: none;
+    transform: scaleY(0.12);
+  }
+  .sleepy .body-all {
+    animation: breathe 5s ease-in-out infinite;
+  }
+  .sleepy .gills-l,
+  .sleepy .gills-r {
+    animation-duration: 6s;
+  }
   .happy .gills-l,
   .happy .gills-r {
     animation-duration: 0.5s;
   }
 
+  @keyframes zzz {
+    0%, 100% { transform: translateY(0); opacity: 0.4; }
+    50% { transform: translateY(-8px); opacity: 1; }
+  }
   @keyframes breathe {
     0%, 100% { transform: scale(1, 1); }
     50% { transform: scale(1.015, 0.985); }

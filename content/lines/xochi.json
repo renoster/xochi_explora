@@ -51,6 +51,22 @@
     "de": "Das haben wir noch nicht gefunden. Komm, wir suchen es!",
     "es": "Eso todavía no lo encontramos. ¡Vamos a buscarlo!"
   },
+  "puzzleIntro": {
+    "de": "Wir machen ein Puzzle! Wer ist wohl auf dem Bild?",
+    "es": "¡Vamos a armar un rompecabezas! ¿Quién estará en la imagen?"
+  },
+  "puzzleHint": {
+    "de": "Schau mal, wo passt dieses Teil hin?",
+    "es": "Mira, ¿dónde va esta pieza?"
+  },
+  "soonSleep": {
+    "de": "Ich werde langsam müde. Noch ein kleines bisschen!",
+    "es": "Ya me está dando sueño. ¡Un ratito más!"
+  },
+  "goodbye": {
+    "de": "Ich bin müde. Das war eine schöne Reise! Bis bald!",
+    "es": "Tengo sueño. ¡Fue un viaje muy bonito! ¡Hasta pronto!"
+  },
   "voiceTest": {
     "de": "Hallo! Ich bin Xochi, das Axolotl.",
     "es": "¡Hola! Soy Xochi, el ajolote."

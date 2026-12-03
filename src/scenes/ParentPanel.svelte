@@ -17,10 +17,14 @@
   import { applyUpdate, pwa } from '../core/pwa.svelte';
   import { isPlayable, regions, species as allSpecies, speciesOf } from '../core/content';
   import { progress, resetProgress } from '../core/progress.svelte';
+  import { restartSession, secondsLeft, session } from '../core/session.svelte';
+  import { SIZES } from '../games/puzzle';
 
   let { onclose }: { onclose: () => void } = $props();
 
-  let tab = $state<'card' | 'voice' | 'tech'>('card');
+  let tab = $state<'card' | 'play' | 'voice' | 'tech'>(session.ended ? 'play' : 'card');
+  const left = $derived(secondsLeft());
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   let open = $state<number | null>(0);
   const t = $derived(ui[settings.parentLang]);
   const L = $derived(settings.parentLang);
@@ -85,6 +89,7 @@
 
     <nav>
       <button class:active={tab === 'card'} onclick={() => (tab = 'card')}>{t.tabCard}</button>
+      <button class:active={tab === 'play'} onclick={() => (tab = 'play')}>{t.tabPlay}</button>
       <button class:active={tab === 'voice'} onclick={() => (tab = 'voice')}>{t.tabVoice}</button>
       <button class:active={tab === 'tech'} onclick={() => (tab = 'tech')}>{t.tabTech}</button>
     </nav>
@@ -147,6 +152,37 @@
         </div>
         {#if species.factChecked.sources.length === 0}
           <p class="note">⚠️ {t.unchecked}</p>
+        {/if}
+      {:else if tab === 'play'}
+        {#if session.ended}
+          <p class="note">🌙 {t.sessionOver}</p>
+          <button class="btn update" onclick={() => { restartSession(); onclose(); }}>▶ {t.continuePlay}</button>
+        {/if}
+        <h3>👪 {t.together}</h3>
+        <div class="seg">
+          <button class:active={settings.together} onclick={() => (settings.together = true)}>{t.on}</button>
+          <button class:active={!settings.together} onclick={() => (settings.together = false)}>{t.off}</button>
+        </div>
+        <p class="hint">{t.togetherHint}</p>
+
+        <h3>🧩 {t.puzzleSize}</h3>
+        <div class="seg">
+          {#each SIZES as n (n)}
+            <button class:active={settings.puzzlePieces === n} onclick={() => (settings.puzzlePieces = n)}>{n}</button>
+          {/each}
+        </div>
+
+        <h3>⏰ {t.sessionLength}</h3>
+        <div class="seg">
+          {#each [0, 5, 10, 15, 20, 30] as m (m)}
+            <button class:active={settings.sessionMinutes === m} onclick={() => (settings.sessionMinutes = m)}>
+              {m === 0 ? t.off : `${m} ${t.minutes}`}
+            </button>
+          {/each}
+        </div>
+        {#if left !== null && !session.ended}
+          <p class="hint">⏳ {t.left} {fmt(left)}</p>
+          <button class="btn" onclick={restartSession}>↻ {t.restartTimer}</button>
         {/if}
       {:else if tab === 'voice'}
         <h3>{t.narration}</h3>

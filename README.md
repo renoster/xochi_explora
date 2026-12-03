@@ -9,8 +9,11 @@ Full specification: [docs/xochi-explora-spec.md](docs/xochi-explora-spec.md)
 - Field journal 📖 (stickers; undiscovered species are silhouettes).
 - Search game 🔍 "Wo ist …? / ¿Dónde está …?" (appears after 3 discoveries).
 - Parent cards for every species (parent area › Elternkarte).
+- Puzzle 🧩 (6–25 jigsaw pieces, parent setting) with the species she knows.
+- Together Mode (parent setting): after each discovery a small card with a surprising fact and a question slides in; a flag button switches Xochi's language.
+- Session timer (default 15 min): Xochi warns a minute before, then says goodbye and falls asleep.
 
-Next parts: Cancún (8 species) → Los Cabos (8) → puzzle, sound game, habitats, session timer, real photos.
+Next parts: Cancún (8 species) → Los Cabos (8) → sound game, habitat sorting, real photos and sounds.
 
 ## Develop (Windows)
 
@@ -53,6 +56,9 @@ Parent area: hold the ⚙ button in the top-right corner for **3 seconds**.
 | 7 | 🔍 search game | 3 cards, "Wo ist …?"; a wrong card says its own name (no buzzer); 5 stars, then 🔁 / 🏞️ |
 | 8 | 📖 journal | Found species as stickers, others as silhouettes with "?"; tapping speaks |
 | 9 | Parent area › Elternkarte | Chips for all species; card opens on the last one found |
+| 9a | 🧩 puzzle | Pieces snap in when dropped near their place; after 15 s without progress one piece wiggles and its slot glows; finished: picture, name + fact, 🧩 next / 🏞️ back |
+| 9b | Parent area › Spiel & Zeit › Gemeinsam-Modus an | Fact card top right after each discovery; flag button next to 📖 switches 🇩🇪 / 🇲🇽 / both |
+| 9c | Spiel & Zeit › 5 min | After 4 min Xochi says she's getting tired, after 5 min goodbye + night screen; parent area › "Weiterspielen" continues |
 | 10 | Airplane mode, close and reopen the app | Everything still works, voices included |
 | 11 | Technik-Check › "Entdeckungen zurücksetzen" (tap twice) | Journal empty again |
 
@@ -72,7 +78,7 @@ content/lines/       Xochi's general lines
 content/voice-manifest.json  generated / recorded voice files per line ("<lang>/<key>")
 src/core/            audio + speech service, settings, i18n, PWA registration
 src/scenes/          Splash, WorldMap, RegionScene (+ bg/ backgrounds), Journal, ParentPanel
-src/games/           FindIt ("Wo ist …?")
+src/games/           FindIt ("Wo ist …?"), Puzzle (+ puzzle.ts jigsaw geometry)
 src/species/art/     species artwork (SVG) + bounding boxes; SpeciesActor = tap/animation/glow
 src/ui/              Xochi, parental gate, Sticker
 scripts/             asset generator (icons, placeholder sounds)

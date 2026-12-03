@@ -351,3 +351,8 @@ export function unlockAudio() {
   log(`Stimmen: ${voiceState.list.length} (de ${voicesFor('de').length}, es ${voicesFor('es').length})`);
   navigator.storage?.persist?.().catch(() => {});
 }
+
+/** True while a voice line or speech is playing (used to wait for a quiet moment). */
+export function audioBusy(): boolean {
+  return (!!voiceEl && !voiceEl.paused) || (hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending));
+}

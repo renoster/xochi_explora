@@ -12,6 +12,12 @@ export interface Settings {
   rate: number;
   /** iOS audio session type (see audio.svelte.ts applyAudioSession). */
   audioMode: 'playback' | 'auto';
+  /** Together Mode (spec §7.2): a small parent card slides in after each discovery. */
+  together: boolean;
+  /** Puzzle size the parent chose (6–25 pieces). */
+  puzzlePieces: number;
+  /** Session length in minutes before Xochi's goodbye ritual (0 = off). */
+  sessionMinutes: number;
 }
 
 const KEY = 'xochi.settings.v1';
@@ -22,7 +28,10 @@ const defaults: Settings = {
   parentLang: 'de',
   voiceURI: { de: null, es: null },
   rate: 0.9,
-  audioMode: 'playback'
+  audioMode: 'playback',
+  together: false,
+  puzzlePieces: 6,
+  sessionMinutes: 15
 };
 
 function load(): Settings {
