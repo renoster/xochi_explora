@@ -19,7 +19,10 @@
     reef: { sky: '#6fd3d8', far: '#3aa0b8', ground: '#f0dca8', under: true },
     jungle: { sky: '#cfeeda', far: '#3f8f4f', ground: '#6fae4f' },
     cenote: { sky: '#bde8e0', far: '#c9bd9a', ground: '#3fc1c9' },
-    lagoon: { sky: '#cdeefa', far: '#3f7f4a', ground: '#e9b9b0', water: '#e6a9b4' }
+    lagoon: { sky: '#cdeefa', far: '#3f7f4a', ground: '#e9b9b0', water: '#e6a9b4' },
+    desert: { sky: '#bfe3f5', far: '#c9a58a', ground: '#e6c48e' },
+    beach: { sky: '#bfe3f5', far: '#2f8fc4', ground: '#f3dfb0' },
+    coast: { sky: '#bfe3f5', far: '#c49b74', ground: '#9c7656', water: '#2f8fc4' }
   };
   const look = $derived(looks[sp.habitats[0]] ?? looks.forest);
   const Art = $derived(art[sp.id]);

@@ -16,7 +16,10 @@
     reef: '#cdeff0',
     jungle: '#dcefd0',
     cenote: '#d4efe9',
-    lagoon: '#f6e3e6'
+    lagoon: '#f6e3e6',
+    desert: '#f6e7cc',
+    beach: '#f7ecd2',
+    coast: '#e8e0d6'
   };
 </script>
 

@@ -1,0 +1,171 @@
+{
+  "id": "mobula",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "sea"
+  ],
+  "status": "vulnerable",
+  "names": {
+    "de": "Teufelsrochen",
+    "es": "Mantarraya voladora",
+    "sci": "Mobula munkiana"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "splash"
+  },
+  "anim": [
+    "flip"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "gray",
+      "white"
+    ],
+    "diet": "plankton",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der fliegende Rochen!",
+      "es": "¡Es la mantarraya voladora!"
+    },
+    "hint": {
+      "de": "Da springt etwas aus dem Meer!",
+      "es": "¡Algo está saltando fuera del mar!"
+    },
+    "where": {
+      "de": "Wo ist der fliegende Rochen?",
+      "es": "¿Dónde está la mantarraya voladora?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "mobula.fact.1",
+      "de": "Er springt hoch aus dem Wasser!",
+      "es": "¡Salta muy alto fuera del agua!"
+    },
+    {
+      "stage": 1,
+      "key": "mobula.fact.2",
+      "de": "Unter Wasser fliegt er wie ein Vogel.",
+      "es": "Bajo el agua vuela como un pájaro."
+    },
+    {
+      "stage": 1,
+      "key": "mobula.fact.3",
+      "de": "Er schwimmt mit ganz vielen Freunden zusammen.",
+      "es": "Nada junto con muchísimos amigos."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "bis 1,1 m Spannweite",
+        "es": "hasta 1.1 m de ancho"
+      },
+      "status": {
+        "de": "Gefährdet (Rote Liste: verletzlich)",
+        "es": "Vulnerable (Lista Roja)"
+      }
+    },
+    "facts": [
+      {
+        "key": "mobula.parent.1",
+        "hook": {
+          "de": "Sie springen bis zu zwei Meter hoch – und niemand weiß genau, warum.",
+          "es": "Saltan hasta dos metros de alto, y nadie sabe bien por qué."
+        },
+        "deeper": {
+          "de": "Die Rochen schnellen aus dem Wasser, drehen sich manchmal sogar in der Luft und landen mit einem lauten Platscher. Vielleicht ist es ein Signal an die anderen, ein Teil der Balz, oder sie schütteln Parasiten ab. Das ist noch ein echtes Rätsel der Wissenschaft.",
+          "es": "Las mantarrayas salen disparadas del agua, a veces giran en el aire y caen con un gran chapuzón. Tal vez es una señal para las demás, parte del cortejo, o se quitan parásitos. Todavía es un misterio para la ciencia."
+        },
+        "connection": null
+      },
+      {
+        "key": "mobula.parent.2",
+        "hook": {
+          "de": "Im Frühling treffen sich Tausende im Meer von Cortés.",
+          "es": "En primavera se juntan miles en el mar de Cortés."
+        },
+        "deeper": {
+          "de": "In manchen Jahren bilden sie riesige Schwärme, die von oben wie ein dunkler Teppich aussehen. Dann springen überall gleichzeitig Rochen aus dem Wasser – es klingt wie Applaus.",
+          "es": "Algunos años forman cardúmenes enormes que desde arriba parecen una alfombra oscura. Entonces saltan mantarrayas por todos lados al mismo tiempo, y suena como un aplauso."
+        },
+        "connection": null
+      },
+      {
+        "key": "mobula.parent.3",
+        "hook": {
+          "de": "Sie fressen winzige Tierchen, die man kaum sieht.",
+          "es": "Comen animalitos tan chiquitos que casi no se ven."
+        },
+        "deeper": {
+          "de": "Mit zwei Kopflappen leiten sie Wasser in ihr Maul und filtern daraus Plankton – kleine Krebschen und Larven.",
+          "es": "Con dos aletas en la cabeza llevan agua a su boca y de ahí filtran plancton: camaroncitos y larvas."
+        },
+        "connection": {
+          "de": "Wie der Walhai: riesiges Maul, winziges Essen.",
+          "es": "Como el tiburón ballena: boca enorme, comida diminuta."
+        }
+      },
+      {
+        "key": "mobula.parent.4",
+        "hook": {
+          "de": "Sie sind die kleinen Cousins der Riesenmanta.",
+          "es": "Son los primos chiquitos de la manta gigante."
+        },
+        "deeper": {
+          "de": "Teufelsrochen und Mantas gehören zur selben Gattung Mobula. Die Riesenmanta wird aber bis zu siebenmal breiter.",
+          "es": "Las mantarrayas voladoras y las mantas gigantes son del mismo grupo, Mobula. Pero la manta gigante llega a ser hasta siete veces más ancha."
+        },
+        "connection": null
+      },
+      {
+        "key": "mobula.parent.5",
+        "hook": {
+          "de": "Ein Rochen ist ein platter Verwandter des Hais.",
+          "es": "Una raya es una prima aplanada del tiburón."
+        },
+        "deeper": {
+          "de": "Rochen haben wie Haie kein Knochenskelett, sondern eines aus Knorpel – wie in unserer Nase und unseren Ohren. Ihre Kiemen liegen auf der Unterseite.",
+          "es": "Las rayas, como los tiburones, no tienen esqueleto de hueso sino de cartílago, como el de nuestra nariz y orejas. Sus branquias están en la parte de abajo."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie hoch kannst du springen?",
+        "Warum springt der Rochen wohl?",
+        "Wie schwimmt ein Rochen – mach mal mit den Armen!"
+      ],
+      "es": [
+        "¿Qué tan alto puedes saltar tú?",
+        "¿Por qué crees que salta la mantarraya?",
+        "¿Cómo nada una mantarraya? ¡Hazlo con los brazos!"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Frühsommer sieht man vom Boot, manchmal sogar vom Ufer der Ostkap-Küste aus springende Rochen. Zuhause: Arme ausbreiten und wie ein Rochen „fliegen“.",
+      "es": "A inicios del verano se ven mantarrayas saltando desde una lancha, y a veces hasta desde la orilla del East Cape. En casa: abran los brazos y “vuelen” como mantarraya."
+    }
+  },
+  "links": [
+    "manta"
+  ],
+  "factChecked": {
+    "by": "",
+    "date": "",
+    "sources": []
+  }
+}

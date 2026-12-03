@@ -3,10 +3,11 @@
 Offline, bilingual (🇩🇪 Deutsch / 🇲🇽 Español) nature exploration game for young children, guided by Xochi the axolotl.
 Full specification: [docs/xochi-explora-spec.md](docs/xochi-explora-spec.md)
 
-**Current state: M1 – MVP, Oberbayern + Cancún playable.**
-- World map with three islands (Los Cabos still under clouds: "coming soon").
+**Current state: M1 – MVP, all three regions playable (23 species).**
+- World map with three islands.
 - Oberbayern scene with 7 species to discover: Bartgeier, Alpensalamander, Auerhuhn, Frauenschuh, Gelbbauchunke, Sonnentau, Eisvogel.
 - Cancún scene with 8 species: Ceiba, Kolibri, Pfauentruthuhn, Sac Nicté, Motmot, Flamingo, Walhai, Karettschildkröte.
+- Los Cabos scene with 8 species: Cardón, Xantus-Kolibri, Golfina, Teufelsrochen, Buckelwal, Seelöwe, Riesenmanta, Orca.
 - Field journal 📖 (stickers; undiscovered species are silhouettes).
 - Search game 🔍 "Wo ist …? / ¿Dónde está …?" (appears after 3 discoveries).
 - Parent cards for every species (parent area › Elternkarte).
@@ -14,7 +15,7 @@ Full specification: [docs/xochi-explora-spec.md](docs/xochi-explora-spec.md)
 - Together Mode (parent setting): after each discovery a small card with a surprising fact and a question slides in; a flag button switches Xochi's language.
 - Session timer (default 15 min): Xochi warns a minute before, then says goodbye and falls asleep.
 
-Next parts: Los Cabos (8 species) → sound game, habitat sorting, real photos and sounds.
+Next parts: sound game, habitat sorting, real photos and sounds.
 
 ## Develop (Windows)
 
@@ -49,7 +50,6 @@ Parent area: hold the ⚙ button in the top-right corner for **3 seconds**.
 | # | Test | Expected |
 |---|---|---|
 | 1 | Tap Xochi on the start screen | World map, Xochi greets |
-| 2 | Tap Los Cabos (under clouds) | Xochi: "Dahin fliegen wir ganz bald!" |
 | 3 | Tap Oberbayern | Bubble flies there, Oberbayern scene, Xochi welcomes |
 | 4 | Wait ~8 s | Xochi gives a hint, the next hidden species glows |
 | 5 | Tap each species | Sound + animation, Xochi praises, says the name and a fact; a star appears |
@@ -61,6 +61,7 @@ Parent area: hold the ⚙ button in the top-right corner for **3 seconds**.
 | 9b | Parent area › Spiel & Zeit › Gemeinsam-Modus an | Fact card top right after each discovery; flag button next to 📖 switches 🇩🇪 / 🇲🇽 / both |
 | 9c | Spiel & Zeit › 5 min | After 4 min Xochi says she's getting tired, after 5 min goodbye + night screen; parent area › "Weiterspielen" continues |
 | 9d | Tap Cancún | Jungle, pyramid, cenote, lagoon and underwater sea; 8 species; journal shows region tabs 🇩🇪 / 🇲🇽 |
+| 9e | Tap Los Cabos | Desert, beach, El Arco and Sea of Cortez with an underwater part; 8 species; third journal tab |
 | 10 | Airplane mode, close and reopen the app | Everything still works, voices included |
 | 11 | Technik-Check › "Entdeckungen zurücksetzen" (tap twice) | Journal empty again |
 

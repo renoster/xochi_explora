@@ -5,6 +5,7 @@
   import SpeciesActor from '../species/SpeciesActor.svelte';
   import OberbayernBg from './bg/OberbayernBg.svelte';
   import CancunBg from './bg/CancunBg.svelte';
+  import LosCabosBg from './bg/LosCabosBg.svelte';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
   import { species, type Anim, type Region } from '../core/content';
@@ -20,7 +21,7 @@
     onpuzzle
   }: { region: Region; paused?: boolean; intro: Promise<boolean>; onfind: () => void; onpuzzle: () => void } = $props();
 
-  const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg };
+  const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg };
   const Bg = $derived(backgrounds[region.id]);
 
   let glowId = $state<string | null>(null);

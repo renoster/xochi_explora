@@ -187,8 +187,41 @@ for (let i = 0; i < hum.length; i++) {
 sweep(hum, 0.35, 0.04, 7000, 6000, 0.3);
 sweep(hum, 0.5, 0.04, 7000, 6000, 0.3);
 
+// Humpback whale: slow, wavering moan rising then falling.
+const song = new Float32Array(Math.floor(2.2 * RATE));
+{
+  let ph = 0;
+  for (let i = 0; i < song.length; i++) {
+    const t = i / song.length;
+    const f = 180 + 260 * Math.sin(Math.PI * t) + 12 * Math.sin(2 * Math.PI * 5 * t);
+    ph += (2 * Math.PI * f) / RATE;
+    const env = Math.sin(Math.PI * t) ** 0.7;
+    song[i] = 0.4 * env * (Math.sin(ph) + 0.3 * Math.sin(2 * ph) + 0.12 * Math.sin(3 * ph));
+  }
+}
+
+// Sea lion: two hoarse "ort" barks (harmonic-rich low tone + a little noise).
+const bark = new Float32Array(Math.floor(0.9 * RATE));
+for (let k = 0; k < 2; k++) {
+  const n = Math.floor(0.2 * RATE);
+  const s0 = Math.floor((0.03 + k * 0.38) * RATE);
+  let ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / n;
+    ph += (2 * Math.PI * (300 - 90 * t)) / RATE;
+    const v = Math.sin(ph) + 0.6 * Math.sin(2 * ph) + 0.4 * Math.sin(3 * ph) + 0.25 * Math.sin(5 * ph);
+    bark[s0 + i] += 0.24 * Math.sin(Math.PI * Math.min(1, t * 1.4)) * v;
+  }
+  noise(bark, 0.03 + k * 0.38, 0.18, 0.12, 0.3, 0.2);
+}
+
+// Orca: echolocation click train speeding up, then a rising whistle.
+const clicks = new Float32Array(Math.floor(1.4 * RATE));
+for (let k = 0, t = 0.02, gap = 0.09; k < 10; k++, t += gap, gap *= 0.85) bell(clicks, t, 0.02, 3200, 0.5);
+sweep(clicks, 0.75, 0.55, 1800, 3400, 0.3);
+
 await mkdir(join(pub, 'audio', 'sfx'), { recursive: true });
-for (const [name, data] of Object.entries({ sparkle, success, unke, auerhuhn: auer, whoosh, bubbles, gobble, toh, honk, hum })) {
+for (const [name, data] of Object.entries({ sparkle, success, unke, auerhuhn: auer, whoosh, bubbles, gobble, toh, honk, hum, song, bark, clicks })) {
   await writeFile(join(pub, 'audio', 'sfx', `${name}.wav`), wav(data));
 }
 await writeFile(join(pub, 'audio', 'sfx', 'eisvogel-chirp.wav'), wav(chirp));

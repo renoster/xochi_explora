@@ -1,0 +1,174 @@
+{
+  "id": "manta",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "sea"
+  ],
+  "status": "endangered",
+  "names": {
+    "de": "Riesenmanta",
+    "es": "Manta gigante",
+    "sci": "Mobula birostris"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "whoosh"
+  },
+  "anim": [
+    "swim"
+  ],
+  "attributes": {
+    "size": "huge",
+    "colors": [
+      "black",
+      "white"
+    ],
+    "diet": "plankton",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist die Riesenmanta!",
+      "es": "¡Es la manta gigante!"
+    },
+    "hint": {
+      "de": "Unter Wasser fliegt ein riesiger Rochen!",
+      "es": "¡Bajo el agua vuela una raya gigante!"
+    },
+    "where": {
+      "de": "Wo ist die Riesenmanta?",
+      "es": "¿Dónde está la manta gigante?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "manta.fact.1",
+      "de": "Sie ist so breit wie ein Auto!",
+      "es": "¡Es tan ancha como un coche!"
+    },
+    {
+      "stage": 1,
+      "key": "manta.fact.2",
+      "de": "Sie fliegt durchs Wasser wie ein Vogel.",
+      "es": "Vuela por el agua como un pájaro."
+    },
+    {
+      "stage": 1,
+      "key": "manta.fact.3",
+      "de": "Sie frisst nur winzig kleines Futter.",
+      "es": "Solo come comida chiquitita."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "bis 7 m Spannweite, bis 2 Tonnen",
+        "es": "hasta 7 m de ancho, hasta 2 toneladas"
+      },
+      "status": {
+        "de": "Stark gefährdet (Rote Liste)",
+        "es": "En peligro (Lista Roja)"
+      }
+    },
+    "facts": [
+      {
+        "key": "manta.parent.1",
+        "hook": {
+          "de": "Mantas haben das größte Gehirn aller Fische.",
+          "es": "Las mantas tienen el cerebro más grande de todos los peces."
+        },
+        "deeper": {
+          "de": "Im Verhältnis zum Körper ist ihr Gehirn besonders groß. Bei den Revillagigedo-Inseln schwimmen Mantas oft neugierig auf Taucher zu und bleiben bei ihnen. Manche Forscher vermuten sogar, dass sie sich im Spiegel erkennen.",
+          "es": "En proporción a su cuerpo tienen un cerebro muy grande. En las islas Revillagigedo, las mantas se acercan con curiosidad a los buzos y se quedan con ellos. Algunos científicos creen que hasta se reconocen en un espejo."
+        },
+        "connection": null
+      },
+      {
+        "key": "manta.parent.2",
+        "hook": {
+          "de": "Jede Manta hat ein eigenes Bauchmuster.",
+          "es": "Cada manta tiene su propio dibujo en la panza."
+        },
+        "deeper": {
+          "de": "Die dunklen Flecken auf der hellen Unterseite sind wie ein Fingerabdruck. Taucher fotografieren sie und helfen so Forschern, einzelne Mantas über Jahre zu erkennen.",
+          "es": "Las manchas oscuras de su panza blanca son como una huella digital. Los buzos les toman fotos y así ayudan a los científicos a reconocer a cada manta durante años."
+        },
+        "connection": {
+          "de": "Wie die Flossen der Buckelwale und die Punkte des Walhais.",
+          "es": "Como la cola de las ballenas jorobadas y las manchas del tiburón ballena."
+        }
+      },
+      {
+        "key": "manta.parent.3",
+        "hook": {
+          "de": "Die „Hörner“ am Kopf sind Löffel fürs Futter.",
+          "es": "Los “cuernos” de la cabeza son cucharas para comer."
+        },
+        "deeper": {
+          "de": "Beim Fressen rollt die Manta zwei Kopflappen aus und lenkt damit Wasser voller Plankton ins weit offene Maul. Beim Schwimmen rollt sie sie wieder zusammen.",
+          "es": "Al comer, la manta desenrolla dos aletas de la cabeza y con ellas lleva agua llena de plancton a su bocota. Cuando nada, las vuelve a enrollar."
+        },
+        "connection": null
+      },
+      {
+        "key": "manta.parent.4",
+        "hook": {
+          "de": "Mantas besuchen „Putzstationen“ am Riff.",
+          "es": "Las mantas visitan “estaciones de limpieza” en el arrecife."
+        },
+        "deeper": {
+          "de": "Sie schweben über bestimmten Stellen, und kleine Putzerfische fressen ihnen Parasiten von der Haut. Mantas kommen immer wieder an dieselben Plätze zurück.",
+          "es": "Flotan sobre ciertos lugares y unos pececitos limpiadores les quitan parásitos de la piel. Las mantas regresan una y otra vez a los mismos lugares."
+        },
+        "connection": null
+      },
+      {
+        "key": "manta.parent.5",
+        "hook": {
+          "de": "Eine Manta bekommt nur alle paar Jahre ein einziges Baby.",
+          "es": "Una manta tiene un solo bebé cada pocos años."
+        },
+        "deeper": {
+          "de": "Das Junge wächst etwa ein Jahr im Bauch der Mutter und kommt schon über einen Meter breit zur Welt. Weil Mantas so langsam Nachwuchs bekommen, sind sie leicht gefährdet und in Mexiko geschützt.",
+          "es": "La cría crece cerca de un año en la panza de la mamá y nace ya de más de un metro de ancho. Como tienen bebés muy despacio, están en peligro y protegidas en México."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie breit ist eine Manta – so breit wie unser Auto?",
+        "Was frisst die Manta?",
+        "Wie fliegt eine Manta? Arme ausbreiten!"
+      ],
+      "es": [
+        "¿Qué tan ancha es una manta? ¿Como nuestro coche?",
+        "¿Qué come la manta?",
+        "¿Cómo vuela una manta? ¡Abre los brazos!"
+      ]
+    },
+    "realWorld": {
+      "de": "Von Cabo aus starten Tauchsafaris zu den Revillagigedo-Inseln (nur für erfahrene Taucher). Zuhause: Mit Kreide eine Manta in Lebensgröße aufs Pflaster malen.",
+      "es": "Desde Cabo salen viajes de buceo a las islas Revillagigedo (solo para buzos con experiencia). En casa: dibujen con gis una manta de tamaño real en la banqueta."
+    }
+  },
+  "links": [
+    "mobula",
+    "walhai"
+  ],
+  "factChecked": {
+    "by": "",
+    "date": "",
+    "sources": []
+  }
+}

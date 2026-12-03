@@ -14,6 +14,14 @@ import Flamingo from './Flamingo.svelte';
 import Ceiba from './Ceiba.svelte';
 import Sacnicte from './Sacnicte.svelte';
 import Kolibri from './Kolibri.svelte';
+import Buckelwal from './Buckelwal.svelte';
+import Seeloewe from './Seeloewe.svelte';
+import Mobula from './Mobula.svelte';
+import Golfina from './Golfina.svelte';
+import Cardon from './Cardon.svelte';
+import Xantuskolibri from './Xantuskolibri.svelte';
+import Manta from './Manta.svelte';
+import Orca from './Orca.svelte';
 
 /** Species artwork (SVG <g> drawn around the origin). */
 export const art: Record<string, Component> = {
@@ -31,7 +39,15 @@ export const art: Record<string, Component> = {
   flamingo: Flamingo,
   ceiba: Ceiba,
   sacnicte: Sacnicte,
-  kolibri: Kolibri
+  kolibri: Kolibri,
+  buckelwal: Buckelwal,
+  seeloewe: Seeloewe,
+  mobula: Mobula,
+  golfina: Golfina,
+  cardon: Cardon,
+  xantuskolibri: Xantuskolibri,
+  manta: Manta,
+  orca: Orca
 };
 
 /** Bounding box of each artwork [x, y, width, height] in its own units (for stickers, cards, hit areas). */
@@ -50,7 +66,15 @@ export const artBox: Record<string, [number, number, number, number]> = {
   flamingo: [-62, -258, 134, 262],
   ceiba: [-224, -574, 448, 576],
   sacnicte: [-118, -228, 230, 230],
-  kolibri: [-52, -34, 108, 68]
+  kolibri: [-52, -34, 108, 68],
+  buckelwal: [-96, -232, 206, 258],
+  seeloewe: [-94, -160, 170, 162],
+  mobula: [-100, -56, 170, 120],
+  golfina: [-142, -66, 232, 132],
+  cardon: [-150, -440, 300, 442],
+  xantuskolibri: [-46, -34, 98, 60],
+  manta: [-122, -78, 222, 156],
+  orca: [-154, -102, 290, 168]
 };
 
 /** viewBox that frames an artwork with some padding, square-ish. */

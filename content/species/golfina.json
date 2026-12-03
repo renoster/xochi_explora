@@ -1,0 +1,172 @@
+{
+  "id": "golfina",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "beach"
+  ],
+  "status": "endangered",
+  "names": {
+    "de": "Oliv-Bastardschildkröte",
+    "es": "Tortuga golfina",
+    "sci": "Lepidochelys olivacea"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "wiggle",
+    "hop"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "olive",
+      "gray"
+    ],
+    "diet": "crabs",
+    "active": "night"
+  },
+  "seasons": [
+    "summer",
+    "autumn"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist die Golfina-Schildkröte!",
+      "es": "¡Es la tortuga golfina!"
+    },
+    "hint": {
+      "de": "Am Strand krabbelt eine Schildkröte zum Meer!",
+      "es": "¡En la playa una tortuga gatea hacia el mar!"
+    },
+    "where": {
+      "de": "Wo ist die Golfina-Schildkröte?",
+      "es": "¿Dónde está la tortuga golfina?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "golfina.fact.1",
+      "de": "Die Mama gräbt ein Nest in den Sand.",
+      "es": "La mamá hace un nido en la arena."
+    },
+    {
+      "stage": 1,
+      "key": "golfina.fact.2",
+      "de": "Die Babys schlüpfen nachts und laufen zum Meer.",
+      "es": "Las crías nacen de noche y corren al mar."
+    },
+    {
+      "stage": 1,
+      "key": "golfina.fact.3",
+      "de": "Sie ist die kleinste Meeresschildkröte hier.",
+      "es": "Es la tortuga marina más pequeña de aquí."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Panzer ca. 60–70 cm, 35–45 kg",
+        "es": "Caparazón de 60–70 cm, 35–45 kg"
+      },
+      "status": {
+        "de": "Gefährdet (Rote Liste: verletzlich); in Mexiko streng geschützt",
+        "es": "Vulnerable (Lista Roja); en México en peligro de extinción y estrictamente protegida"
+      }
+    },
+    "facts": [
+      {
+        "key": "golfina.parent.1",
+        "hook": {
+          "de": "In Mexiko kommen manchmal Tausende gleichzeitig an Land.",
+          "es": "En México a veces llegan miles al mismo tiempo a la playa."
+        },
+        "deeper": {
+          "de": "An einigen Stränden, etwa in Oaxaca, nisten Golfinas in Massen-Ankünften, „Arribadas“ genannt. In Los Cabos kommen sie einzeln, von Juli bis Dezember, meist nachts.",
+          "es": "En algunas playas, como en Oaxaca, las golfinas llegan en masa en las famosas “arribadas”. En Los Cabos llegan de una en una, de julio a diciembre, casi siempre de noche."
+        },
+        "connection": null
+      },
+      {
+        "key": "golfina.parent.2",
+        "hook": {
+          "de": "Ein Nest hat ungefähr 100 Eier – so groß wie Tischtennisbälle.",
+          "es": "Un nido tiene como 100 huevos, del tamaño de pelotas de ping-pong."
+        },
+        "deeper": {
+          "de": "Die Mutter gräbt mit den Hinterflossen ein tiefes Loch, legt die Eier hinein, deckt sie zu und kehrt ins Meer zurück. Die Sonne brütet sie etwa 45 bis 55 Tage lang aus.",
+          "es": "La mamá cava un hoyo profundo con las aletas de atrás, pone los huevos, los tapa y regresa al mar. El sol los incuba unos 45 a 55 días."
+        },
+        "connection": null
+      },
+      {
+        "key": "golfina.parent.3",
+        "hook": {
+          "de": "In Los Cabos schützen Freiwillige die Nester.",
+          "es": "En Los Cabos hay voluntarios que cuidan los nidos."
+        },
+        "deeper": {
+          "de": "Schutzprogramme bringen gefährdete Eier in umzäunte Brutstationen am Strand. Schlüpfen die Kleinen, dürfen Besucher manchmal zusehen, wie sie ins Meer krabbeln.",
+          "es": "Los programas de protección llevan los huevos en peligro a corrales en la playa. Cuando nacen las tortuguitas, a veces los visitantes pueden ver cómo se van al mar."
+        },
+        "connection": {
+          "de": "Auch die Karettschildkröte in Cancún braucht dunkle Strände.",
+          "es": "La tortuga carey de Cancún también necesita playas oscuras."
+        }
+      },
+      {
+        "key": "golfina.parent.4",
+        "hook": {
+          "de": "Ihr Panzer ist fast rund und olivgrün.",
+          "es": "Su caparazón es casi redondo y verde olivo."
+        },
+        "deeper": {
+          "de": "Daher ihr deutscher Name „Oliv-Bastardschildkröte“. Im Englischen heißt sie „Olive Ridley“.",
+          "es": "De ahí su nombre en alemán, que quiere decir tortuga olivo. En inglés se llama “Olive Ridley”."
+        },
+        "connection": null
+      },
+      {
+        "key": "golfina.parent.5",
+        "hook": {
+          "de": "Seit 1990 ist es in Mexiko verboten, Meeresschildkröten und ihre Eier zu sammeln.",
+          "es": "Desde 1990 en México está prohibido capturar tortugas marinas y juntar sus huevos."
+        },
+        "deeper": {
+          "de": "Früher wurden sehr viele Eier und Tiere gesammelt. Seit dem Verbot haben sich die Golfinas an vielen Stränden gut erholt – ein Beispiel dafür, dass Schutz wirkt.",
+          "es": "Antes se recolectaban muchísimos huevos y tortugas. Desde la prohibición, las golfinas se han recuperado en muchas playas: un ejemplo de que protegerlas funciona."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wohin laufen die Schildkrötenbabys?",
+        "Wie viele Eier passen in ein Nest?",
+        "Warum muss es am Strand nachts dunkel sein?"
+      ],
+      "es": [
+        "¿A dónde corren las tortuguitas?",
+        "¿Cuántos huevos caben en un nido?",
+        "¿Por qué la playa debe estar oscura en la noche?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Herbst bei einer Schildkröten-Freilassung in Los Cabos zuschauen (nur bei offiziellen Programmen). Am Strand nachts keine Taschenlampe auf das Meer richten.",
+      "es": "En otoño, vean una liberación de tortugas en Los Cabos (solo con programas oficiales). En la playa de noche, no apunten linternas hacia el mar."
+    }
+  },
+  "links": [
+    "karettschildkroete"
+  ],
+  "factChecked": {
+    "by": "",
+    "date": "",
+    "sources": []
+  }
+}

@@ -30,7 +30,10 @@ const SFX = {
   gobble: 'audio/sfx/gobble.wav',
   toh: 'audio/sfx/toh.wav',
   honk: 'audio/sfx/honk.wav',
-  hum: 'audio/sfx/hum.wav'
+  hum: 'audio/sfx/hum.wav',
+  song: 'audio/sfx/song.wav',
+  bark: 'audio/sfx/bark.wav',
+  clicks: 'audio/sfx/clicks.wav'
 } as const;
 export type Sfx = keyof typeof SFX;
 

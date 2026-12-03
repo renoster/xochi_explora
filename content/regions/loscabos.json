@@ -2,7 +2,68 @@
   "id": "loscabos",
   "order": 3,
   "flag": "🇲🇽",
-  "names": { "de": "Los Cabos", "es": "Los Cabos" },
-  "lines": {},
-  "species": []
+  "names": {
+    "de": "Los Cabos",
+    "es": "Los Cabos"
+  },
+  "lines": {
+    "arrive": {
+      "de": "Willkommen in Los Cabos! Hier trifft die Wüste auf das Meer: Kakteen, Felsen und ganz viele Meerestiere. Wer wohnt hier wohl?",
+      "es": "¡Bienvenidos a Los Cabos! Aquí el desierto se junta con el mar: cactus, rocas y muchísimos animales marinos. ¿Quién vivirá aquí?"
+    },
+    "allFound": {
+      "de": "Juhu! Du hast alle Tiere und Pflanzen in Los Cabos gefunden!",
+      "es": "¡Yupi! ¡Encontraste todos los animales y plantas de Los Cabos!"
+    }
+  },
+  "species": [
+    {
+      "id": "cardon",
+      "x": 300,
+      "y": 720,
+      "scale": 1
+    },
+    {
+      "id": "xantuskolibri",
+      "x": 545,
+      "y": 400,
+      "scale": 1.2
+    },
+    {
+      "id": "golfina",
+      "x": 690,
+      "y": 790,
+      "scale": 0.9
+    },
+    {
+      "id": "mobula",
+      "x": 830,
+      "y": 590,
+      "scale": 1
+    },
+    {
+      "id": "buckelwal",
+      "x": 1060,
+      "y": 545,
+      "scale": 0.9
+    },
+    {
+      "id": "seeloewe",
+      "x": 1390,
+      "y": 702,
+      "scale": 0.85
+    },
+    {
+      "id": "manta",
+      "x": 1030,
+      "y": 850,
+      "scale": 0.9
+    },
+    {
+      "id": "orca",
+      "x": 1320,
+      "y": 860,
+      "scale": 0.85
+    }
+  ]
 }

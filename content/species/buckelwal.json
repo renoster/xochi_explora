@@ -1,0 +1,171 @@
+{
+  "id": "buckelwal",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "sea"
+  ],
+  "status": "protected",
+  "names": {
+    "de": "Buckelwal",
+    "es": "Ballena jorobada",
+    "sci": "Megaptera novaeangliae"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "song"
+  },
+  "anim": [
+    "dive"
+  ],
+  "attributes": {
+    "size": "huge",
+    "colors": [
+      "gray",
+      "white"
+    ],
+    "diet": "krill",
+    "active": "day"
+  },
+  "seasons": [
+    "winter",
+    "spring"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Buckelwal!",
+      "es": "¡Es la ballena jorobada!"
+    },
+    "hint": {
+      "de": "Weit draußen im Meer spritzt eine Fontäne hoch!",
+      "es": "¡Allá lejos en el mar sale un chorro de agua!"
+    },
+    "where": {
+      "de": "Wo ist der Buckelwal?",
+      "es": "¿Dónde está la ballena jorobada?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "buckelwal.fact.1",
+      "de": "Buckelwale singen lange Lieder im Meer.",
+      "es": "Las ballenas jorobadas cantan canciones largas en el mar."
+    },
+    {
+      "stage": 1,
+      "key": "buckelwal.fact.2",
+      "de": "Im Winter bekommen sie hier ihre Babys.",
+      "es": "En invierno vienen aquí a tener a sus bebés."
+    },
+    {
+      "stage": 1,
+      "key": "buckelwal.fact.3",
+      "de": "Sie springen aus dem Wasser – platsch!",
+      "es": "Saltan fuera del agua y, ¡splash!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "12–16 m lang, bis 30 Tonnen",
+        "es": "12–16 m de largo, hasta 30 toneladas"
+      },
+      "status": {
+        "de": "Weltweit nicht gefährdet; alle Wale sind in Mexiko geschützt",
+        "es": "No amenazada en el mundo; todas las ballenas están protegidas en México"
+      }
+    },
+    "facts": [
+      {
+        "key": "buckelwal.parent.1",
+        "hook": {
+          "de": "Die Männchen singen Lieder, die sich jedes Jahr ändern.",
+          "es": "Los machos cantan canciones que cambian cada año."
+        },
+        "deeper": {
+          "de": "Ein Lied kann über 20 Minuten dauern und wird stundenlang wiederholt. Alle Männchen einer Gegend singen dasselbe Lied – und alle ändern es gemeinsam, Jahr für Jahr ein bisschen. Warum genau, wissen Forscher noch nicht.",
+          "es": "Una canción puede durar más de 20 minutos y se repite por horas. Todos los machos de una zona cantan la misma canción, y todos la van cambiando juntos, un poquito cada año. Los científicos todavía no saben bien por qué."
+        },
+        "connection": null
+      },
+      {
+        "key": "buckelwal.parent.2",
+        "hook": {
+          "de": "Sie schwimmen Tausende Kilometer, um hier Babys zu bekommen.",
+          "es": "Nadan miles de kilómetros para tener a sus bebés aquí."
+        },
+        "deeper": {
+          "de": "Im Sommer fressen sie sich in kalten, nahrungsreichen Gewässern im Norden satt, zum Beispiel vor Kanada und Alaska. Im Winter ziehen sie ins warme Wasser vor Baja California, wo die Kälber zur Welt kommen. Während dieser Zeit fressen sie kaum etwas.",
+          "es": "En verano comen mucho en aguas frías del norte, por ejemplo frente a Canadá y Alaska. En invierno viajan a las aguas tibias de Baja California, donde nacen las crías. Durante ese tiempo casi no comen."
+        },
+        "connection": null
+      },
+      {
+        "key": "buckelwal.parent.3",
+        "hook": {
+          "de": "Ihre Schwanzflosse ist wie ein Fingerabdruck.",
+          "es": "Su cola es como una huella digital."
+        },
+        "deeper": {
+          "de": "Das Muster aus Schwarz und Weiß auf der Unterseite der Fluke ist bei jedem Wal anders. Forscher fotografieren die Fluken und erkennen so einzelne Wale über Jahrzehnte wieder – auch hier in Los Cabos.",
+          "es": "El dibujo blanco y negro de la parte de abajo de la cola es distinto en cada ballena. Los científicos les toman fotos y así reconocen a cada una durante décadas, también aquí en Los Cabos."
+        },
+        "connection": {
+          "de": "Wie die Punkte beim Walhai und der Bauch der Gelbbauchunke!",
+          "es": "¡Como las manchas del tiburón ballena y la panza del sapito de vientre amarillo!"
+        }
+      },
+      {
+        "key": "buckelwal.parent.4",
+        "hook": {
+          "de": "Ihr wissenschaftlicher Name bedeutet „großer Flügel“.",
+          "es": "Su nombre científico significa “ala grande”."
+        },
+        "deeper": {
+          "de": "Megaptera heißt großer Flügel: Ihre Brustflossen werden bis zu 5 Meter lang, etwa ein Drittel des Körpers. Damit können sie erstaunlich enge Kurven schwimmen.",
+          "es": "Megaptera quiere decir ala grande: sus aletas pectorales miden hasta 5 metros, como un tercio del cuerpo. Con ellas pueden dar vueltas sorprendentemente cerradas."
+        },
+        "connection": null
+      },
+      {
+        "key": "buckelwal.parent.5",
+        "hook": {
+          "de": "Niemand weiß genau, warum sie aus dem Wasser springen.",
+          "es": "Nadie sabe exactamente por qué saltan fuera del agua."
+        },
+        "deeper": {
+          "de": "Vielleicht verständigen sie sich mit dem lauten Platscher, vielleicht schütteln sie Hautparasiten ab oder spielen einfach. Kälber üben das Springen oft viele Male hintereinander.",
+          "es": "Tal vez se comunican con el ruidazo del chapuzón, tal vez se quitan parásitos de la piel o simplemente juegan. Las crías practican el salto muchas veces seguidas."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie klingt ein Walgesang? Singen wir mal wie ein Wal!",
+        "Warum kommen die Wale im Winter hierher?",
+        "Wie groß ist ein Wal – größer als unser Haus?"
+      ],
+      "es": [
+        "¿Cómo suena el canto de una ballena? ¡Cantemos como ballena!",
+        "¿Por qué vienen las ballenas aquí en invierno?",
+        "¿Qué tan grande es una ballena? ¿Más que nuestra casa?"
+      ]
+    },
+    "realWorld": {
+      "de": "Walbeobachtung in Los Cabos von Dezember bis April mit einem zertifizierten Anbieter, der Abstand hält. Vom Strand aus: nach Fontänen am Horizont Ausschau halten!",
+      "es": "Avistamiento de ballenas en Los Cabos de diciembre a abril con un operador certificado que respete la distancia. Desde la playa: ¡busquen chorros de agua en el horizonte!"
+    }
+  },
+  "links": [
+    "walhai"
+  ],
+  "factChecked": {
+    "by": "",
+    "date": "",
+    "sources": []
+  }
+}

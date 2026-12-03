@@ -1,0 +1,174 @@
+{
+  "id": "xantuskolibri",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "desert"
+  ],
+  "status": "endemic",
+  "names": {
+    "de": "Xantus-Kolibri",
+    "es": "Colibrí de Xantus",
+    "sci": "Basilinna xantusii"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "hum"
+  },
+  "anim": [
+    "zip"
+  ],
+  "attributes": {
+    "size": "tiny",
+    "colors": [
+      "green",
+      "red",
+      "cinnamon"
+    ],
+    "diet": "nectar",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Xantus-Kolibri!",
+      "es": "¡Es el colibrí de Xantus!"
+    },
+    "hint": {
+      "de": "Bei den roten Blüten in der Wüste summt es!",
+      "es": "¡Junto a las flores rojas del desierto algo zumba!"
+    },
+    "where": {
+      "de": "Wo ist der Xantus-Kolibri?",
+      "es": "¿Dónde está el colibrí de Xantus?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "xantuskolibri.fact.1",
+      "de": "Ihn gibt es nur hier, sonst nirgends auf der Welt.",
+      "es": "Solo vive aquí y en ningún otro lugar del mundo."
+    },
+    {
+      "stage": 1,
+      "key": "xantuskolibri.fact.2",
+      "de": "Seine Flügel summen: summ, summ!",
+      "es": "Sus alas zumban: ¡zzzz!"
+    },
+    {
+      "stage": 1,
+      "key": "xantuskolibri.fact.3",
+      "de": "Sein Nest klebt er mit Spinnenfäden zusammen.",
+      "es": "Pega su nido con hilos de telaraña."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "ca. 8–9 cm, 3–4 g",
+        "es": "aprox. 8–9 cm, 3–4 g"
+      },
+      "status": {
+        "de": "Endemisch: lebt nur im Süden der Baja California",
+        "es": "Endémico: vive solo en el sur de Baja California"
+      }
+    },
+    "facts": [
+      {
+        "key": "xantuskolibri.parent.1",
+        "hook": {
+          "de": "Diesen Kolibri gibt es nur im Süden der Baja California.",
+          "es": "Este colibrí solo existe en el sur de Baja California."
+        },
+        "deeper": {
+          "de": "Die Halbinsel ist durch Meer und Wüste vom Festland getrennt. Über lange Zeit hat sich hier eine eigene Kolibriart entwickelt. Man findet sie in Gärten, Canyons und den Bergen der Sierra de la Laguna.",
+          "es": "La península está separada del continente por el mar y el desierto. Con el tiempo aquí se formó una especie propia de colibrí. Se encuentra en jardines, cañones y en la sierra de la Laguna."
+        },
+        "connection": {
+          "de": "Sein Cousin in Cancún, der Scherenschwanzkolibri, lebt auch nur in Mexiko.",
+          "es": "Su primo de Cancún, el colibrí tijereta, también vive solo en México."
+        }
+      },
+      {
+        "key": "xantuskolibri.parent.2",
+        "hook": {
+          "de": "Er ist nach einem Forscher benannt, der in Cabo San Lucas lebte.",
+          "es": "Lleva el nombre de un naturalista que vivió en Cabo San Lucas."
+        },
+        "deeper": {
+          "de": "Der ungarische Naturforscher John Xantus sammelte um 1860 in Cabo San Lucas Tiere und Pflanzen und schickte sie an Museen. Mehrere Arten der Gegend tragen seinen Namen.",
+          "es": "El naturalista húngaro John Xantus juntó animales y plantas en Cabo San Lucas hacia 1860 y los mandó a museos. Varias especies de la región llevan su nombre."
+        },
+        "connection": null
+      },
+      {
+        "key": "xantuskolibri.parent.3",
+        "hook": {
+          "de": "Sein Nest wächst mit den Küken mit.",
+          "es": "Su nido crece junto con los pollitos."
+        },
+        "deeper": {
+          "de": "Das Weibchen baut ein winziges Becher-Nest aus Pflanzenwolle und klebt es mit Spinnenseide zusammen. Die Seide ist dehnbar, so wird das Nest weiter, wenn die zwei Küken wachsen.",
+          "es": "La hembra hace un nido chiquito en forma de taza con pelusa de plantas y lo pega con seda de araña. La seda se estira, así el nido se agranda cuando crecen los dos pollitos."
+        },
+        "connection": null
+      },
+      {
+        "key": "xantuskolibri.parent.4",
+        "hook": {
+          "de": "Das Männchen hat einen roten Schnabel mit schwarzer Spitze.",
+          "es": "El macho tiene el pico rojo con la punta negra."
+        },
+        "deeper": {
+          "de": "Außerdem trägt es einen weißen Streifen hinter dem Auge, eine glänzend grüne Kehle und einen zimtfarbenen Bauch und Schwanz.",
+          "es": "Además tiene una raya blanca detrás del ojo, la garganta verde brillante y la panza y la cola color canela."
+        },
+        "connection": null
+      },
+      {
+        "key": "xantuskolibri.parent.5",
+        "hook": {
+          "de": "Kolibris können nicht laufen.",
+          "es": "Los colibríes no pueden caminar."
+        },
+        "deeper": {
+          "de": "Ihre Füße sind so winzig, dass sie damit nur sitzen oder ein Stückchen seitwärts rutschen können. Für jeden Weg fliegen sie – auch für zehn Zentimeter.",
+          "es": "Sus patitas son tan pequeñas que solo les sirven para pararse o moverse un poquito de lado. Para todo vuelan, aunque sean diez centímetros."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wo gibt es diesen Kolibri?",
+        "Woraus baut er sein Nest?",
+        "Kannst du so schnell mit den Armen flattern?"
+      ],
+      "es": [
+        "¿Dónde vive este colibrí?",
+        "¿Con qué hace su nido?",
+        "¿Puedes aletear tan rápido con los brazos?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Garten oder an blühenden Büschen in Cabo genau hinhören: Ein Summen und ein feines Zirpen verraten ihn. Mit dem Kolibri aus Cancún vergleichen!",
+      "es": "En el jardín o junto a arbustos con flores en Cabo, escuchen bien: un zumbido y un chillido finito lo delatan. ¡Compárenlo con el colibrí de Cancún!"
+    }
+  },
+  "links": [
+    "kolibri"
+  ],
+  "factChecked": {
+    "by": "",
+    "date": "",
+    "sources": []
+  }
+}

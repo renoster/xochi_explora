@@ -1,0 +1,174 @@
+{
+  "id": "orca",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "sea"
+  ],
+  "status": "protected",
+  "names": {
+    "de": "Orca (Schwertwal)",
+    "es": "Orca",
+    "sci": "Orcinus orca"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "clicks"
+  },
+  "anim": [
+    "swim"
+  ],
+  "attributes": {
+    "size": "huge",
+    "colors": [
+      "black",
+      "white"
+    ],
+    "diet": "fish",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Orca!",
+      "es": "¡Es la orca!"
+    },
+    "hint": {
+      "de": "Tief im Meer schwimmt ein schwarz-weißer Riese!",
+      "es": "¡En lo hondo del mar nada un gigante blanco y negro!"
+    },
+    "where": {
+      "de": "Wo ist der Orca?",
+      "es": "¿Dónde está la orca?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "orca.fact.1",
+      "de": "Orcas leben in Familien zusammen.",
+      "es": "Las orcas viven en familia."
+    },
+    {
+      "stage": 1,
+      "key": "orca.fact.2",
+      "de": "Sie sprechen mit Klicken und Pfeifen.",
+      "es": "Hablan con clics y silbidos."
+    },
+    {
+      "stage": 1,
+      "key": "orca.fact.3",
+      "de": "Der Orca ist eigentlich ein großer Delfin.",
+      "es": "La orca en realidad es un delfín grande."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "6–8 m lang, bis 6 Tonnen",
+        "es": "6–8 m de largo, hasta 6 toneladas"
+      },
+      "status": {
+        "de": "Zu wenig Daten für eine Einstufung; in Mexiko geschützt; im Meer von Cortés selten zu sehen",
+        "es": "Sin datos suficientes; protegida en México; se ve rara vez en el mar de Cortés"
+      }
+    },
+    "facts": [
+      {
+        "key": "orca.parent.1",
+        "hook": {
+          "de": "Der Orca ist der größte Delfin der Welt.",
+          "es": "La orca es el delfín más grande del mundo."
+        },
+        "deeper": {
+          "de": "Obwohl er „Killerwal“ oder „Schwertwal“ genannt wird, gehört er zur Familie der Delfine. Die Rückenflosse eines Männchens kann fast zwei Meter hoch werden.",
+          "es": "Aunque le dicen “ballena asesina”, pertenece a la familia de los delfines. La aleta de la espalda de un macho puede medir casi dos metros."
+        },
+        "connection": null
+      },
+      {
+        "key": "orca.parent.2",
+        "hook": {
+          "de": "Die Familie wird von der Oma angeführt.",
+          "es": "La familia la guía la abuela."
+        },
+        "deeper": {
+          "de": "Orca-Weibchen können über 80 Jahre alt werden. Die Großmütter kennen die besten Futterplätze und führen die Gruppe dorthin, besonders wenn das Futter knapp ist. Söhne bleiben oft ihr ganzes Leben bei der Mutter.",
+          "es": "Las orcas hembra pueden vivir más de 80 años. Las abuelas conocen los mejores lugares para comer y guían al grupo, sobre todo cuando hay poca comida. Los hijos muchas veces se quedan con su mamá toda la vida."
+        },
+        "connection": {
+          "de": "Wie bei uns: Oma und Opa wissen viel!",
+          "es": "Como en nuestra familia: ¡los abuelos saben mucho!"
+        }
+      },
+      {
+        "key": "orca.parent.3",
+        "hook": {
+          "de": "Jede Orca-Familie hat ihren eigenen Dialekt.",
+          "es": "Cada familia de orcas tiene su propio dialecto."
+        },
+        "deeper": {
+          "de": "Orcas verständigen sich mit Pfiffen und Rufen. Jede Gruppe benutzt eigene Laute, die die Jungen von den Erwachsenen lernen – fast wie eine Familiensprache.",
+          "es": "Las orcas se comunican con silbidos y llamados. Cada grupo usa sus propios sonidos, que las crías aprenden de los adultos, casi como un idioma de familia."
+        },
+        "connection": {
+          "de": "Wie bei dir: Du sprichst Deutsch und Spanisch!",
+          "es": "¡Como tú, que hablas alemán y español!"
+        }
+      },
+      {
+        "key": "orca.parent.4",
+        "hook": {
+          "de": "Sie „sehen“ mit den Ohren.",
+          "es": "“Ven” con los oídos."
+        },
+        "deeper": {
+          "de": "Orcas senden Klicklaute aus und hören auf das Echo. So erkennen sie selbst im trüben oder dunklen Wasser, wo Fische schwimmen und wie groß sie sind. Das nennt man Echoortung.",
+          "es": "Las orcas mandan clics y escuchan el eco. Así saben, aunque el agua esté turbia u oscura, dónde están los peces y qué tan grandes son. A eso se le llama ecolocalización."
+        },
+        "connection": null
+      },
+      {
+        "key": "orca.parent.5",
+        "hook": {
+          "de": "Ihr weißer Fleck sieht aus wie ein Auge – ist aber keins.",
+          "es": "Su mancha blanca parece un ojo, pero no lo es."
+        },
+        "deeper": {
+          "de": "Das echte Auge sitzt klein und dunkel vor dem weißen Fleck. Das Schwarz-Weiß-Muster macht die Umrisse im Wasser schwer erkennbar, eine Art Tarnung.",
+          "es": "El ojo de verdad es pequeño y oscuro, delante de la mancha blanca. El dibujo blanco y negro hace difícil ver su forma en el agua: es una especie de camuflaje."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wer führt die Orca-Familie an?",
+        "Wie unterhalten sich Orcas?",
+        "Welche Farben hat der Orca?"
+      ],
+      "es": [
+        "¿Quién guía a la familia de orcas?",
+        "¿Cómo platican las orcas?",
+        "¿De qué colores es la orca?"
+      ]
+    },
+    "realWorld": {
+      "de": "Mit etwas Glück sieht man bei einer Walbeobachtungstour im Meer von Cortés eine Orca-Familie. Zuhause: Einen „Familien-Pfiff“ ausdenken, an dem ihr euch erkennt.",
+      "es": "Con suerte, en un paseo para ver ballenas en el mar de Cortés se puede ver una familia de orcas. En casa: inventen un “silbido de familia” para reconocerse."
+    }
+  },
+  "links": [],
+  "factChecked": {
+    "by": "",
+    "date": "",
+    "sources": []
+  }
+}

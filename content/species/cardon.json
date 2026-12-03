@@ -1,0 +1,170 @@
+{
+  "id": "cardon",
+  "region": "loscabos",
+  "kind": "plant",
+  "habitats": [
+    "desert"
+  ],
+  "status": "least-concern",
+  "names": {
+    "de": "Cardón-Kaktus",
+    "es": "Cardón",
+    "sci": "Pachycereus pringlei"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sparkle"
+  ],
+  "attributes": {
+    "size": "huge",
+    "colors": [
+      "green"
+    ],
+    "diet": null,
+    "active": null
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Cardón, der größte Kaktus der Welt!",
+      "es": "¡Es el cardón, el cactus más grande del mundo!"
+    },
+    "hint": {
+      "de": "In der Wüste steht ein riesiger Kaktus mit vielen Armen!",
+      "es": "¡En el desierto hay un cactus gigante con muchos brazos!"
+    },
+    "where": {
+      "de": "Wo ist der Cardón?",
+      "es": "¿Dónde está el cardón?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "cardon.fact.1",
+      "de": "Er ist höher als ein Haus!",
+      "es": "¡Es más alto que una casa!"
+    },
+    {
+      "stage": 1,
+      "key": "cardon.fact.2",
+      "de": "Innen ist er voller Wasser.",
+      "es": "Por dentro está lleno de agua."
+    },
+    {
+      "stage": 1,
+      "key": "cardon.fact.3",
+      "de": "Vögel bauen in ihm ihre Nester.",
+      "es": "Los pájaros hacen sus nidos en él."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "bis zu 19 m hoch, mehrere Tonnen schwer",
+        "es": "hasta 19 m de alto, varias toneladas de peso"
+      },
+      "status": {
+        "de": "Nicht gefährdet; wächst nur in Baja California und Sonora",
+        "es": "No amenazado; crece solo en Baja California y Sonora"
+      }
+    },
+    "facts": [
+      {
+        "key": "cardon.parent.1",
+        "hook": {
+          "de": "Er ist der größte Kaktus der Welt.",
+          "es": "Es el cactus más grande del mundo."
+        },
+        "deeper": {
+          "de": "Cardones werden bis zu 19 Meter hoch – so hoch wie ein sechsstöckiges Haus – und können mehrere hundert Jahre alt werden. Die ersten Arme bekommen sie erst nach Jahrzehnten.",
+          "es": "Los cardones llegan a medir 19 metros, como un edificio de seis pisos, y pueden vivir varios cientos de años. Sus primeros brazos salen hasta después de décadas."
+        },
+        "connection": null
+      },
+      {
+        "key": "cardon.parent.2",
+        "hook": {
+          "de": "Er hat Falten wie eine Ziehharmonika.",
+          "es": "Tiene pliegues como un acordeón."
+        },
+        "deeper": {
+          "de": "Wenn es regnet, saugt er Wasser auf und die Rippen am Stamm gehen auseinander, der Kaktus wird dicker. In der Trockenzeit zehrt er davon und schrumpft wieder.",
+          "es": "Cuando llueve, absorbe agua y los pliegues del tronco se abren; el cactus se pone más gordo. En la época seca vive de esa agua y se encoge otra vez."
+        },
+        "connection": null
+      },
+      {
+        "key": "cardon.parent.3",
+        "hook": {
+          "de": "Fledermäuse bestäuben seine Blüten in der Nacht.",
+          "es": "Los murciélagos polinizan sus flores en la noche."
+        },
+        "deeper": {
+          "de": "Die großen weißen Blüten öffnen sich am Abend. Fledermäuse trinken den Nektar und tragen den Pollen weiter. Aus den Blüten werden stachelige Früchte, die Vögel und Menschen gern essen.",
+          "es": "Sus grandes flores blancas se abren al atardecer. Los murciélagos toman el néctar y llevan el polen. De las flores salen frutos con espinas que comen los pájaros y la gente."
+        },
+        "connection": {
+          "de": "Wie bei der Ceiba in Cancún!",
+          "es": "¡Como la ceiba de Cancún!"
+        }
+      },
+      {
+        "key": "cardon.parent.4",
+        "hook": {
+          "de": "Er kann sogar auf nacktem Fels wachsen.",
+          "es": "Puede crecer hasta en roca pelona."
+        },
+        "deeper": {
+          "de": "Forscher fanden heraus, dass winzige Bakterien an seinen Wurzeln helfen, Gestein aufzulösen und Nährstoffe freizusetzen. So schafft er es, wo kaum Erde ist.",
+          "es": "Los científicos descubrieron que unas bacterias diminutas en sus raíces ayudan a deshacer la roca y a sacar nutrientes. Así logra crecer donde casi no hay tierra."
+        },
+        "connection": null
+      },
+      {
+        "key": "cardon.parent.5",
+        "hook": {
+          "de": "Er ist ein Hochhaus für Tiere.",
+          "es": "Es un edificio para los animales."
+        },
+        "deeper": {
+          "de": "Spechte hacken Höhlen in den Stamm, später ziehen dort Eulen oder andere Vögel ein. Greifvögel nutzen die Spitzen als Aussichtsturm.",
+          "es": "Los pájaros carpinteros hacen huecos en el tronco y después ahí viven tecolotes y otros pájaros. Las aves de presa usan las puntas como mirador."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Arme hat der Cardón? Zählen wir!",
+        "Wer wohnt im Kaktus?",
+        "Wo bewahrt der Kaktus sein Wasser auf?"
+      ],
+      "es": [
+        "¿Cuántos brazos tiene el cardón? ¡Contemos!",
+        "¿Quién vive en el cactus?",
+        "¿Dónde guarda el cactus su agua?"
+      ]
+    },
+    "realWorld": {
+      "de": "Bei einem Ausflug in die Wüste um Cabo nach Cardones schauen. Wer ist größer – du oder der Kaktus? (Nicht anfassen: Stacheln!)",
+      "es": "En un paseo al desierto alrededor de Cabo, busquen cardones. ¿Quién es más alto, tú o el cactus? (No tocar: ¡espinas!)"
+    }
+  },
+  "links": [],
+  "factChecked": {
+    "by": "",
+    "date": "",
+    "sources": []
+  }
+}

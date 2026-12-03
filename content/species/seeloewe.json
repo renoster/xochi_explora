@@ -1,0 +1,171 @@
+{
+  "id": "seeloewe",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "coast"
+  ],
+  "status": "protected",
+  "names": {
+    "de": "Kalifornischer Seelöwe",
+    "es": "Lobo marino de California",
+    "sci": "Zalophus californianus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "bark"
+  },
+  "anim": [
+    "hop",
+    "wiggle"
+  ],
+  "attributes": {
+    "size": "big",
+    "colors": [
+      "brown"
+    ],
+    "diet": "fish",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Seelöwe!",
+      "es": "¡Es el lobo marino!"
+    },
+    "hint": {
+      "de": "Auf dem Felsen beim großen Bogen bellt jemand!",
+      "es": "¡En la roca junto al arco alguien está ladrando!"
+    },
+    "where": {
+      "de": "Wo ist der Seelöwe?",
+      "es": "¿Dónde está el lobo marino?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "seeloewe.fact.1",
+      "de": "Er bellt wie ein Hund: ort, ort!",
+      "es": "Ladra como un perro: ¡ort, ort!"
+    },
+    {
+      "stage": 1,
+      "key": "seeloewe.fact.2",
+      "de": "Er liegt gern in der Sonne auf den Felsen.",
+      "es": "Le gusta asolearse en las rocas."
+    },
+    {
+      "stage": 1,
+      "key": "seeloewe.fact.3",
+      "de": "Er kann auf seinen Flossen laufen.",
+      "es": "Puede caminar con sus aletas."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Männchen bis 2,4 m und 350 kg, Weibchen bis 1,8 m und 100 kg",
+        "es": "Machos hasta 2.4 m y 350 kg, hembras hasta 1.8 m y 100 kg"
+      },
+      "status": {
+        "de": "Nicht gefährdet; in Mexiko geschützt",
+        "es": "No amenazado; protegido en México"
+      }
+    },
+    "facts": [
+      {
+        "key": "seeloewe.parent.1",
+        "hook": {
+          "de": "Seelöwen haben kleine Ohren – Robben nicht.",
+          "es": "Los lobos marinos tienen orejitas; las focas no."
+        },
+        "deeper": {
+          "de": "Man erkennt Seelöwen an den kleinen Ohrmuscheln und daran, dass sie die hinteren Flossen nach vorne drehen und damit an Land laufen können. Robben haben nur Ohrlöcher und robben auf dem Bauch.",
+          "es": "Los lobos marinos se reconocen por sus orejitas y porque pueden voltear las aletas de atrás hacia adelante para caminar en tierra. Las focas solo tienen hoyitos en vez de orejas y se arrastran sobre la panza."
+        },
+        "connection": null
+      },
+      {
+        "key": "seeloewe.parent.2",
+        "hook": {
+          "de": "Eine Mama findet ihr Baby unter Hunderten an der Stimme.",
+          "es": "Una mamá encuentra a su bebé entre cientos por su voz."
+        },
+        "deeper": {
+          "de": "Wenn die Mutter vom Fischen zurückkommt, ruft sie, und ihr Junges antwortet. Am Ende schnuppert sie zur Sicherheit noch einmal an ihm. So findet sie es in einer lauten Kolonie wieder.",
+          "es": "Cuando la mamá regresa de pescar, llama y su cría le contesta. Al final la huele para estar segura. Así la encuentra en una colonia llena de ruido."
+        },
+        "connection": {
+          "de": "Wie du Mama oder Papa an der Stimme erkennst!",
+          "es": "¡Como tú reconoces a mamá o a papá por la voz!"
+        }
+      },
+      {
+        "key": "seeloewe.parent.3",
+        "hook": {
+          "de": "Am Arco von Cabo San Lucas lebt eine ganze Kolonie.",
+          "es": "En el Arco de Cabo San Lucas vive toda una colonia."
+        },
+        "deeper": {
+          "de": "Auf den Felsen von Land's End ruhen sich Seelöwen zwischen ihren Jagdausflügen aus. Im Meer fressen sie Fische und Tintenfische und tauchen dafür mehrere Minuten lang.",
+          "es": "En las rocas de Land's End los lobos marinos descansan entre sus salidas a cazar. En el mar comen peces y calamares, y para eso bucean varios minutos."
+        },
+        "connection": null
+      },
+      {
+        "key": "seeloewe.parent.4",
+        "hook": {
+          "de": "Die Männchen sind dreimal so schwer wie die Weibchen.",
+          "es": "Los machos pesan tres veces más que las hembras."
+        },
+        "deeper": {
+          "de": "Große Männchen haben einen hohen Stirnbuckel und verteidigen bellend ihren Strandabschnitt. Die Weibchen sind schlanker und heller.",
+          "es": "Los machos grandes tienen una frente abultada y defienden su pedazo de playa ladrando. Las hembras son más delgadas y de color más claro."
+        },
+        "connection": null
+      },
+      {
+        "key": "seeloewe.parent.5",
+        "hook": {
+          "de": "Sie können nicht schwitzen.",
+          "es": "No pueden sudar."
+        },
+        "deeper": {
+          "de": "Wird es ihnen in der Sonne zu warm, wedeln sie mit den Flossen oder gehen ins Wasser. Deshalb sieht man sie oft mit einer Flosse in der Luft im Wasser treiben – so regeln sie ihre Temperatur.",
+          "es": "Cuando les da mucho calor, abanican las aletas o se meten al agua. Por eso a veces flotan con una aleta levantada: así controlan su temperatura."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie bellt ein Seelöwe?",
+        "Wie findet die Mama ihr Baby?",
+        "Kannst du wie ein Seelöwe auf dem Bauch rutschen?"
+      ],
+      "es": [
+        "¿Cómo ladra un lobo marino?",
+        "¿Cómo encuentra la mamá a su bebé?",
+        "¿Puedes deslizarte de panza como un lobo marino?"
+      ]
+    },
+    "realWorld": {
+      "de": "Bootsfahrt zum Arco von Cabo San Lucas: Die Seelöwen liegen auf den Felsen. Abstand halten, nicht füttern – und lauschen, wer am lautesten bellt.",
+      "es": "Paseo en lancha al Arco de Cabo San Lucas: los lobos marinos están en las rocas. Guarden distancia, no les den de comer y escuchen quién ladra más fuerte."
+    }
+  },
+  "links": [],
+  "factChecked": {
+    "by": "",
+    "date": "",
+    "sources": []
+  }
+}
