@@ -3,7 +3,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
   import Sticker from '../ui/Sticker.svelte';
-  import { playSfx, sayAll, type Line } from '../core/audio.svelte';
+  import { playCall, playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
   import { speciesOf, type Region, type Species } from '../core/content';
   import { isFound } from '../core/progress.svelte';
@@ -81,7 +81,7 @@
     } else {
       // No buzzer: the tapped species simply says who it is, then Xochi asks again.
       wrong = { id: s.id, n: (wrong?.n ?? 0) + 1 };
-      void playSfx(s.media.sound);
+      void playCall(s);
       void speak([
         ...lines(`${s.id}.intro`, s.kid.intro),
         ...lines('xochi.tryAgain', xochi.tryAgain),

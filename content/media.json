@@ -1,0 +1,291 @@
+{
+  "alpensalamander": {
+    "photo": "photos/alpensalamander.webp",
+    "photoCredit": {
+      "author": "Membeth",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpensalamander.Schachen.jpg",
+      "title": "Alpensalamander.Schachen.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "auerhuhn": {
+    "photo": "photos/auerhuhn.webp",
+    "photoCredit": {
+      "author": "David Palmer",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Palmer_Capercaillie.jpg",
+      "title": "David Palmer Capercaillie.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "bartgeier": {
+    "photo": "photos/bartgeier.webp",
+    "photoCredit": {
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Gypaetus_barbatus_in_Alpenzoo_Innsbruck.jpg",
+      "title": "Gypaetus barbatus in Alpenzoo Innsbruck.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "buckelwal": {
+    "photo": "photos/buckelwal.webp",
+    "photoCredit": {
+      "author": "Dr. Louis M. Herman.",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Humpback_whales_in_singing_position.jpg",
+      "title": "Humpback whales in singing position.jpg",
+      "changes": "cropped to a square, resized"
+    },
+    "call": "audio/calls/buckelwal.mp3",
+    "callCredit": {
+      "author": "Spyrogumas",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Humpbackwhale2.ogg",
+      "title": "Humpbackwhale2.ogg",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
+    }
+  },
+  "cardon": {
+    "photo": "photos/cardon.webp",
+    "photoCredit": {
+      "author": "Stephen Marlett",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Pachycereus_pringlei_cardon_sahueso.JPG",
+      "title": "Pachycereus pringlei cardon sahueso.JPG",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "ceiba": {
+    "photo": "photos/ceiba.webp",
+    "photoCredit": {
+      "author": "Glynn Morris",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ceiba_pentandra_359778465.jpg",
+      "title": "Ceiba pentandra 359778465.jpg",
+      "changes": "cropped, resized"
+    }
+  },
+  "eisvogel": {
+    "photo": "photos/eisvogel.webp",
+    "photoCredit": {
+      "author": "Frank-2.0",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Eisvogel_kingfisher.jpg",
+      "title": "Eisvogel kingfisher.jpg",
+      "changes": "cropped, resized"
+    },
+    "call": "audio/calls/eisvogel.mp3",
+    "callCredit": {
+      "author": "luc de bruijn",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ijsvogel_in_Nieuwegein_-_SoundCloud_-_luc_de_bruijn.ogg",
+      "title": "Ijsvogel in Nieuwegein - SoundCloud - luc de bruijn.ogg",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
+    }
+  },
+  "flamingo": {
+    "photo": "photos/flamingo.webp",
+    "photoCredit": {
+      "author": "Paul Asman and Jill Lenoble",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Phoenicopterus_ruber_Bonaire_1.jpg",
+      "title": "Phoenicopterus ruber Bonaire 1.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "frauenschuh": {
+    "photo": "photos/frauenschuh.webp",
+    "photoCredit": {
+      "author": "Johan N",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Cypripedium_calceolus_03-09.jpg",
+      "title": "Cypripedium calceolus 03-09.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "gelbbauchunke": {
+    "photo": "photos/gelbbauchunke.webp",
+    "photoCredit": {
+      "author": "Anna N Chapman",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:289_Bombina_variegata.jpg",
+      "title": "289 Bombina variegata.jpg",
+      "changes": "cropped to a square, resized"
+    },
+    "call": "audio/calls/gelbbauchunke.mp3",
+    "callCredit": {
+      "author": "Rabe19",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Gelbbauchunke3.OGG",
+      "title": "Gelbbauchunke3.OGG",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
+    }
+  },
+  "golfina": {
+    "photo": "photos/golfina.webp",
+    "photoCredit": {
+      "author": "Brad Flickinger",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Olive_ridley_sea_turtle.jpg",
+      "title": "Olive ridley sea turtle.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "karettschildkroete": {
+    "photo": "photos/karettschildkroete.webp",
+    "photoCredit": {
+      "author": "NOAA",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Hawksbill_sea_turtle_-_NOAA.jpg",
+      "title": "Hawksbill sea turtle - NOAA.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "kolibri": {
+    "photo": "photos/kolibri.webp",
+    "photoCredit": {
+      "author": "Adrianh Martínez Orozco",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Doricha_eliza_109753702.jpg",
+      "title": "Doricha eliza 109753702.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "manta": {
+    "photo": "photos/manta.webp",
+    "photoCredit": {
+      "author": "Alicia Christman",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mobula_birostris_459064540.jpg",
+      "title": "Mobula birostris 459064540.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "mobula": {
+    "photo": "photos/mobula.webp",
+    "photoCredit": {
+      "author": "Richard Bonnett",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jumping_Manta_Ray.jpg",
+      "title": "Jumping Manta Ray.jpg",
+      "changes": "cropped, resized"
+    }
+  },
+  "motmot": {
+    "photo": "photos/motmot.webp",
+    "photoCredit": {
+      "author": "Andrew Hrycyna",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eumomota_superciliosa_182519032.jpg",
+      "title": "Eumomota superciliosa 182519032.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "orca": {
+    "photo": "photos/orca.webp",
+    "photoCredit": {
+      "author": "Robert Pittman",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
+      "title": "Killerwhales jumping.jpg",
+      "changes": "cropped to a square, resized"
+    },
+    "call": "audio/calls/orca.mp3",
+    "callCredit": {
+      "author": "unknown",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Killer_whale_simple.ogg",
+      "title": "Killer whale simple.ogg",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
+    }
+  },
+  "pfauentruthuhn": {
+    "photo": "photos/pfauentruthuhn.webp",
+    "photoCredit": {
+      "author": "unknown",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Meleagris_ocellata1.jpg",
+      "title": "Meleagris ocellata1.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "sacnicte": {
+    "photo": "photos/sacnicte.webp",
+    "photoCredit": {
+      "author": "Zachi Evenor",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Plumeria-0006-Zachi-Evenor.jpg",
+      "title": "Plumeria-0006-Zachi-Evenor.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "seeloewe": {
+    "photo": "photos/seeloewe.webp",
+    "photoCredit": {
+      "author": "Jonathan Eisen",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:California_Sea_Lion,_Monterey,_California,_United_States_imported_from_iNaturalist_photo_203598492.jpg",
+      "title": "California Sea Lion, Monterey, California, United States imported from iNaturalist photo 203598492.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "sonnentau": {
+    "photo": "photos/sonnentau.webp",
+    "photoCredit": {
+      "author": "Георгий Виноградов (Georgy Vinogradov)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Drosera_rotundifolia_221465349.jpg",
+      "title": "Drosera rotundifolia 221465349.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "walhai": {
+    "photo": "photos/walhai.webp",
+    "photoCredit": {
+      "author": "FGBNMS/Eckert",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Rhincodon_typus_fgbnms.jpg",
+      "title": "Rhincodon typus fgbnms.jpg",
+      "changes": "cropped to a square, resized"
+    }
+  },
+  "xantuskolibri": {
+    "photo": "photos/xantuskolibri.webp",
+    "photoCredit": {
+      "author": "Ron Knight from Seaford, East Sussex, United Kingdom",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Xantus%27s_Hummingbird_(Basilinna_xantusii)_(8079377044).jpg",
+      "title": "Xantus's Hummingbird (Basilinna xantusii) (8079377044).jpg",
+      "changes": "cropped to a square, resized"
+    }
+  }
+}

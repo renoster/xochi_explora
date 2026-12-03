@@ -4,7 +4,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
   import Sticker from '../ui/Sticker.svelte';
-  import { playSfx, sayAll, type Line } from '../core/audio.svelte';
+  import { playCall, playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
   import { voicedOf, type Region, type Species } from '../core/content';
   import { isFound } from '../core/progress.svelte';
@@ -49,7 +49,7 @@
   async function sound(s: Species, my: number) {
     if (!alive || my !== seq) return false;
     playing = s.id;
-    await playSfx(s.media.sound);
+    await playCall(s);
     if (playing === s.id) playing = null;
     return alive && my === seq;
   }

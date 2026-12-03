@@ -1,7 +1,7 @@
 <script lang="ts">
   // Xochi's field journal (spec §9.1): a sticker per species; undiscovered ones are soft silhouettes.
   import Sticker from '../ui/Sticker.svelte';
-  import { playSfx, sayAll } from '../core/audio.svelte';
+  import { playCall, playSfx, sayAll } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
   import { isPlayable, regions, speciesOf, type Species } from '../core/content';
   import { discover, progress } from '../core/progress.svelte';
@@ -13,6 +13,8 @@
   let page = $state(pages.find((r) => r.id === start)?.id ?? pages[0]?.id);
   const list = $derived(page ? speciesOf(page) : []);
   let popId = $state<string | null>(null);
+  /** Stickers turned over to the real photo (a tap flips back and forth). */
+  let flipped = $state<Record<string, boolean>>({});
 
   function tap(sp: Species) {
     popId = sp.id;
@@ -22,10 +24,11 @@
       void sayAll(lines('xochi.notYet', xochi.notYet));
       return;
     }
+    if (sp.media.photo) flipped[sp.id] = !flipped[sp.id];
     const { tap: n } = discover(sp.id);
     const fact = sp.facts[n % sp.facts.length];
     showPeek(sp.id, n);
-    void playSfx(sp.media.sound);
+    void playCall(sp);
     void sayAll([...lines(`${sp.id}.intro`, sp.kid.intro, 'both'), ...lines(fact.key, fact)]);
   }
 </script>
@@ -42,7 +45,7 @@
     <div class="grid" style="--cols:{list.length > 6 ? 4 : 3}">
       {#each list as sp (sp.id)}
         <button class="cell" class:pop={popId === sp.id} onclick={() => tap(sp)} aria-label={sp.names.de}>
-          <Sticker {sp} hidden={!(sp.id in progress.found)} />
+          <Sticker {sp} hidden={!(sp.id in progress.found)} photo={!!flipped[sp.id]} />
         </button>
       {/each}
     </div>

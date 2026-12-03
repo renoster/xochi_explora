@@ -3,7 +3,7 @@
 <script lang="ts">
   // One tappable species in a scene: artwork + tap animation + sound + hint glow.
   import type { Anim, Placement, Species } from '../core/content';
-  import { playSfx } from '../core/audio.svelte';
+  import { playCall, playSfx } from '../core/audio.svelte';
   import { art, artBox } from './art';
 
   let {
@@ -32,7 +32,7 @@
     n++;
     move = anim;
     moveId++;
-    void playSfx(sp.media.sound);
+    void playCall(sp);
     if (anim === 'dive') {
       splashId++;
       setTimeout(() => void playSfx('splash'), 650);

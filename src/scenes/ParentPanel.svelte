@@ -15,14 +15,16 @@
     voicesFor
   } from '../core/audio.svelte';
   import { applyUpdate, pwa } from '../core/pwa.svelte';
-  import { isPlayable, regions, species as allSpecies, speciesOf } from '../core/content';
+  import { credited, isPlayable, regions, species as allSpecies, speciesOf } from '../core/content';
   import { progress, resetProgress } from '../core/progress.svelte';
   import { restartSession, secondsLeft, session } from '../core/session.svelte';
   import { SIZES } from '../games/puzzle';
+  import CreditLine from '../ui/CreditLine.svelte';
 
   let { onclose }: { onclose: () => void } = $props();
 
-  let tab = $state<'card' | 'play' | 'voice' | 'tech'>(session.ended ? 'play' : 'card');
+  const base = import.meta.env.BASE_URL;
+  let tab = $state<'card' | 'play' | 'voice' | 'tech' | 'credits'>(session.ended ? 'play' : 'card');
   const left = $derived(secondsLeft());
   const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   let open = $state<number | null>(0);
@@ -92,6 +94,7 @@
       <button class:active={tab === 'play'} onclick={() => (tab = 'play')}>{t.tabPlay}</button>
       <button class:active={tab === 'voice'} onclick={() => (tab = 'voice')}>{t.tabVoice}</button>
       <button class:active={tab === 'tech'} onclick={() => (tab = 'tech')}>{t.tabTech}</button>
+      <button class:active={tab === 'credits'} onclick={() => (tab = 'credits')}>{t.tabCredits}</button>
     </nav>
 
     <section class="content">
@@ -107,6 +110,9 @@
           </div>
         {/each}
         <div class="card-head">
+          {#if species.media.photo}
+            <img class="photo" src={base + species.media.photo} alt={species.names[L]} />
+          {/if}
           <div>
             <h2>{species.names[L]}</h2>
             <p class="sub">{species.names[L === 'de' ? 'es' : 'de']} · <i>{species.names.sci}</i></p>
@@ -152,6 +158,12 @@
         </div>
         {#if species.factChecked.sources.length === 0}
           <p class="note">⚠️ {t.unchecked}</p>
+        {/if}
+        {#if species.media.photoCredit || species.media.callCredit}
+          <p class="credits-small">
+            {#if species.media.photoCredit}<CreditLine label={t.photo} c={species.media.photoCredit} /><br />{/if}
+            {#if species.media.callCredit}<CreditLine label={t.sound} c={species.media.callCredit} />{/if}
+          </p>
         {/if}
       {:else if tab === 'play'}
         {#if session.ended}
@@ -222,7 +234,7 @@
 
         <h3>{t.rate}: {settings.rate.toFixed(2)}</h3>
         <input type="range" min="0.6" max="1.2" step="0.05" bind:value={settings.rate} />
-      {:else}
+      {:else if tab === 'tech'}
         {#if pwa.needRefresh}
           <button class="btn update" onclick={applyUpdate}>⬇ {t.update}</button>
         {/if}
@@ -271,6 +283,18 @@
         <pre class="log">{speechLog.lines.join('\n') || '–'}</pre>
 
         <p class="note">✈️ {t.airplaneHint}</p>
+      {:else if tab === 'credits'}
+        <p class="hint">{t.creditsHint}</p>
+        <ul class="credit-list">
+          {#each credited() as s (s.id)}
+            <li>
+              <b>{s.names[L]}</b> <i>({s.names.sci})</i><br />
+              {#if s.media.photoCredit}<CreditLine label={t.photo} c={s.media.photoCredit} /><br />{/if}
+              {#if s.media.callCredit}<CreditLine label={t.sound} c={s.media.callCredit} />{/if}
+            </li>
+          {/each}
+        </ul>
+        <p class="hint">{t.creditsOwn}</p>
       {/if}
     </section>
   </div>
@@ -382,8 +406,31 @@
     color: inherit;
     min-height: 40px;
   }
+  .photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  .credits-small {
+    margin-top: 10px;
+  }
+  .credit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .credit-list li {
+    font-size: 15px;
+    line-height: 1.4;
+  }
   .card-head {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;

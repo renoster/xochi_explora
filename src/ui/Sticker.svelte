@@ -1,9 +1,14 @@
 <script lang="ts">
-  /** A species picture on a habitat-coloured card; `hidden` shows a soft silhouette with "?". */
+  /**
+   * A species picture on a habitat-coloured card; `hidden` shows a soft silhouette with "?".
+   * `photo` flips the card over to the real photo (field journal, spec §9.1).
+   */
   import { art, frame } from '../species/art';
   import type { Species } from '../core/content';
 
-  let { sp, hidden = false }: { sp: Species; hidden?: boolean } = $props();
+  let { sp, hidden = false, photo = false }: { sp: Species; hidden?: boolean; photo?: boolean } = $props();
+  const base = import.meta.env.BASE_URL;
+  const flipped = $derived(photo && !hidden && !!sp.media.photo);
   const Art = $derived(art[sp.id]);
   const bg: Record<string, string> = {
     mountain: '#dcebf7',
@@ -23,7 +28,8 @@
   };
 </script>
 
-<div class="sticker" class:hidden style="--bg:{bg[sp.habitats[0]] ?? '#f1f8f7'}">
+<div class="sticker" class:hidden class:flipped style="--bg:{bg[sp.habitats[0]] ?? '#f1f8f7'}">
+  <div class="face front">
   <svg viewBox={frame(sp.id)} aria-hidden="true">
     <defs>
       <filter id="sil-{sp.id}">
@@ -36,6 +42,12 @@
     {/if}
   </svg>
   {#if hidden}<span class="q">?</span>{/if}
+  </div>
+  {#if sp.media.photo && !hidden}
+    <div class="face back">
+      <img src={base + sp.media.photo} alt="" loading="lazy" draggable="false" />
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -43,18 +55,41 @@
     position: relative;
     width: 100%;
     aspect-ratio: 1;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+  .sticker.flipped {
+    transform: rotateY(180deg);
+  }
+  .face {
+    position: absolute;
+    inset: 0;
     border-radius: 22%;
     background: var(--bg);
     box-shadow: inset 0 0 0 5px #fff, 0 6px 14px rgba(0, 0, 0, 0.12);
     display: grid;
     place-items: center;
     overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .back {
+    transform: rotateY(180deg);
+    background: #fff;
+    padding: 5px;
+  }
+  .back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20%;
+    pointer-events: none;
   }
   svg {
     width: 88%;
     height: 88%;
   }
-  .hidden {
+  .hidden .face {
     background: #eef3f3;
   }
   .q {

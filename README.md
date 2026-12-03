@@ -115,9 +115,23 @@ npm run voice           # generate all lines (only changed lines are regenerated
 
 **Family recordings later:** save e.g. `public/audio/voice/es/eisvogel.intro.m4a` and add `"es/eisvogel.intro": "audio/voice/es/eisvogel.intro.m4a"` to `content/voice-manifest.json`. The generator never overwrites entries it didn't create. Keep personal recordings out of public repositories.
 
+## Real photos and animal sounds (Wikimedia Commons)
+
+The real photo (scene Polaroid, field journal, parent card) and real animal calls come from Wikimedia Commons, **CC0 / CC BY / public domain only** (the script refuses share-alike, non-commercial and no-derivatives licenses).
+
+```
+npm run media    # needs Python 3 with: pip install soundfile numpy
+```
+
+- Choose files in `content/media-sources.json` (`photo.file`, optional `crop` / `author`; `call.file` with `start` / `end` in seconds).
+- `scripts/fetch-media.mjs` downloads them, makes 800 px WebP photos in `public/photos/`, keeps the original recordings in `.media-cache/` (git-ignored) and writes the credits to `content/media.json`.
+- `scripts/cut-calls.py` cuts each recording into a short clip with fades → `public/audio/calls/<id>.mp3`.
+- The credits are shown in the parent area (tab „Bild- & Tonnachweise“ and on each parent card). Outputs are committed.
+
 ## Adding a species
 
 1. `content/species/<id>.json` (copy an existing one; `media.sound` = a sound name from `src/core/audio.svelte.ts`, `anim` = tap animations).
 2. Artwork `src/species/art/<Name>.svelte` (an SVG `<g>`, origin = where it stands) and register it with its bounding box in `src/species/art/index.ts`.
 3. Place it in the region: `content/regions/<region>.json` → `species: [{ id, x, y, scale }]` (scene is 1600 × 1000; on a 4:3 iPad only x ≈ 140–1460 is visible).
 4. `npm run voice` to generate its spoken lines.
+5. Add its photo (and call) to `content/media-sources.json` and run `npm run media`.

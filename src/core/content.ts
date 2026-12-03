@@ -4,6 +4,17 @@ import type { Bi } from './i18n';
 
 export type Anim = 'dive' | 'hop' | 'wiggle' | 'flip' | 'puff' | 'sway' | 'sparkle' | 'swoop' | 'swim' | 'zip';
 
+/** Attribution for a downloaded photo or recording (CC0 / CC BY / public domain, from Wikimedia Commons). */
+export interface Credit {
+  author: string;
+  license: string;
+  licenseUrl: string | null;
+  source: string;
+  title: string;
+  /** What we changed, e.g. "cropped, resized" (CC BY asks to say so). */
+  changes: string;
+}
+
 export interface Fact extends Bi {
   stage: number;
   key: string;
@@ -25,7 +36,17 @@ export interface Species {
   sortHomes?: Home[];
   status: string;
   names: Bi & { sci: string };
-  media: { illustration: string; photo: string | null; photoCredit: string | null; sound: string };
+  media: {
+    illustration: string;
+    /** Real photo (public/photos/<id>.webp), shown in the scene, field journal and parent card. */
+    photo: string | null;
+    photoCredit: Credit | null;
+    /** Synthesized placeholder sound name (also the fallback when there is no real recording). */
+    sound: string;
+    /** Real recording of the animal (public/audio/calls/<id>.mp3). */
+    call?: string | null;
+    callCredit?: Credit | null;
+  };
   anim: Anim[];
   kid: { intro: Bi; hint: Bi; where: Bi };
   facts: Fact[];
@@ -58,8 +79,15 @@ export interface Region {
 const speciesFiles = import.meta.glob<Species>('../../content/species/*.json', { eager: true, import: 'default' });
 const regionFiles = import.meta.glob<Region>('../../content/regions/*.json', { eager: true, import: 'default' });
 
+// Real photos / recordings and their credits (written by scripts/fetch-media.mjs).
+const mediaFiles = import.meta.glob<Record<string, Partial<Species['media']>>>('../../content/media.json', {
+  eager: true,
+  import: 'default'
+});
+const media = Object.values(mediaFiles)[0] ?? {};
+
 export const species: Record<string, Species> = Object.fromEntries(
-  Object.values(speciesFiles).map((s) => [s.id, s])
+  Object.values(speciesFiles).map((s) => [s.id, { ...s, media: { ...s.media, ...media[s.id] } }])
 );
 
 export const regions: Region[] = Object.values(regionFiles).sort((a, b) => a.order - b.order);
@@ -77,7 +105,13 @@ const GENERIC_SOUNDS = new Set(['sparkle', 'pop', 'splash', 'whoosh', 'bubbles']
 
 /** Species with a call of their own: the "Wer macht dieses Geräusch?" game uses only these. */
 export const voicedOf = (regionId: string): Species[] =>
-  speciesOf(regionId).filter((s) => !GENERIC_SOUNDS.has(s.media.sound));
+  speciesOf(regionId).filter((s) => !!s.media.call || !GENERIC_SOUNDS.has(s.media.sound));
+
+/** Every species with a real photo or recording, for the credits page. */
+export const credited = (): Species[] =>
+  Object.values(species)
+    .filter((s) => s.media.photoCredit || s.media.callCredit)
+    .sort((a, b) => a.names.de.localeCompare(b.names.de));
 
 // ---------- habitat sorting ("Wer wohnt wo?") ----------
 /** The simple "homes" a 3-year-old can tell apart (spec §8: water / tree / mountain). */

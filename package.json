@@ -12,7 +12,8 @@
     "assets": "node scripts/gen-assets.mjs",
     "voice": "node scripts/gen-voice.mjs all",
     "voice:list": "node scripts/gen-voice.mjs voices",
-    "voice:samples": "node scripts/gen-voice.mjs samples"
+    "voice:samples": "node scripts/gen-voice.mjs samples",
+    "media": "node scripts/fetch-media.mjs && python scripts/cut-calls.py"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.2",

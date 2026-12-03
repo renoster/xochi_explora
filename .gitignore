@@ -7,3 +7,6 @@ dev-dist/
 # secrets (Azure Speech key)
 .env
 .env.*
+
+# downloaded original recordings (scripts/fetch-media.mjs -> scripts/cut-calls.py)
+.media-cache/

@@ -2,6 +2,7 @@
   // A region scene: tap to discover every species (spec §8 "Discover"), Xochi hints after idle time.
   import { onDestroy, onMount, untrack, type Component } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
+  import PhotoPop from '../ui/PhotoPop.svelte';
   import SpeciesActor from '../species/SpeciesActor.svelte';
   import OberbayernBg from './bg/OberbayernBg.svelte';
   import CancunBg from './bg/CancunBg.svelte';
@@ -35,6 +36,7 @@
   const Bg = $derived(backgrounds[region.id]);
 
   let glowId = $state<string | null>(null);
+  let photo = $state<{ id: string | null; seq: number; delay: number }>({ id: null, seq: 0, delay: 700 });
   let mood = $state<'idle' | 'talk' | 'happy'>('idle');
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
   let alive = true;
@@ -98,6 +100,7 @@
       ls.push(...lines(`${region.id}.allFound`, region.lines.allFound), ...lines('xochi.findOffer', xochi.findOffer));
     }
     const delay = anim === 'dive' ? 1500 : anim === 'swoop' ? 1300 : 700;
+    photo = { id, seq: photo.seq + 1, delay: delay + 500 };
     void speak(ls, { delay, happyFirst: true }).then((done) => done && scheduleHint(15000));
   }
 
@@ -156,6 +159,8 @@
       {/if}
     {/each}
   </svg>
+
+  <PhotoPop sp={photo.id && !paused ? species[photo.id] : null} seq={photo.seq} delay={photo.delay} />
 
   <button class="xochi-btn" onclick={tapXochi} aria-label="Xochi">
     <Xochi {mood} />

@@ -90,7 +90,12 @@ export const ui = {
     audioPlayback: 'Wiedergabe – ignoriert Stummschaltung',
     clearLog: 'Log leeren',
     speechDebugHint: 'RAW = einfachster Sprachtest ohne Stimmenwahl. Hörst du RAW, aber nicht Xochi, liegt es an der Stimmenwahl. Hörst du gar nichts: Lautstärke, Stummschaltung im Kontrollzentrum und „Gesprochene Inhalte“ prüfen.',
-    airplaneHint: 'Test: Flugmodus an → App schließen → vom Home-Bildschirm neu öffnen. Alles muss funktionieren.'
+    airplaneHint: 'Test: Flugmodus an → App schließen → vom Home-Bildschirm neu öffnen. Alles muss funktionieren.',
+    tabCredits: 'Bild- & Tonnachweise',
+    photo: 'Foto',
+    sound: 'Ton',
+    creditsHint: 'Die echten Fotos und Tierstimmen stammen von Wikimedia Commons (gemeinfrei, CC0 oder CC BY). Danke an alle Fotografinnen, Fotografen und Tonaufnehmenden!',
+    creditsOwn: 'Zeichnungen, Xochi und Platzhalter-Klänge: selbst erstellt für Xochi Explora. Stimmen: Azure AI Speech (Amala, Larissa).'
   },
   es: {
     title: 'Área de papás',
@@ -156,6 +161,11 @@ export const ui = {
     audioPlayback: 'Reproducción – ignora el modo silencio',
     clearLog: 'Borrar registro',
     speechDebugHint: 'RAW = prueba de voz más simple, sin elegir voz. Si oyes RAW pero no a Xochi, el problema es la voz elegida. Si no oyes nada: revisa volumen, silencio en el Centro de control y “Contenido leído”.',
-    airplaneHint: 'Prueba: modo avión → cerrar la app → abrirla de nuevo desde la pantalla de inicio. Todo debe funcionar.'
+    airplaneHint: 'Prueba: modo avión → cerrar la app → abrirla de nuevo desde la pantalla de inicio. Todo debe funcionar.',
+    tabCredits: 'Créditos de fotos y sonidos',
+    photo: 'Foto',
+    sound: 'Sonido',
+    creditsHint: 'Las fotos y sonidos reales de los animales vienen de Wikimedia Commons (dominio público, CC0 o CC BY). ¡Gracias a todas las personas que tomaron las fotos y grabaron los sonidos!',
+    creditsOwn: 'Dibujos, Xochi y sonidos de relleno: hechos para Xochi Explora. Voces: Azure AI Speech (Amala, Larissa).'
   }
 } as const;

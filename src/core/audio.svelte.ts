@@ -5,6 +5,7 @@
 //  - iOS needs a user gesture before any audio: the first line must start inside a tap.
 import voiceManifest from '../../content/voice-manifest.json';
 import { settings, type Lang } from './settings.svelte';
+import { species, type Species } from './content';
 
 export interface Line {
   key: string;
@@ -141,6 +142,16 @@ function playFile(url: string): Promise<void> {
 /** Plays a sound effect by name (species JSON media.sound); unknown names fall back to "pop". */
 export function playSfx(name: Sfx | string): Promise<void> {
   return playFile(base + (SFX[name as Sfx] ?? SFX.pop));
+}
+
+/** Real recordings of the animals (species JSON media.call). */
+const CALLS = Object.values(species)
+  .map((s) => s.media.call)
+  .filter((c): c is string => !!c);
+
+/** The species' own voice: the real recording if there is one, otherwise its placeholder sound. */
+export function playCall(sp: Species): Promise<void> {
+  return sp.media.call ? playFile(base + sp.media.call) : playSfx(sp.media.sound);
 }
 
 // ---------- speech ----------
@@ -341,7 +352,8 @@ export function applyAudioSession() {
 /** Unlocks the audio files. Speech is unlocked by speaking the first real line in the same tap (see App). */
 export function unlockAudio() {
   applyAudioSession();
-  for (const path of Object.values(SFX)) {
+  // iOS: every element must be started once inside a tap before it may play later on its own.
+  for (const path of [...Object.values(SFX), ...CALLS]) {
     const a = audioEl(base + path);
     a.muted = true;
     a.play()

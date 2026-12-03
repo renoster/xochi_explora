@@ -29,7 +29,10 @@
   {#key peek.seq}
     <aside class="card" aria-label={ui[L].tabCard}>
       <button class="close" onclick={hidePeek} aria-label={ui[L].close}>✕</button>
-      <div class="name">{sp.names[L]}</div>
+      <div class="name">
+        {#if sp.media.photo}<img src={import.meta.env.BASE_URL + sp.media.photo} alt="" />{/if}
+        {sp.names[L]}
+      </div>
       <button class="hook" onclick={() => (more = !more)}>
         💡 {fact.hook[L]} <span class="more">{more ? '−' : '+'}</span>
       </button>
@@ -79,6 +82,15 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
     padding-right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .name img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
   }
   .hook {
     display: block;
