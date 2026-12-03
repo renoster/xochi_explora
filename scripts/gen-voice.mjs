@@ -6,7 +6,8 @@
 //   npm run voice -- --force  regenerate everything
 //
 // Needs .env.local (never committed):  AZURE_SPEECH_KEY=...   AZURE_SPEECH_REGION=westeurope
-// Inputs: content/lines/*.json, content/species/*.json, content/voice/{config,lexicon}.json
+// Inputs: content/lines/*.json, content/species/*.json (kid.*, facts), content/regions/*.json (lines),
+//         content/voice/{config,lexicon}.json
 // Outputs: public/audio/voice/**, content/voice-manifest.json (used by the app), scripts/voice-cache.json
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
@@ -122,9 +123,13 @@ async function collectLines() {
   for (const f of await readdir(P('content', 'species'))) {
     if (!f.endsWith('.json')) continue;
     const s = await readJson(P('content', 'species', f));
-    add(`${s.id}.intro`, s.kid?.intro);
-    add(`${s.id}.hint`, s.kid?.hint);
+    for (const [name, bi] of Object.entries(s.kid ?? {})) add(`${s.id}.${name}`, bi);
     for (const fact of s.facts ?? []) add(fact.key, fact);
+  }
+  for (const f of await readdir(P('content', 'regions'))) {
+    if (!f.endsWith('.json')) continue;
+    const r = await readJson(P('content', 'regions', f));
+    for (const [name, bi] of Object.entries(r.lines ?? {})) add(`${r.id}.${name}`, bi);
   }
   return out;
 }
@@ -206,6 +211,11 @@ async function cmdAll() {
   const cache = await readJson(cacheFile, {});
   let made = 0;
   let kept = 0;
+  const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
+  const save = async () => {
+    await writeJson(manifestFile, sorted(manifest));
+    await writeJson(cacheFile, sorted(cache));
+  };
 
   for (const l of lines) {
     const v = config[l.lang];
@@ -223,6 +233,7 @@ async function cmdAll() {
     cache[l.id] = hash;
     made++;
     console.log('ok');
+    if (made % 10 === 0) await save(); // keep progress if the run is interrupted
   }
 
   // Remove generated files whose line no longer exists (family recordings are never in the cache).
@@ -235,9 +246,7 @@ async function cmdAll() {
     console.log(`  removed ${id}`);
   }
 
-  const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
-  await writeJson(manifestFile, sorted(manifest));
-  await writeJson(cacheFile, sorted(cache));
+  await save();
   console.log(`\nVoice lines: ${made} generated, ${kept} unchanged, ${lines.length} total.`);
 }
 

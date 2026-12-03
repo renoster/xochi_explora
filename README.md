@@ -3,8 +3,14 @@
 Offline, bilingual (🇩🇪 Deutsch / 🇲🇽 Español) nature exploration game for young children, guided by Xochi the axolotl.
 Full specification: [docs/xochi-explora-spec.md](docs/xochi-explora-spec.md)
 
-**Current state: M0 – Tech Spike.** One scene ("An der Traun"), one animal (Eisvogel), Xochi as guide, parent area.
-Goal: prove that the platform works on the iPad in airplane mode.
+**Current state: M1 – MVP, part 1 of 4 (Oberbayern).**
+- World map with three islands (Cancún and Los Cabos still under clouds: "coming soon").
+- Oberbayern scene with 7 species to discover: Bartgeier, Alpensalamander, Auerhuhn, Frauenschuh, Gelbbauchunke, Sonnentau, Eisvogel.
+- Field journal 📖 (stickers; undiscovered species are silhouettes).
+- Search game 🔍 "Wo ist …? / ¿Dónde está …?" (appears after 3 discoveries).
+- Parent cards for every species (parent area › Elternkarte).
+
+Next parts: Cancún (8 species) → Los Cabos (8) → puzzle, sound game, habitats, session timer, real photos.
 
 ## Develop (Windows)
 
@@ -29,31 +35,26 @@ npm run assets     # regenerate icons + placeholder sounds (outputs are committe
 1. Open the GitHub Pages URL in **Safari**.
 2. Share button › **Add to Home Screen** › Add.
 3. Open **Xochi** from the home screen once while online and wait ~10 s (everything is cached).
-4. Download the voices: **Settings › Accessibility › Spoken Content › Voices**
-   - German › e.g. "Anna" (choose an *Enhanced/Premium* version)
-   - Spanish (Mexico) › e.g. "Paulina" (*Enhanced/Premium*)
-5. **Turn off silent mode** (bell icon in Control Center). iOS mutes the speech voices in silent mode, even though sound effects can still play.
-6. For trips: **Settings › Accessibility › Guided Access** on → in the app triple-click to lock the child into the game.
+4. Xochi's voice comes from generated audio files (see below), so no iOS voices need to be downloaded and it also plays in silent mode.
+5. For trips: **Settings › Accessibility › Guided Access** on → in the app triple-click to lock the child into the game.
 
-## M0 acceptance test (on the real iPad)
+## Test on the iPad (MVP part 1)
 
 Parent area: hold the ⚙ button in the top-right corner for **3 seconds**.
 
 | # | Test | Expected |
 |---|---|---|
-| 1 | Tap Xochi on the start screen | Scene appears, Xochi greets (speech audible) |
-| 2 | Wait ~8 s without tapping | Xochi gives a hint, Eisvogel glows |
-| 3 | Tap the Eisvogel | Chirp sound, dive + splash, Xochi praises and says name + fact |
-| 4 | Tap it again (several times) | Hop/dive alternate, a different fact each time |
-| 5 | Parent area › Sprache & Stimmen › switch 🇲🇽 / Beide | Xochi speaks Spanish / both; test buttons work |
-| 6 | Tech-Check | "Home-Bildschirm ✅", "Offline bereit ✅", "es-MX ✅" |
-| 7 | **Airplane mode on**, swipe the app closed, reopen from home screen | Everything above still works |
-| 8 | iPad silent mode on | Known: speech is muted by iOS (sound effects may still play). Keep silent mode off while playing |
-| 9 | Rotate to portrait | "Please rotate" screen |
-| 10 | Quick tap on ⚙ | Nothing happens (only a 3 s hold opens it) |
-| 11 | Push a new version, open the app online | Parent area shows "Neue Version verfügbar"; nothing reloads during play |
-
-Note your results (and how the voices sound to your daughter) — they decide whether M1 keeps the on-device voices or switches to pre-generated audio files.
+| 1 | Tap Xochi on the start screen | World map, Xochi greets |
+| 2 | Tap Cancún or Los Cabos (under clouds) | Xochi: "Dahin fliegen wir ganz bald!" |
+| 3 | Tap Oberbayern | Bubble flies there, Oberbayern scene, Xochi welcomes |
+| 4 | Wait ~8 s | Xochi gives a hint, the next hidden species glows |
+| 5 | Tap each species | Sound + animation, Xochi praises, says the name and a fact; a star appears |
+| 6 | After 3 discoveries | 🔍 appears bottom-right; after all 7 it pulses and Xochi offers the search game |
+| 7 | 🔍 search game | 3 cards, "Wo ist …?"; a wrong card says its own name (no buzzer); 5 stars, then 🔁 / 🏞️ |
+| 8 | 📖 journal | Found species as stickers, others as silhouettes with "?"; tapping speaks |
+| 9 | Parent area › Elternkarte | Chips for all species; card opens on the last one found |
+| 10 | Airplane mode, close and reopen the app | Everything still works, voices included |
+| 11 | Technik-Check › "Entdeckungen zurücksetzen" (tap twice) | Journal empty again |
 
 ## Troubleshooting: no voice
 
@@ -65,11 +66,15 @@ Note your results (and how the voices sound to your daughter) — they decide wh
 ## Project structure
 
 ```
-content/species/     one JSON per species (bilingual facts, parent card)
+content/species/     one JSON per species (bilingual kid lines, facts, parent card)
+content/regions/     one JSON per region (spoken lines, species positions in the scene)
+content/lines/       Xochi's general lines
 content/voice-manifest.json  generated / recorded voice files per line ("<lang>/<key>")
 src/core/            audio + speech service, settings, i18n, PWA registration
-src/scenes/          Splash, RiverScene, ParentPanel
-src/ui/, src/species/  Xochi, parental gate, animal artwork (SVG)
+src/scenes/          Splash, WorldMap, RegionScene (+ bg/ backgrounds), Journal, ParentPanel
+src/games/           FindIt ("Wo ist …?")
+src/species/art/     species artwork (SVG) + bounding boxes; SpeciesActor = tap/animation/glow
+src/ui/              Xochi, parental gate, Sticker
 scripts/             asset generator (icons, placeholder sounds)
 ```
 
@@ -78,12 +83,12 @@ scripts/             asset generator (icons, placeholder sounds)
 All spoken lines are generated once on the PC as MP3 files and shipped with the app (they play offline and even in silent mode). Without a file, the app falls back to the iPad's built-in voice.
 
 **One-time setup**
-1. In the Azure portal create a **Speech service** resource, pricing tier **Free F0**, region e.g. *West Europe*.
+1. In the Azure portal create a **Speech service** resource, pricing tier **Free F0**, region e.g. *Germany West Central* or *Sweden Central* (West Europe refused new customers in 2026).
 2. Under *Keys and Endpoint* copy **Key 1** and the **Location/Region**.
 3. Create the file `.env.local` in the project folder (it is git-ignored, never commit it):
    ```
    AZURE_SPEECH_KEY=<key 1>
-   AZURE_SPEECH_REGION=westeurope
+   AZURE_SPEECH_REGION=<region, e.g. germanywestcentral>
    ```
 
 **Workflow**
@@ -94,8 +99,15 @@ npm run voice:samples   # comparison page -> public/voice-samples/ (published at
 npm run voice           # generate all lines (only changed lines are regenerated)
 ```
 
-- Spoken texts: `content/lines/*.json` (Xochi) and `content/species/*.json` (`kid.intro`, `kid.hint`, `facts`).
+- Spoken texts: `content/lines/*.json` (Xochi), `content/species/*.json` (`kid.*`, `facts`) and `content/regions/*.json` (`lines`).
 - Pronunciation fixes (Xochi, Axolotl, later Nahuatl names): `content/voice/lexicon.json` (IPA or respelling).
 - The app reads `content/voice-manifest.json` (`"<lang>/<key>" → file`).
 
 **Family recordings later:** save e.g. `public/audio/voice/es/eisvogel.intro.m4a` and add `"es/eisvogel.intro": "audio/voice/es/eisvogel.intro.m4a"` to `content/voice-manifest.json`. The generator never overwrites entries it didn't create. Keep personal recordings out of public repositories.
+
+## Adding a species
+
+1. `content/species/<id>.json` (copy an existing one; `media.sound` = a sound name from `src/core/audio.svelte.ts`, `anim` = tap animations).
+2. Artwork `src/species/art/<Name>.svelte` (an SVG `<g>`, origin = where it stands) and register it with its bounding box in `src/species/art/index.ts`.
+3. Place it in the region: `content/regions/<region>.json` → `species: [{ id, x, y, scale }]` (scene is 1600 × 1000; on a 4:3 iPad only x ≈ 140–1460 is visible).
+4. `npm run voice` to generate its spoken lines.

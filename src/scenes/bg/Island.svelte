@@ -1,0 +1,95 @@
+<script lang="ts">
+  /** Illustrated island for the world map. */
+  let { id, sleeping = false }: { id: string; sleeping?: boolean } = $props();
+</script>
+
+<svg viewBox="0 0 300 220" class="island" aria-hidden="true">
+  <ellipse cx="150" cy="172" rx="146" ry="42" fill="#7fd8d6" opacity="0.8" />
+  {#if id === 'oberbayern'}
+    <ellipse cx="150" cy="166" rx="128" ry="36" fill="#79b961" />
+    <path d="M40 160 L105 52 L160 150 Z" fill="#a3bcd3" />
+    <path d="M115 162 L185 28 L262 160 Z" fill="#8fadc7" />
+    <path d="M105 52 L90 78 L102 74 L110 84 L120 72 Z M185 28 L166 62 L180 57 L188 70 L200 56 Z" fill="#fff" />
+    <ellipse cx="88" cy="176" rx="30" ry="8" fill="#5fb8d0" />
+    {#each [[60, 168, 1], [210, 172, 0.9], [238, 166, 1.1], [130, 178, 0.8]] as [x, y, s] (x)}
+      <g transform="translate({x} {y}) scale({s})">
+        <rect x="-3" y="-6" width="6" height="10" fill="#6b4a2b" />
+        <path d="M0 -44 L-16 -20 L16 -20 Z M0 -30 L-20 -4 L20 -4 Z" fill="#3f7f4a" />
+      </g>
+    {/each}
+    <g transform="translate(176 170)">
+      <rect x="-10" y="-20" width="20" height="20" fill="#fbf4e4" />
+      <rect x="-4" y="-40" width="8" height="20" fill="#fbf4e4" />
+      <path d="M0 -54 C-7 -48 -8 -44 -4 -40 L4 -40 C8 -44 7 -48 0 -54 Z" fill="#3f7f4a" />
+      <path d="M-12 -20 L0 -28 L12 -20 Z" fill="#b34a35" />
+    </g>
+  {:else if id === 'cancun'}
+    <ellipse cx="150" cy="166" rx="128" ry="34" fill="#f3dfa8" />
+    <ellipse cx="150" cy="160" rx="100" ry="24" fill="#7cc66a" />
+    <!-- Maya pyramid -->
+    <g transform="translate(176 160)">
+      <rect x="-48" y="-14" width="96" height="14" fill="#c9b48a" />
+      <rect x="-38" y="-28" width="76" height="14" fill="#d6c299" />
+      <rect x="-28" y="-42" width="56" height="14" fill="#c9b48a" />
+      <rect x="-18" y="-56" width="36" height="14" fill="#d6c299" />
+      <rect x="-12" y="-74" width="24" height="18" fill="#bba275" />
+      <rect x="-4" y="-68" width="8" height="12" fill="#6b5a3a" />
+      <rect x="-6" y="-56" width="12" height="56" fill="#b9a275" opacity="0.6" />
+    </g>
+    <!-- palms -->
+    {#each [[70, 168, 1], [105, 174, 0.8], [250, 170, 0.9]] as [x, y, s] (x)}
+      <g transform="translate({x} {y}) scale({s})">
+        <path d="M0 0 Q6 -40 -4 -80" stroke="#8a5a32" stroke-width="7" fill="none" stroke-linecap="round" />
+        <path d="M-4 -80 q-30 -6 -42 12 M-4 -80 q30 -8 40 10 M-4 -80 q-16 -20 -36 -16 M-4 -80 q14 -22 34 -18" stroke="#2f9a4a" stroke-width="9" fill="none" stroke-linecap="round" />
+      </g>
+    {/each}
+    <!-- coral + turtle -->
+    <circle cx="30" cy="186" r="7" fill="#f47a8a" /><circle cx="40" cy="190" r="5" fill="#ff9e6b" />
+    <g transform="translate(268 192)">
+      <ellipse rx="13" ry="8" fill="#7a5a32" /><circle cx="14" cy="-2" r="5" fill="#8fae6b" />
+    </g>
+  {:else if id === 'loscabos'}
+    <ellipse cx="150" cy="166" rx="128" ry="34" fill="#efcf98" />
+    <path d="M40 166 Q80 120 130 150 Q170 110 220 150 L220 170 L40 170 Z" fill="#d9a066" />
+    <!-- cardón cactus -->
+    <g transform="translate(110 168)" fill="#4f9a55">
+      <rect x="-9" y="-104" width="18" height="104" rx="9" />
+      <rect x="-34" y="-72" width="14" height="44" rx="7" />
+      <rect x="-34" y="-36" width="34" height="12" rx="6" />
+      <rect x="20" y="-86" width="14" height="50" rx="7" />
+      <rect x="0" y="-46" width="34" height="12" rx="6" />
+      <path d="M-3 -96 v80 M3 -96 v80" stroke="#3f8445" stroke-width="2" />
+    </g>
+    <!-- El Arco -->
+    <g transform="translate(248 186)">
+      <path d="M-30 0 L-26 -60 Q-6 -82 14 -56 L24 0 L8 0 Q6 -36 -6 -36 Q-14 -34 -14 0 Z" fill="#a88466" />
+    </g>
+    <!-- whale tail -->
+    <g transform="translate(40 190)">
+      <path d="M0 0 Q-2 -12 -14 -20 Q-4 -18 0 -12 Q4 -18 14 -20 Q2 -12 0 0 Z" fill="#33536e" />
+    </g>
+  {/if}
+  {#if sleeping}
+    <g class="clouds" fill="#fff">
+      <ellipse cx="120" cy="96" rx="70" ry="34" opacity="0.92" />
+      <ellipse cx="180" cy="86" rx="64" ry="36" opacity="0.92" />
+      <ellipse cx="150" cy="112" rx="96" ry="28" opacity="0.92" />
+    </g>
+  {/if}
+</svg>
+
+<style>
+  .island {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .clouds {
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translateX(-6px); }
+    to { transform: translateX(6px); }
+  }
+</style>

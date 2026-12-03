@@ -1,0 +1,105 @@
+{
+  "id": "gelbbauchunke",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": ["water", "forest"],
+  "status": "endangered",
+  "names": { "de": "Gelbbauchunke", "es": "Sapito de vientre amarillo", "sci": "Bombina variegata" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "unke" },
+  "anim": ["flip", "hop"],
+  "attributes": { "size": "tiny", "colors": ["brown", "yellow"], "diet": "insects", "active": "day" },
+  "seasons": ["spring", "summer"],
+  "kid": {
+    "intro": { "de": "Das ist die Gelbbauchunke!", "es": "¡Es el sapito de vientre amarillo!" },
+    "hint": {
+      "de": "In der Pfütze guckt jemand mit Herzchen-Augen heraus!",
+      "es": "¡En el charco alguien se asoma con ojitos de corazón!"
+    },
+    "where": { "de": "Wo ist die Gelbbauchunke?", "es": "¿Dónde está el sapito de vientre amarillo?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "gelbbauchunke.fact.1",
+      "de": "Ihr gelber Bauch sagt: Friss mich nicht!",
+      "es": "¡Su pancita amarilla dice: no me comas!" },
+    { "stage": 1, "key": "gelbbauchunke.fact.2",
+      "de": "In ihren Augen sind kleine Herzen!",
+      "es": "¡Tiene corazoncitos en los ojos!" },
+    { "stage": 1, "key": "gelbbauchunke.fact.3",
+      "de": "Sie ruft ganz leise: uh, uh, uh.",
+      "es": "Canta bajito: uh, uh, uh." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "4–5 cm", "es": "4–5 cm" },
+      "status": {
+        "de": "Streng geschützt (FFH Anhang II und IV), in Bayern stark gefährdet",
+        "es": "Estrictamente protegido en la UE; en Baviera muy amenazado"
+      }
+    },
+    "facts": [
+      { "key": "gelbbauchunke.parent.1",
+        "hook": {
+          "de": "Ihre Pupillen sind herzförmig.",
+          "es": "Sus pupilas tienen forma de corazón."
+        },
+        "deeper": {
+          "de": "Unken haben dreieckige bis herzförmige Pupillen – im Gegensatz zu den waagrechten Pupillen der Kröten. Wer ganz nah herangeht (nur gucken!), kann sie im goldenen Auge erkennen.",
+          "es": "Los sapillos Bombina tienen pupilas triangulares o en forma de corazón, a diferencia de las pupilas horizontales de los sapos comunes. Si te acercas mucho (¡solo mirando!), se ven en su ojo dorado."
+        },
+        "connection": null },
+      { "key": "gelbbauchunke.parent.2",
+        "hook": {
+          "de": "Bei Gefahr macht sie ein Hohlkreuz und zeigt ihren Bauch.",
+          "es": "Si siente peligro, arquea la espalda y enseña la panza."
+        },
+        "deeper": {
+          "de": "Dieser „Unkenreflex“ zeigt die gelb-schwarze Unterseite: eine Warnfarbe wie bei Wespen. Ihre Haut gibt ein Sekret ab, das in Schleimhäuten brennt und Fressfeinde niesen lässt. Gelb-Schwarz heißt im Tierreich oft: Vorsicht!",
+          "es": "Este “reflejo de la Bombina” muestra la panza amarilla con negro: un color de advertencia, como el de las avispas. Su piel suelta una sustancia que arde en la nariz y la boca de quien la muerde. En la naturaleza, amarillo con negro suele significar: ¡cuidado!"
+        },
+        "connection": {
+          "de": "Welche gelb-schwarzen Tiere kennt ihr noch?",
+          "es": "¿Qué otros animales amarillo con negro conocen?"
+        } },
+      { "key": "gelbbauchunke.parent.3",
+        "hook": {
+          "de": "Ihre Kinderstube sind Pfützen und Reifenspuren.",
+          "es": "Sus crías crecen en charcos y huellas de llantas."
+        },
+        "deeper": {
+          "de": "Sie laicht am liebsten in kleinen, sonnigen Wasserstellen, die bald wieder austrocknen. Dort wird das Wasser schnell warm, und es gibt keine Fische, die den Laich fressen. Weil solche Pfützen auf geteerten Wegen fehlen, wird sie selten – in Bayern legen Naturschützer extra Tümpel an.",
+          "es": "Pone sus huevos en charquitos soleados que luego se secan. Ahí el agua se calienta rápido y no hay peces que se coman los huevos. Como en los caminos pavimentados ya no hay charcos, es cada vez más rara; en Baviera hacen charcas a propósito para ella."
+        },
+        "connection": null },
+      { "key": "gelbbauchunke.parent.4",
+        "hook": {
+          "de": "Jedes Bauchmuster ist einzigartig – wie ein Fingerabdruck.",
+          "es": "El dibujo de cada panza es único, como una huella digital."
+        },
+        "deeper": {
+          "de": "Forschende fotografieren die Bäuche und erkennen so einzelne Tiere über Jahre wieder, ohne sie zu markieren. So wissen wir, dass Unken für ihre Größe sehr alt werden: über 15 Jahre in freier Natur.",
+          "es": "Los investigadores fotografían las panzas y así reconocen a cada sapito durante años sin marcarlo. Así sabemos que viven mucho para su tamaño: más de 15 años en la naturaleza."
+        },
+        "connection": null },
+      { "key": "gelbbauchunke.parent.5",
+        "hook": {
+          "de": "Von ihr kommt das Wort „Unkenrufe“.",
+          "es": "De ella viene una expresión alemana para los pesimistas."
+        },
+        "deeper": {
+          "de": "Männchen rufen leise und melancholisch „uh … uh … uh“, oft nachts. Früher galt der traurige Ruf als schlechtes Omen – darum sagen wir heute „Unkenrufe“ zu düsteren Vorhersagen.",
+          "es": "Los machos cantan bajito y melancólico “uh… uh… uh”, muchas veces de noche. Antes se pensaba que ese canto triste traía mala suerte; por eso en alemán a las predicciones pesimistas se les dice “Unkenrufe”, “cantos de sapillo”."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Was zeigt die Unke, wenn sie Angst hat?", "Was ist in ihren Augen versteckt?", "Wo findest du nach dem Regen Pfützen?"],
+      "es": ["¿Qué enseña el sapito cuando tiene miedo?", "¿Qué tiene escondido en los ojos?", "¿Dónde encuentras charcos después de la lluvia?"]
+    },
+    "realWorld": {
+      "de": "Im Frühsommer auf Forstwegen in Pfützen und Fahrspuren nachsehen – leise sein, nur schauen. Vielleicht hört ihr abends das „uh … uh“!",
+      "es": "A principios del verano, revisen los charcos en los caminos del bosque, en silencio y solo mirando. ¡Quizás en la tarde escuchen el “uh… uh”!"
+    }
+  },
+  "links": ["alpensalamander"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

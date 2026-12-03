@@ -80,7 +80,69 @@ for (let i = 0; i < splash.length; i++) {
 const pop = new Float32Array(Math.floor(0.14 * RATE));
 sweep(pop, 0, 0.12, 520, 980, 0.5);
 
+/** Soft bell tone (sine + 2nd partial, exponential decay). */
+function bell(out, start, dur, f, gain) {
+  const n = Math.floor(dur * RATE);
+  const s0 = Math.floor(start * RATE);
+  for (let i = 0; i < n && s0 + i < out.length; i++) {
+    const t = i / RATE;
+    const env = Math.min(1, i / (0.004 * RATE)) * Math.exp(-t * 7);
+    out[s0 + i] += gain * env * (Math.sin(2 * Math.PI * f * t) + 0.3 * Math.sin(4 * Math.PI * f * t));
+  }
+}
+
+/** Filtered noise burst with a smooth envelope (attack fraction a). */
+function noise(out, start, dur, gain, smooth, a = 0.5) {
+  const n = Math.floor(dur * RATE);
+  const s0 = Math.floor(start * RATE);
+  let v = 0;
+  for (let i = 0; i < n && s0 + i < out.length; i++) {
+    const t = i / n;
+    v += smooth * ((Math.random() * 2 - 1) - v);
+    const env = t < a ? t / a : (1 - t) / (1 - a);
+    out[s0 + i] += gain * v * Math.sin((env * Math.PI) / 2);
+  }
+}
+
+// Sparkle: discovery chime (plants, quiet animals).
+const sparkle = new Float32Array(Math.floor(0.9 * RATE));
+[1047, 1319, 1568, 2093].forEach((f, k) => bell(sparkle, k * 0.07, 0.8, f, 0.22));
+
+// Success: happy arpeggio for the find game.
+const success = new Float32Array(Math.floor(1.1 * RATE));
+[523, 659, 784, 1047, 1319].forEach((f, k) => bell(success, k * 0.09, 0.9, f, 0.22));
+
+// Gelbbauchunke: soft, melancholic "uh ... uh ... uh".
+const unke = new Float32Array(Math.floor(1.5 * RATE));
+for (let k = 0; k < 3; k++) {
+  const n = Math.floor(0.22 * RATE);
+  const s0 = Math.floor((0.05 + k * 0.48) * RATE);
+  for (let i = 0; i < n; i++) {
+    const t = i / n;
+    const env = Math.sin(Math.PI * t) ** 1.5;
+    const f = 520 - 40 * t;
+    unke[s0 + i] += 0.5 * env * (Math.sin((2 * Math.PI * f * i) / RATE) + 0.15 * Math.sin((4 * Math.PI * f * i) / RATE));
+  }
+}
+
+// Auerhahn: accelerating clicks, the cork-like "plop", then a short whetting hiss.
+const auer = new Float32Array(Math.floor(1.8 * RATE));
+let tClick = 0.05;
+for (let k = 0, gap = 0.22; k < 7; k++, gap *= 0.78) {
+  sweep(auer, tClick, 0.02, 2600, 1400, 0.55);
+  tClick += gap;
+}
+sweep(auer, tClick + 0.08, 0.06, 900, 260, 0.8);
+noise(auer, tClick + 0.25, 0.7, 0.35, 0.5, 0.2);
+
+// Whoosh: wind for the bearded vulture and Xochi's bubble flight.
+const whoosh = new Float32Array(Math.floor(0.9 * RATE));
+noise(whoosh, 0, 0.9, 0.7, 0.06, 0.45);
+
 await mkdir(join(pub, 'audio', 'sfx'), { recursive: true });
+for (const [name, data] of Object.entries({ sparkle, success, unke, auerhuhn: auer, whoosh })) {
+  await writeFile(join(pub, 'audio', 'sfx', `${name}.wav`), wav(data));
+}
 await writeFile(join(pub, 'audio', 'sfx', 'eisvogel-chirp.wav'), wav(chirp));
 await writeFile(join(pub, 'audio', 'sfx', 'splash.wav'), wav(splash));
 await writeFile(join(pub, 'audio', 'sfx', 'pop.wav'), wav(pop));

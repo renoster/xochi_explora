@@ -1,0 +1,105 @@
+{
+  "id": "auerhuhn",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": ["forest", "mountain"],
+  "status": "critically-endangered",
+  "names": { "de": "Auerhuhn", "es": "Urogallo", "sci": "Tetrao urogallus" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "auerhuhn" },
+  "anim": ["puff"],
+  "attributes": { "size": "big", "colors": ["black", "red"], "diet": "plants", "active": "day" },
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "kid": {
+    "intro": { "de": "Das ist das Auerhuhn!", "es": "¡Es el urogallo!" },
+    "hint": {
+      "de": "Im Wald vor den Bäumen fächert jemand seine Schwanzfedern auf!",
+      "es": "¡En el bosque, frente a los árboles, alguien abre sus plumas como abanico!"
+    },
+    "where": { "de": "Wo ist das Auerhuhn?", "es": "¿Dónde está el urogallo?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "auerhuhn.fact.1",
+      "de": "Im Frühling tanzt der Hahn und macht ein Rad.",
+      "es": "En primavera el macho baila y abre su cola como abanico." },
+    { "stage": 1, "key": "auerhuhn.fact.2",
+      "de": "Er macht ein Geräusch wie ein Korken: Plopp!",
+      "es": "¡Hace un ruido como un corcho: plop!" },
+    { "stage": 1, "key": "auerhuhn.fact.3",
+      "de": "Im Winter frisst es Nadeln von den Bäumen.",
+      "es": "En invierno come las hojitas de los pinos." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "Hahn bis ca. 1 m und 5 kg, Henne etwa halb so schwer", "es": "Macho hasta aprox. 1 m y 5 kg; la hembra pesa la mitad" },
+      "status": {
+        "de": "In Deutschland vom Aussterben bedroht",
+        "es": "En peligro de extinción en Alemania"
+      }
+    },
+    "facts": [
+      { "key": "auerhuhn.parent.1",
+        "hook": {
+          "de": "Beim Balzgesang ist der Hahn für ein paar Sekunden taub.",
+          "es": "Mientras canta para cortejar, el macho queda sordo unos segundos."
+        },
+        "deeper": {
+          "de": "Sein Lied hat vier Teile: Knappen (Klicken), Triller, Hauptschlag (das „Plopp“ wie ein Korken) und Schleifen (Wetzen). Beim Schleifen hört er kaum etwas – früher schlichen sich Jäger genau dann Schritt für Schritt an.",
+          "es": "Su canto tiene cuatro partes: chasquidos, trino, el golpe principal (el “plop” como corcho) y un sonido de afilar. Mientras “afila” casi no oye nada; antes los cazadores se acercaban paso a paso justo en ese momento."
+        },
+        "connection": null },
+      { "key": "auerhuhn.parent.2",
+        "hook": {
+          "de": "Im Winter wachsen ihm Schneeschuhe.",
+          "es": "En invierno le crecen raquetas para la nieve."
+        },
+        "deeper": {
+          "de": "An den Zehen bilden sich im Herbst kleine Hornstifte, die die Fußfläche vergrößern. So sinkt das schwere Huhn im Schnee weniger ein. Im Frühling fallen sie wieder ab.",
+          "es": "En otoño le salen en los dedos unas puntitas de cuerno que hacen más grande el pie. Así el ave, que es pesada, se hunde menos en la nieve. En primavera se le caen."
+        },
+        "connection": null },
+      { "key": "auerhuhn.parent.3",
+        "hook": {
+          "de": "Es ist das größte Raufußhuhn der Welt.",
+          "es": "Es el urogallo más grande del mundo."
+        },
+        "deeper": {
+          "de": "Ein Hahn wiegt bis zu 5 kg – so viel wie eine große Katze. Die braun getarnte Henne ist nur halb so schwer und zieht die Küken allein groß. Die Küken fressen Insekten und Ameisen und verstecken sich unter Heidelbeersträuchern.",
+          "es": "Un macho pesa hasta 5 kg, tanto como un gato grande. La hembra, café y camuflada, pesa la mitad y cría sola a los pollitos. Ellos comen insectos y hormigas y se esconden bajo los arbustos de mora azul (arándano)."
+        },
+        "connection": {
+          "de": "Heidelbeeren im Bergwald sind also Auerhuhn-Kinderzimmer.",
+          "es": "Los arándanos del bosque de montaña son el cuarto de los pollitos de urogallo."
+        } },
+      { "key": "auerhuhn.parent.4",
+        "hook": {
+          "de": "Im Winter lebt es von Kiefernnadeln.",
+          "es": "En invierno vive de hojas de pino."
+        },
+        "deeper": {
+          "de": "Nadeln sind hart und arm an Energie. Das Auerhuhn schluckt kleine Steinchen, die im Magen die Nadeln zermahlen, und hat besonders lange Blinddärme zum Verdauen. Satt wird es trotzdem nur knapp.",
+          "es": "Las hojas de pino son duras y dan poca energía. El urogallo se traga piedritas que en el estómago muelen las hojas, y tiene intestinos especialmente largos para digerirlas. Aun así, apenas le alcanza."
+        },
+        "connection": null },
+      { "key": "auerhuhn.parent.5",
+        "hook": {
+          "de": "Wer auf dem Weg bleibt, hilft ihm überleben.",
+          "es": "Quedarse en el sendero le ayuda a sobrevivir."
+        },
+        "deeper": {
+          "de": "Weil Nadeln so wenig Energie liefern, kostet jede Flucht im Winter wertvolle Reserven. Werden Auerhühner oft aufgescheucht (Skitouren, Schneeschuhwandern abseits der Wege), können sie verhungern. Darum gibt es Wildschutzgebiete in den Bergen.",
+          "es": "Como su comida da tan poca energía, cada vez que huye en invierno gasta reservas valiosas. Si lo asustan seguido (esquiadores o caminantes fuera del sendero) puede morir de hambre. Por eso hay zonas protegidas en las montañas."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Wie macht das Auerhuhn? Kannst du „Plopp“ machen?", "Was frisst es im Winter?", "Warum bleiben wir im Wald auf dem Weg?"],
+      "es": ["¿Cómo hace el urogallo? ¿Puedes hacer “plop”?", "¿Qué come en invierno?", "¿Por qué nos quedamos en el sendero del bosque?"]
+    },
+    "realWorld": {
+      "de": "Auf der nächsten Bergwanderung Heidelbeersträucher suchen und die Wildschutz-Schilder anschauen – und gemeinsam „Plopp!“ üben.",
+      "es": "En la próxima caminata por la montaña busquen arbustos de arándano y miren los letreros de zonas protegidas. ¡Y practiquen juntos el “plop”!"
+    }
+  },
+  "links": ["pavo-ocelado"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "frauenschuh",
+  "region": "oberbayern",
+  "kind": "plant",
+  "habitats": ["forest"],
+  "status": "protected",
+  "names": { "de": "Frauenschuh", "es": "Zapatito de dama", "sci": "Cypripedium calceolus" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "sparkle" },
+  "anim": ["sway"],
+  "attributes": { "size": "small", "colors": ["yellow", "brown"], "diet": null, "active": null },
+  "seasons": ["spring", "summer"],
+  "kid": {
+    "intro": { "de": "Das ist der Frauenschuh!", "es": "¡Es la flor zapatito de dama!" },
+    "hint": {
+      "de": "Am Waldrand blüht eine gelbe Blume, die aussieht wie ein kleiner Schuh!",
+      "es": "¡En la orilla del bosque hay una flor amarilla que parece un zapatito!"
+    },
+    "where": { "de": "Wo ist der Frauenschuh?", "es": "¿Dónde está la flor zapatito de dama?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "frauenschuh.fact.1",
+      "de": "Die Blüte sieht aus wie ein gelber Schuh.",
+      "es": "Su flor parece un zapatito amarillo." },
+    { "stage": 1, "key": "frauenschuh.fact.2",
+      "de": "Bienen rutschen hinein und krabbeln hinten wieder raus.",
+      "es": "Las abejas se resbalan adentro y salen por atrás." },
+    { "stage": 1, "key": "frauenschuh.fact.3",
+      "de": "Sie ist so selten, wir lassen sie immer stehen.",
+      "es": "Es tan rara que nunca la cortamos." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "15–60 cm hoch, Blüte bis ca. 9 cm", "es": "15–60 cm de alto, flor de hasta aprox. 9 cm" },
+      "status": {
+        "de": "Besonders geschützt, FFH-Art (Anhang II und IV); Blütezeit Mai–Juni",
+        "es": "Especialmente protegida en la UE; florece de mayo a junio"
+      }
+    },
+    "facts": [
+      { "key": "frauenschuh.parent.1",
+        "hook": {
+          "de": "Die Blüte ist eine Falle – aber eine freundliche.",
+          "es": "La flor es una trampa, pero una amable."
+        },
+        "deeper": {
+          "de": "Bienen (vor allem Sandbienen) rutschen am glatten Rand in den Schuh. Nach oben kommen sie nicht, nur durch einen engen Ausgang hinten – und dort streifen sie an Narbe und Pollen vorbei. So wird die Blüte bestäubt, und die Biene fliegt unverletzt weiter.",
+          "es": "Las abejas (sobre todo abejas de arena) se resbalan por el borde liso y caen dentro del zapatito. No pueden salir por arriba, solo por una salida angosta atrás, y ahí rozan el polen. Así se poliniza la flor y la abeja se va sin daño."
+        },
+        "connection": null },
+      { "key": "frauenschuh.parent.2",
+        "hook": {
+          "de": "Die Biene geht leer aus: Es gibt keinen Nektar.",
+          "es": "La abeja se va sin premio: no hay néctar."
+        },
+        "deeper": {
+          "de": "Farbe und Duft versprechen Futter, aber der Frauenschuh bietet nichts an. Botaniker nennen das Täuschblume. Das klappt, weil Bienen nicht jede Blüte vorher prüfen können.",
+          "es": "El color y el olor prometen comida, pero la flor no ofrece nada. Los botánicos la llaman flor de engaño. Funciona porque las abejas no pueden revisar cada flor antes de entrar."
+        },
+        "connection": {
+          "de": "Die Sac Nicté in Cancún trickst genauso: Sie duftet süß, hat aber keinen Nektar für die Nachtfalter.",
+          "es": "La flor de mayo (Sac Nicté) en Cancún hace el mismo truco: huele dulce pero no tiene néctar para las mariposas nocturnas."
+        } },
+      { "key": "frauenschuh.parent.3",
+        "hook": {
+          "de": "Vom Samen bis zur ersten Blüte dauert es oft über sechs Jahre.",
+          "es": "De la semilla a la primera flor suelen pasar más de seis años."
+        },
+        "deeper": {
+          "de": "Orchideensamen sind fein wie Staub und haben keinen Vorrat. Keimen können sie nur mit Hilfe eines bestimmten Bodenpilzes, der sie anfangs ernährt. Darum wachsen ausgegrabene Pflanzen im Garten fast nie an.",
+          "es": "Las semillas de orquídea son finas como polvo y no traen comida guardada. Solo pueden germinar con ayuda de un hongo del suelo que al principio las alimenta. Por eso las plantas que alguien arranca casi nunca crecen en un jardín."
+        },
+        "connection": null },
+      { "key": "frauenschuh.parent.4",
+        "hook": {
+          "de": "Er hat die größte Blüte aller wilden Orchideen in Deutschland.",
+          "es": "Tiene la flor más grande de todas las orquídeas silvestres de Alemania."
+        },
+        "deeper": {
+          "de": "Viele denken bei Orchideen an Tropen und Blumentöpfe. Dabei wachsen in Deutschland rund 60 wilde Orchideenarten – der Frauenschuh ist die auffälligste. Ein Stock kann jahrzehntelang an derselben Stelle blühen.",
+          "es": "Muchos piensan que las orquídeas solo viven en el trópico o en macetas. Pero en Alemania crecen unas 60 especies silvestres, y el zapatito de dama es la más llamativa. Una misma planta puede florecer en el mismo lugar durante décadas."
+        },
+        "connection": null },
+      { "key": "frauenschuh.parent.5",
+        "hook": {
+          "de": "Pflücken und Ausgraben ist verboten.",
+          "es": "Está prohibido cortarla o arrancarla."
+        },
+        "deeper": {
+          "de": "Gerade weil er so schön ist, wurde er früher massenhaft gesammelt und ist dadurch selten geworden. Heute ist er streng geschützt. An bekannten Standorten in den Alpen gibt es im Frühsommer sogar geführte Frauenschuh-Wanderungen.",
+          "es": "Justo por ser tan bonita, antes la recogían en grandes cantidades y por eso se volvió rara. Hoy está estrictamente protegida. En algunos lugares de los Alpes hasta hay caminatas guiadas para verla a principios del verano."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Wie sieht die Blüte aus?", "Was macht die Biene im Schuh?", "Warum pflücken wir sie nicht?"],
+      "es": ["¿A qué se parece la flor?", "¿Qué hace la abeja dentro del zapatito?", "¿Por qué no la cortamos?"]
+    },
+    "realWorld": {
+      "de": "Ende Mai bis Mitte Juni an lichten Bergwaldrändern Ausschau halten (z. B. Berchtesgadener Land). Fotografieren statt pflücken!",
+      "es": "De finales de mayo a mediados de junio, búsquenla en las orillas claras de los bosques de montaña (por ejemplo en Berchtesgaden). ¡Foto sí, cortar no!"
+    }
+  },
+  "links": ["sac-nicte"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

@@ -20,7 +20,12 @@ const LOCALES: Record<Lang, string[]> = {
 const SFX = {
   chirp: 'audio/sfx/eisvogel-chirp.wav',
   splash: 'audio/sfx/splash.wav',
-  pop: 'audio/sfx/pop.wav'
+  pop: 'audio/sfx/pop.wav',
+  sparkle: 'audio/sfx/sparkle.wav',
+  success: 'audio/sfx/success.wav',
+  unke: 'audio/sfx/unke.wav',
+  auerhuhn: 'audio/sfx/auerhuhn.wav',
+  whoosh: 'audio/sfx/whoosh.wav'
 } as const;
 export type Sfx = keyof typeof SFX;
 
@@ -125,8 +130,9 @@ function playFile(url: string): Promise<void> {
   });
 }
 
-export function playSfx(name: Sfx): Promise<void> {
-  return playFile(base + SFX[name]);
+/** Plays a sound effect by name (species JSON media.sound); unknown names fall back to "pop". */
+export function playSfx(name: Sfx | string): Promise<void> {
+  return playFile(base + (SFX[name as Sfx] ?? SFX.pop));
 }
 
 // ---------- speech ----------

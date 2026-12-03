@@ -1,6 +1,5 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import species from '../../content/species/eisvogel.json';
   import { settings, type Lang, type Narration } from '../core/settings.svelte';
   import { ui, xochi } from '../core/i18n';
   import {
@@ -16,6 +15,8 @@
     voicesFor
   } from '../core/audio.svelte';
   import { applyUpdate, pwa } from '../core/pwa.svelte';
+  import { isPlayable, regions, species as allSpecies, speciesOf } from '../core/content';
+  import { progress, resetProgress } from '../core/progress.svelte';
 
   let { onclose }: { onclose: () => void } = $props();
 
@@ -23,7 +24,15 @@
   let open = $state<number | null>(0);
   const t = $derived(ui[settings.parentLang]);
   const L = $derived(settings.parentLang);
-  const card = species.parentCard;
+  let selId = $state(progress.lastSpecies ?? speciesOf(regions.find(isPlayable)?.id ?? '')[0]?.id ?? 'eisvogel');
+  const species = $derived(allSpecies[selId]);
+  const card = $derived(species.parentCard);
+  let confirmReset = $state(false);
+
+  function pick(id: string) {
+    selId = id;
+    open = 0;
+  }
   const langs: Lang[] = ['de', 'es'];
 
   // ---------- tech check ----------
@@ -82,6 +91,16 @@
 
     <section class="content">
       {#if tab === 'card'}
+        {#each regions.filter(isPlayable) as r (r.id)}
+          <div class="chips">
+            <span class="chip-region">{r.flag} {r.names[L]}</span>
+            {#each speciesOf(r.id) as s (s.id)}
+              <button class="chip" class:active={s.id === selId} onclick={() => pick(s.id)}>
+                {s.names[L]}{s.id in progress.found ? ' ✓' : ''}
+              </button>
+            {/each}
+          </div>
+        {/each}
         <div class="card-head">
           <div>
             <h2>{species.names[L]}</h2>
@@ -191,6 +210,15 @@
           <button class="btn" onclick={() => void playSfx('chirp')}>🐦 {t.testSfx}</button>
           <button class="btn" onclick={() => void sayAll([{ key: 'xochi.voiceTest', lang: 'de', text: xochi.voiceTest.de }, { key: 'xochi.voiceTest', lang: 'es', text: xochi.voiceTest.es }])}>🗣 {t.testBoth}</button>
           {#if !diag.persisted}<button class="btn" onclick={requestPersist}>💾 {t.persist}</button>{/if}
+          <button
+            class="btn"
+            onclick={() => {
+              if (confirmReset) {
+                resetProgress();
+                confirmReset = false;
+              } else confirmReset = true;
+            }}>🧽 {confirmReset ? t.resetConfirm : t.resetProgress}</button
+          >
         </div>
         <h3>🔊 {t.speechDebug}</h3>
         <p class="label">{t.audioMode}</p>
@@ -297,6 +325,26 @@
   .sub {
     margin: 2px 0 0;
     color: #5c7378;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .chip-region {
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .chip {
+    border: 2px solid #cfe3e4;
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 15px;
+    color: inherit;
+    min-height: 40px;
   }
   .card-head {
     display: flex;

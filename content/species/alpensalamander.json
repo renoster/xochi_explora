@@ -1,0 +1,105 @@
+{
+  "id": "alpensalamander",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": ["mountain"],
+  "status": "protected",
+  "names": { "de": "Alpensalamander", "es": "Salamandra alpina", "sci": "Salamandra atra" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "sparkle" },
+  "anim": ["wiggle"],
+  "attributes": { "size": "small", "colors": ["black"], "diet": "insects", "active": "night" },
+  "seasons": ["spring", "summer", "autumn"],
+  "kid": {
+    "intro": { "de": "Das ist der Alpensalamander!", "es": "¡Es la salamandra alpina!" },
+    "hint": {
+      "de": "Schau mal bei den Steinen am Berg! Da krabbelt etwas Schwarzes.",
+      "es": "¡Mira en las piedras de la montaña! Algo negro está caminando."
+    },
+    "where": { "de": "Wo ist der Alpensalamander?", "es": "¿Dónde está la salamandra alpina?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "alpensalamander.fact.1",
+      "de": "Er ist mein Cousin! Wir sind beide Salamander.",
+      "es": "¡Es de mi familia! Somos salamandras." },
+    { "stage": 1, "key": "alpensalamander.fact.2",
+      "de": "Er ist ganz schwarz und kommt raus, wenn es regnet.",
+      "es": "Es toda negra y sale cuando llueve." },
+    { "stage": 1, "key": "alpensalamander.fact.3",
+      "de": "Seine Babys kommen fertig auf die Welt, ganz ohne Wasser.",
+      "es": "Sus bebés nacen listos, sin necesitar agua." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "11–16 cm", "es": "11–16 cm" },
+      "status": {
+        "de": "Streng geschützt (FFH-Richtlinie Anhang IV)",
+        "es": "Estrictamente protegida en la UE (Directiva Hábitats, anexo IV)"
+      }
+    },
+    "facts": [
+      { "key": "alpensalamander.parent.1",
+        "hook": {
+          "de": "Seine Schwangerschaft dauert zwei bis vier Jahre.",
+          "es": "Su embarazo dura de dos a cuatro años."
+        },
+        "deeper": {
+          "de": "Je höher und kälter der Lebensraum, desto länger dauert es – in großen Höhen bis zu vier Jahre. Das ist eine der längsten Tragzeiten im ganzen Tierreich, länger als beim Elefanten (knapp zwei Jahre).",
+          "es": "Mientras más alto y frío es el lugar, más tarda: en zonas muy altas hasta cuatro años. Es uno de los embarazos más largos del reino animal, más que el del elefante (casi dos años)."
+        },
+        "connection": null },
+      { "key": "alpensalamander.parent.2",
+        "hook": {
+          "de": "Er ist ein Amphib, das kein Wasser zum Kinderkriegen braucht.",
+          "es": "Es un anfibio que no necesita agua para tener crías."
+        },
+        "deeper": {
+          "de": "Fast alle Lurche legen Eier ins Wasser, daraus schlüpfen Larven. Im Hochgebirge gibt es aber kaum Tümpel. Darum wachsen die Larven im Bauch der Mutter heran und kommen als fertige kleine Salamander zur Welt – meist nur zwei auf einmal.",
+          "es": "Casi todos los anfibios ponen huevos en el agua y de ahí salen larvas. Pero en la alta montaña casi no hay charcas. Por eso las larvas crecen dentro de la mamá y nacen como salamandritas completas, casi siempre solo dos a la vez."
+        },
+        "connection": {
+          "de": "Xochi macht genau das Gegenteil: Ein Axolotl bleibt sein Leben lang eine Larve im Wasser – mit Kiemen.",
+          "es": "Xochi hace justo lo contrario: un ajolote se queda toda su vida como larva en el agua, con branquias."
+        } },
+      { "key": "alpensalamander.parent.3",
+        "hook": {
+          "de": "In Bayern heißt er „Regenmandl“ oder „Tattermandl“.",
+          "es": "En Baviera lo llaman “Regenmandl”, el hombrecito de la lluvia."
+        },
+        "deeper": {
+          "de": "Er verträgt keine Trockenheit. Darum zeigt er sich vor allem nach Regen oder bei Nebel, oft in großer Zahl auf Wanderwegen. Wer ihn sieht, weiß: Es war oder wird nass.",
+          "es": "No aguanta la sequía. Por eso sale sobre todo después de la lluvia o con neblina, a veces muchos juntos en los senderos. Si lo ves, sabes que llovió o que va a llover."
+        },
+        "connection": null },
+      { "key": "alpensalamander.parent.4",
+        "hook": {
+          "de": "Er schläft mehr als das halbe Jahr.",
+          "es": "Duerme más de medio año."
+        },
+        "deeper": {
+          "de": "Von etwa Oktober bis Mai verkriecht er sich frostfrei in Spalten und Löchern im Boden. In der kurzen Bergsommerzeit muss er fressen (Insekten, Spinnen, Schnecken) – darum dauert bei ihm alles so lange.",
+          "es": "Más o menos de octubre a mayo se esconde en grietas y huecos del suelo donde no hiela. En el corto verano de la montaña tiene que comer (insectos, arañas, caracoles); por eso en su vida todo tarda tanto."
+        },
+        "connection": null },
+      { "key": "alpensalamander.parent.5",
+        "hook": {
+          "de": "Anschauen ja, anfassen nein: Seine Haut ist giftig.",
+          "es": "Mirar sí, tocar no: su piel es venenosa."
+        },
+        "deeper": {
+          "de": "Drüsen in der Haut (besonders die Wülste hinter dem Kopf) geben ein bitteres, giftiges Sekret ab. Darum hat er kaum Fressfeinde. Für uns ist er ungefährlich, solange man ihn nicht anfasst und Hände nicht in Augen oder Mund steckt – und er ist ohnehin streng geschützt.",
+          "es": "Unas glándulas en la piel (sobre todo los bultos detrás de la cabeza) sueltan una sustancia amarga y venenosa. Por eso casi nadie se la come. Para nosotros no es peligrosa si no la tocamos ni nos llevamos las manos a los ojos o la boca, y además está estrictamente protegida."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Wann kommt der Alpensalamander raus?", "Was ist bei ihm anders als bei Xochi?", "Wo würdest du dich verstecken, wenn es kalt ist?"],
+      "es": ["¿Cuándo sale la salamandra alpina?", "¿Qué tiene diferente a Xochi?", "¿Dónde te esconderías si hace frío?"]
+    },
+    "realWorld": {
+      "de": "Bei einer Bergwanderung nach einem Regenschauer (z. B. Hochfelln, Untersberg): langsam gehen und auf den Weg schauen – aber nur gucken, nicht anfassen!",
+      "es": "En una caminata por la montaña después de la lluvia (por ejemplo Hochfelln o Untersberg): caminen despacio y miren el sendero. ¡Solo mirar, no tocar!"
+    }
+  },
+  "links": ["xochi"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

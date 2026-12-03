@@ -1,19 +1,55 @@
 {
   "greet": {
-    "de": "Servus! Ich bin Xochi. Komm, wir suchen Tiere am Fluss! Wer versteckt sich da?",
-    "es": "¡Hola! Soy Xochi. ¡Vamos a buscar animales en el río! ¿Quién se esconde ahí?"
+    "de": "Servus! Ich bin Xochi. Wohin reisen wir heute? Tipp auf eine Insel!",
+    "es": "¡Hola! Soy Xochi. ¿A dónde viajamos hoy? ¡Toca una isla!"
+  },
+  "mapHint": {
+    "de": "Tipp auf eine Insel, dann fliegen wir in meiner Blase hin!",
+    "es": "¡Toca una isla y volamos en mi burbuja!"
+  },
+  "soon": {
+    "de": "Dahin fliegen wir ganz bald! Komm, wir besuchen zuerst Oberbayern.",
+    "es": "¡Allá vamos muy pronto! Primero visitemos Alta Baviera."
   },
   "search": {
-    "de": "Wer versteckt sich am Fluss? Such mal gut!",
-    "es": "¿Quién se esconde en el río? ¡Busca bien!"
-  },
-  "again": {
-    "de": "Tipp nochmal auf den Eisvogel!",
-    "es": "¡Toca otra vez al martín pescador!"
+    "de": "Wer versteckt sich hier? Such mal gut!",
+    "es": "¿Quién se esconde aquí? ¡Busca bien!"
   },
   "praise": {
     "de": "Super! Du hast genau hingeschaut!",
     "es": "¡Qué padre! ¡Te fijaste muy bien!"
+  },
+  "yes": {
+    "de": "Ja, genau!",
+    "es": "¡Sí, exacto!"
+  },
+  "wow": {
+    "de": "Wow, toll gefunden!",
+    "es": "¡Órale, lo encontraste!"
+  },
+  "tryAgain": {
+    "de": "Such nochmal!",
+    "es": "¡Busca otra vez!"
+  },
+  "findIntro": {
+    "de": "Wir spielen ein Suchspiel. Hör gut zu!",
+    "es": "Vamos a jugar a buscar. ¡Escucha bien!"
+  },
+  "findOffer": {
+    "de": "Wollen wir ein Suchspiel spielen? Tipp auf die Lupe!",
+    "es": "¿Jugamos a buscar? ¡Toca la lupa!"
+  },
+  "findDone": {
+    "de": "Bravo! Du kennst die Tiere schon richtig gut!",
+    "es": "¡Bravo! ¡Ya conoces muy bien a los animales!"
+  },
+  "journal": {
+    "de": "Das ist unser Forschertagebuch. Hier sind alle, die du gefunden hast!",
+    "es": "Este es nuestro diario de exploradora. ¡Aquí están todos los que encontraste!"
+  },
+  "notYet": {
+    "de": "Das haben wir noch nicht gefunden. Komm, wir suchen es!",
+    "es": "Eso todavía no lo encontramos. ¡Vamos a buscarlo!"
   },
   "voiceTest": {
     "de": "Hallo! Ich bin Xochi, das Axolotl.",

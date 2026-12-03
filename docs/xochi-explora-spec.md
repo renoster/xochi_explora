@@ -83,7 +83,7 @@ The design follows the research on how young children learn through play. Each p
 
 | Phase | Source | Notes |
 |---|---|---|
-| **MVP** | **Standard on-device voices** (iOS speech synthesis, `de-DE` and `es-MX`) | Free and offline once the iOS voices are downloaded. Choose "Enhanced/Premium" voices in iOS settings. |
+| **MVP** | **Pre-generated voice files** (Azure AI Speech: Amala `de-DE`, Larissa `es-MX`), on-device speech only as fallback | Decided after M0: the iOS voices sounded robotic and mispronounced Xochi/Axolotl, and silent mode mutes them. Files play offline and in silent mode. |
 | **Later** | **Family recordings** (parents, grandparents) | The same audio keys, recorded as files, take precedence over text-to-speech |
 | **Always** | Real animal sounds and sound effects | From open sound archives (see §13.4) |
 

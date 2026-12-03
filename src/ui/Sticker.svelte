@@ -1,0 +1,60 @@
+<script lang="ts">
+  /** A species picture on a habitat-coloured card; `hidden` shows a soft silhouette with "?". */
+  import { art, frame } from '../species/art';
+  import type { Species } from '../core/content';
+
+  let { sp, hidden = false }: { sp: Species; hidden?: boolean } = $props();
+  const Art = $derived(art[sp.id]);
+  const bg: Record<string, string> = {
+    mountain: '#dcebf7',
+    sky: '#dcebf7',
+    forest: '#e3f1d6',
+    moor: '#efe6cf',
+    river: '#d6f0f2',
+    water: '#d6f0f2'
+  };
+</script>
+
+<div class="sticker" class:hidden style="--bg:{bg[sp.habitats[0]] ?? '#f1f8f7'}">
+  <svg viewBox={frame(sp.id)} aria-hidden="true">
+    <defs>
+      <filter id="sil-{sp.id}">
+        <feFlood flood-color="#5f8a8f" flood-opacity="0.35" />
+        <feComposite in2="SourceAlpha" operator="in" />
+      </filter>
+    </defs>
+    {#if Art}
+      <g filter={hidden ? `url(#sil-${sp.id})` : undefined}><Art /></g>
+    {/if}
+  </svg>
+  {#if hidden}<span class="q">?</span>{/if}
+</div>
+
+<style>
+  .sticker {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 22%;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 5px #fff, 0 6px 14px rgba(0, 0, 0, 0.12);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  svg {
+    width: 88%;
+    height: 88%;
+  }
+  .hidden {
+    background: #eef3f3;
+  }
+  .q {
+    position: absolute;
+    right: 10%;
+    top: 6%;
+    font-size: min(4vw, 40px);
+    font-weight: 800;
+    color: #8fb0b4;
+  }
+</style>

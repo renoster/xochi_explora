@@ -1,0 +1,102 @@
+{
+  "id": "sonnentau",
+  "region": "oberbayern",
+  "kind": "plant",
+  "habitats": ["moor"],
+  "status": "protected",
+  "names": { "de": "Sonnentau", "es": "Rocío del sol", "sci": "Drosera rotundifolia" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "sparkle" },
+  "anim": ["sparkle"],
+  "attributes": { "size": "tiny", "colors": ["red", "green"], "diet": "insects", "active": null },
+  "seasons": ["spring", "summer", "autumn"],
+  "kid": {
+    "intro": { "de": "Das ist der Sonnentau!", "es": "¡Es la planta rocío del sol!" },
+    "hint": {
+      "de": "Im Moor glitzern kleine rote Tröpfchen in der Sonne!",
+      "es": "¡En el pantano brillan gotitas rojas al sol!"
+    },
+    "where": { "de": "Wo ist der Sonnentau?", "es": "¿Dónde está el rocío del sol?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "sonnentau.fact.1",
+      "de": "Seine klebrigen Tröpfchen glitzern wie Tau.",
+      "es": "Sus gotitas pegajosas brillan como rocío." },
+    { "stage": 1, "key": "sonnentau.fact.2",
+      "de": "Er fängt kleine Mücken und isst sie!",
+      "es": "¡Atrapa mosquitos chiquitos y se los come!" },
+    { "stage": 1, "key": "sonnentau.fact.3",
+      "de": "Er wächst im Moor, wo der Boden ganz nass ist.",
+      "es": "Crece en el pantano, donde la tierra está muy mojada." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "Blattrosette 2–5 cm, Blütenstiel bis 20 cm", "es": "Roseta de 2–5 cm, tallo de flor hasta 20 cm" },
+      "status": {
+        "de": "Besonders geschützt (Bundesartenschutzverordnung)",
+        "es": "Especialmente protegida en Alemania"
+      }
+    },
+    "facts": [
+      { "key": "sonnentau.parent.1",
+        "hook": {
+          "de": "Eine Pflanze, die Tiere frisst – weil der Boden hungrig macht.",
+          "es": "Una planta que come animales, porque su suelo no le da suficiente."
+        },
+        "deeper": {
+          "de": "Moorboden ist nass, sauer und sehr arm an Stickstoff. Andere Pflanzen kümmern dort. Der Sonnentau holt sich die fehlenden Nährstoffe aus gefangenen Insekten – Licht und Wasser bekommt er wie jede Pflanze.",
+          "es": "La tierra del pantano es mojada, ácida y muy pobre en nitrógeno; otras plantas casi no crecen ahí. El rocío del sol saca los nutrientes que le faltan de los insectos que atrapa; luz y agua las obtiene como cualquier planta."
+        },
+        "connection": null },
+      { "key": "sonnentau.parent.2",
+        "hook": {
+          "de": "Seine Härchen bewegen sich.",
+          "es": "Sus pelitos se mueven."
+        },
+        "deeper": {
+          "de": "Landet eine Mücke auf den Klebetropfen, biegen sich die Drüsenhaare innerhalb von Minuten zu ihr hin, und das ganze Blatt rollt sich in einigen Stunden ein. Dann geben die Drüsen Verdauungssäfte ab.",
+          "es": "Cuando un mosquito se pega en las gotitas, los pelitos se doblan hacia él en unos minutos y la hoja entera se enrolla en unas horas. Luego las glándulas sueltan jugos para digerirlo."
+        },
+        "connection": null },
+      { "key": "sonnentau.parent.3",
+        "hook": {
+          "de": "Ein Moor wächst nur etwa einen Millimeter pro Jahr.",
+          "es": "Un pantano de turba crece solo un milímetro al año."
+        },
+        "deeper": {
+          "de": "Torfmoos wächst oben weiter und stirbt unten ab, ohne zu verrotten. Ein Meter Torf braucht also rund 1000 Jahre. Moore wie die Kendlmühlfilzen am Chiemsee speichern dabei sehr viel Kohlenstoff – darum ist Moorschutz Klimaschutz.",
+          "es": "El musgo de turba crece por arriba y muere por abajo sin pudrirse. Un metro de turba tarda unos mil años. Pantanos como el Kendlmühlfilzen junto al lago Chiemsee guardan mucho carbono; por eso cuidarlos ayuda al clima."
+        },
+        "connection": null },
+      { "key": "sonnentau.parent.4",
+        "hook": {
+          "de": "Charles Darwin war ganz verrückt nach ihm.",
+          "es": "Charles Darwin estaba fascinado con ella."
+        },
+        "deeper": {
+          "de": "Darwin experimentierte jahrelang mit Sonnentau – er fütterte ihn mit Fleischstückchen, Haaren und sogar Glas und schrieb ein ganzes Buch über fleischfressende Pflanzen (1875). In einem Brief meinte er, der Sonnentau interessiere ihn gerade mehr als der Ursprung aller Arten.",
+          "es": "Darwin experimentó durante años con el rocío del sol: le daba pedacitos de carne, pelos y hasta vidrio, y escribió todo un libro sobre plantas carnívoras (1875). En una carta dijo que en ese momento le interesaba más esta planta que el origen de todas las especies."
+        },
+        "connection": null },
+      { "key": "sonnentau.parent.5",
+        "hook": {
+          "de": "Er ist so klein, dass man ihn fast übersieht.",
+          "es": "Es tan pequeña que casi no se ve."
+        },
+        "deeper": {
+          "de": "Die ganze Blattrosette ist kaum größer als ein Zwei-Euro-Stück und liegt flach im roten und grünen Torfmoos. Am besten sieht man ihn bei Sonne, wenn die Tropfen funkeln – deshalb der Name.",
+          "es": "Toda la roseta de hojas es apenas más grande que una moneda y está plana sobre el musgo rojo y verde. Se ve mejor con sol, cuando brillan las gotitas; de ahí viene su nombre."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Was glitzert am Sonnentau?", "Warum frisst er Mücken?", "Wie fühlt sich ein Moor an, wenn man darauf läuft?"],
+      "es": ["¿Qué brilla en el rocío del sol?", "¿Por qué come mosquitos?", "¿Cómo se siente caminar sobre un pantano?"]
+    },
+    "realWorld": {
+      "de": "Auf einem Moor-Bohlenweg (z. B. Kendlmühlfilzen bei Grassau) an einem sonnigen Tag nach roten Glitzerpunkten im Moos suchen. Auf dem Steg bleiben!",
+      "es": "En un camino de tablas sobre el pantano (por ejemplo Kendlmühlfilzen, cerca de Grassau), en un día de sol, busquen puntitos rojos que brillan en el musgo. ¡Sin salirse de las tablas!"
+    }
+  },
+  "links": [],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

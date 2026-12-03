@@ -1,7 +1,10 @@
 {
   "id": "eisvogel",
   "region": "oberbayern",
-  "habitats": ["river"],
+  "kind": "animal",
+  "habitats": [
+    "river"
+  ],
   "status": "protected",
   "names": {
     "de": "Eisvogel",
@@ -9,44 +12,78 @@
     "sci": "Alcedo atthis"
   },
   "media": {
-    "illustration": "svg:Eisvogel",
+    "illustration": "svg",
     "photo": null,
     "photoCredit": null,
-    "sound": "audio/sfx/eisvogel-chirp.wav"
+    "sound": "chirp"
   },
-  "attributes": { "size": "small", "colors": ["blue", "orange"], "diet": "fish", "active": "day" },
-  "seasons": ["spring", "summer", "autumn", "winter"],
+  "anim": [
+    "dive",
+    "hop"
+  ],
+  "attributes": {
+    "size": "small",
+    "colors": [
+      "blue",
+      "orange"
+    ],
+    "diet": "fish",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
   "kid": {
     "intro": {
       "de": "Das ist der Eisvogel!",
       "es": "¡Es el martín pescador!"
     },
     "hint": {
-      "de": "Schau mal! Da drüben auf dem Ast glitzert etwas Blaues!",
-      "es": "¡Mira! ¡Allá en la rama brilla algo azul!"
+      "de": "Schau mal! Über dem Fluss glitzert etwas Blaues auf einem Ast!",
+      "es": "¡Mira! ¡Sobre el río brilla algo azul en una rama!"
+    },
+    "where": {
+      "de": "Wo ist der Eisvogel?",
+      "es": "¿Dónde está el martín pescador?"
     }
   },
   "facts": [
-    { "stage": 1, "key": "eisvogel.fact.1",
+    {
+      "stage": 1,
+      "key": "eisvogel.fact.1",
       "de": "Er taucht kopfüber ins Wasser und fängt Fische!",
-      "es": "¡Se clava de cabeza al agua y atrapa peces!" },
-    { "stage": 1, "key": "eisvogel.fact.2",
+      "es": "¡Se clava de cabeza al agua y atrapa peces!"
+    },
+    {
+      "stage": 1,
+      "key": "eisvogel.fact.2",
       "de": "Seine Federn glitzern blau und orange.",
-      "es": "Sus plumas brillan azul y naranja." },
-    { "stage": 1, "key": "eisvogel.fact.3",
+      "es": "Sus plumas brillan azul y naranja."
+    },
+    {
+      "stage": 1,
+      "key": "eisvogel.fact.3",
       "de": "Er wohnt in einem Tunnel im Flussufer.",
-      "es": "Vive en un túnel en la orilla del río." }
+      "es": "Vive en un túnel en la orilla del río."
+    }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "ca. 16 cm, ca. 40 g", "es": "aprox. 16 cm, aprox. 40 g" },
+      "size": {
+        "de": "ca. 16 cm, ca. 40 g",
+        "es": "aprox. 16 cm, aprox. 40 g"
+      },
       "status": {
         "de": "Streng geschützt (Bundesnaturschutzgesetz)",
         "es": "Estrictamente protegido en Alemania"
       }
     },
     "facts": [
-      { "key": "eisvogel.parent.1",
+      {
+        "key": "eisvogel.parent.1",
         "hook": {
           "de": "Sein Blau ist gar nicht blau.",
           "es": "Su azul en realidad no es azul."
@@ -58,8 +95,10 @@
         "connection": {
           "de": "Auch Kolibris in Cancún und Los Cabos schimmern durch Lichtstrukturen statt Farbstoff.",
           "es": "Los colibríes de Cancún y Los Cabos también brillan por estructuras de luz, no por pigmento."
-        } },
-      { "key": "eisvogel.parent.2",
+        }
+      },
+      {
+        "key": "eisvogel.parent.2",
         "hook": {
           "de": "Ein japanischer Hochgeschwindigkeitszug hat seine Nase vom Eisvogel.",
           "es": "Un tren bala japonés copió su nariz del martín pescador."
@@ -71,8 +110,10 @@
         "connection": {
           "de": "Was könnten wir uns noch von Tieren abschauen?",
           "es": "¿Qué más podríamos aprender de los animales?"
-        } },
-      { "key": "eisvogel.parent.3",
+        }
+      },
+      {
+        "key": "eisvogel.parent.3",
         "hook": {
           "de": "Er gräbt einen bis zu 1 Meter langen Tunnel in die Uferwand.",
           "es": "Excava un túnel de hasta 1 metro en la orilla del río."
@@ -81,8 +122,10 @@
           "de": "Mit dem Schnabel hackt er eine Röhre in steile Lehmufer, am Ende liegt die Brutkammer. Dort sind Eier und Junge vor Räubern und Hochwasser sicher. Solche Steilufer gibt es nur an naturnahen Flüssen.",
           "es": "Con el pico abre un túnel en orillas empinadas de tierra; al final está la cámara del nido. Ahí los huevos y polluelos están a salvo de depredadores e inundaciones. Esas orillas solo existen en ríos naturales."
         },
-        "connection": null },
-      { "key": "eisvogel.parent.4",
+        "connection": null
+      },
+      {
+        "key": "eisvogel.parent.4",
         "hook": {
           "de": "Er schlägt seinen Fisch auf einen Ast – und schluckt ihn mit dem Kopf voran.",
           "es": "Golpea su pez contra una rama y se lo traga de cabeza."
@@ -91,8 +134,10 @@
           "de": "So wird der Fisch betäubt, und Schuppen und Flossen legen sich an, statt im Hals zu kratzen. Gräten und Schuppen würgt er später als kleines Gewölle wieder aus.",
           "es": "Así aturde al pez, y las escamas y aletas quedan pegadas al cuerpo en vez de raspar la garganta. Después regurgita espinas y escamas en una pequeña bolita."
         },
-        "connection": null },
-      { "key": "eisvogel.parent.5",
+        "connection": null
+      },
+      {
+        "key": "eisvogel.parent.5",
         "hook": {
           "de": "Wo der Eisvogel lebt, ist der Fluss gesund.",
           "es": "Donde vive el martín pescador, el río está sano."
@@ -104,17 +149,33 @@
         "connection": {
           "de": "Wie sieht das Wasser in der Traun aus, wenn wir das nächste Mal dort sind?",
           "es": "¿Cómo se ve el agua del Traun la próxima vez que vayamos?"
-        } }
+        }
+      }
     ],
     "talkPrompts": {
-      "de": ["Welche Farben hat der Eisvogel?", "Wo könnte er bei uns wohnen?", "Was frisst er wohl am liebsten?"],
-      "es": ["¿De qué colores es el martín pescador?", "¿Dónde podría vivir cerca de nosotros?", "¿Qué crees que le gusta comer?"]
+      "de": [
+        "Welche Farben hat der Eisvogel?",
+        "Wo könnte er bei uns wohnen?",
+        "Was frisst er wohl am liebsten?"
+      ],
+      "es": [
+        "¿De qué colores es el martín pescador?",
+        "¿Dónde podría vivir cerca de nosotros?",
+        "¿Qué crees que le gusta comer?"
+      ]
     },
     "realWorld": {
       "de": "Beim nächsten Spaziergang an der Traun nach einem blauen Blitz knapp über dem Wasser Ausschau halten – und auf sein hohes „tiiet“ hören!",
       "es": "En el próximo paseo por el río Traun, busquen un destello azul volando bajito sobre el agua ¡y escuchen su “tiii” agudo!"
     }
   },
-  "links": ["kolibri-xantus", "colibri-tijereta"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "links": [
+    "kolibri-xantus",
+    "colibri-tijereta"
+  ],
+  "factChecked": {
+    "by": "",
+    "date": "",
+    "sources": []
+  }
 }

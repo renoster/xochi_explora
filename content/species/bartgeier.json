@@ -1,0 +1,102 @@
+{
+  "id": "bartgeier",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": ["mountain", "sky"],
+  "status": "reintroduced",
+  "names": { "de": "Bartgeier", "es": "Quebrantahuesos", "sci": "Gypaetus barbatus" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "whoosh" },
+  "anim": ["swoop"],
+  "attributes": { "size": "huge", "colors": ["orange", "black"], "diet": "bones", "active": "day" },
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "kid": {
+    "intro": { "de": "Das ist der Bartgeier!", "es": "¡Es el quebrantahuesos!" },
+    "hint": {
+      "de": "Hoch oben über den Bergen fliegt ein riesiger Vogel!",
+      "es": "¡Allá arriba, sobre las montañas, vuela un pájaro gigante!"
+    },
+    "where": { "de": "Wo ist der Bartgeier?", "es": "¿Dónde está el quebrantahuesos?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "bartgeier.fact.1",
+      "de": "Er frisst Knochen! Er lässt sie auf Felsen fallen.",
+      "es": "¡Come huesos! Los deja caer sobre las rocas." },
+    { "stage": 1, "key": "bartgeier.fact.2",
+      "de": "Seine Flügel sind breiter, als Papa groß ist!",
+      "es": "¡Sus alas son más largas que papá!" },
+    { "stage": 1, "key": "bartgeier.fact.3",
+      "de": "Er hat einen kleinen Bart unter dem Schnabel.",
+      "es": "Tiene una barbita debajo del pico." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "Flügelspannweite 2,6–2,9 m, 5–7 kg", "es": "Envergadura 2,6–2,9 m, 5–7 kg" },
+      "status": {
+        "de": "In den Alpen ausgerottet, seit 1986 wieder angesiedelt; in Bayern seit 2021 (Nationalpark Berchtesgaden)",
+        "es": "Exterminado en los Alpes; reintroducido desde 1986, en Baviera desde 2021 (Parque Nacional de Berchtesgaden)"
+      }
+    },
+    "facts": [
+      { "key": "bartgeier.parent.1",
+        "hook": {
+          "de": "Er ist der einzige Vogel, der fast nur Knochen frisst.",
+          "es": "Es el único pájaro que come casi solo huesos."
+        },
+        "deeper": {
+          "de": "Rund drei Viertel seiner Nahrung sind Knochen von toten Gämsen, Steinböcken und Schafen. Seine Magensäure ist so stark, dass sie Knochen in etwa einem Tag auflöst. Knochenmark ist sehr nahrhaft – und um Knochen streitet sich sonst niemand.",
+          "es": "Unas tres cuartas partes de su comida son huesos de gamuzas, cabras montesas y ovejas muertas. Su ácido del estómago es tan fuerte que deshace un hueso en más o menos un día. La médula es muy nutritiva, y nadie más compite por los huesos."
+        },
+        "connection": null },
+      { "key": "bartgeier.parent.2",
+        "hook": {
+          "de": "Zu große Knochen lässt er aus der Luft auf Felsen fallen.",
+          "es": "Los huesos muy grandes los suelta desde el aire sobre las rocas."
+        },
+        "deeper": {
+          "de": "Er fliegt damit 50 Meter und höher und lässt sie auf eine Felsplatte fallen, bis sie zerspringen – oft immer an derselben Stelle, einer „Knochenschmiede“. Daher sein spanischer Name: quebrantahuesos, der Knochenbrecher.",
+          "es": "Sube con ellos 50 metros o más y los deja caer sobre una roca plana hasta que se rompen, muchas veces siempre en el mismo lugar. De ahí su nombre: quebrantahuesos."
+        },
+        "connection": null },
+      { "key": "bartgeier.parent.3",
+        "hook": {
+          "de": "Sein orangefarbenes Gefieder ist Schminke.",
+          "es": "Su color naranja es maquillaje."
+        },
+        "deeper": {
+          "de": "Von Natur aus sind Brust und Kopf weiß. Bartgeier baden absichtlich in eisenhaltigem, rötlichem Schlamm oder Quellwasser und färben sich so rostrot. Warum, ist nicht ganz geklärt – vielleicht als Zeichen von Stärke.",
+          "es": "De nacimiento, su pecho y cabeza son blancos. Los quebrantahuesos se bañan a propósito en lodo o agua rojiza con hierro y así se pintan de color óxido. Nadie sabe bien por qué; quizá para mostrar que son fuertes."
+        },
+        "connection": null },
+      { "key": "bartgeier.parent.4",
+        "hook": {
+          "de": "Ein Irrtum hat ihn in den Alpen ausgerottet.",
+          "es": "Un error lo hizo desaparecer de los Alpes."
+        },
+        "deeper": {
+          "de": "Man nannte ihn „Lämmergeier“ und glaubte, er raube Lämmer und sogar Kinder. Darum wurde er gejagt, bis er um 1900 in den Alpen verschwunden war. Dabei ist er völlig harmlos – er frisst nur, was schon tot ist.",
+          "es": "Lo llamaban “buitre de corderos” y creían que robaba corderos y hasta niños. Por eso lo cazaron hasta que alrededor de 1900 desapareció de los Alpes. En realidad es totalmente inofensivo: solo come animales que ya están muertos."
+        },
+        "connection": null },
+      { "key": "bartgeier.parent.5",
+        "hook": {
+          "de": "Seit 2021 fliegen wieder Bartgeier über Berchtesgaden.",
+          "es": "Desde 2021 vuelven a volar quebrantahuesos sobre Berchtesgaden."
+        },
+        "deeper": {
+          "de": "Im Nationalpark Berchtesgaden werden jedes Jahr junge Bartgeier in einer Felsnische im Klausbachtal ausgewildert. Sie tragen GPS-Sender, und ihre Flüge kann man im Internet verfolgen. Die ersten beiden hießen Wally und Bavaria.",
+          "es": "En el Parque Nacional de Berchtesgaden sueltan cada año quebrantahuesos jóvenes desde un nicho de roca en el valle Klausbachtal. Llevan transmisores GPS y se pueden seguir sus vuelos en internet. Los dos primeros se llamaban Wally y Bavaria."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Was frisst der Bartgeier?", "Wie macht er große Knochen klein?", "Wie breit sind deine Arme, wenn du fliegst?"],
+      "es": ["¿Qué come el quebrantahuesos?", "¿Cómo rompe los huesos grandes?", "¿Qué tan largos son tus brazos cuando vuelas?"]
+    },
+    "realWorld": {
+      "de": "Ausflug ins Klausbachtal (Nationalpark Berchtesgaden): An der Infostelle gibt es Fernrohre zur Bartgeier-Nische. Zuhause zusammen die Arme ausbreiten und mit einem Maßband 2,8 m abmessen!",
+      "es": "Paseo al valle Klausbachtal (Parque Nacional de Berchtesgaden): en el punto de información hay telescopios para ver el nicho. ¡En casa extiendan los brazos y midan juntos 2,8 m con una cinta métrica!"
+    }
+  },
+  "links": [],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

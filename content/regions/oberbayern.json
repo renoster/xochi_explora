@@ -1,0 +1,25 @@
+{
+  "id": "oberbayern",
+  "order": 1,
+  "flag": "🇩🇪",
+  "names": { "de": "Oberbayern", "es": "Alta Baviera" },
+  "lines": {
+    "arrive": {
+      "de": "Servus in Oberbayern! Hier gibt es Berge, Wald, Moor und einen Fluss. Wer wohnt hier wohl?",
+      "es": "¡Servus! Así se dice hola en Baviera. Aquí hay montañas, bosque, pantano y un río. ¿Quién vivirá aquí?"
+    },
+    "allFound": {
+      "de": "Juhu! Du hast alle Tiere und Pflanzen in Oberbayern gefunden!",
+      "es": "¡Yupi! ¡Encontraste todos los animales y plantas de Alta Baviera!"
+    }
+  },
+  "species": [
+    { "id": "bartgeier", "x": 640, "y": 250, "scale": 1.1 },
+    { "id": "alpensalamander", "x": 1010, "y": 585, "scale": 1 },
+    { "id": "auerhuhn", "x": 400, "y": 660, "scale": 1.05 },
+    { "id": "frauenschuh", "x": 640, "y": 720, "scale": 1.1 },
+    { "id": "gelbbauchunke", "x": 860, "y": 760, "scale": 1.15 },
+    { "id": "sonnentau", "x": 1300, "y": 670, "scale": 1.25 },
+    { "id": "eisvogel", "x": 1130, "y": 795, "scale": 1.15 }
+  ]
+}

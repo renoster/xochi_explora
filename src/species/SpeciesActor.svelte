@@ -1,0 +1,174 @@
+<svelte:options namespace="svg" />
+
+<script lang="ts">
+  // One tappable species in a scene: artwork + tap animation + sound + hint glow.
+  import type { Anim, Placement, Species } from '../core/content';
+  import { playSfx } from '../core/audio.svelte';
+  import { art, artBox } from './art';
+
+  let {
+    sp,
+    at,
+    glow = false,
+    found = false,
+    ontap
+  }: { sp: Species; at: Placement; glow?: boolean; found?: boolean; ontap: (anim: Anim) => void } = $props();
+
+  const Art = $derived(art[sp.id]);
+  const box = $derived(artBox[sp.id] ?? [-80, -120, 160, 120]);
+  const cx = $derived(box[0] + box[2] / 2);
+  const cy = $derived(box[1] + box[3] / 2);
+  // Generous hit area (toddler fingers): at least ~ 2 cm on an iPad.
+  const r = $derived(Math.max(85, Math.max(box[2], box[3]) * 0.55));
+
+  let move = $state<Anim | 'idle'>('idle');
+  let moveId = $state(0);
+  let splashId = $state(0);
+  let n = 0;
+
+  function tap() {
+    const anim = sp.anim[n % sp.anim.length] ?? 'hop';
+    n++;
+    move = anim;
+    moveId++;
+    void playSfx(sp.media.sound);
+    if (anim === 'dive') {
+      splashId++;
+      setTimeout(() => void playSfx('splash'), 650);
+    }
+    ontap(anim);
+  }
+</script>
+
+<g
+  class="actor"
+  transform="translate({at.x} {at.y}) scale({at.scale})"
+  role="button"
+  tabindex="0"
+  aria-label="{sp.names.de} / {sp.names.es}"
+  onclick={tap}
+  onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && tap()}
+>
+  <circle class="glow" class:on={glow} {cx} {cy} r={r * 1.15} fill="url(#glow)" />
+  {#if splashId > 0}
+    {#key splashId}
+      <g class="ripple" transform="translate(-30 80)">
+        <ellipse rx="56" ry="13" fill="none" stroke="#fff" stroke-width="5" />
+        <ellipse rx="28" ry="7" fill="none" stroke="#fff" stroke-width="4" />
+      </g>
+    {/key}
+  {/if}
+  {#key moveId}
+    <g class="anim {move}">
+      <Art />
+    </g>
+  {/key}
+  {#if found}
+    <g class="sparkles" aria-hidden="true" transform="translate({box[0] + box[2] * 0.15} {box[1] - 6})">
+      <path d="M0 -12 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 Z" fill="#ffe14d" />
+    </g>
+  {/if}
+  <circle {cx} {cy} {r} fill="transparent" />
+</g>
+
+<style>
+  .actor {
+    cursor: pointer;
+    outline: none;
+  }
+  .glow {
+    opacity: 0;
+    transition: opacity 0.6s;
+    pointer-events: none;
+  }
+  .glow.on {
+    opacity: 1;
+    animation: glow 1.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .anim {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .dive { animation: dive 1.6s ease-in-out; }
+  .hop { animation: hop 0.7s ease-out; }
+  .wiggle { animation: wiggle 1.2s ease-in-out; }
+  .flip { animation: flip 1.4s ease-in-out; }
+  .puff { animation: puff 1.4s ease-in-out; }
+  .sway { animation: sway 1.4s ease-in-out; }
+  .sparkle { animation: sparkle 1.2s ease-in-out; }
+  .swoop { animation: swoop 2.2s ease-in-out; }
+  .sparkles {
+    animation: twinkle 1.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .ripple {
+    animation: ripple 1.4s ease-out 0.55s both;
+    transform-box: fill-box;
+    transform-origin: center;
+    pointer-events: none;
+  }
+
+  @keyframes dive {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    18% { transform: translate(10px, -36px) rotate(-12deg); }
+    42% { transform: translate(-30px, 90px) rotate(70deg); opacity: 1; }
+    50% { transform: translate(-32px, 100px) rotate(80deg); opacity: 0; }
+    62% { transform: translate(-32px, 95px) rotate(-20deg); opacity: 0; }
+    70% { transform: translate(-28px, 80px) rotate(-30deg); opacity: 1; }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+  @keyframes hop {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    35% { transform: translateY(-40px) scale(0.95, 1.06); }
+    70% { transform: translateY(0) scale(1.06, 0.94); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    20% { transform: translateX(14px) rotate(-3deg); }
+    40% { transform: translateX(28px) rotate(3deg); }
+    60% { transform: translateX(40px) rotate(-2deg); }
+    80% { transform: translateX(20px) rotate(1deg); }
+  }
+  @keyframes flip {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    30% { transform: translateY(-30px) rotate(-8deg) scale(1.15); }
+    60% { transform: translateY(-10px) rotate(6deg) scale(1.2); }
+  }
+  @keyframes puff {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.18, 1.12); }
+    45% { transform: scale(1.12, 1.18) rotate(-3deg); }
+    65% { transform: scale(1.18, 1.12) rotate(3deg); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-8deg) scale(1.08); }
+    50% { transform: rotate(7deg) scale(1.1); }
+    75% { transform: rotate(-4deg) scale(1.05); }
+  }
+  @keyframes sparkle {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    40% { transform: scale(1.25); filter: brightness(1.35); }
+  }
+  @keyframes swoop {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    30% { transform: translate(180px, 90px) rotate(12deg); }
+    60% { transform: translate(-120px, 60px) rotate(-10deg) scaleX(-1); }
+    85% { transform: translate(-40px, -20px) rotate(-4deg) scaleX(-1); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+  @keyframes glow {
+    0%, 100% { transform: scale(0.9); }
+    50% { transform: scale(1.1); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes ripple {
+    from { transform: scale(0.3); opacity: 1; }
+    to { transform: scale(1.8); opacity: 0; }
+  }
+</style>
