@@ -2,7 +2,68 @@
   "id": "cancun",
   "order": 2,
   "flag": "🇲🇽",
-  "names": { "de": "Cancún", "es": "Cancún" },
-  "lines": {},
-  "species": []
+  "names": {
+    "de": "Cancún",
+    "es": "Cancún"
+  },
+  "lines": {
+    "arrive": {
+      "de": "Hola in Cancún! So sagt man Hallo in Mexiko. Hier gibt es Dschungel, Cenotes, Lagunen und das Karibische Meer. Wer wohnt hier wohl?",
+      "es": "¡Bienvenidos a Cancún! Aquí hay selva, cenotes, lagunas y el mar Caribe. ¿Quién vivirá aquí?"
+    },
+    "allFound": {
+      "de": "Juhu! Du hast alle Tiere und Pflanzen in Cancún gefunden!",
+      "es": "¡Yupi! ¡Encontraste todos los animales y plantas de Cancún!"
+    }
+  },
+  "species": [
+    {
+      "id": "ceiba",
+      "x": 250,
+      "y": 700,
+      "scale": 1
+    },
+    {
+      "id": "kolibri",
+      "x": 560,
+      "y": 330,
+      "scale": 1.2
+    },
+    {
+      "id": "pfauentruthuhn",
+      "x": 470,
+      "y": 705,
+      "scale": 1
+    },
+    {
+      "id": "sacnicte",
+      "x": 650,
+      "y": 620,
+      "scale": 0.95
+    },
+    {
+      "id": "motmot",
+      "x": 835,
+      "y": 650,
+      "scale": 1
+    },
+    {
+      "id": "flamingo",
+      "x": 1150,
+      "y": 645,
+      "scale": 0.9
+    },
+    {
+      "id": "walhai",
+      "x": 1120,
+      "y": 885,
+      "scale": 0.95
+    },
+    {
+      "id": "karettschildkroete",
+      "x": 1380,
+      "y": 810,
+      "scale": 0.9
+    }
+  ]
 }

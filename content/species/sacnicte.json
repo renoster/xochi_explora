@@ -1,0 +1,105 @@
+{
+  "id": "sacnicte",
+  "region": "cancun",
+  "kind": "plant",
+  "habitats": ["jungle"],
+  "status": "cultural",
+  "names": { "de": "Sac Nicté (Frangipani)", "es": "Sac Nicté (flor de mayo)", "sci": "Plumeria" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "sparkle" },
+  "anim": ["sway"],
+  "attributes": { "size": "small", "colors": ["white", "yellow"], "diet": null, "active": null },
+  "seasons": ["spring", "summer"],
+  "kid": {
+    "intro": { "de": "Das ist die Sac Nicté, die weiße Blume!", "es": "¡Es la Sac Nicté, la flor blanca!" },
+    "hint": {
+      "de": "Da blüht ein Bäumchen mit weißen Sternblüten!",
+      "es": "¡Ahí hay un arbolito con flores blancas como estrellas!"
+    },
+    "where": { "de": "Wo ist die Sac Nicté?", "es": "¿Dónde está la Sac Nicté?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "sacnicte.fact.1",
+      "de": "Ihre Blüten duften ganz süß.",
+      "es": "Sus flores huelen muy dulce." },
+    { "stage": 1, "key": "sacnicte.fact.2",
+      "de": "Sac Nicté heißt auf Maya: weiße Blume.",
+      "es": "Sac Nicté quiere decir flor blanca en maya." },
+    { "stage": 1, "key": "sacnicte.fact.3",
+      "de": "Nachts besuchen große Nachtfalter ihre Blüten.",
+      "es": "En la noche la visitan mariposas nocturnas grandes." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "Strauch oder Baum, 3–8 m", "es": "Arbusto o árbol de 3–8 m" },
+      "status": {
+        "de": "Symbolblume Yucatáns; nicht gefährdet",
+        "es": "Flor símbolo de Yucatán; no amenazada"
+      }
+    },
+    "facts": [
+      { "key": "sacnicte.parent.1",
+        "hook": {
+          "de": "Sie duftet nach Nektar – hat aber keinen.",
+          "es": "Huele a néctar, pero no tiene."
+        },
+        "deeper": {
+          "de": "Nachts verströmen die Blüten ihren stärksten Duft und locken Schwärmer (große Nachtfalter). Die suchen vergeblich nach Nektar, bestäuben dabei aber die Blüte. Botaniker nennen das Täuschblume.",
+          "es": "De noche las flores sueltan su perfume más fuerte y atraen esfinges (mariposas nocturnas grandes). Buscan néctar sin encontrarlo, pero de paso polinizan la flor. Los botánicos la llaman flor de engaño."
+        },
+        "connection": {
+          "de": "Der Frauenschuh in Oberbayern trickst Bienen genauso aus.",
+          "es": "El zapatito de dama en Baviera engaña a las abejas de la misma manera."
+        } },
+      { "key": "sacnicte.parent.2",
+        "hook": {
+          "de": "Ihr Name kommt aus einer Maya-Liebesgeschichte.",
+          "es": "Su nombre viene de una leyenda maya de amor."
+        },
+        "deeper": {
+          "de": "Die Legende erzählt von Prinzessin Sac Nicté aus Mayapán und Prinz Canek aus Chichén Itzá, die sich liebten, obwohl ihre Städte verfeindet waren. Seitdem blüht die weiße Blume als Zeichen für eine Liebe, die stärker ist als Streit.",
+          "es": "La leyenda cuenta de la princesa Sac Nicté de Mayapán y el príncipe Canek de Chichén Itzá, que se amaban aunque sus ciudades eran enemigas. Desde entonces la flor blanca florece como señal de un amor más fuerte que los pleitos."
+        },
+        "connection": null },
+      { "key": "sacnicte.parent.3",
+        "hook": {
+          "de": "Sie blüht, wenn sie keine Blätter hat.",
+          "es": "Florece cuando no tiene hojas."
+        },
+        "deeper": {
+          "de": "In der Trockenzeit wirft sie ihre Blätter ab und steht mit nackten, dicken Zweigen da – dann erscheinen die Blüten. Weil die Blüte im Mai ihren Höhepunkt hat, heißt sie in Mexiko auch „flor de mayo“.",
+          "es": "En la temporada de secas tira sus hojas y se queda con sus ramas gruesas peladas; entonces aparecen las flores. Como florece sobre todo en mayo, en México también se llama “flor de mayo”."
+        },
+        "connection": null },
+      { "key": "sacnicte.parent.4",
+        "hook": {
+          "de": "Hawaiianische Blumenketten stammen oft aus Mexiko.",
+          "es": "Muchos collares de flores de Hawái vienen de México."
+        },
+        "deeper": {
+          "de": "Die Plumeria stammt aus Mexiko, Mittelamerika und der Karibik. Seefahrer brachten sie in alle Tropen – heute ist sie die typische Blume für Leis in Hawaii und für Tempel in Südostasien.",
+          "es": "La plumeria es originaria de México, Centroamérica y el Caribe. Los navegantes la llevaron a todos los trópicos; hoy es la flor típica de los collares de Hawái y de los templos del sudeste de Asia."
+        },
+        "connection": null },
+      { "key": "sacnicte.parent.5",
+        "hook": {
+          "de": "Ihr weißer Milchsaft ist giftig.",
+          "es": "Su savia blanca es venenosa."
+        },
+        "deeper": {
+          "de": "Bricht ein Zweig, tritt klebriger Milchsaft aus, der Haut und Augen reizen kann. Er schützt die Pflanze vor Fraß. Die Blüten darf man riechen, Zweige lieber nicht abbrechen.",
+          "es": "Si se rompe una rama sale una savia lechosa y pegajosa que irrita la piel y los ojos. Así se protege de los animales. Las flores se pueden oler, pero mejor no romper las ramas."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Wie riecht die Blume?", "Was heißt Sac Nicté?", "Wie viele Blütenblätter hat sie? Zählen wir!"],
+      "es": ["¿Cómo huele la flor?", "¿Qué quiere decir Sac Nicté?", "¿Cuántos pétalos tiene? ¡Contemos!"]
+    },
+    "realWorld": {
+      "de": "An Hotelanlagen und Plätzen in Cancún blüht sie oft. Eine heruntergefallene Blüte aufheben und daran riechen – und die fünf Blütenblätter zählen.",
+      "es": "En los hoteles y plazas de Cancún suele florecer. Recojan una flor caída, huélanla y cuenten los cinco pétalos."
+    }
+  },
+  "links": ["frauenschuh"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

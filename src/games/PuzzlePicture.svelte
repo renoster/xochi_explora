@@ -8,13 +8,18 @@
 
   let { sp }: { sp: Species } = $props();
 
-  const looks: Record<string, { sky: string; far: string; ground: string; water?: string }> = {
+  const looks: Record<string, { sky: string; far: string; ground: string; water?: string; under?: boolean }> = {
     mountain: { sky: '#bfe3f5', far: '#a3bcd3', ground: '#9fc98a' },
     sky: { sky: '#a9dcf3', far: '#a3bcd3', ground: '#c9dde8' },
     forest: { sky: '#cdebd9', far: '#4f8f5a', ground: '#86c46e' },
     moor: { sky: '#e6f0f0', far: '#9ccc65', ground: '#b7a46a' },
     river: { sky: '#bfe7f2', far: '#86c46e', ground: '#86c46e', water: '#5fb8d0' },
-    water: { sky: '#d6efe2', far: '#86c46e', ground: '#9bbf73', water: '#8fc3cf' }
+    water: { sky: '#d6efe2', far: '#86c46e', ground: '#9bbf73', water: '#8fc3cf' },
+    sea: { sky: '#5fc4dc', far: '#2f8fb8', ground: '#f0dca8', under: true },
+    reef: { sky: '#6fd3d8', far: '#3aa0b8', ground: '#f0dca8', under: true },
+    jungle: { sky: '#cfeeda', far: '#3f8f4f', ground: '#6fae4f' },
+    cenote: { sky: '#bde8e0', far: '#c9bd9a', ground: '#3fc1c9' },
+    lagoon: { sky: '#cdeefa', far: '#3f7f4a', ground: '#e9b9b0', water: '#e6a9b4' }
   };
   const look = $derived(looks[sp.habitats[0]] ?? looks.forest);
   const Art = $derived(art[sp.id]);
@@ -25,11 +30,21 @@
 </script>
 
 <rect width={PIC_W} height={PIC_H} fill={look.sky} />
-<circle cx="345" cy="52" r="26" fill="#ffe58a" />
-<ellipse cx="80" cy="60" rx="40" ry="14" fill="#fff" opacity="0.85" />
-<ellipse cx="105" cy="52" rx="26" ry="14" fill="#fff" opacity="0.85" />
-<path d="M0 210 L70 130 L130 180 L210 110 L290 175 L350 140 L400 170 L400 300 L0 300 Z" fill={look.far} opacity="0.7" />
-<path d="M0 240 Q120 205 220 228 Q320 250 400 222 L400 300 L0 300 Z" fill={look.ground} />
+{#if look.under}
+  <!-- underwater: light rays, bubbles, sandy floor with coral -->
+  <path d="M60 0 L110 0 L40 300 L0 300 Z M200 0 L240 0 L190 300 L140 300 Z" fill="#fff" opacity="0.12" />
+  <circle cx="330" cy="80" r="6" fill="none" stroke="#fff" stroke-width="2" opacity="0.6" />
+  <circle cx="345" cy="55" r="4" fill="none" stroke="#fff" stroke-width="2" opacity="0.6" />
+  <path d="M0 262 Q200 240 400 260 L400 300 L0 300 Z" fill={look.ground} />
+  <path d="M40 270 q-6 -26 4 -40 q6 18 -4 40 Z M60 272 q4 -20 16 -26 q-2 16 -16 26 Z" fill="#f47a8a" />
+  <path d="M340 272 q-10 -24 0 -36 q10 14 0 36 Z" fill="#ff9e6b" />
+{:else}
+  <circle cx="345" cy="52" r="26" fill="#ffe58a" />
+  <ellipse cx="80" cy="60" rx="40" ry="14" fill="#fff" opacity="0.85" />
+  <ellipse cx="105" cy="52" rx="26" ry="14" fill="#fff" opacity="0.85" />
+  <path d="M0 210 L70 130 L130 180 L210 110 L290 175 L350 140 L400 170 L400 300 L0 300 Z" fill={look.far} opacity="0.7" />
+  <path d="M0 240 Q120 205 220 228 Q320 250 400 222 L400 300 L0 300 Z" fill={look.ground} />
+{/if}
 {#if look.water}
   <path d="M0 268 Q200 252 400 266 L400 300 L0 300 Z" fill={look.water} />
 {/if}

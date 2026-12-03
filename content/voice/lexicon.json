@@ -1,12 +1,51 @@
 {
   "_comment": "Pronunciation fixes applied to every generated line. Use \"ipa\" (exact, SSML phoneme) or \"alias\" (respelling, robust fallback). Words match whole words, case-sensitive.",
   "de": [
-    { "word": "Xochis", "ipa": "ˈsoːtʃis" },
-    { "word": "Xochi", "ipa": "ˈsoːtʃi" },
-    { "word": "Axolotls", "ipa": "aksoˈlɔtls" },
-    { "word": "Axolotl", "ipa": "aksoˈlɔtl" }
+    {
+      "word": "Xochis",
+      "ipa": "ˈsoːtʃis"
+    },
+    {
+      "word": "Xochi",
+      "ipa": "ˈsoːtʃi"
+    },
+    {
+      "word": "Axolotls",
+      "ipa": "aksoˈlɔtls"
+    },
+    {
+      "word": "Axolotl",
+      "ipa": "aksoˈlɔtl"
+    },
+    {
+      "word": "Sac Nicté",
+      "ipa": "sak nɪkˈteː"
+    },
+    {
+      "word": "Cenotes",
+      "ipa": "seˈnoːtes"
+    },
+    {
+      "word": "Cenote",
+      "ipa": "seˈnoːte"
+    },
+    {
+      "word": "Ceiba",
+      "ipa": "ˈseɪ̯ba"
+    },
+    {
+      "word": "Motmot",
+      "ipa": "ˈmɔtmɔt"
+    }
   ],
   "es": [
-    { "word": "Xochi", "ipa": "ˈsotʃi" }
+    {
+      "word": "Xochi",
+      "ipa": "ˈsotʃi"
+    },
+    {
+      "word": "Sac Nicté",
+      "ipa": "sak nikˈte"
+    }
   ]
 }

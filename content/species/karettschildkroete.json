@@ -1,0 +1,102 @@
+{
+  "id": "karettschildkroete",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": ["reef"],
+  "status": "critically-endangered",
+  "names": { "de": "Echte Karettschildkröte", "es": "Tortuga carey", "sci": "Eretmochelys imbricata" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "bubbles" },
+  "anim": ["swim"],
+  "attributes": { "size": "big", "colors": ["brown", "yellow"], "diet": "sponges", "active": "day" },
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "kid": {
+    "intro": { "de": "Das ist die Karettschildkröte!", "es": "¡Es la tortuga carey!" },
+    "hint": {
+      "de": "Am Korallenriff schwimmt jemand mit einem Panzer!",
+      "es": "¡En el arrecife nada alguien con caparazón!"
+    },
+    "where": { "de": "Wo ist die Karettschildkröte?", "es": "¿Dónde está la tortuga carey?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "karettschildkroete.fact.1",
+      "de": "Sie hat einen Schnabel wie ein Vogel.",
+      "es": "Tiene un pico como de pájaro." },
+    { "stage": 1, "key": "karettschildkroete.fact.2",
+      "de": "Sie schwimmt am Korallenriff und frisst Schwämme.",
+      "es": "Nada en el arrecife y come esponjas de mar." },
+    { "stage": 1, "key": "karettschildkroete.fact.3",
+      "de": "Ihre Babys schlüpfen am Strand und krabbeln ins Meer.",
+      "es": "Sus bebés nacen en la playa y gatean al mar." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "Panzer 60–90 cm, 40–80 kg", "es": "Caparazón 60–90 cm, 40–80 kg" },
+      "status": {
+        "de": "Vom Aussterben bedroht (IUCN); in Mexiko streng geschützt",
+        "es": "En peligro crítico (UICN); estrictamente protegida en México"
+      }
+    },
+    "facts": [
+      { "key": "karettschildkroete.parent.1",
+        "hook": {
+          "de": "Sie frisst Schwämme voller Glasnadeln.",
+          "es": "Come esponjas llenas de agujitas de vidrio."
+        },
+        "deeper": {
+          "de": "Viele Meeresschwämme sind mit winzigen Nadeln aus Kieselsäure (Glas) gespickt, manche sind sogar giftig. Die Karettschildkröte frisst sie trotzdem – mit ihrem spitzen Schnabel kommt sie in Spalten im Riff. Weil sie die Schwämme kurz hält, haben Korallen mehr Platz.",
+          "es": "Muchas esponjas de mar tienen agujitas diminutas de sílice (vidrio) y algunas son venenosas. La tortuga carey se las come de todos modos: con su pico puntiagudo llega a las grietas del arrecife. Al mantener a raya las esponjas, los corales tienen más espacio."
+        },
+        "connection": null },
+      { "key": "karettschildkroete.parent.2",
+        "hook": {
+          "de": "Ob ein Baby Junge oder Mädchen wird, entscheidet der warme Sand.",
+          "es": "Si la cría será macho o hembra lo decide la arena caliente."
+        },
+        "deeper": {
+          "de": "Bei Meeresschildkröten bestimmt die Temperatur im Nest das Geschlecht: Wärmerer Sand bringt mehr Weibchen, kühlerer mehr Männchen. Wird es durch den Klimawandel immer wärmer, schlüpfen fast nur noch Weibchen.",
+          "es": "En las tortugas marinas la temperatura del nido decide el sexo: arena más caliente da más hembras y más fresca, más machos. Si el clima se calienta cada vez más, nacen casi puras hembras."
+        },
+        "connection": null },
+      { "key": "karettschildkroete.parent.3",
+        "hook": {
+          "de": "Die Kleinen finden das Meer mit Hilfe des Lichts.",
+          "es": "Las crías encuentran el mar gracias a la luz."
+        },
+        "deeper": {
+          "de": "Frisch geschlüpfte Schildkröten krabbeln nachts zum hellsten Horizont – normalerweise das Meer. Lampen von Hotels und Straßen locken sie in die falsche Richtung. Darum gibt es an Nistständen in Quintana Roo Regeln für gedämpftes, rotes Licht.",
+          "es": "Las tortuguitas recién nacidas gatean de noche hacia el horizonte más claro, que normalmente es el mar. Las luces de hoteles y calles las confunden. Por eso en las playas de anidación de Quintana Roo hay reglas de luz tenue o roja."
+        },
+        "connection": null },
+      { "key": "karettschildkroete.parent.4",
+        "hook": {
+          "de": "Wegen ihres schönen Panzers wurde sie fast ausgerottet.",
+          "es": "Casi desaparece por su caparazón tan bonito."
+        },
+        "deeper": {
+          "de": "Aus ihren Panzerplatten machte man „Schildpatt“ für Kämme, Brillen und Schmuck. Heute ist der Handel weltweit verboten. Darum: Souvenirs aus Schildpatt nie kaufen – sie sind illegal.",
+          "es": "Con las placas de su caparazón hacían “carey” para peines, lentes y joyas. Hoy su comercio está prohibido en todo el mundo. Por eso: nunca compren recuerdos de carey, son ilegales."
+        },
+        "connection": null },
+      { "key": "karettschildkroete.parent.5",
+        "hook": {
+          "de": "Weibchen kehren zum Nisten an ihren Geburtsstrand zurück.",
+          "es": "Las hembras vuelven a anidar a la playa donde nacieron."
+        },
+        "deeper": {
+          "de": "Nach 20 bis 30 Jahren im Meer finden sie – vermutlich mit Hilfe des Erdmagnetfelds – den Strandabschnitt wieder, an dem sie geschlüpft sind. Pro Saison graben sie mehrere Nester mit je über 100 Eiern.",
+          "es": "Después de 20 a 30 años en el mar encuentran, probablemente gracias al campo magnético de la Tierra, la playa donde nacieron. En cada temporada cavan varios nidos con más de 100 huevos cada uno."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Womit frisst die Schildkröte?", "Wohin krabbeln die Babys?", "Warum machen wir am Strand nachts kein helles Licht?"],
+      "es": ["¿Con qué come la tortuga?", "¿A dónde gatean los bebés?", "¿Por qué no prendemos luces fuertes en la playa de noche?"]
+    },
+    "realWorld": {
+      "de": "Am Strand nach markierten Nestern (Absperrungen mit Schildern) schauen und Abstand halten. Manche Schutzstationen in Quintana Roo laden zu Freilassungen der Jungtiere ein.",
+      "es": "En la playa busquen nidos marcados (con cercas y letreros) y guarden distancia. Algunos campamentos tortugueros de Quintana Roo invitan a liberar crías."
+    }
+  },
+  "links": ["olivbastardschildkroete"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

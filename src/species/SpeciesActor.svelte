@@ -19,7 +19,8 @@
   const cx = $derived(box[0] + box[2] / 2);
   const cy = $derived(box[1] + box[3] / 2);
   // Generous hit area (toddler fingers): at least ~ 2 cm on an iPad.
-  const r = $derived(Math.max(85, Math.max(box[2], box[3]) * 0.55));
+  // Capped so giant artwork (a ceiba) doesn't swallow taps meant for its neighbours.
+  const r = $derived(Math.min(200, Math.max(85, Math.max(box[2], box[3]) * 0.55)));
 
   let move = $state<Anim | 'idle'>('idle');
   let moveId = $state(0);
@@ -99,6 +100,8 @@
   .sway { animation: sway 1.4s ease-in-out; }
   .sparkle { animation: sparkle 1.2s ease-in-out; }
   .swoop { animation: swoop 2.2s ease-in-out; }
+  .swim { animation: swim 2.4s ease-in-out; }
+  .zip { animation: zip 1.6s ease-in-out; }
   .sparkles {
     animation: twinkle 1.6s ease-in-out infinite;
     pointer-events: none;
@@ -158,6 +161,18 @@
     60% { transform: translate(-120px, 60px) rotate(-10deg) scaleX(-1); }
     85% { transform: translate(-40px, -20px) rotate(-4deg) scaleX(-1); }
     100% { transform: translate(0, 0) rotate(0deg); }
+  }
+  @keyframes swim {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    30% { transform: translate(70px, -14px) rotate(-4deg); }
+    60% { transform: translate(110px, 6px) rotate(3deg); }
+  }
+  @keyframes zip {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(60px, -30px); }
+    40% { transform: translate(-50px, -50px) scaleX(-1); }
+    60% { transform: translate(-70px, 20px) scaleX(-1); }
+    80% { transform: translate(30px, 30px); }
   }
   @keyframes glow {
     0%, 100% { transform: scale(0.9); }

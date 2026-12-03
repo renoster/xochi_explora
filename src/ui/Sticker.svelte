@@ -11,7 +11,12 @@
     forest: '#e3f1d6',
     moor: '#efe6cf',
     river: '#d6f0f2',
-    water: '#d6f0f2'
+    water: '#d6f0f2',
+    sea: '#cfe8f7',
+    reef: '#cdeff0',
+    jungle: '#dcefd0',
+    cenote: '#d4efe9',
+    lagoon: '#f6e3e6'
   };
 </script>
 

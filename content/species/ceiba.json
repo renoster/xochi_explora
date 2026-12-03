@@ -1,0 +1,102 @@
+{
+  "id": "ceiba",
+  "region": "cancun",
+  "kind": "plant",
+  "habitats": ["jungle"],
+  "status": "sacred",
+  "names": { "de": "Ceiba", "es": "Ceiba", "sci": "Ceiba pentandra" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "sparkle" },
+  "anim": ["sparkle"],
+  "attributes": { "size": "huge", "colors": ["green", "gray"], "diet": null, "active": null },
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "kid": {
+    "intro": { "de": "Das ist die Ceiba, der heilige Baum der Maya!", "es": "¡Es la ceiba, el árbol sagrado de los mayas!" },
+    "hint": {
+      "de": "Im Dschungel steht ein riesiger Baum, der bis in den Himmel reicht!",
+      "es": "¡En la selva hay un árbol gigante que llega hasta el cielo!"
+    },
+    "where": { "de": "Wo ist die Ceiba?", "es": "¿Dónde está la ceiba?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "ceiba.fact.1",
+      "de": "Die Maya sagen: Sie verbindet die Erde mit dem Himmel.",
+      "es": "Los mayas dicen que une la tierra con el cielo." },
+    { "stage": 1, "key": "ceiba.fact.2",
+      "de": "Ihre Wurzeln sind so groß wie Wände.",
+      "es": "Sus raíces son grandes como paredes." },
+    { "stage": 1, "key": "ceiba.fact.3",
+      "de": "Nachts besuchen Fledermäuse ihre Blüten.",
+      "es": "En la noche los murciélagos visitan sus flores." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "bis 60–70 m hoch, Stamm bis 3 m dick", "es": "hasta 60–70 m de alto, tronco de hasta 3 m de grosor" },
+      "status": {
+        "de": "Heiliger Baum der Maya (Yaxché), Nationalbaum von Guatemala",
+        "es": "Árbol sagrado maya (Yaxché), árbol nacional de Guatemala"
+      }
+    },
+    "facts": [
+      { "key": "ceiba.parent.1",
+        "hook": {
+          "de": "Für die Maya ist sie der Baum, der die Welt zusammenhält.",
+          "es": "Para los mayas es el árbol que sostiene el mundo."
+        },
+        "deeper": {
+          "de": "Die Wurzeln reichen in die Unterwelt Xibalbá, der Stamm steht in der Menschenwelt, die Krone trägt den Himmel. Darum ließ man Ceibas beim Roden stehen – bis heute steht in vielen Dörfern Yucatáns eine Ceiba am Hauptplatz.",
+          "es": "Las raíces llegan al inframundo, Xibalbá; el tronco está en el mundo de las personas y la copa sostiene el cielo. Por eso no se cortaban, y hasta hoy en muchos pueblos de Yucatán hay una ceiba en la plaza principal."
+        },
+        "connection": null },
+      { "key": "ceiba.parent.2",
+        "hook": {
+          "de": "Junge Ceibas haben Stacheln am Stamm.",
+          "es": "Las ceibas jóvenes tienen espinas en el tronco."
+        },
+        "deeper": {
+          "de": "Dicke, kegelförmige Stacheln schützen den jungen Stamm vor Tieren. Wenn der Baum groß ist, verliert er sie oft. Manche Maya-Gefäße sind mit diesen Stacheln verziert.",
+          "es": "Unas espinas gruesas en forma de cono protegen el tronco joven de los animales. Cuando el árbol crece, muchas veces las pierde. Algunas vasijas mayas están decoradas con esas espinas."
+        },
+        "connection": null },
+      { "key": "ceiba.parent.3",
+        "hook": {
+          "de": "Ihre Samenwolle hat früher Schwimmwesten gefüllt.",
+          "es": "Su algodón llenaba los chalecos salvavidas."
+        },
+        "deeper": {
+          "de": "Die Früchte sind voller seidiger Fasern, „Kapok“ genannt. Sie sind sehr leicht und wasserabweisend – deshalb stopfte man damit Kissen, Matratzen und früher auch Rettungswesten. Der Wind trägt die Samen an der Wolle weit weg.",
+          "es": "Sus frutos están llenos de fibras sedosas llamadas “kapok”. Son muy ligeras y no absorben agua; por eso se usaban para rellenar almohadas, colchones y antes también salvavidas. El viento se lleva las semillas con ese algodón."
+        },
+        "connection": null },
+      { "key": "ceiba.parent.4",
+        "hook": {
+          "de": "Ihre Blüten öffnen sich nachts – für Fledermäuse.",
+          "es": "Sus flores se abren de noche, para los murciélagos."
+        },
+        "deeper": {
+          "de": "Die Ceiba blüht, wenn sie ihre Blätter abgeworfen hat. Die Blüten duften nachts und bieten viel Nektar. Fledermäuse trinken ihn und tragen dabei den Pollen von Baum zu Baum.",
+          "es": "La ceiba florece cuando ya tiró sus hojas. Las flores huelen de noche y tienen mucho néctar. Los murciélagos lo toman y llevan el polen de un árbol a otro."
+        },
+        "connection": null },
+      { "key": "ceiba.parent.5",
+        "hook": {
+          "de": "Ihre Brettwurzeln sind höher als ein Mensch.",
+          "es": "Sus raíces de tabla son más altas que una persona."
+        },
+        "deeper": {
+          "de": "Tropenböden sind oft flach. Damit der Riese nicht umfällt, bildet er Wurzeln wie Stützwände, die mehrere Meter vom Stamm abstehen. Zwischen ihnen entstehen kleine „Zimmer“, in denen Tiere Schutz finden.",
+          "es": "Los suelos tropicales suelen ser delgados. Para que el gigante no se caiga, forma raíces como paredes de apoyo que salen varios metros del tronco. Entre ellas quedan “cuartitos” donde se refugian los animales."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Was verbindet die Ceiba für die Maya?", "Wer besucht nachts ihre Blüten?", "Welcher ist der größte Baum, den du kennst?"],
+      "es": ["¿Qué une la ceiba para los mayas?", "¿Quién visita sus flores en la noche?", "¿Cuál es el árbol más grande que conoces?"]
+    },
+    "realWorld": {
+      "de": "In Dörfern Yucatáns oder an Ruinen wie Cobá nach der Ceiba suchen. Gemeinsam die Arme um den Stamm legen: Wie viele Kinder bräuchte man?",
+      "es": "Busquen la ceiba en los pueblos de Yucatán o en ruinas como Cobá. Abrácenla juntos: ¿cuántos niños se necesitarían para rodearla?"
+    }
+  },
+  "links": [],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

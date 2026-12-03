@@ -2,7 +2,7 @@
 // so new animals need no code changes beyond their artwork.
 import type { Bi } from './i18n';
 
-export type Anim = 'dive' | 'hop' | 'wiggle' | 'flip' | 'puff' | 'sway' | 'sparkle' | 'swoop';
+export type Anim = 'dive' | 'hop' | 'wiggle' | 'flip' | 'puff' | 'sway' | 'sparkle' | 'swoop' | 'swim' | 'zip';
 
 export interface Fact extends Bi {
   stage: number;

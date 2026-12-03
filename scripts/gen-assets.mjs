@@ -139,8 +139,56 @@ noise(auer, tClick + 0.25, 0.7, 0.35, 0.5, 0.2);
 const whoosh = new Float32Array(Math.floor(0.9 * RATE));
 noise(whoosh, 0, 0.9, 0.7, 0.06, 0.45);
 
+// Bubbles: rising "blub" pops (whale shark, turtle).
+const bubbles = new Float32Array(Math.floor(1.0 * RATE));
+[0.02, 0.16, 0.27, 0.42, 0.5, 0.66].forEach((t, k) => sweep(bubbles, t, 0.07, 300 + k * 60, 900 + k * 80, 0.45));
+
+// Ocellated turkey: low drumming that speeds up, then a gurgling call.
+const gobble = new Float32Array(Math.floor(1.6 * RATE));
+let tg = 0.02;
+for (let k = 0, gap = 0.2; k < 6; k++, gap *= 0.8) {
+  sweep(gobble, tg, 0.08, 140, 110, 0.7);
+  tg += gap;
+}
+for (let k = 0; k < 6; k++) sweep(gobble, tg + 0.1 + k * 0.06, 0.05, 700 - k * 40, 500 - k * 40, 0.4);
+
+// Motmot: deep, owl-like "toh ... toh".
+const toh = new Float32Array(Math.floor(1.2 * RATE));
+for (let k = 0; k < 2; k++) {
+  const n = Math.floor(0.3 * RATE);
+  const s0 = Math.floor((0.05 + k * 0.6) * RATE);
+  for (let i = 0; i < n; i++) {
+    const t = i / n;
+    const f = 380 - 60 * t;
+    toh[s0 + i] += 0.55 * Math.sin(Math.PI * t) * Math.sin((2 * Math.PI * f * i) / RATE);
+  }
+}
+
+// Flamingo: nasal goose-like honks (square-ish wave).
+const honk = new Float32Array(Math.floor(0.9 * RATE));
+for (let k = 0; k < 2; k++) {
+  const n = Math.floor(0.22 * RATE);
+  const s0 = Math.floor((0.03 + k * 0.35) * RATE);
+  for (let i = 0; i < n; i++) {
+    const t = i / n;
+    const ph = (2 * Math.PI * (420 - 50 * t) * i) / RATE;
+    const v = Math.sin(ph) + 0.45 * Math.sin(3 * ph) + 0.25 * Math.sin(5 * ph);
+    honk[s0 + i] += 0.28 * Math.sin(Math.PI * t) * v;
+  }
+}
+
+// Hummingbird: fast wing hum (amplitude-modulated buzz) plus two tiny chips.
+const hum = new Float32Array(Math.floor(1.0 * RATE));
+for (let i = 0; i < hum.length; i++) {
+  const t = i / hum.length;
+  const env = Math.sin(Math.PI * t);
+  hum[i] += 0.35 * env * Math.sin((2 * Math.PI * 180 * i) / RATE) * (0.6 + 0.4 * Math.sin((2 * Math.PI * 45 * i) / RATE));
+}
+sweep(hum, 0.35, 0.04, 7000, 6000, 0.3);
+sweep(hum, 0.5, 0.04, 7000, 6000, 0.3);
+
 await mkdir(join(pub, 'audio', 'sfx'), { recursive: true });
-for (const [name, data] of Object.entries({ sparkle, success, unke, auerhuhn: auer, whoosh })) {
+for (const [name, data] of Object.entries({ sparkle, success, unke, auerhuhn: auer, whoosh, bubbles, gobble, toh, honk, hum })) {
   await writeFile(join(pub, 'audio', 'sfx', `${name}.wav`), wav(data));
 }
 await writeFile(join(pub, 'audio', 'sfx', 'eisvogel-chirp.wav'), wav(chirp));

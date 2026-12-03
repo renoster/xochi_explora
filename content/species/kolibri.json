@@ -1,0 +1,108 @@
+{
+  "id": "kolibri",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": ["jungle"],
+  "status": "endangered",
+  "names": { "de": "Mexikanischer Scherenschwanzkolibri", "es": "Colibrí tijereta mexicano", "sci": "Doricha eliza" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "hum" },
+  "anim": ["zip"],
+  "attributes": { "size": "tiny", "colors": ["green", "pink"], "diet": "nectar", "active": "day" },
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "kid": {
+    "intro": { "de": "Das ist der Kolibri!", "es": "¡Es el colibrí!" },
+    "hint": {
+      "de": "Bei den roten Blüten summt etwas ganz Kleines!",
+      "es": "¡Junto a las flores rojas zumba algo muy chiquito!"
+    },
+    "where": { "de": "Wo ist der Kolibri?", "es": "¿Dónde está el colibrí?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "kolibri.fact.1",
+      "de": "Er kann sogar rückwärts fliegen!",
+      "es": "¡Puede volar hasta hacia atrás!" },
+    { "stage": 1, "key": "kolibri.fact.2",
+      "de": "Seine Flügel summen ganz schnell: summ, summ!",
+      "es": "Sus alas zumban rapidísimo: ¡zzzz!" },
+    { "stage": 1, "key": "kolibri.fact.3",
+      "de": "Er trinkt süßen Saft aus Blüten.",
+      "es": "Toma juguito dulce de las flores." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "ca. 9 cm (mit Schwanz), 3 g", "es": "aprox. 9 cm (con cola), 3 g" },
+      "status": {
+        "de": "Gibt es nur in Mexiko (Küste von Yucatán und Veracruz); in Mexiko als gefährdet geschützt",
+        "es": "Solo existe en México (costa de Yucatán y Veracruz); protegido en México como especie en peligro"
+      }
+    },
+    "facts": [
+      { "key": "kolibri.parent.1",
+        "hook": {
+          "de": "Diesen Kolibri gibt es nur in Mexiko.",
+          "es": "Este colibrí solo existe en México."
+        },
+        "deeper": {
+          "de": "Er lebt in einem schmalen Streifen Küstengebüsch im Norden Yucatáns und in einem kleinen Gebiet in Veracruz. Weil an der Küste viel gebaut wird, schrumpft sein Lebensraum – deshalb ist er in Mexiko besonders geschützt.",
+          "es": "Vive en una franja angosta de matorral costero en el norte de Yucatán y en una zona pequeña de Veracruz. Como en la costa se construye mucho, su hogar se hace más chico; por eso está protegido en México."
+        },
+        "connection": {
+          "de": "In Los Cabos lebt sein Cousin, der Xantus-Kolibri – auch er gibt es nur dort.",
+          "es": "En Los Cabos vive su primo, el colibrí de Xantus, que también existe solo ahí."
+        } },
+      { "key": "kolibri.parent.2",
+        "hook": {
+          "de": "Sein Herz schlägt über 1000-mal pro Minute.",
+          "es": "Su corazón late más de mil veces por minuto."
+        },
+        "deeper": {
+          "de": "Kolibris haben den schnellsten Stoffwechsel aller Vögel. Sie müssen alle paar Minuten Nektar trinken. Nachts fallen sie in eine Kältestarre, um Energie zu sparen – Herzschlag und Körpertemperatur sinken stark.",
+          "es": "Los colibríes tienen el metabolismo más rápido de todas las aves. Tienen que tomar néctar cada pocos minutos. De noche entran en un sueño profundo para ahorrar energía: el corazón y la temperatura bajan mucho."
+        },
+        "connection": null },
+      { "key": "kolibri.parent.3",
+        "hook": {
+          "de": "Seine leuchtende Kehle ist nur aus einem Winkel pink.",
+          "es": "Su garganta brillante solo se ve rosa desde un ángulo."
+        },
+        "deeper": {
+          "de": "Wie beim Eisvogel entsteht die Farbe durch winzige Strukturen in den Federn, die Licht zurückwerfen. Schaut man von der Seite, wirkt die Kehle plötzlich dunkel. Das Männchen dreht sich beim Balzen genau so, dass das Weibchen das Leuchten sieht.",
+          "es": "Como en el martín pescador, el color sale de estructuras diminutas en las plumas que reflejan la luz. Si lo miras de lado, la garganta se ve oscura. El macho se acomoda al cortejar para que la hembra vea el brillo."
+        },
+        "connection": {
+          "de": "Gleicher Trick wie der Eisvogel an der Traun!",
+          "es": "¡El mismo truco que el martín pescador del río Traun!"
+        } },
+      { "key": "kolibri.parent.4",
+        "hook": {
+          "de": "Er kann in der Luft stehen bleiben – und rückwärts fliegen.",
+          "es": "Puede quedarse quieto en el aire y volar hacia atrás."
+        },
+        "deeper": {
+          "de": "Kolibris drehen ihre Flügel im Schultergelenk fast wie einen Propeller und erzeugen so beim Vor- und Rückschlag Auftrieb. Das schafft sonst kein Vogel so gut. Das Summen kommt vom schnellen Flügelschlag.",
+          "es": "Los colibríes giran las alas en el hombro casi como una hélice y así se sostienen tanto al ir como al regresar el aleteo. Ningún otro pájaro lo hace tan bien. El zumbido viene del aleteo tan rápido."
+        },
+        "connection": null },
+      { "key": "kolibri.parent.5",
+        "hook": {
+          "de": "Bei den Maya heißt der Kolibri „Ts'unu'un“.",
+          "es": "En maya el colibrí se llama “Ts'unu'un”."
+        },
+        "deeper": {
+          "de": "In einer Maya-Legende formten die Götter den Kolibri aus kleinen Resten – einer Jadeperle und einer Feder – und gaben ihm die Aufgabe, Gedanken und Wünsche zwischen den Menschen zu tragen. Darum sagt man: Wenn ein Kolibri vorbeifliegt, denkt jemand an dich.",
+          "es": "En una leyenda maya, los dioses hicieron al colibrí con pedacitos sobrantes, una cuenta de jade y una pluma, y le dieron la tarea de llevar pensamientos y deseos entre las personas. Por eso se dice: si pasa un colibrí, alguien está pensando en ti."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Wie klingen die Flügel vom Kolibri?", "Was trinkt er?", "An wen denkst du, wenn ein Kolibri vorbeifliegt?"],
+      "es": ["¿Cómo suenan las alas del colibrí?", "¿Qué toma?", "¿En quién piensas cuando pasa un colibrí?"]
+    },
+    "realWorld": {
+      "de": "Bei roten, röhrenförmigen Blüten still stehen bleiben und auf das Summen hören. In Mexiko helfen Kolibri-Blumen im Garten oder auf dem Balkon.",
+      "es": "Quédense quietos junto a flores rojas en forma de tubito y escuchen el zumbido. En México, sembrar flores para colibríes en el jardín o balcón les ayuda."
+    }
+  },
+  "links": ["eisvogel", "xantuskolibri"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

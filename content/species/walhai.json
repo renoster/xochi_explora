@@ -1,0 +1,105 @@
+{
+  "id": "walhai",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": ["sea"],
+  "status": "endangered",
+  "names": { "de": "Walhai", "es": "Tiburón ballena", "sci": "Rhincodon typus" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "bubbles" },
+  "anim": ["swim"],
+  "attributes": { "size": "huge", "colors": ["blue", "white"], "diet": "plankton", "active": "day" },
+  "seasons": ["summer"],
+  "kid": {
+    "intro": { "de": "Das ist der Walhai!", "es": "¡Es el tiburón ballena!" },
+    "hint": {
+      "de": "Tief im Meer schwimmt ein riesiger Fisch mit weißen Punkten!",
+      "es": "¡En el fondo del mar nada un pez gigante con puntitos blancos!"
+    },
+    "where": { "de": "Wo ist der Walhai?", "es": "¿Dónde está el tiburón ballena?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "walhai.fact.1",
+      "de": "Er ist der größte Fisch der ganzen Welt!",
+      "es": "¡Es el pez más grande de todo el mundo!" },
+    { "stage": 1, "key": "walhai.fact.2",
+      "de": "So groß, aber er frisst nur winziges Futter.",
+      "es": "Tan grande, pero solo come comida chiquitita." },
+    { "stage": 1, "key": "walhai.fact.3",
+      "de": "Er hat Punkte wie ein Dominostein.",
+      "es": "Tiene puntitos como una ficha de dominó." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "meist 5–12 m, selten bis ca. 18 m", "es": "por lo general 5–12 m, rara vez hasta aprox. 18 m" },
+      "status": {
+        "de": "Stark gefährdet (Rote Liste IUCN); vor Holbox und Isla Mujeres etwa Juni–September",
+        "es": "En peligro (Lista Roja UICN); frente a Holbox e Isla Mujeres aprox. de junio a septiembre"
+      }
+    },
+    "facts": [
+      { "key": "walhai.parent.1",
+        "hook": {
+          "de": "Er ist ein Hai – aber völlig harmlos.",
+          "es": "Es un tiburón, pero totalmente inofensivo."
+        },
+        "deeper": {
+          "de": "Trotz Namen ist er kein Wal, sondern ein Fisch: Er atmet mit Kiemen. Sein Maul ist über einen Meter breit, aber er filtert damit nur Plankton, Fischeier und kleine Krebschen aus dem Wasser. Etwas Großes könnte er gar nicht schlucken.",
+          "es": "Aunque se llama ballena, no es ballena sino pez: respira con branquias. Su boca mide más de un metro de ancho, pero solo filtra plancton, huevos de pez y camaroncitos del agua. No podría tragarse nada grande."
+        },
+        "connection": null },
+      { "key": "walhai.parent.2",
+        "hook": {
+          "de": "Er hat rund 3000 Zähne – und benutzt sie nicht.",
+          "es": "Tiene unos 3000 dientes y no los usa."
+        },
+        "deeper": {
+          "de": "Die winzigen Zähnchen sitzen in vielen Reihen, sind aber nur wenige Millimeter groß. Zum Fressen braucht er sie nicht. Sogar seine Augäpfel sind mit kleinen zahnähnlichen Schuppen gepanzert.",
+          "es": "Los dientitos están en muchas filas, pero miden apenas unos milímetros. No los necesita para comer. Hasta sus ojos están protegidos con pequeñas escamas parecidas a dientes."
+        },
+        "connection": null },
+      { "key": "walhai.parent.3",
+        "hook": {
+          "de": "Jeder Walhai hat sein eigenes Punktemuster.",
+          "es": "Cada tiburón ballena tiene su propio dibujo de puntos."
+        },
+        "deeper": {
+          "de": "Forschende erkennen einzelne Tiere an den Punkten hinter den Kiemen – mit einer Software, die ursprünglich für Sternbilder entwickelt wurde. Taucherinnen und Touristen können Fotos einschicken und so mitforschen.",
+          "es": "Los investigadores reconocen a cada uno por los puntos detrás de las branquias, con un programa hecho originalmente para las constelaciones. Buzos y turistas pueden mandar fotos y así ayudar a investigar."
+        },
+        "connection": {
+          "de": "Wie bei den Bauchmustern der Gelbbauchunke in Oberbayern!",
+          "es": "¡Como el dibujo de la panza del sapito de vientre amarillo en Baviera!"
+        } },
+      { "key": "walhai.parent.4",
+        "hook": {
+          "de": "Auf Holbox heißt er „pez dominó“.",
+          "es": "En Holbox le dicen “pez dominó”."
+        },
+        "deeper": {
+          "de": "Wegen seiner weißen Punkte auf dunklem Grund nennen ihn die Fischer dort Domino-Fisch. Im Sommer sammeln sich vor der Nordspitze Yucatáns Hunderte Walhaie, weil das Wasser dann voller Plankton und Fischlaich ist – eine der größten Ansammlungen der Welt.",
+          "es": "Por sus puntos blancos sobre fondo oscuro, los pescadores le dicen pez dominó. En verano se juntan cientos de tiburones ballena frente a la punta norte de Yucatán porque el agua está llena de plancton y huevos de pez: una de las reuniones más grandes del mundo."
+        },
+        "connection": null },
+      { "key": "walhai.parent.5",
+        "hook": {
+          "de": "Man darf mit ihm schwimmen – aber nicht anfassen.",
+          "es": "Se puede nadar con él, pero no tocarlo."
+        },
+        "deeper": {
+          "de": "Für Walhai-Touren gibt es strenge Regeln: wenige Schwimmer pro Tier, Abstand halten, kein Blitz, nicht berühren. Seine Haut ist mit einer Schleimschicht geschützt, die durch Berührung beschädigt werden kann. Die Touren bringen den Fischerdörfern heute mehr ein als der Fischfang.",
+          "es": "Los paseos con tiburón ballena tienen reglas estrictas: pocos nadadores por animal, guardar distancia, sin flash y sin tocar. Su piel tiene una capa de moco protector que se daña al tocarla. Hoy esos paseos dejan más dinero a los pueblos pesqueros que la pesca."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Was frisst der Walhai?", "Wie viele Punkte kannst du zählen?", "Was ist größer: der Walhai oder ein Bus?"],
+      "es": ["¿Qué come el tiburón ballena?", "¿Cuántos puntos puedes contar?", "¿Qué es más grande: el tiburón ballena o un camión?"]
+    },
+    "realWorld": {
+      "de": "Im Sommer ab Holbox oder Isla Mujeres: eine zertifizierte Tour (ab ca. 6–8 Jahren gut machbar). Zuhause: mit Kreide 12 Meter auf den Gehweg zeichnen – so lang kann ein Walhai sein!",
+      "es": "En verano desde Holbox o Isla Mujeres: un paseo certificado (más adecuado a partir de 6–8 años). En casa: dibujen con gis 12 metros en la banqueta, ¡así de largo puede ser un tiburón ballena!"
+    }
+  },
+  "links": ["gelbbauchunke", "riesenmanta"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

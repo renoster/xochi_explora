@@ -1,0 +1,105 @@
+{
+  "id": "flamingo",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": ["lagoon"],
+  "status": "least-concern",
+  "names": { "de": "Kubaflamingo", "es": "Flamenco americano", "sci": "Phoenicopterus ruber" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "honk" },
+  "anim": ["sway", "hop"],
+  "attributes": { "size": "big", "colors": ["pink"], "diet": "shrimp", "active": "day" },
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "kid": {
+    "intro": { "de": "Das ist der Flamingo!", "es": "¡Es el flamenco!" },
+    "hint": {
+      "de": "In der Lagune steht ein rosa Vogel auf einem Bein!",
+      "es": "¡En la laguna hay un pájaro rosa parado en una pata!"
+    },
+    "where": { "de": "Wo ist der Flamingo?", "es": "¿Dónde está el flamenco?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "flamingo.fact.1",
+      "de": "Er ist rosa, weil er kleine rosa Krebschen frisst.",
+      "es": "Es rosa porque come camaroncitos rosas." },
+    { "stage": 1, "key": "flamingo.fact.2",
+      "de": "Er schläft im Stehen, auf nur einem Bein.",
+      "es": "Duerme parado, en una sola pata." },
+    { "stage": 1, "key": "flamingo.fact.3",
+      "de": "Er frisst mit dem Kopf nach unten.",
+      "es": "Come con la cabeza al revés." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "120–145 cm hoch, 2–3 kg", "es": "120–145 cm de alto, 2–3 kg" },
+      "status": {
+        "de": "Nicht gefährdet; große Brutkolonie in Ría Lagartos (Yucatán), in Mexiko geschützt",
+        "es": "No amenazado; gran colonia en Ría Lagartos (Yucatán), protegido en México"
+      }
+    },
+    "facts": [
+      { "key": "flamingo.parent.1",
+        "hook": {
+          "de": "Flamingos kommen grau auf die Welt.",
+          "es": "Los flamencos nacen grises."
+        },
+        "deeper": {
+          "de": "Die rosa Farbe stammt aus Farbstoffen (Carotinoiden) in Salzkrebschen und Algen. Küken sind grau-weiß und werden erst nach zwei bis drei Jahren richtig rosa. Wer nicht genug davon frisst, verblasst wieder.",
+          "es": "El color rosa viene de pigmentos (carotenoides) de los camaroncitos de agua salada y las algas. Los pollitos son gris con blanco y se vuelven rosas hasta los dos o tres años. Si no comen suficiente, se destiñen."
+        },
+        "connection": {
+          "de": "Wie Karotten: Auch das Orange darin ist ein Carotinoid.",
+          "es": "Como las zanahorias: su anaranjado también es un carotenoide."
+        } },
+      { "key": "flamingo.parent.2",
+        "hook": {
+          "de": "Ihr „Knie“ ist eigentlich ein Fußgelenk.",
+          "es": "Su “rodilla” en realidad es el tobillo."
+        },
+        "deeper": {
+          "de": "Das Gelenk, das nach hinten knickt, entspricht unserer Ferse. Das echte Knie liegt versteckt im Gefieder. Auf einem Bein zu stehen, kostet sie kaum Kraft – der Körper rastet fast von selbst ein, und ein Bein bleibt warm unter den Federn.",
+          "es": "La articulación que se dobla hacia atrás es como nuestro talón. La rodilla de verdad está escondida entre las plumas. Pararse en una pata casi no les cuesta: el cuerpo se acomoda solo y la otra pata se mantiene calientita bajo las plumas."
+        },
+        "connection": null },
+      { "key": "flamingo.parent.3",
+        "hook": {
+          "de": "Ihr Schnabel ist ein Sieb – und funktioniert nur verkehrt herum.",
+          "es": "Su pico es un colador y solo funciona al revés."
+        },
+        "deeper": {
+          "de": "Zum Fressen halten sie den Kopf kopfüber ins Wasser. Die Zunge pumpt Wasser durch feine Lamellen im Schnabel, wie bei einem Bartenwal, und hält dabei Krebschen und Algen zurück.",
+          "es": "Para comer meten la cabeza al revés en el agua. La lengua bombea agua a través de unas laminitas del pico, como en las ballenas, y así atrapa camaroncitos y algas."
+        },
+        "connection": null },
+      { "key": "flamingo.parent.4",
+        "hook": {
+          "de": "Beide Eltern füttern ihr Küken mit roter „Milch“.",
+          "es": "Mamá y papá alimentan a su cría con “leche” roja."
+        },
+        "deeper": {
+          "de": "Flamingos produzieren im Kropf eine nahrhafte, rötliche Flüssigkeit, mit der Vater und Mutter das Küken füttern. Dabei verlieren die Eltern selbst etwas von ihrer rosa Farbe.",
+          "es": "Los flamencos producen en el buche un líquido rojizo y nutritivo con el que papá y mamá alimentan al pollito. Mientras tanto, los papás pierden un poco de su color rosa."
+        },
+        "connection": null },
+      { "key": "flamingo.parent.5",
+        "hook": {
+          "de": "Sie tanzen in großen Gruppen, um sich zu verlieben.",
+          "es": "Bailan en grandes grupos para enamorarse."
+        },
+        "deeper": {
+          "de": "Vor der Brutzeit marschieren Dutzende Flamingos dicht gedrängt im Gleichschritt, recken die Hälse und drehen die Köpfe hin und her. Erst wenn genug mitmachen, beginnt die ganze Kolonie zu brüten.",
+          "es": "Antes de anidar, docenas de flamencos marchan muy juntos al mismo paso, estiran el cuello y voltean la cabeza de un lado a otro. Solo cuando bailan suficientes, toda la colonia empieza a anidar."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Warum ist der Flamingo rosa?", "Kannst du auf einem Bein stehen wie ein Flamingo?", "Wie frisst er?"],
+      "es": ["¿Por qué es rosa el flamenco?", "¿Puedes pararte en una pata como un flamenco?", "¿Cómo come?"]
+    },
+    "realWorld": {
+      "de": "Bootstour in Ría Lagartos oder Celestún (beste Zeit: Winter bis Frühling). Zuhause: Wer kann länger auf einem Bein stehen – Mama, Papa oder du?",
+      "es": "Paseo en lancha en Ría Lagartos o Celestún (mejor de invierno a primavera). En casa: ¿quién aguanta más en una pata, mamá, papá o tú?"
+    }
+  },
+  "links": [],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

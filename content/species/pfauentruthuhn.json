@@ -1,0 +1,105 @@
+{
+  "id": "pfauentruthuhn",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": ["jungle"],
+  "status": "near-threatened",
+  "names": { "de": "Pfauentruthuhn", "es": "Pavo ocelado", "sci": "Meleagris ocellata" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "gobble" },
+  "anim": ["puff", "hop"],
+  "attributes": { "size": "big", "colors": ["blue", "green", "orange"], "diet": "seeds", "active": "day" },
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "kid": {
+    "intro": { "de": "Das ist das Pfauentruthuhn!", "es": "¡Es el pavo ocelado!" },
+    "hint": {
+      "de": "Im Dschungel spaziert ein Vogel mit blauem Kopf!",
+      "es": "¡En la selva camina un pájaro con la cabeza azul!"
+    },
+    "where": { "de": "Wo ist das Pfauentruthuhn?", "es": "¿Dónde está el pavo ocelado?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "pfauentruthuhn.fact.1",
+      "de": "Seine Federn haben glänzende Augen, wie beim Pfau.",
+      "es": "Sus plumas tienen ojitos brillantes, como el pavo real." },
+    { "stage": 1, "key": "pfauentruthuhn.fact.2",
+      "de": "Sein Kopf ist blau, mit orangen Kügelchen.",
+      "es": "Su cabeza es azul, con bolitas anaranjadas." },
+    { "stage": 1, "key": "pfauentruthuhn.fact.3",
+      "de": "Nachts schläft es oben in den Bäumen.",
+      "es": "En la noche duerme arriba en los árboles." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "Hahn ca. 90 cm, bis 5 kg", "es": "Macho aprox. 90 cm, hasta 5 kg" },
+      "status": {
+        "de": "Potenziell gefährdet (IUCN); lebt nur auf der Halbinsel Yucatán und direkt angrenzend",
+        "es": "Casi amenazado (UICN); vive solo en la península de Yucatán y sus alrededores"
+      }
+    },
+    "facts": [
+      { "key": "pfauentruthuhn.parent.1",
+        "hook": {
+          "de": "Es gibt nur zwei Truthahn-Arten auf der Welt – und das ist die bunte.",
+          "es": "Solo hay dos especies de guajolote en el mundo, y esta es la colorida."
+        },
+        "deeper": {
+          "de": "Der Truthahn aus Nordamerika ist der Vorfahr unserer Haustruthähne. Sein Vetter, das Pfauentruthuhn, lebt nur auf der Halbinsel Yucatán und in kleinen angrenzenden Gebieten – nirgends sonst auf der Welt.",
+          "es": "El guajolote de Norteamérica es el antepasado del guajolote doméstico. Su primo, el pavo ocelado, vive solo en la península de Yucatán y en pequeñas zonas vecinas, en ningún otro lugar del mundo."
+        },
+        "connection": {
+          "de": "Ein Verwandter vom Auerhuhn – beide sind Hühnervögel und balzen mit aufgefächertem Schwanz.",
+          "es": "Es pariente del urogallo de Baviera: los dos son galliformes y cortejan abriendo la cola."
+        } },
+      { "key": "pfauentruthuhn.parent.2",
+        "hook": {
+          "de": "„Ocellata“ heißt „mit kleinen Augen“.",
+          "es": "“Ocellata” quiere decir “con ojitos”."
+        },
+        "deeper": {
+          "de": "Die blau-bronzenen Augenflecken am Schwanz erinnern an den Pfau, daher der deutsche Name. Die Federn schimmern grün, bronze und blau – wie beim Eisvogel durch Lichtbrechung in der Federstruktur.",
+          "es": "Las manchas azul bronce de la cola parecen ojos, como en el pavo real. Las plumas brillan verde, bronce y azul, igual que el martín pescador, por cómo la luz se refleja en la estructura de la pluma."
+        },
+        "connection": null },
+      { "key": "pfauentruthuhn.parent.3",
+        "hook": {
+          "de": "Anders als Haustruthähne fliegt es richtig gut.",
+          "es": "A diferencia del guajolote de granja, vuela muy bien."
+        },
+        "deeper": {
+          "de": "Bei Gefahr rennt es zuerst, fliegt aber auch kraftvoll kurze Strecken. Zum Schlafen fliegt es abends hoch in die Bäume, wo es vor Jaguar und Ozelot sicher ist.",
+          "es": "Si hay peligro primero corre, pero también vuela fuerte por tramos cortos. Para dormir vuela en la tarde a lo alto de los árboles, donde está a salvo del jaguar y del ocelote."
+        },
+        "connection": null },
+      { "key": "pfauentruthuhn.parent.4",
+        "hook": {
+          "de": "Sein Balzruf klingt wie ein startender Motor.",
+          "es": "Su canto de cortejo suena como un motor que arranca."
+        },
+        "deeper": {
+          "de": "Statt zu kollern wie ein Haustruthahn, beginnt der Hahn mit tiefen, schneller werdenden Trommellauten und endet mit einem gurgelnden Ruf. Gleichzeitig spreizt er den Schwanz und lässt die Flügel schleifen.",
+          "es": "En vez del “glu-glu” del guajolote, el macho empieza con sonidos graves como tambor que van acelerando y termina con un llamado gorgoteante. Al mismo tiempo abre la cola y arrastra las alas."
+        },
+        "connection": null },
+      { "key": "pfauentruthuhn.parent.5",
+        "hook": {
+          "de": "Schon die Maya kannten und malten es.",
+          "es": "Los mayas ya lo conocían y lo pintaban."
+        },
+        "deeper": {
+          "de": "Auf Maya-Bildern und in Handschriften tauchen Truthähne auf, und Knochenfunde zeigen, dass das Pfauentruthuhn eine wichtige Nahrung war. In Maya-Ruinen wie Calakmul oder Tikal laufen heute wieder viele umher, weil sie dort geschützt sind.",
+          "es": "En pinturas y códices mayas aparecen guajolotes, y los huesos encontrados muestran que el pavo ocelado era un alimento importante. Hoy en ruinas mayas como Calakmul o Tikal se ven muchos, porque ahí están protegidos."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Welche Farben siehst du am Pfauentruthuhn?", "Wo schläft es nachts?", "Wo hast du schon mal einen Truthahn gesehen?"],
+      "es": ["¿Qué colores ves en el pavo ocelado?", "¿Dónde duerme en la noche?", "¿Dónde has visto un guajolote?"]
+    },
+    "realWorld": {
+      "de": "Bei einem Ausflug zu Maya-Ruinen (z. B. Cobá oder Calakmul) früh am Morgen nach Pfauentruthühnern Ausschau halten – sie sind dort oft erstaunlich zutraulich.",
+      "es": "En una visita a ruinas mayas (por ejemplo Cobá o Calakmul), temprano en la mañana, busquen pavos ocelados: ahí suelen dejarse ver de cerca."
+    }
+  },
+  "links": ["auerhuhn", "eisvogel"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}

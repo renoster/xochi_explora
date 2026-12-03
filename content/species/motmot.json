@@ -1,0 +1,105 @@
+{
+  "id": "motmot",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": ["cenote"],
+  "status": "least-concern",
+  "names": { "de": "Brauenmotmot", "es": "Momoto cejiturquesa", "sci": "Eumomota superciliosa" },
+  "media": { "illustration": "svg", "photo": null, "photoCredit": null, "sound": "toh" },
+  "anim": ["hop"],
+  "attributes": { "size": "small", "colors": ["turquoise", "green", "orange"], "diet": "insects", "active": "day" },
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "kid": {
+    "intro": { "de": "Das ist der Motmot, der Uhrenvogel!", "es": "¡Es el momoto, el pájaro reloj!" },
+    "hint": {
+      "de": "Am Cenote wackelt ein langer Schwanz hin und her: tick, tack!",
+      "es": "¡En el cenote una cola larga se mueve de un lado a otro: tic, tac!"
+    },
+    "where": { "de": "Wo ist der Motmot?", "es": "¿Dónde está el momoto?" }
+  },
+  "facts": [
+    { "stage": 1, "key": "motmot.fact.1",
+      "de": "Er wackelt mit dem Schwanz wie eine Uhr: tick, tack!",
+      "es": "¡Mueve la cola como un reloj: tic, tac!" },
+    { "stage": 1, "key": "motmot.fact.2",
+      "de": "Er wohnt in einem Loch in der Wand vom Cenote.",
+      "es": "Vive en un hoyito en la pared del cenote." },
+    { "stage": 1, "key": "motmot.fact.3",
+      "de": "Über seinen Augen hat er türkise Streifen.",
+      "es": "Arriba de los ojos tiene rayitas turquesa." }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": { "de": "ca. 34 cm, davon mehr als die Hälfte Schwanz", "es": "aprox. 34 cm, más de la mitad es cola" },
+      "status": {
+        "de": "Nicht gefährdet; Nationalvogel von El Salvador und Nicaragua",
+        "es": "No amenazado; ave nacional de El Salvador y Nicaragua"
+      }
+    },
+    "facts": [
+      { "key": "motmot.parent.1",
+        "hook": {
+          "de": "Mit dem Schwanz sagt er zum Feind: Ich hab dich gesehen!",
+          "es": "Con la cola le dice al enemigo: ¡ya te vi!"
+        },
+        "deeper": {
+          "de": "Entdeckt er eine Schlange oder einen Greifvogel, pendelt er den Schwanz deutlich hin und her. Forschende haben gezeigt: Das ist eine Botschaft an den Räuber – „Anschleichen lohnt sich nicht, ich bin wachsam.“",
+          "es": "Cuando descubre una serpiente o un ave rapaz, mueve la cola como péndulo. Los investigadores comprobaron que es un mensaje para el depredador: “No vale la pena acercarte, ya te vi.”"
+        },
+        "connection": null },
+      { "key": "motmot.parent.2",
+        "hook": {
+          "de": "Die kahlen Stellen am Schwanz macht er sich selbst.",
+          "es": "Las partes peladas de su cola se las hace él solo."
+        },
+        "deeper": {
+          "de": "Die Federäste in der Mitte der beiden langen Schwanzfedern sitzen locker und fallen beim Putzen ab. Übrig bleibt ein nackter Schaft mit einem „Paddel“ am Ende – deshalb sieht der Schwanz aus wie ein Uhrpendel.",
+          "es": "Las barbas en medio de las dos plumas largas de la cola están flojas y se caen cuando se acicala. Queda el eje pelado con una “paleta” al final; por eso la cola parece el péndulo de un reloj."
+        },
+        "connection": null },
+      { "key": "motmot.parent.3",
+        "hook": {
+          "de": "Er brütet in Tunneln – oft in den Wänden der Cenotes.",
+          "es": "Anida en túneles, muchas veces en las paredes de los cenotes."
+        },
+        "deeper": {
+          "de": "Auf der flachen Kalk-Halbinsel Yucatán gibt es kaum Flussufer. Die steilen Wände der Cenotes, Steinbrüche und sogar Maya-Ruinen sind deshalb seine Brutplätze. Der Tunnel kann über einen Meter lang sein.",
+          "es": "En la península de Yucatán, plana y de piedra caliza, casi no hay orillas de río. Por eso anida en las paredes de cenotes, canteras y hasta ruinas mayas. El túnel puede medir más de un metro."
+        },
+        "connection": {
+          "de": "Genau wie der Eisvogel an der Traun gräbt er eine Bruthöhle in eine Wand.",
+          "es": "Igual que el martín pescador en el río Traun, cava su nido en una pared."
+        } },
+      { "key": "motmot.parent.4",
+        "hook": {
+          "de": "Auf Maya heißt er „Toh“.",
+          "es": "En maya se llama “Toh”."
+        },
+        "deeper": {
+          "de": "Der Name ahmt seinen tiefen Ruf nach. In einer Maya-Legende versteckt sich der eitle Toh bei einem Sturm, während die anderen Vögel helfen – und verliert dabei Federn vom Schwanz. Heute gilt er als Glücksbringer, weil er den Menschen Wasser in den Cenotes zeigt.",
+          "es": "El nombre imita su canto grave. En una leyenda maya, el vanidoso Toh se esconde durante una tormenta mientras las demás aves ayudan, y pierde plumas de la cola. Hoy se le tiene cariño porque señala el agua de los cenotes."
+        },
+        "connection": null },
+      { "key": "motmot.parent.5",
+        "hook": {
+          "de": "Wo ein Motmot sitzt, ist oft Wasser in der Nähe.",
+          "es": "Donde hay un momoto, muchas veces hay agua cerca."
+        },
+        "deeper": {
+          "de": "Weil er gern an Cenotes brütet, sagt man in Yucatán, der Toh zeige den Weg zum Wasser. Er sitzt oft lange still auf einem Ast und schnappt sich dann Insekten, Eidechsen oder kleine Frösche.",
+          "es": "Como le gusta anidar en los cenotes, en Yucatán se dice que el Toh enseña el camino al agua. Se queda mucho rato quieto en una rama y luego atrapa insectos, lagartijas o ranitas."
+        },
+        "connection": null }
+    ],
+    "talkPrompts": {
+      "de": ["Wie macht der Motmot mit dem Schwanz?", "Wo wohnt er?", "Kannst du mit dem Arm tick-tack machen?"],
+      "es": ["¿Cómo mueve el momoto la cola?", "¿Dónde vive?", "¿Puedes hacer tic-tac con el brazo?"]
+    },
+    "realWorld": {
+      "de": "Beim nächsten Cenote-Besuch zuerst leise nach oben an die Felswände schauen – der Motmot sitzt oft am Eingang.",
+      "es": "En la próxima visita a un cenote, primero miren en silencio hacia las paredes de roca: el momoto suele estar en la entrada."
+    }
+  },
+  "links": ["eisvogel"],
+  "factChecked": { "by": "", "date": "", "sources": [] }
+}
