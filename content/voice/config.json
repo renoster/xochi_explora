@@ -14,14 +14,18 @@
         { "voice": "de-DE-KatjaNeural" },
         { "voice": "de-DE-AmalaNeural" },
         { "voice": "de-DE-MajaNeural" },
-        { "voice": "de-DE-SeraphinaMultilingualNeural" }
+        { "voice": "de-DE-SeraphinaMultilingualNeural", "note": "kann auch Spanisch (siehe ES)" },
+        { "voice": "de-DE-Seraphina:DragonHDLatestNeural", "note": "HD-Stimme, besonders natürlich" },
+        { "voice": "es-MX-DaliaMultilingualNeural", "langTag": "de-DE", "note": "mexikanische Stimme spricht Deutsch – eine Xochi-Stimme für beide Sprachen" }
       ],
       "es": [
         { "voice": "es-MX-MarinaNeural" },
         { "voice": "es-MX-DaliaNeural" },
         { "voice": "es-MX-RenataNeural" },
         { "voice": "es-MX-LarissaNeural" },
-        { "voice": "de-DE-SeraphinaMultilingualNeural", "langTag": "es-MX", "note": "same voice as German Seraphina: one Xochi voice in both languages" }
+        { "voice": "es-MX-DaliaMultilingualNeural", "note": "kann auch Deutsch (siehe DE)" },
+        { "voice": "de-DE-SeraphinaMultilingualNeural", "langTag": "es-MX", "note": "deutsche Stimme spricht Spanisch – eine Xochi-Stimme für beide Sprachen" },
+        { "voice": "de-DE-Seraphina:DragonHDLatestNeural", "langTag": "es-MX", "note": "HD-Stimme auf Spanisch" }
       ]
     }
   }

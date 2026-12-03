@@ -154,10 +154,15 @@ async function cmdSamples() {
       const variants = [null, ...((info.StyleList ?? []).includes('cheerful') ? ['cheerful'] : [])];
       for (const style of variants) {
         const v = { ...c, style, rate: config[lang].rate, pitch: config[lang].pitch };
-        const file = `${lang}-${c.voice}${style ? '-' + style : ''}.mp3`;
+        const file = `${lang}-${c.voice.replace(/[^A-Za-z0-9-]/g, "_")}${style ? "-" + style : ""}.mp3`;
         process.stdout.write(`  ${file} … `);
-        await writeFile(join(dir, file), await synth(ssml(v, config.samples.text[lang], lang)));
-        console.log('ok');
+        try {
+          await writeFile(join(dir, file), await synth(ssml(v, config.samples.text[lang], lang)));
+          console.log('ok');
+        } catch (e) {
+          console.log(`FAILED (${e.message.slice(0, 120)})`);
+          continue;
+        }
         cards[lang].push({ file, name: info.LocalName ?? info.DisplayName, voice: c.voice, style, note: c.note ?? '' });
       }
     }
