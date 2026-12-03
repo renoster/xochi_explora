@@ -1,1 +1,22 @@
-{}
+{
+  "de/eisvogel.fact.1": "audio/voice/de/eisvogel.fact.1.mp3",
+  "de/eisvogel.fact.2": "audio/voice/de/eisvogel.fact.2.mp3",
+  "de/eisvogel.fact.3": "audio/voice/de/eisvogel.fact.3.mp3",
+  "de/eisvogel.hint": "audio/voice/de/eisvogel.hint.mp3",
+  "de/eisvogel.intro": "audio/voice/de/eisvogel.intro.mp3",
+  "de/xochi.again": "audio/voice/de/xochi.again.mp3",
+  "de/xochi.greet": "audio/voice/de/xochi.greet.mp3",
+  "de/xochi.praise": "audio/voice/de/xochi.praise.mp3",
+  "de/xochi.search": "audio/voice/de/xochi.search.mp3",
+  "de/xochi.voiceTest": "audio/voice/de/xochi.voiceTest.mp3",
+  "es/eisvogel.fact.1": "audio/voice/es/eisvogel.fact.1.mp3",
+  "es/eisvogel.fact.2": "audio/voice/es/eisvogel.fact.2.mp3",
+  "es/eisvogel.fact.3": "audio/voice/es/eisvogel.fact.3.mp3",
+  "es/eisvogel.hint": "audio/voice/es/eisvogel.hint.mp3",
+  "es/eisvogel.intro": "audio/voice/es/eisvogel.intro.mp3",
+  "es/xochi.again": "audio/voice/es/xochi.again.mp3",
+  "es/xochi.greet": "audio/voice/es/xochi.greet.mp3",
+  "es/xochi.praise": "audio/voice/es/xochi.praise.mp3",
+  "es/xochi.search": "audio/voice/es/xochi.search.mp3",
+  "es/xochi.voiceTest": "audio/voice/es/xochi.voiceTest.mp3"
+}

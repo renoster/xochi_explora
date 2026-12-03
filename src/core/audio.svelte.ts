@@ -256,6 +256,7 @@ function playVoice(url: string): Promise<void> {
     a.addEventListener('error', fail);
     a.addEventListener('pause', done); // stopAll() pauses -> resolve
     a.src = url;
+    log(`♪ ${url.split('/').slice(-2).join('/')}`);
     a.play().catch((e: unknown) => {
       log(`✖ Sprachdatei: ${e instanceof Error ? e.name : String(e)}`);
       done();
