@@ -63,19 +63,25 @@
     {
       "stage": 1,
       "key": "mobula.fact.3",
-      "de": "Er schwimmt mit ganz vielen Freunden zusammen.",
-      "es": "Nada junto con muchísimos amigos."
+      "de": "Er schwimmt mit ganz vielen anderen Rochen zusammen.",
+      "es": "Nada junto con muchísimas otras mantarrayas."
+    },
+    {
+      "stage": 1,
+      "key": "mobula.fact.4",
+      "de": "Er frisst winzige Tierchen, die im Wasser schweben.",
+      "es": "Come animalitos diminutos que flotan en el agua."
     }
   ],
   "parentCard": {
     "profile": {
       "size": {
-        "de": "bis 1,1 m Spannweite",
-        "es": "hasta 1.1 m de ancho"
+        "de": "meist knapp 1 m, bis 1,3 m Spannweite; bis 25 kg",
+        "es": "normalmente casi 1 m, hasta 1.3 m de ancho; hasta 25 kg"
       },
       "status": {
-        "de": "Gefährdet (Rote Liste: verletzlich)",
-        "es": "Vulnerable (Lista Roja)"
+        "de": "Weltweit gefährdet (IUCN: verletzlich); in Mexiko unter besonderem Schutz (NOM-059: Pr)",
+        "es": "Vulnerable en el mundo (UICN); en México sujeta a protección especial (NOM-059: Pr)"
       }
     },
     "facts": [
@@ -86,20 +92,20 @@
           "es": "Saltan hasta dos metros de alto, y nadie sabe bien por qué."
         },
         "deeper": {
-          "de": "Die Rochen schnellen aus dem Wasser, drehen sich manchmal sogar in der Luft und landen mit einem lauten Platscher. Vielleicht ist es ein Signal an die anderen, ein Teil der Balz, oder sie schütteln Parasiten ab. Das ist noch ein echtes Rätsel der Wissenschaft.",
-          "es": "Las mantarrayas salen disparadas del agua, a veces giran en el aire y caen con un gran chapuzón. Tal vez es una señal para las demás, parte del cortejo, o se quitan parásitos. Todavía es un misterio para la ciencia."
+          "de": "Die Rochen schnellen aus dem Wasser und landen mit einem lauten Platscher. Vielleicht ist es ein Signal an die anderen, ein Teil der Balz oder der gemeinsamen Jagd. Das ist noch ein echtes Rätsel der Wissenschaft.",
+          "es": "Las mantarrayas salen disparadas del agua y caen con un gran chapuzón. Tal vez es una señal para las demás, parte del cortejo o de la caza en grupo. Todavía es un misterio para la ciencia."
         },
         "connection": null
       },
       {
         "key": "mobula.parent.2",
         "hook": {
-          "de": "Im Frühling treffen sich Tausende im Meer von Cortés.",
-          "es": "En primavera se juntan miles en el mar de Cortés."
+          "de": "Im Frühling und Frühsommer treffen sich Tausende im Meer von Cortés.",
+          "es": "En primavera y a inicios del verano se juntan miles en el mar de Cortés."
         },
         "deeper": {
-          "de": "In manchen Jahren bilden sie riesige Schwärme, die von oben wie ein dunkler Teppich aussehen. Dann springen überall gleichzeitig Rochen aus dem Wasser – es klingt wie Applaus.",
-          "es": "Algunos años forman cardúmenes enormes que desde arriba parecen una alfombra oscura. Entonces saltan mantarrayas por todos lados al mismo tiempo, y suena como un aplauso."
+          "de": "In manchen Jahren bilden sie riesige Schwärme aus Zehntausenden Rochen, und viele springen stundenlang aus dem Wasser. Forscher haben dort auch gesehen, wie über hundert Rochen bei der Balz stundenlang im Kreis schwimmen.",
+          "es": "Algunos años forman cardúmenes enormes de decenas de miles de mantarrayas, y muchas saltan durante horas. Los científicos también han visto ahí a más de cien mantarrayas nadando en círculo por horas durante el cortejo."
         },
         "connection": null
       },
@@ -110,8 +116,8 @@
           "es": "Comen animalitos tan chiquitos que casi no se ven."
         },
         "deeper": {
-          "de": "Mit zwei Kopflappen leiten sie Wasser in ihr Maul und filtern daraus Plankton – kleine Krebschen und Larven.",
-          "es": "Con dos aletas en la cabeza llevan agua a su boca y de ahí filtran plancton: camaroncitos y larvas."
+          "de": "Mit zwei Kopflappen leiten sie Wasser in ihr Maul und filtern daraus Plankton, vor allem winzige Garnelen.",
+          "es": "Con dos aletas en la cabeza llevan agua a su boca y de ahí filtran plancton, sobre todo camaroncitos diminutos."
         },
         "connection": {
           "de": "Wie der Walhai: riesiges Maul, winziges Essen.",
@@ -125,8 +131,8 @@
           "es": "Son los primos chiquitos de la manta gigante."
         },
         "deeper": {
-          "de": "Teufelsrochen und Mantas gehören zur selben Gattung Mobula. Die Riesenmanta wird aber bis zu siebenmal breiter.",
-          "es": "Las mantarrayas voladoras y las mantas gigantes son del mismo grupo, Mobula. Pero la manta gigante llega a ser hasta siete veces más ancha."
+          "de": "Teufelsrochen und Mantas gehören zur selben Gattung Mobula. Die Riesenmanta wird aber etwa fünfmal so breit.",
+          "es": "Las mantarrayas voladoras y las mantas gigantes son del mismo grupo, Mobula. Pero la manta gigante llega a ser como cinco veces más ancha."
         },
         "connection": null
       },
@@ -156,16 +162,116 @@
       ]
     },
     "realWorld": {
-      "de": "Im Frühsommer sieht man vom Boot, manchmal sogar vom Ufer der Ostkap-Küste aus springende Rochen. Zuhause: Arme ausbreiten und wie ein Rochen „fliegen“.",
-      "es": "A inicios del verano se ven mantarrayas saltando desde una lancha, y a veces hasta desde la orilla del East Cape. En casa: abran los brazos y “vuelen” como mantarraya."
+      "de": "Im späten Frühling (etwa April bis Juni) sieht man vom Boot aus, manchmal sogar vom Ufer, springende Rochen, zum Beispiel bei La Ventana südlich von La Paz. Zuhause: Arme ausbreiten und wie ein Rochen „fliegen“.",
+      "es": "A finales de la primavera (más o menos de abril a junio) se ven mantarrayas saltando desde una lancha, y a veces hasta desde la orilla, por ejemplo en La Ventana, al sur de La Paz. En casa: abran los brazos y “vuelen” como mantarraya."
     }
   },
   "links": [
     "manta"
   ],
   "factChecked": {
-    "by": "",
-    "date": "",
-    "sources": []
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://mantatrust.org/mobula-munkiana",
+        "title": "Manta Trust – Munk’s pygmy devil ray (size, Sea of Cortez aggregations of tens of thousands, breaching)",
+        "supports": [
+          "mobula.fact.1",
+          "mobula.fact.3",
+          "mobula.parent.1",
+          "mobula.parent.2",
+          "mobula.parent.4",
+          "profile.size",
+          "profile.status",
+          "attributes",
+          "habitats",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://www.nhm.ac.uk/discover/the-spectacular-display-of-the-mobula-ray.html",
+        "title": "Natural History Museum London – The spectacular display of the mobula ray (leaps ~2 m, hours of leaping, reasons unknown, filter-feeding)",
+        "supports": [
+          "mobula.fact.1",
+          "mobula.fact.2",
+          "mobula.fact.4",
+          "mobula.parent.1",
+          "mobula.parent.2",
+          "mobula.parent.3",
+          "talkPrompts"
+        ]
+      },
+      {
+        "url": "https://sharksandrays.com/munks-devil-ray/",
+        "title": "SharksAndRays.com species profile – Munk’s devil ray (max 110 cm, feeds heavily on mysid shrimps)",
+        "supports": [
+          "mobula.fact.4",
+          "mobula.parent.3",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.fishbase.org/summary/Mobula-munkiana",
+        "title": "FishBase – Mobula munkiana (IUCN Vulnerable, assessed 2018)",
+        "supports": [
+          "profile.status",
+          "status"
+        ]
+      },
+      {
+        "supports": [
+          "profile.status",
+          "status"
+        ],
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5578808&fecha=14/11/2019",
+        "title": "DOF 14/11/2019 – Modificación del Anexo Normativo III de la NOM-059-SEMARNAT-2010 (Lista de especies en riesgo) – Mobula munkiana: Pr"
+      },
+      {
+        "url": "https://research.mantatrust.org/palacios-et-al-2023-2",
+        "title": "Palacios et al. 2023, Marine Biology – courtship and mating of Mobula munkiana in the southern Gulf of California (April–June; La Ventana, Ensenada de Muertos)",
+        "supports": [
+          "mobula.parent.2",
+          "seasons",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://www.nationalgeographic.com/animals/article/devil-ray-courtship-vortex-behavior-mobulas",
+        "title": "National Geographic – Devil ray “courtship vortex” (122 rays circling for 5 h, aggregations of tens of thousands)",
+        "supports": [
+          "mobula.parent.2"
+        ]
+      },
+      {
+        "url": "https://divernet.com/world-dives/north-central-america/devil-rays-la-ventana/",
+        "title": "Divernet – Devil rays of La Ventana (late April–June aggregations)",
+        "supports": [
+          "seasons",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://researchrepository.universityofgalway.ie/entities/publication/4b605624-e5a4-4879-98da-b139753252f8",
+        "title": "White et al. 2017, Zool. J. Linn. Soc. – Phylogeny of manta and devil rays (Manta placed in Mobula)",
+        "supports": [
+          "mobula.parent.4"
+        ]
+      },
+      {
+        "url": "https://www.floridamuseum.ufl.edu/fish/discover/rays-skates/biology",
+        "title": "Florida Museum of Natural History – Ray and skate biology (cartilage skeleton)",
+        "supports": [
+          "mobula.parent.5"
+        ]
+      },
+      {
+        "url": "https://www.Britannica.Com/animal/chondrichthian/Form-and-function",
+        "title": "Encyclopaedia Britannica – Chondrichthyan form and function (ray gill openings on lower surface)",
+        "supports": [
+          "mobula.parent.5"
+        ]
+      }
+    ]
   }
 }

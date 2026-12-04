@@ -67,6 +67,12 @@
       "key": "golfina.fact.3",
       "de": "Sie ist die kleinste Meeresschildkröte hier.",
       "es": "Es la tortuga marina más pequeña de aquí."
+    },
+    {
+      "stage": 1,
+      "key": "golfina.fact.4",
+      "de": "Im Meer frisst sie gern Krebse.",
+      "es": "En el mar le gusta comer cangrejos."
     }
   ],
   "parentCard": {
@@ -76,8 +82,8 @@
         "es": "Caparazón de 60–70 cm, 35–45 kg"
       },
       "status": {
-        "de": "Gefährdet (Rote Liste: verletzlich); in Mexiko streng geschützt",
-        "es": "Vulnerable (Lista Roja); en México en peligro de extinción y estrictamente protegida"
+        "de": "Weltweit gefährdet (IUCN: verletzlich); in Mexiko vom Aussterben bedroht (NOM-059: P) und streng geschützt",
+        "es": "Vulnerable en el mundo (UICN); en México en peligro de extinción (NOM-059: P) y estrictamente protegida"
       }
     },
     "facts": [
@@ -88,8 +94,8 @@
           "es": "En México a veces llegan miles al mismo tiempo a la playa."
         },
         "deeper": {
-          "de": "An einigen Stränden, etwa in Oaxaca, nisten Golfinas in Massen-Ankünften, „Arribadas“ genannt. In Los Cabos kommen sie einzeln, von Juli bis Dezember, meist nachts.",
-          "es": "En algunas playas, como en Oaxaca, las golfinas llegan en masa en las famosas “arribadas”. En Los Cabos llegan de una en una, de julio a diciembre, casi siempre de noche."
+          "de": "An einigen Stränden, etwa in Oaxaca, nisten Golfinas in Massen-Ankünften, „Arribadas“ genannt. In Los Cabos kommen sie einzeln, vor allem von Juni bis November und meist nachts.",
+          "es": "En algunas playas, como en Oaxaca, las golfinas llegan en masa en las famosas “arribadas”. En Los Cabos llegan de una en una, sobre todo de junio a noviembre y casi siempre de noche."
         },
         "connection": null
       },
@@ -100,8 +106,8 @@
           "es": "Un nido tiene como 100 huevos, del tamaño de pelotas de ping-pong."
         },
         "deeper": {
-          "de": "Die Mutter gräbt mit den Hinterflossen ein tiefes Loch, legt die Eier hinein, deckt sie zu und kehrt ins Meer zurück. Die Sonne brütet sie etwa 45 bis 55 Tage lang aus.",
-          "es": "La mamá cava un hoyo profundo con las aletas de atrás, pone los huevos, los tapa y regresa al mar. El sol los incuba unos 45 a 55 días."
+          "de": "Die Mutter gräbt mit den Hinterflossen ein tiefes Loch, legt die Eier hinein, deckt sie zu und kehrt ins Meer zurück. Der von der Sonne gewärmte Sand brütet sie etwa sieben bis acht Wochen lang aus.",
+          "es": "La mamá cava un hoyo profundo con las aletas de atrás, pone los huevos, los tapa y regresa al mar. La arena calentada por el sol los incuba unas siete u ocho semanas."
         },
         "connection": null
       },
@@ -123,8 +129,8 @@
       {
         "key": "golfina.parent.4",
         "hook": {
-          "de": "Ihr Panzer ist fast rund und olivgrün.",
-          "es": "Su caparazón es casi redondo y verde olivo."
+          "de": "Ihr Panzer ist herzförmig und olivgrün.",
+          "es": "Su caparazón tiene forma de corazón y es verde olivo."
         },
         "deeper": {
           "de": "Daher ihr deutscher Name „Oliv-Bastardschildkröte“. Im Englischen heißt sie „Olive Ridley“.",
@@ -166,8 +172,89 @@
     "karettschildkroete"
   ],
   "factChecked": {
-    "by": "",
-    "date": "",
-    "sources": []
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://www.fisheries.noaa.gov/species/olive-ridley-turtle",
+        "title": "NOAA Fisheries – Olive Ridley Turtle (size, smallest sea turtles, diet, ~100 eggs, La Escobilla arribadas, hatchlings and artificial light)",
+        "supports": [
+          "golfina.fact.1",
+          "golfina.fact.3",
+          "golfina.fact.4",
+          "golfina.parent.1",
+          "golfina.parent.2",
+          "golfina.parent.3",
+          "golfina.parent.4",
+          "profile.size",
+          "profile.status",
+          "attributes",
+          "habitats",
+          "talkPrompts",
+          "kid.hint"
+        ]
+      },
+      {
+        "supports": [
+          "profile.status",
+          "status"
+        ],
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5578808&fecha=14/11/2019",
+        "title": "DOF 14/11/2019 – Modificación del Anexo Normativo III de la NOM-059-SEMARNAT-2010 (Lista de especies en riesgo) – Lepidochelys olivacea: P (en peligro de extinción)"
+      },
+      {
+        "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6878/7496?inline=1",
+        "title": "Journal of Threatened Taxa 13(5) 2021 – olive ridley nesting: hatchlings emerge nocturnally after ~45–50 days",
+        "supports": [
+          "golfina.fact.2",
+          "golfina.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.nationalgeographic.com/environment/article/california-olive-ridley-sea-turtle-baby-hatchlings-el-nino",
+        "title": "National Geographic – olive ridley nest in California hatched after 58-day incubation (USFWS)",
+        "supports": [
+          "golfina.parent.2"
+        ]
+      },
+      {
+        "url": "https://sealifebase.se/Summary/SpeciesSummary.php?id=67020",
+        "title": "SeaLifeBase – Lepidochelys olivacea (egg diameter 3.2–4.5 cm ≈ ping-pong ball)",
+        "supports": [
+          "golfina.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.posta.com.mx/mexico/inicia-temporada-alta-de-anidacion-de-tortuga-marina-en-los-cabos/vl1603147",
+        "title": "Posta (news) – Programa Municipal de Protección a la Tortuga Marina de Los Cabos: high season June–November",
+        "supports": [
+          "golfina.parent.1",
+          "golfina.parent.3",
+          "seasons"
+        ]
+      },
+      {
+        "url": "https://www.posta.com.mx/mexico/cuenta-los-cabos-con-21-corrales-de-anidacion-de-tortuga-golfina/v-vl1552740",
+        "title": "Posta (news) – Los Cabos has 21 protected nesting corrals for golfina turtles; releases Aug–Nov",
+        "supports": [
+          "golfina.parent.3",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://chm.cbd.int/api/v2013/documents/7DFED332-8E25-6C00-8F1B-FD50DFBE5D54/attachments/210188/Meta12-CONANP%20TORTUGAS.pdf",
+        "title": "CONANP – Meta 12 tortugas marinas: veda total 31 May 1990; La Escobilla nestings rose from < 300,000 to > 1 million",
+        "supports": [
+          "golfina.parent.5"
+        ]
+      },
+      {
+        "url": "https://faolex.fao.org/docs/pdf/mex1865.pdf",
+        "title": "FAOLEX – Acuerdo DOF 31/05/1990: veda total e indefinida de tortugas marinas",
+        "supports": [
+          "golfina.parent.5"
+        ]
+      }
+    ]
   }
 }

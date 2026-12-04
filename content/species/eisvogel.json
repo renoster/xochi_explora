@@ -66,19 +66,25 @@
     {
       "stage": 1,
       "key": "eisvogel.fact.3",
-      "de": "Er wohnt in einem Tunnel im Flussufer.",
-      "es": "Vive en un túnel en la orilla del río."
+      "de": "Seine Babys wachsen in einem Tunnel im Flussufer auf.",
+      "es": "Sus pollitos crecen en un túnel en la orilla del río."
+    },
+    {
+      "stage": 1,
+      "key": "eisvogel.fact.4",
+      "de": "Er ruft ganz hoch und hell: Tiiiet!",
+      "es": "¡Llama muy agudito: tiiii!"
     }
   ],
   "parentCard": {
     "profile": {
       "size": {
-        "de": "ca. 16 cm, ca. 40 g",
-        "es": "aprox. 16 cm, aprox. 40 g"
+        "de": "ca. 16–19 cm, ca. 35–45 g",
+        "es": "aprox. 16–19 cm, aprox. 35–45 g"
       },
       "status": {
-        "de": "Streng geschützt (Bundesnaturschutzgesetz)",
-        "es": "Estrictamente protegido en Alemania"
+        "de": "Streng geschützt (Bundesnaturschutzgesetz, EU-Vogelschutzrichtlinie Anhang I); Rote Liste Bayern (2016): gefährdet; Deutschland (2020): ungefährdet",
+        "es": "Estrictamente protegido en Alemania (y en la Directiva de Aves de la UE, anexo I); en Baviera está amenazado (Lista Roja 2016), en toda Alemania no"
       }
     },
     "facts": [
@@ -89,12 +95,12 @@
           "es": "Su azul en realidad no es azul."
         },
         "deeper": {
-          "de": "Eisvogelfedern enthalten kein blaues Farbpigment. Winzige Strukturen in den Federn streuen das Licht so, dass wir Blau sehen – ähnlich wie bei einer Seifenblase. Je nach Blickwinkel schimmert er türkis bis kobaltblau.",
-          "es": "Las plumas del martín pescador no tienen pigmento azul. Pequeñísimas estructuras en las plumas dispersan la luz y por eso vemos azul, como en una burbuja de jabón. Según el ángulo brilla de turquesa a azul cobalto."
+          "de": "Eisvogelfedern enthalten kein blaues Farbpigment. Winzige schwammartige Strukturen in den Federn streuen das Licht so, dass wir Blau sehen – ähnlich wie eine Seifenblase ohne Farbstoff bunt schimmert. Je nach Blickwinkel schimmert er türkis bis kobaltblau. Das Orange am Bauch kommt dagegen von echtem Farbstoff.",
+          "es": "Las plumas del martín pescador no tienen pigmento azul. Pequeñísimas estructuras como esponjitas dentro de las plumas dispersan la luz y por eso vemos azul, igual que una burbuja de jabón brilla de colores sin tener pintura. Según el ángulo brilla de turquesa a azul cobalto. En cambio, el naranja de la panza sí viene de un pigmento."
         },
         "connection": {
-          "de": "Auch Kolibris in Cancún und Los Cabos schimmern durch Lichtstrukturen statt Farbstoff.",
-          "es": "Los colibríes de Cancún y Los Cabos también brillan por estructuras de luz, no por pigmento."
+          "de": "Auch das Schillern der Kolibris in Cancún und Los Cabos entsteht durch winzige Strukturen in den Federn.",
+          "es": "El brillo de los colibríes de Cancún y Los Cabos también viene de estructuras diminutas en las plumas."
         }
       },
       {
@@ -104,8 +110,8 @@
           "es": "Un tren bala japonés copió su nariz del martín pescador."
         },
         "deeper": {
-          "de": "Der Shinkansen machte beim Einfahren in Tunnel einen lauten Knall. Der Ingenieur Eiji Nakatsu, ein Vogelbeobachter, formte die Zugnase nach dem Eisvogelschnabel – der taucht fast ohne Spritzer ins Wasser. Der Zug wurde leiser und brauchte weniger Strom.",
-          "es": "El Shinkansen hacía un fuerte estruendo al entrar a los túneles. El ingeniero Eiji Nakatsu, observador de aves, diseñó la nariz del tren como el pico del martín pescador, que entra al agua casi sin salpicar. El tren se volvió más silencioso y gastó menos energía."
+          "de": "Der Shinkansen machte beim Ausfahren aus Tunneln einen lauten Knall. Der Ingenieur Eiji Nakatsu, ein Vogelbeobachter, formte die Nase des Zugs der Baureihe 500 (1997) nach dem Eisvogelschnabel – der taucht fast ohne Spritzer ins Wasser. Der Zug wurde leiser und brauchte weniger Strom.",
+          "es": "El Shinkansen hacía un fuerte estruendo al salir de los túneles. El ingeniero Eiji Nakatsu, observador de aves, diseñó la nariz del tren serie 500 (1997) como el pico del martín pescador, que entra al agua casi sin salpicar. El tren se volvió más silencioso y gastó menos energía."
         },
         "connection": {
           "de": "Was könnten wir uns noch von Tieren abschauen?",
@@ -115,12 +121,12 @@
       {
         "key": "eisvogel.parent.3",
         "hook": {
-          "de": "Er gräbt einen bis zu 1 Meter langen Tunnel in die Uferwand.",
-          "es": "Excava un túnel de hasta 1 metro en la orilla del río."
+          "de": "Er gräbt einen fast 1 Meter langen Tunnel in die Uferwand.",
+          "es": "Excava un túnel de casi 1 metro en la orilla del río."
         },
         "deeper": {
-          "de": "Mit dem Schnabel hackt er eine Röhre in steile Lehmufer, am Ende liegt die Brutkammer. Dort sind Eier und Junge vor Räubern und Hochwasser sicher. Solche Steilufer gibt es nur an naturnahen Flüssen.",
-          "es": "Con el pico abre un túnel en orillas empinadas de tierra; al final está la cámara del nido. Ahí los huevos y polluelos están a salvo de depredadores e inundaciones. Esas orillas solo existen en ríos naturales."
+          "de": "Beide Eltern hacken mit dem Schnabel eine Röhre in steile Lehm- oder Sandufer und schieben die Erde mit den Füßen hinaus; am Ende liegt die Brutkammer. Dort sind Eier und Junge vor Räubern sicher. Solche Steilufer entstehen vor allem an naturnahen Flüssen.",
+          "es": "Los dos papás abren con el pico un túnel en orillas empinadas de barro o arena y sacan la tierra con las patas; al final está la cámara del nido. Ahí los huevos y polluelos están a salvo de los depredadores. Esas orillas se forman sobre todo en ríos naturales."
         },
         "connection": null
       },
@@ -131,8 +137,8 @@
           "es": "Golpea su pez contra una rama y se lo traga de cabeza."
         },
         "deeper": {
-          "de": "So wird der Fisch betäubt, und Schuppen und Flossen legen sich an, statt im Hals zu kratzen. Gräten und Schuppen würgt er später als kleines Gewölle wieder aus.",
-          "es": "Así aturde al pez, y las escamas y aletas quedan pegadas al cuerpo en vez de raspar la garganta. Después regurgita espinas y escamas en una pequeña bolita."
+          "de": "So stirbt der Fisch, und Schuppen, Flossen und Stacheln legen sich an, statt im Hals zu kratzen. Gräten und Schuppen würgt er später als kleines Gewölle wieder aus – solche Gewölle unter einem Ast verraten seinen Lieblingsplatz.",
+          "es": "Así el pez muere, y las escamas, aletas y espinas quedan pegadas al cuerpo en vez de raspar la garganta. Después regurgita espinas y escamas en una pequeña bolita; esas bolitas debajo de una rama delatan su lugar favorito."
         },
         "connection": null
       },
@@ -143,8 +149,8 @@
           "es": "Donde vive el martín pescador, el río está sano."
         },
         "deeper": {
-          "de": "Er jagt mit den Augen und braucht klares Wasser mit vielen kleinen Fischen. Strenge Winter, in denen die Gewässer zufrieren, sind gefährlich für ihn – dann findet er kein Futter.",
-          "es": "Caza con la vista y necesita agua clara con muchos peces pequeños. Los inviernos duros, cuando el agua se congela, son peligrosos para él: entonces no encuentra comida."
+          "de": "Er jagt von einem Ansitz aus mit den Augen und braucht klares Wasser mit vielen kleinen Fischen (meist 4–7 cm). Nach strengen Wintern finden viele Eisvögel nicht genug Futter, darum schwankt ihre Zahl stark von Jahr zu Jahr.",
+          "es": "Caza desde una rama, con la vista, y necesita agua clara con muchos peces pequeños (casi siempre de 4 a 7 cm). Después de inviernos muy duros, muchos martines pescadores no encuentran suficiente comida; por eso su número cambia mucho de un año a otro."
         },
         "connection": {
           "de": "Wie sieht das Wasser in der Traun aus, wenn wir das nächste Mal dort sind?",
@@ -169,13 +175,102 @@
       "es": "En el próximo paseo por el río Traun, busquen un destello azul volando bajito sobre el agua ¡y escuchen su “tiii” agudo!"
     }
   },
-  "links": [
-    "kolibri-xantus",
-    "colibri-tijereta"
-  ],
+  "links": ["xantuskolibri", "kolibri"],
   "factChecked": {
-    "by": "",
-    "date": "",
-    "sources": []
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/eisvogel/",
+        "title": "NABU: Eisvogel – Steckbrief (Tunnel knapp 1 m, Ruf „ziii“, Rote Liste Deutschland 2020: ungefährdet)",
+        "supports": [
+          "eisvogel.fact.1",
+          "eisvogel.fact.2",
+          "eisvogel.fact.3",
+          "eisvogel.fact.4",
+          "eisvogel.parent.3",
+          "profile.size",
+          "profile.status",
+          "attributes",
+          "habitats",
+          "seasons",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/voegel/botschafter-fuer-klare-fluesse",
+        "title": "waldwissen.net / LWF aktuell 71 (M. Lauterbach 2009): Der Eisvogel – Botschafter für saubere Flüsse",
+        "supports": [
+          "eisvogel.fact.1",
+          "eisvogel.fact.3",
+          "eisvogel.parent.3",
+          "eisvogel.parent.5",
+          "profile.size",
+          "attributes",
+          "habitats"
+        ]
+      },
+      {
+        "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx",
+        "title": "LfU Bayern: Rote Liste und Gesamtartenliste der Brutvögel Bayerns (2016) – Eisvogel Kategorie 3",
+        "supports": [
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://natureg.hessen.de/resources/recherche/VSW/Voegel/NA_VSW_014_Steckbrief_Eisvogel_Stand_2008_11.pdf",
+        "title": "Staatliche Vogelschutzwarte Hessen: Steckbrief Eisvogel (Anhang I VSRL, streng geschützt; Bestände schwanken mit Winterhärte)",
+        "supports": [
+          "profile.status",
+          "eisvogel.parent.5"
+        ]
+      },
+      {
+        "url": "https://www.cam.ac.uk/research/news/why-does-the-kingfisher-have-blue-feathers",
+        "title": "University of Cambridge: Why does the kingfisher have blue feathers?",
+        "supports": [
+          "eisvogel.fact.2",
+          "eisvogel.parent.1"
+        ]
+      },
+      {
+        "url": "https://cob.silverchair.com/jeb/article-split/214/23/3960/10597/Kingfisher-feathers-colouration-by-pigments-spongy",
+        "title": "Stavenga et al. (2011), J. Exp. Biol. 214: Kingfisher feathers – colouration by pigments, spongy nanostructures and thin films",
+        "supports": [
+          "eisvogel.fact.2",
+          "eisvogel.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.allaboutbirds.org/news/?p=58465",
+        "title": "Cornell Lab of Ornithology: What Is the Essence of Iridescence? Ask a Hummingbird",
+        "supports": [
+          "eisvogel.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6244987/",
+        "title": "Giraldo, Parra & Stavenga (2018): Iridescent colouration of male Anna’s hummingbird caused by multilayered barbules",
+        "supports": [
+          "eisvogel.parent.1"
+        ]
+      },
+      {
+        "url": "https://trellis.net/article/how-one-engineers-birdwatching-made-japans-bullet-train-better",
+        "title": "Trellis (GreenBiz): How one engineer’s birdwatching made Japan’s bullet train better",
+        "supports": [
+          "eisvogel.parent.2"
+        ]
+      },
+      {
+        "url": "https://members.rspb.org.uk/how-do-kingfishers-hunt/",
+        "title": "RSPB: How do kingfishers hunt? (Fisch an Ast schlagen, kopfüber schlucken, Gewölle)",
+        "supports": [
+          "eisvogel.fact.1",
+          "eisvogel.parent.4",
+          "eisvogel.parent.5"
+        ]
+      }
+    ]
   }
 }

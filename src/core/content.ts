@@ -61,7 +61,8 @@ export interface Species {
     realWorld: Bi;
   };
   links: string[];
-  factChecked: { by: string; date: string; sources: string[] };
+  /** Where the facts come from; `supports` names the fact keys (and profile fields) each source backs. */
+  factChecked: { by: string; date: string; sources: { url: string; title: string; supports?: string[] }[] };
 }
 
 export interface Placement {

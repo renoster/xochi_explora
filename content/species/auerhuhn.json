@@ -26,25 +26,28 @@
       "es": "¡Hace un ruido como un corcho: plop!" },
     { "stage": 1, "key": "auerhuhn.fact.3",
       "de": "Im Winter frisst es Nadeln von den Bäumen.",
-      "es": "En invierno come las hojitas de los pinos." }
+      "es": "En invierno come las hojitas de los pinos." },
+    { "stage": 1, "key": "auerhuhn.fact.4",
+      "de": "Der Hahn hat rote Augenbrauen!",
+      "es": "¡El macho tiene cejas rojas!" }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "Hahn bis ca. 1 m und 5 kg, Henne etwa halb so schwer", "es": "Macho hasta aprox. 1 m y 5 kg; la hembra pesa la mitad" },
+      "size": { "de": "Hahn 85–100 cm, meist 4–5 kg (bis 6,5 kg); Henne 55–70 cm, 1,5–2,5 kg", "es": "Macho 85–100 cm, casi siempre 4–5 kg (hasta 6,5 kg); hembra 55–70 cm, 1,5–2,5 kg" },
       "status": {
-        "de": "In Deutschland vom Aussterben bedroht",
-        "es": "En peligro de extinción en Alemania"
+        "de": "In Bayern und in Deutschland vom Aussterben bedroht (Rote Liste Bayern 2016, Deutschland 2020); weltweit nicht gefährdet (IUCN)",
+        "es": "En peligro de extinción en Baviera y en Alemania (Listas Rojas 2016 y 2020); a nivel mundial no está amenazado (UICN)"
       }
     },
     "facts": [
       { "key": "auerhuhn.parent.1",
         "hook": {
-          "de": "Beim Balzgesang ist der Hahn für ein paar Sekunden taub.",
-          "es": "Mientras canta para cortejar, el macho queda sordo unos segundos."
+          "de": "Beim Balzgesang ist der Hahn für ein paar Sekunden fast taub.",
+          "es": "Mientras canta para cortejar, el macho queda casi sordo unos segundos."
         },
         "deeper": {
-          "de": "Sein Lied hat vier Teile: Knappen (Klicken), Triller, Hauptschlag (das „Plopp“ wie ein Korken) und Schleifen (Wetzen). Beim Schleifen hört er kaum etwas – früher schlichen sich Jäger genau dann Schritt für Schritt an.",
-          "es": "Su canto tiene cuatro partes: chasquidos, trino, el golpe principal (el “plop” como corcho) y un sonido de afilar. Mientras “afila” casi no oye nada; antes los cazadores se acercaban paso a paso justo en ese momento."
+          "de": "Sein Lied hat vier Teile: Knappen (Klicken), Triller, Hauptschlag (das „Plopp“ wie ein Korken) und Schleifen (Wetzen). Beim drei bis vier Sekunden langen Schleifen hört er kaum etwas – früher schlichen sich Jäger genau dann Schritt für Schritt an.",
+          "es": "Su canto tiene cuatro partes: chasquidos, trino, el golpe principal (el “plop” como corcho) y un sonido de afilar. Durante esos tres o cuatro segundos de “afilar” casi no oye nada; antes los cazadores se acercaban paso a paso justo en ese momento."
         },
         "connection": null },
       { "key": "auerhuhn.parent.2",
@@ -53,18 +56,18 @@
           "es": "En invierno le crecen raquetas para la nieve."
         },
         "deeper": {
-          "de": "An den Zehen bilden sich im Herbst kleine Hornstifte, die die Fußfläche vergrößern. So sinkt das schwere Huhn im Schnee weniger ein. Im Frühling fallen sie wieder ab.",
-          "es": "En otoño le salen en los dedos unas puntitas de cuerno que hacen más grande el pie. Así el ave, que es pesada, se hunde menos en la nieve. En primavera se le caen."
+          "de": "Im Winter bilden sich an den Zehenrändern kleine Hornstifte, die die Fußfläche vergrößern. So sinkt das schwere Huhn im Schnee weniger ein – sie wirken wie Schneeschuhe. Jäger nennen sie „Balzstifte“, mit der Balz haben sie aber nichts zu tun.",
+          "es": "En invierno le salen en las orillas de los dedos unas puntitas de cuerno que hacen más grande el pie. Así el ave, que es pesada, se hunde menos en la nieve, como con raquetas. Los cazadores las llaman “puntas de cortejo”, pero no tienen nada que ver con el cortejo."
         },
         "connection": null },
       { "key": "auerhuhn.parent.3",
         "hook": {
           "de": "Es ist das größte Raufußhuhn der Welt.",
-          "es": "Es el urogallo más grande del mundo."
+          "es": "Es el más grande de su familia, los urogallos y gallos de monte, en todo el mundo."
         },
         "deeper": {
-          "de": "Ein Hahn wiegt bis zu 5 kg – so viel wie eine große Katze. Die braun getarnte Henne ist nur halb so schwer und zieht die Küken allein groß. Die Küken fressen Insekten und Ameisen und verstecken sich unter Heidelbeersträuchern.",
-          "es": "Un macho pesa hasta 5 kg, tanto como un gato grande. La hembra, café y camuflada, pesa la mitad y cría sola a los pollitos. Ellos comen insectos y hormigas y se esconden bajo los arbustos de mora azul (arándano)."
+          "de": "Ein Hahn wiegt meist 4–5 kg – so viel wie eine große Katze. Die braun getarnte Henne wiegt höchstens etwa 2,5 kg, also nur rund halb so viel, und zieht die Küken allein groß. Die Küken fressen in den ersten Wochen vor allem Insekten und verstecken sich unter Heidelbeersträuchern.",
+          "es": "Un macho pesa casi siempre 4–5 kg, tanto como un gato grande. La hembra, café y camuflada, pesa como mucho unos 2,5 kg, más o menos la mitad, y cría sola a los pollitos. En sus primeras semanas comen sobre todo insectos y se esconden bajo los arbustos de mora azul (arándano)."
         },
         "connection": {
           "de": "Heidelbeeren im Bergwald sind also Auerhuhn-Kinderzimmer.",
@@ -72,12 +75,12 @@
         } },
       { "key": "auerhuhn.parent.4",
         "hook": {
-          "de": "Im Winter lebt es von Kiefernnadeln.",
-          "es": "En invierno vive de hojas de pino."
+          "de": "Im Winter lebt es fast nur von Nadeln.",
+          "es": "En invierno vive casi solo de hojas de pino."
         },
         "deeper": {
-          "de": "Nadeln sind hart und arm an Energie. Das Auerhuhn schluckt kleine Steinchen, die im Magen die Nadeln zermahlen, und hat besonders lange Blinddärme zum Verdauen. Satt wird es trotzdem nur knapp.",
-          "es": "Las hojas de pino son duras y dan poca energía. El urogallo se traga piedritas que en el estómago muelen las hojas, y tiene intestinos especialmente largos para digerirlas. Aun así, apenas le alcanza."
+          "de": "Am liebsten frisst es Kiefernnadeln, sonst Tanne oder Fichte. Nadeln sind hart und arm an Nährstoffen. Kleine Steinchen im Muskelmagen zermahlen sie, und in seinen langen Blinddärmen helfen Bakterien beim Verdauen. Satt wird es trotzdem nur knapp – darum spart es im Winter Energie und sitzt viel still in den Bäumen.",
+          "es": "Le gustan más las hojas de pino; si no hay, las de abeto. Son duras y tienen pocos nutrientes. Unas piedritas en su estómago las muelen, y en sus intestinos largos (los ciegos) unas bacterias le ayudan a digerirlas. Aun así apenas le alcanza; por eso en invierno ahorra energía y se queda quieto en los árboles."
         },
         "connection": null },
       { "key": "auerhuhn.parent.5",
@@ -86,10 +89,13 @@
           "es": "Quedarse en el sendero le ayuda a sobrevivir."
         },
         "deeper": {
-          "de": "Weil Nadeln so wenig Energie liefern, kostet jede Flucht im Winter wertvolle Reserven. Werden Auerhühner oft aufgescheucht (Skitouren, Schneeschuhwandern abseits der Wege), können sie verhungern. Darum gibt es Wildschutzgebiete in den Bergen.",
-          "es": "Como su comida da tan poca energía, cada vez que huye en invierno gasta reservas valiosas. Si lo asustan seguido (esquiadores o caminantes fuera del sendero) puede morir de hambre. Por eso hay zonas protegidas en las montañas."
+          "de": "Weil Nadeln so wenig Energie liefern, kostet jede Flucht im Winter wertvolle Reserven. Werden Auerhühner oft aufgescheucht (z. B. durch Skitouren oder Schneeschuhwandern abseits der Wege), kann das ihre knappen Reserven aufbrauchen. Darum gibt es in den bayerischen Bergen Wald-Wild-Schongebiete, die man im Winter meiden soll.",
+          "es": "Como su comida da tan poca energía, cada vez que huye en invierno gasta reservas valiosas. Si lo asustan seguido (por ejemplo esquiadores o caminantes con raquetas fuera del sendero), puede quedarse sin reservas. Por eso en las montañas de Baviera hay zonas de descanso para la fauna que en invierno hay que evitar."
         },
-        "connection": null }
+        "connection": {
+          "de": "Auch im Geigelstein-Gebiet im Chiemgau lebt noch das Auerhuhn.",
+          "es": "También en la zona del Geigelstein, en el Chiemgau, todavía vive el urogallo."
+        } }
     ],
     "talkPrompts": {
       "de": ["Wie macht das Auerhuhn? Kannst du „Plopp“ machen?", "Was frisst es im Winter?", "Warum bleiben wir im Wald auf dem Weg?"],
@@ -100,6 +106,47 @@
       "es": "En la próxima caminata por la montaña busquen arbustos de arándano y miren los letreros de zonas protegidas. ¡Y practiquen juntos el “plop”!"
     }
   },
-  "links": ["pavo-ocelado"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "links": ["pfauentruthuhn"],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://www.lfu.bayern.de/natur/natura_2000/vogelschutzrichtlinie/doc/raufusshuehner.pdf",
+        "title": "Bayerisches Landesamt für Umwelt: NATURA 2000 – Raufußhühner (Auerhuhn)",
+        "supports": ["auerhuhn.fact.3", "auerhuhn.fact.4", "auerhuhn.parent.4", "auerhuhn.parent.5", "profile.status", "habitats", "attributes", "realWorld"] },
+      { "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx",
+        "title": "LfU Bayern: Rote Liste und Gesamtartenliste der Brutvögel Bayerns (2016) – Auerhuhn Kategorie 1",
+        "supports": ["profile.status"] },
+      { "url": "https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/auerhuhn/",
+        "title": "NABU: Auerhuhn – Steckbrief (Rote Liste Deutschland 2020: vom Aussterben bedroht)",
+        "supports": ["auerhuhn.fact.1", "auerhuhn.fact.3", "auerhuhn.parent.3", "auerhuhn.parent.4", "auerhuhn.parent.5", "profile.status", "seasons"] },
+      { "url": "https://www.landesjagdverband.de/fileadmin/Medien/LJV/Dokumente/4__Projekte/Monitoring/502294_steckbrief-auerhuhn.pdf",
+        "title": "Landesjagdverband BW / Vorarlberger Jagdschutzorgane: Steckbrief Auerhuhn",
+        "supports": ["auerhuhn.fact.3", "auerhuhn.fact.4", "auerhuhn.parent.3", "auerhuhn.parent.4", "profile.size", "attributes"] },
+      { "url": "https://animaldiversity.org/accounts/Tetrao_urogallus",
+        "title": "Animal Diversity Web (University of Michigan): Tetrao urogallus",
+        "supports": ["auerhuhn.fact.2", "auerhuhn.parent.1", "auerhuhn.parent.3", "auerhuhn.parent.4", "profile.size", "profile.status"] },
+      { "url": "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/voegel/seltene-waldhuehner",
+        "title": "waldwissen.net / WSL (K. Bollmann): Seltene Waldhühner",
+        "supports": ["auerhuhn.parent.3", "auerhuhn.parent.4", "auerhuhn.parent.5"] },
+      { "url": "https://www.lwg.bayern.de/mam/cms04/service/dateien/raufu%C3%9Fhuhn_teil_1.pdf",
+        "title": "Bayerische Landesanstalt (LfL/LWG): Raufußhühner Teil 1 (Hornstifte wirken wie Schneeschuhe)",
+        "supports": ["auerhuhn.parent.2"] },
+      { "url": "https://www.zobodat.at/pdf/Ornithologische-Monatsschrift_29_0035-0040.pdf",
+        "title": "Ornithologische Monatsschrift 29 (historisch): Taubheit des Auerhahns beim Schleifen (3–4 Sekunden)",
+        "supports": ["auerhuhn.parent.1"] },
+      { "url": "https://www.zobodat.at/pdf/Zeitschrift-fuer-wiss-Zoologie_41_0107-0115.pdf",
+        "title": "Zeitschrift für wissenschaftliche Zoologie 41 (historisch): Fehlschüsse beim Schleifen werden oft nicht gehört",
+        "supports": ["auerhuhn.parent.1"] },
+      { "url": "https://www.zobodat.at/pdf/Ornithologische-Monatberichte_44_0169-0170.pdf",
+        "title": "Ornithologische Monatsberichte 44: Strophen des Balzgesangs (Knappen, Triller, Hauptschlag, Schleifen)",
+        "supports": ["auerhuhn.fact.2", "auerhuhn.parent.1"] },
+      { "url": "https://sora.unm.edu/sites/default/files/journals/condor/v085n02/p0185-p0193.pdf",
+        "title": "The Condor 85(2): Darmmorphologie der Raufußhühner (Blinddärme)",
+        "supports": ["auerhuhn.parent.4"] },
+      { "url": "https://www.alpenverein.de/artikel/das-auerhuhn_df16b1bc-ebac-4dd0-8737-b2bb323c47eb",
+        "title": "Deutscher Alpenverein: Das Auerhuhn (Wald-Wild-Schongebiete, Störungsempfindlichkeit)",
+        "supports": ["auerhuhn.parent.5", "profile.status", "realWorld"] }
+    ]
+  }
 }

@@ -26,14 +26,17 @@
       "es": "Es toda negra y sale cuando llueve." },
     { "stage": 1, "key": "alpensalamander.fact.3",
       "de": "Seine Babys kommen fertig auf die Welt, ganz ohne Wasser.",
-      "es": "Sus bebés nacen listos, sin necesitar agua." }
+      "es": "Sus bebés nacen listos, sin necesitar agua." },
+    { "stage": 1, "key": "alpensalamander.fact.4",
+      "de": "Im Winter schläft er versteckt unter der Erde.",
+      "es": "En invierno duerme escondida bajo la tierra." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "11–16 cm", "es": "11–16 cm" },
+      "size": { "de": "ca. 9–16 cm, Weibchen etwas größer", "es": "aprox. 9–16 cm; las hembras son un poco más grandes" },
       "status": {
-        "de": "Streng geschützt (FFH-Richtlinie Anhang IV)",
-        "es": "Estrictamente protegida en la UE (Directiva Hábitats, anexo IV)"
+        "de": "Streng geschützt (FFH-Richtlinie Anhang IV, BNatSchG); Rote Liste Deutschland (2020): ungefährdet; in Deutschland nur in den bayerischen Alpen und im äußersten Südosten Baden-Württembergs; Lurch des Jahres 2026",
+        "es": "Estrictamente protegida en la UE (Directiva Hábitats, anexo IV); en Alemania no está amenazada (Lista Roja 2020); en Alemania solo vive en los Alpes de Baviera y en el extremo sureste de Baden-Wurtemberg; anfibio del año 2026"
       }
     },
     "facts": [
@@ -43,8 +46,8 @@
           "es": "Su embarazo dura de dos a cuatro años."
         },
         "deeper": {
-          "de": "Je höher und kälter der Lebensraum, desto länger dauert es – in großen Höhen bis zu vier Jahre. Das ist eine der längsten Tragzeiten im ganzen Tierreich, länger als beim Elefanten (knapp zwei Jahre).",
-          "es": "Mientras más alto y frío es el lugar, más tarda: en zonas muy altas hasta cuatro años. Es uno de los embarazos más largos del reino animal, más que el del elefante (casi dos años)."
+          "de": "Je höher und kälter der Lebensraum, desto länger dauert es: unter 1000 m etwa zwei Jahre, bis 2000 m etwa drei, an den höchsten Stellen wohl vier Jahre. Das ist die längste Tragzeit aller Landwirbeltiere – länger als beim Elefanten (rund 22 Monate).",
+          "es": "Mientras más alto y frío es el lugar, más tarda: abajo de 1000 m unos dos años, hasta 2000 m unos tres, y en los lugares más altos probablemente cuatro. Es el embarazo más largo de todos los vertebrados terrestres, más que el del elefante (unos 22 meses)."
         },
         "connection": null },
       { "key": "alpensalamander.parent.2",
@@ -53,8 +56,8 @@
           "es": "Es un anfibio que no necesita agua para tener crías."
         },
         "deeper": {
-          "de": "Fast alle Lurche legen Eier ins Wasser, daraus schlüpfen Larven. Im Hochgebirge gibt es aber kaum Tümpel. Darum wachsen die Larven im Bauch der Mutter heran und kommen als fertige kleine Salamander zur Welt – meist nur zwei auf einmal.",
-          "es": "Casi todos los anfibios ponen huevos en el agua y de ahí salen larvas. Pero en la alta montaña casi no hay charcas. Por eso las larvas crecen dentro de la mamá y nacen como salamandritas completas, casi siempre solo dos a la vez."
+          "de": "Die meisten Lurche legen Eier oder Larven ins Wasser. Beim Alpensalamander wachsen die Larven dagegen im Bauch der Mutter heran: Sie fressen zuerst die übrigen, unbefruchteten Eier und später ein besonderes Nährgewebe der Gebärmutter. Zur Welt kommen nur ein oder zwei fertige kleine Salamander, etwa 4–5 cm lang. So kann er auch dort leben, wo es kaum Tümpel gibt.",
+          "es": "La mayoría de los anfibios ponen huevos o larvas en el agua. En cambio, en la salamandra alpina las larvas crecen dentro de la mamá: primero se comen los otros huevos que no se desarrollaron y después un tejido especial del útero. Nacen solo una o dos salamandritas completas, de unos 4–5 cm. Así puede vivir donde casi no hay charcas."
         },
         "connection": {
           "de": "Xochi macht genau das Gegenteil: Ein Axolotl bleibt sein Leben lang eine Larve im Wasser – mit Kiemen.",
@@ -62,22 +65,22 @@
         } },
       { "key": "alpensalamander.parent.3",
         "hook": {
-          "de": "In Bayern heißt er „Regenmandl“ oder „Tattermandl“.",
-          "es": "En Baviera lo llaman “Regenmandl”, el hombrecito de la lluvia."
+          "de": "In seiner Heimat heißt er „Bergmandl“ oder „Regenmandl“.",
+          "es": "En su tierra lo llaman “Bergmandl” o “Regenmandl”, el hombrecito de la montaña o de la lluvia."
         },
         "deeper": {
-          "de": "Er verträgt keine Trockenheit. Darum zeigt er sich vor allem nach Regen oder bei Nebel, oft in großer Zahl auf Wanderwegen. Wer ihn sieht, weiß: Es war oder wird nass.",
-          "es": "No aguanta la sequía. Por eso sale sobre todo después de la lluvia o con neblina, a veces muchos juntos en los senderos. Si lo ves, sabes que llovió o que va a llover."
+          "de": "Er verträgt keine Trockenheit. Am meisten unterwegs ist er bei Gewitterregen, manchmal schon kurz davor, und morgens, wenn der Boden noch nass ist – dann oft zu mehreren auf Wanderwegen. Wer ihn sieht, weiß: Es war oder wird nass.",
+          "es": "No aguanta la sequía. Sale sobre todo con las lluvias de tormenta, a veces justo antes, y en las mañanas cuando el suelo sigue mojado; entonces a veces se ven varias en los senderos. Si lo ves, sabes que llovió o que va a llover."
         },
         "connection": null },
       { "key": "alpensalamander.parent.4",
         "hook": {
-          "de": "Er schläft mehr als das halbe Jahr.",
-          "es": "Duerme más de medio año."
+          "de": "Er verschläft einen großen Teil des Jahres.",
+          "es": "Duerme gran parte del año."
         },
         "deeper": {
-          "de": "Von etwa Oktober bis Mai verkriecht er sich frostfrei in Spalten und Löchern im Boden. In der kurzen Bergsommerzeit muss er fressen (Insekten, Spinnen, Schnecken) – darum dauert bei ihm alles so lange.",
-          "es": "Más o menos de octubre a mayo se esconde en grietas y huecos del suelo donde no hiela. En el corto verano de la montaña tiene que comer (insectos, arañas, caracoles); por eso en su vida todo tarda tanto."
+          "de": "Schon ab September ziehen sich die meisten in unterirdische Verstecke zurück und verbringen den Winter in einer tiefen Starre; im Hochgebirge kann der Winter bis zu acht Monate dauern. In der kurzen Bergsaison frisst er Asseln, Schnecken, Spinnen und Insektenlarven – darum dauert bei ihm alles so lange.",
+          "es": "Desde septiembre la mayoría se mete en escondites bajo tierra y pasa el invierno casi sin moverse; en la alta montaña el invierno puede durar hasta ocho meses. En la corta temporada de la montaña come cochinillas, caracoles, arañas y larvas de insectos; por eso en su vida todo tarda tanto."
         },
         "connection": null },
       { "key": "alpensalamander.parent.5",
@@ -86,8 +89,8 @@
           "es": "Mirar sí, tocar no: su piel es venenosa."
         },
         "deeper": {
-          "de": "Drüsen in der Haut (besonders die Wülste hinter dem Kopf) geben ein bitteres, giftiges Sekret ab. Darum hat er kaum Fressfeinde. Für uns ist er ungefährlich, solange man ihn nicht anfasst und Hände nicht in Augen oder Mund steckt – und er ist ohnehin streng geschützt.",
-          "es": "Unas glándulas en la piel (sobre todo los bultos detrás de la cabeza) sueltan una sustancia amarga y venenosa. Por eso casi nadie se la come. Para nosotros no es peligrosa si no la tocamos ni nos llevamos las manos a los ojos o la boca, y además está estrictamente protegida."
+          "de": "Drüsen in der Haut (besonders die Wülste hinter dem Kopf) geben ein giftiges Sekret ab. Darum hat er kaum Fressfeinde. Für uns ist er ungefährlich, solange man ihn nicht anfasst und Hände nicht in Augen oder Mund steckt – und er ist ohnehin streng geschützt.",
+          "es": "Unas glándulas en la piel (sobre todo los bultos detrás de la cabeza) sueltan una sustancia venenosa. Por eso casi nadie se la come. Para nosotros no es peligrosa si no la tocamos ni nos llevamos las manos a los ojos o la boca, y además está estrictamente protegida."
         },
         "connection": null }
     ],
@@ -96,10 +99,42 @@
       "es": ["¿Cuándo sale la salamandra alpina?", "¿Qué tiene diferente a Xochi?", "¿Dónde te esconderías si hace frío?"]
     },
     "realWorld": {
-      "de": "Bei einer Bergwanderung nach einem Regenschauer (z. B. Hochfelln, Untersberg): langsam gehen und auf den Weg schauen – aber nur gucken, nicht anfassen!",
-      "es": "En una caminata por la montaña después de la lluvia (por ejemplo Hochfelln o Untersberg): caminen despacio y miren el sendero. ¡Solo mirar, no tocar!"
+      "de": "Bei einer Bergwanderung nach einem Regenschauer (z. B. in den Chiemgauer oder Berchtesgadener Alpen, meist oberhalb von 800 m): langsam gehen und auf den Weg schauen – aber nur gucken, nicht anfassen!",
+      "es": "En una caminata por la montaña después de la lluvia (por ejemplo en los Alpes de Chiemgau o de Berchtesgaden, casi siempre arriba de 800 m): caminen despacio y miren el sendero. ¡Solo mirar, no tocar!"
     }
   },
-  "links": ["xochi"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "links": [],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://download.dght.de/reptil_lurch_des_jahres/2025/DGHT_PM_2025_Lurch%20des%20Jahres%202026.pdf",
+        "title": "DGHT Pressemitteilung (13.11.2025): Der Alpensalamander ist Lurch des Jahres 2026",
+        "supports": ["alpensalamander.fact.2", "alpensalamander.fact.3", "alpensalamander.parent.1", "alpensalamander.parent.2", "alpensalamander.parent.3", "profile.status", "habitats", "realWorld"] },
+      { "url": "https://www.nabu.de/natur-und-artenwissen/amphibien-und-reptilien/portraets-amphibien-und-reptilien/der-alpensalamander-ist-lurch-des-jahres-2026",
+        "title": "NABU: Der Alpensalamander ist Lurch des Jahres 2026",
+        "supports": ["alpensalamander.fact.2", "alpensalamander.fact.3", "alpensalamander.parent.2", "profile.size", "profile.status", "attributes", "habitats"] },
+      { "url": "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/reptilien-amphibien/der-alpensalamander",
+        "title": "waldwissen.net / karch (K. Grossenbacher): Der Alpensalamander",
+        "supports": ["alpensalamander.fact.2", "alpensalamander.parent.1", "alpensalamander.parent.2", "alpensalamander.parent.3", "alpensalamander.parent.4", "profile.size", "seasons"] },
+      { "url": "https://www.alpenverein.de/artikel/der-alpensalamander_24c6bd5a-d8b5-4cf8-bf86-316168f48f57",
+        "title": "Deutscher Alpenverein: Der Alpensalamander",
+        "supports": ["alpensalamander.fact.4", "alpensalamander.parent.4", "alpensalamander.parent.5", "profile.size", "profile.status", "attributes"] },
+      { "url": "https://www.berchtesgaden.de/nationalpark/tiere/bergmandl-der-alpensalamander",
+        "title": "Berchtesgadener Land Tourismus: Bergmandl – der Alpensalamander",
+        "supports": ["alpensalamander.parent.3", "alpensalamander.parent.5", "attributes", "realWorld"] },
+      { "url": "https://www.wissen.de/was-machen-amphibien-im-winter",
+        "title": "wissen.de: Was machen Amphibien im Winter? (Alpensalamander: Winter bis zu acht Monate)",
+        "supports": ["alpensalamander.parent.4", "alpensalamander.fact.4"] },
+      { "url": "https://amphibiaweb.org/species/3842",
+        "title": "AmphibiaWeb: Ambystoma mexicanum (Axolotl – lebenslang larvale Gestalt mit Kiemen)",
+        "supports": ["alpensalamander.fact.1", "alpensalamander.parent.2"] },
+      { "url": "https://www.nhm.ac.uk/discover/axolotls-amphibians-that-never-grow-up.html",
+        "title": "Natural History Museum London: Axolotls – amphibians that never grow up",
+        "supports": ["alpensalamander.fact.1", "alpensalamander.parent.2"] },
+      { "url": "https://www.ox.ac.uk/news/2022-04-20-no-rest-new-elephant-mothers-0",
+        "title": "University of Oxford: No rest for new elephant mothers (22 Monate Tragzeit)",
+        "supports": ["alpensalamander.parent.1"] }
+    ]
+  }
 }

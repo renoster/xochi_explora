@@ -26,14 +26,17 @@
       "es": "Nada en el arrecife y come esponjas de mar." },
     { "stage": 1, "key": "karettschildkroete.fact.3",
       "de": "Ihre Babys schlüpfen am Strand und krabbeln ins Meer.",
-      "es": "Sus bebés nacen en la playa y gatean al mar." }
+      "es": "Sus bebés nacen en la playa y gatean al mar." },
+    { "stage": 1, "key": "karettschildkroete.fact.4",
+      "de": "Ihr Panzer hat Platten wie Dachziegel.",
+      "es": "Su caparazón tiene placas como tejas." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "Panzer 60–90 cm, 40–80 kg", "es": "Caparazón 60–90 cm, 40–80 kg" },
+      "size": { "de": "ca. 60–105 cm lang, meist 45–70 kg", "es": "aprox. 60–105 cm de largo, por lo general 45–70 kg" },
       "status": {
-        "de": "Vom Aussterben bedroht (IUCN); in Mexiko streng geschützt",
-        "es": "En peligro crítico (UICN); estrictamente protegida en México"
+        "de": "Weltweit vom Aussterben bedroht (IUCN: CR); in Mexiko „in Gefahr des Aussterbens“ (NOM-059: P) und streng geschützt",
+        "es": "En peligro crítico a nivel mundial (UICN: CR); en México en peligro de extinción (NOM-059: P) y estrictamente protegida"
       }
     },
     "facts": [
@@ -43,8 +46,8 @@
           "es": "Come esponjas llenas de agujitas de vidrio."
         },
         "deeper": {
-          "de": "Viele Meeresschwämme sind mit winzigen Nadeln aus Kieselsäure (Glas) gespickt, manche sind sogar giftig. Die Karettschildkröte frisst sie trotzdem – mit ihrem spitzen Schnabel kommt sie in Spalten im Riff. Weil sie die Schwämme kurz hält, haben Korallen mehr Platz.",
-          "es": "Muchas esponjas de mar tienen agujitas diminutas de sílice (vidrio) y algunas son venenosas. La tortuga carey se las come de todos modos: con su pico puntiagudo llega a las grietas del arrecife. Al mantener a raya las esponjas, los corales tienen más espacio."
+          "de": "Viele Meeresschwämme stecken voller winziger Nadeln aus Kieselsäure (Glas) und schützen sich mit Abwehrstoffen. Die Karettschildkröte frisst sie trotzdem – mit ihrem spitzen Schnabel knackt sie die zähe Außenschicht. Weil sie die Schwämme kurz hält, wird auf dem Riff Platz frei, auf dem Korallen und andere Riffbewohner wachsen können.",
+          "es": "Muchas esponjas de mar tienen agujitas diminutas de sílice (vidrio) y se defienden con sustancias químicas. La tortuga carey se las come de todos modos: con su pico puntiagudo rompe la capa dura de afuera. Al mantener a raya las esponjas, queda espacio en el arrecife para que crezcan corales y otros habitantes."
         },
         "connection": null },
       { "key": "karettschildkroete.parent.2",
@@ -53,8 +56,8 @@
           "es": "Si la cría será macho o hembra lo decide la arena caliente."
         },
         "deeper": {
-          "de": "Bei Meeresschildkröten bestimmt die Temperatur im Nest das Geschlecht: Wärmerer Sand bringt mehr Weibchen, kühlerer mehr Männchen. Wird es durch den Klimawandel immer wärmer, schlüpfen fast nur noch Weibchen.",
-          "es": "En las tortugas marinas la temperatura del nido decide el sexo: arena más caliente da más hembras y más fresca, más machos. Si el clima se calienta cada vez más, nacen casi puras hembras."
+          "de": "Bei Meeresschildkröten bestimmt die Temperatur im Nest das Geschlecht: Wärmerer Sand bringt mehr Weibchen, kühlerer mehr Männchen. Wird es durch den Klimawandel wärmer, schlüpfen mehr Weibchen – an manchen Stränden der Welt sind es schon heute fast nur noch Weibchen.",
+          "es": "En las tortugas marinas la temperatura del nido decide el sexo: arena más caliente da más hembras y más fresca, más machos. Si el clima se calienta, nacen más hembras; en algunas playas del mundo ya nacen casi puras hembras."
         },
         "connection": null },
       { "key": "karettschildkroete.parent.3",
@@ -63,28 +66,31 @@
           "es": "Las crías encuentran el mar gracias a la luz."
         },
         "deeper": {
-          "de": "Frisch geschlüpfte Schildkröten krabbeln nachts zum hellsten Horizont – normalerweise das Meer. Lampen von Hotels und Straßen locken sie in die falsche Richtung. Darum gibt es an Nistständen in Quintana Roo Regeln für gedämpftes, rotes Licht.",
-          "es": "Las tortuguitas recién nacidas gatean de noche hacia el horizonte más claro, que normalmente es el mar. Las luces de hoteles y calles las confunden. Por eso en las playas de anidación de Quintana Roo hay reglas de luz tenue o roja."
+          "de": "Frisch geschlüpfte Schildkröten krabbeln nachts zum hellsten Horizont – normalerweise das Meer. Lampen von Hotels und Straßen locken sie in die falsche Richtung. Darum schreibt eine mexikanische Norm (NOM-162) vor: Licht an Niststränden nach unten und weg vom Strand richten, abschirmen oder gelbes bzw. rotes Licht verwenden.",
+          "es": "Las tortuguitas recién nacidas gatean de noche hacia el horizonte más claro, que normalmente es el mar. Las luces de hoteles y calles las confunden. Por eso una norma mexicana (NOM-162) pide que en las playas de anidación las luces apunten hacia abajo y lejos de la playa, estén tapadas o sean amarillas o rojas."
         },
-        "connection": null },
+        "connection": {
+          "de": "Die gleiche Regel schützt auch die Golfina-Babys an Mexikos Pazifikstränden.",
+          "es": "La misma regla protege también a las crías de tortuga golfina en las playas del Pacífico mexicano."
+        } },
       { "key": "karettschildkroete.parent.4",
         "hook": {
-          "de": "Wegen ihres schönen Panzers wurde sie fast ausgerottet.",
-          "es": "Casi desaparece por su caparazón tan bonito."
+          "de": "Wegen ihres schönen Panzers wurde sie lange gejagt.",
+          "es": "Por su caparazón tan bonito la cazaron mucho tiempo."
         },
         "deeper": {
-          "de": "Aus ihren Panzerplatten machte man „Schildpatt“ für Kämme, Brillen und Schmuck. Heute ist der Handel weltweit verboten. Darum: Souvenirs aus Schildpatt nie kaufen – sie sind illegal.",
-          "es": "Con las placas de su caparazón hacían “carey” para peines, lentes y joyas. Hoy su comercio está prohibido en todo el mundo. Por eso: nunca compren recuerdos de carey, son ilegales."
+          "de": "Aus ihren Panzerplatten machte man „Schildpatt“ für Kämme, Brillen und Schmuck. Heute ist der internationale Handel verboten (CITES), und in Mexiko ist die Art streng geschützt. Darum: Souvenirs aus Schildpatt nie kaufen.",
+          "es": "Con las placas de su caparazón hacían “carey” para peines, lentes y joyas. Hoy el comercio internacional está prohibido (CITES) y en México la especie está estrictamente protegida. Por eso: nunca compren recuerdos de carey."
         },
         "connection": null },
       { "key": "karettschildkroete.parent.5",
         "hook": {
-          "de": "Weibchen kehren zum Nisten an ihren Geburtsstrand zurück.",
-          "es": "Las hembras vuelven a anidar a la playa donde nacieron."
+          "de": "Weibchen kehren zum Nisten in die Nähe ihres Geburtsstrands zurück.",
+          "es": "Las hembras vuelven a anidar cerca de la playa donde nacieron."
         },
         "deeper": {
-          "de": "Nach 20 bis 30 Jahren im Meer finden sie – vermutlich mit Hilfe des Erdmagnetfelds – den Strandabschnitt wieder, an dem sie geschlüpft sind. Pro Saison graben sie mehrere Nester mit je über 100 Eiern.",
-          "es": "Después de 20 a 30 años en el mar encuentran, probablemente gracias al campo magnético de la Tierra, la playa donde nacieron. En cada temporada cavan varios nidos con más de 100 huevos cada uno."
+          "de": "Erst mit etwa 20 bis 35 Jahren sind sie erwachsen. Dann kommen die Weibchen alle paar Jahre an Strände nahe ihrem Geburtsort zurück – vermutlich hilft ihnen dabei das Erdmagnetfeld. Pro Saison graben sie meist drei bis fünf Nester mit durchschnittlich 130 bis 160 Eiern.",
+          "es": "Se vuelven adultas hasta los 20 a 35 años. Entonces las hembras regresan cada pocos años a playas cercanas a donde nacieron; probablemente las guía el campo magnético de la Tierra. En cada temporada cavan por lo general de tres a cinco nidos, con unos 130 a 160 huevos en promedio."
         },
         "connection": null }
     ],
@@ -97,6 +103,38 @@
       "es": "En la playa busquen nidos marcados (con cercas y letreros) y guarden distancia. Algunos campamentos tortugueros de Quintana Roo invitan a liberar crías."
     }
   },
-  "links": ["olivbastardschildkroete"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "links": ["golfina"],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://www.fisheries.noaa.gov/species/hawksbill-turtle",
+        "title": "NOAA Fisheries – Hawksbill turtle (hawk-like beak, overlapping scutes, size, sponges, reefs, maturity 20–35 yrs, 3–5 nests of 130–160 eggs, natal beaches, tortoiseshell/CITES, artificial lighting)",
+        "supports": ["karettschildkroete.fact.1", "karettschildkroete.fact.2", "karettschildkroete.fact.3", "karettschildkroete.fact.4", "karettschildkroete.parent.1", "karettschildkroete.parent.3", "karettschildkroete.parent.4", "karettschildkroete.parent.5", "profile.size", "habitats", "attributes", "kid.hint", "seasons", "talkPrompts"] },
+      { "url": "https://www.iucnredlist.org/species/8005/12881238",
+        "title": "IUCN Red List – Eretmochelys imbricata (Critically Endangered, Mortimer & Donnelly 2008)",
+        "supports": ["profile.status", "status"] },
+      { "url": "https://paot.mx/centro/normas_a/2014/NOM-059-SEMARNAT-2010.pdf",
+        "title": "NOM-059-SEMARNAT-2010, Anexo III (Eretmochelys imbricata: P – en peligro de extinción)",
+        "supports": ["profile.status", "karettschildkroete.parent.4"] },
+      { "url": "https://seaturtlestatus.org/articles/2008/1/29/the-hawksbills-distinctive-diet",
+        "title": "SWOT (State of the World's Sea Turtles) – The hawksbill's distinctive diet (glass spicules, beak breaks tough outer layer, frees space on reefs)",
+        "supports": ["karettschildkroete.fact.2", "karettschildkroete.parent.1"] },
+      { "url": "https://scilit.com/publications/da8f2bb6dcd4fd1e667a00fd5b6ae809",
+        "title": "Meylan 1988, Science 239: 393-395 – Spongivory in hawksbill turtles: a diet of glass",
+        "supports": ["karettschildkroete.parent.1"] },
+      { "url": "https://dof.gob.mx/normasOficiales/5030/semarnat12_C/semarnat12_C.html",
+        "title": "NOM-162-SEMARNAT-2012 (DOF) – Protección de tortugas marinas en hábitat de anidación (5.4.4–5.4.5 iluminación; luz amarilla o roja; nidos, campamentos)",
+        "supports": ["karettschildkroete.parent.3", "realWorld", "talkPrompts"] },
+      { "url": "https://www.nationalgeographic.com/science/article/australia-green-sea-turtles-turning-female-climate-change-raine-island-sex-temperature",
+        "title": "National Geographic – 99% of these sea turtles are turning female (temperature-dependent sex determination, Raine Island)",
+        "supports": ["karettschildkroete.parent.2"] },
+      { "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7288305",
+        "title": "Blechschmidt, Wittmann & Blüml 2020, Genes – Climate change and green sea turtle sex ratio (warmer nests produce more females)",
+        "supports": ["karettschildkroete.parent.2"] },
+      { "url": "https://doi.org/10.1016/j.cub.2014.12.035",
+        "title": "Brothers & Lohmann 2015, Current Biology – Evidence for geomagnetic imprinting and magnetic navigation in the natal homing of sea turtles",
+        "supports": ["karettschildkroete.parent.5"] }
+    ]
+  }
 }

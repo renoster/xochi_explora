@@ -26,14 +26,17 @@
       "es": "Las abejas se resbalan adentro y salen por atrás." },
     { "stage": 1, "key": "frauenschuh.fact.3",
       "de": "Sie ist so selten, wir lassen sie immer stehen.",
-      "es": "Es tan rara que nunca la cortamos." }
+      "es": "Es tan rara que nunca la cortamos." },
+    { "stage": 1, "key": "frauenschuh.fact.4",
+      "de": "Ihre Samen sind so winzig wie Staubkörnchen.",
+      "es": "Sus semillas son chiquititas, como polvito." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "15–60 cm hoch, Blüte bis ca. 9 cm", "es": "15–60 cm de alto, flor de hasta aprox. 9 cm" },
+      "size": { "de": "15–60 cm hoch, Blüte bis ca. 8 cm, gelbe Schuh-Lippe 3–4 cm", "es": "15–60 cm de alto, flor de hasta aprox. 8 cm, el zapatito amarillo mide 3–4 cm" },
       "status": {
-        "de": "Besonders geschützt, FFH-Art (Anhang II und IV); Blütezeit Mai–Juni",
-        "es": "Especialmente protegida en la UE; florece de mayo a junio"
+        "de": "Streng geschützt (FFH-Richtlinie Anhang II und IV); Rote Liste Deutschland: gefährdet; Blütezeit Mai–Juni",
+        "es": "Estrictamente protegida en la UE (Directiva Hábitats, anexos II y IV); amenazada en Alemania (Lista Roja); florece de mayo a junio"
       }
     },
     "facts": [
@@ -43,8 +46,8 @@
           "es": "La flor es una trampa, pero una amable."
         },
         "deeper": {
-          "de": "Bienen (vor allem Sandbienen) rutschen am glatten Rand in den Schuh. Nach oben kommen sie nicht, nur durch einen engen Ausgang hinten – und dort streifen sie an Narbe und Pollen vorbei. So wird die Blüte bestäubt, und die Biene fliegt unverletzt weiter.",
-          "es": "Las abejas (sobre todo abejas de arena) se resbalan por el borde liso y caen dentro del zapatito. No pueden salir por arriba, solo por una salida angosta atrás, y ahí rozan el polen. Así se poliniza la flor y la abeja se va sin daño."
+          "de": "Bienen (vor allem kleine Sandbienen) rutschen am glatten Rand in den Schuh. Nach oben kommen sie nicht, nur über zwei schmale Ausgänge hinten – und dort streifen sie an Narbe und Pollen vorbei. So wird die Blüte bestäubt, und die passende Biene fliegt weiter. Nur Insekten, die zu groß sind, bleiben manchmal stecken.",
+          "es": "Las abejas (sobre todo abejas de arena pequeñas) se resbalan por el borde liso y caen dentro del zapatito. No pueden salir por arriba, solo por dos salidas angostas atrás, y ahí rozan el polen. Así se poliniza la flor y la abeja del tamaño correcto se va volando. Solo los insectos demasiado grandes a veces se quedan atorados."
         },
         "connection": null },
       { "key": "frauenschuh.parent.2",
@@ -62,12 +65,12 @@
         } },
       { "key": "frauenschuh.parent.3",
         "hook": {
-          "de": "Vom Samen bis zur ersten Blüte dauert es oft über sechs Jahre.",
-          "es": "De la semilla a la primera flor suelen pasar más de seis años."
+          "de": "Vom Samen bis zur ersten Blüte dauert es rund acht bis zwölf Jahre.",
+          "es": "De la semilla a la primera flor pasan unos ocho a doce años."
         },
         "deeper": {
-          "de": "Orchideensamen sind fein wie Staub und haben keinen Vorrat. Keimen können sie nur mit Hilfe eines bestimmten Bodenpilzes, der sie anfangs ernährt. Darum wachsen ausgegrabene Pflanzen im Garten fast nie an.",
-          "es": "Las semillas de orquídea son finas como polvo y no traen comida guardada. Solo pueden germinar con ayuda de un hongo del suelo que al principio las alimenta. Por eso las plantas que alguien arranca casi nunca crecen en un jardín."
+          "de": "Orchideensamen sind fein wie Staub und haben keinen Nährvorrat. Keimen können sie nur zusammen mit einem Wurzelpilz (Mykorrhiza), der sie mit Wasser und Nährstoffen versorgt. Darum überleben ausgegrabene Pflanzen das Verpflanzen fast nie.",
+          "es": "Las semillas de orquídea son finas como polvo y no traen comida guardada. Solo pueden germinar junto con un hongo de las raíces (micorriza) que les da agua y nutrientes. Por eso las plantas que alguien arranca casi nunca sobreviven al trasplante."
         },
         "connection": null },
       { "key": "frauenschuh.parent.4",
@@ -76,8 +79,8 @@
           "es": "Tiene la flor más grande de todas las orquídeas silvestres de Alemania."
         },
         "deeper": {
-          "de": "Viele denken bei Orchideen an Tropen und Blumentöpfe. Dabei wachsen in Deutschland rund 60 wilde Orchideenarten – der Frauenschuh ist die auffälligste. Ein Stock kann jahrzehntelang an derselben Stelle blühen.",
-          "es": "Muchos piensan que las orquídeas solo viven en el trópico o en macetas. Pero en Alemania crecen unas 60 especies silvestres, y el zapatito de dama es la más llamativa. Una misma planta puede florecer en el mismo lugar durante décadas."
+          "de": "Viele denken bei Orchideen an Tropen und Blumentöpfe. Dabei wachsen in Deutschland gut 60 wilde Orchideenarten – der Frauenschuh ist die auffälligste. Über seinen Wurzelstock bildet er ganze Gruppen; nach Modellrechnungen können solche Gruppen 110 bis 350 Jahre alt werden.",
+          "es": "Muchos piensan que las orquídeas solo viven en el trópico o en macetas. Pero en Alemania crecen poco más de 60 especies silvestres, y el zapatito de dama es la más llamativa. Con su tallo bajo tierra forma grupos enteros; según cálculos, esos grupos pueden llegar a tener de 110 a 350 años."
         },
         "connection": null },
       { "key": "frauenschuh.parent.5",
@@ -86,8 +89,8 @@
           "es": "Está prohibido cortarla o arrancarla."
         },
         "deeper": {
-          "de": "Gerade weil er so schön ist, wurde er früher massenhaft gesammelt und ist dadurch selten geworden. Heute ist er streng geschützt. An bekannten Standorten in den Alpen gibt es im Frühsommer sogar geführte Frauenschuh-Wanderungen.",
-          "es": "Justo por ser tan bonita, antes la recogían en grandes cantidades y por eso se volvió rara. Hoy está estrictamente protegida. En algunos lugares de los Alpes hasta hay caminatas guiadas para verla a principios del verano."
+          "de": "Gerade weil er so schön ist, wurde er früher massenhaft ausgegraben und ist dadurch selten geworden; heute schaden ihm vor allem zu dunkle Wälder. Er ist in Europa streng geschützt. In der Martinauer Au im Tiroler Lechtal gibt es sogar einen Rundweg durch ein großes Frauenschuh-Gebiet.",
+          "es": "Justo por ser tan bonita, antes la arrancaban en grandes cantidades y por eso se volvió rara; hoy lo que más la daña son los bosques demasiado oscuros. En Europa está estrictamente protegida. En la Martinauer Au, en el valle del Lech en el Tirol, hasta hay un sendero circular por una zona grande de zapatitos."
         },
         "connection": null }
     ],
@@ -96,10 +99,42 @@
       "es": ["¿A qué se parece la flor?", "¿Qué hace la abeja dentro del zapatito?", "¿Por qué no la cortamos?"]
     },
     "realWorld": {
-      "de": "Ende Mai bis Mitte Juni an lichten Bergwaldrändern Ausschau halten (z. B. Berchtesgadener Land). Fotografieren statt pflücken!",
-      "es": "De finales de mayo a mediados de junio, búsquenla en las orillas claras de los bosques de montaña (por ejemplo en Berchtesgaden). ¡Foto sí, cortar no!"
+      "de": "Ende Mai bis Mitte Juni an lichten Bergwaldrändern auf Kalkboden Ausschau halten (z. B. im Nationalpark Berchtesgaden, etwa im Klausbachtal). Auf dem Weg bleiben und fotografieren statt pflücken!",
+      "es": "De finales de mayo a mediados de junio, búsquenla en las orillas claras de los bosques de montaña con suelo calizo (por ejemplo en el Parque Nacional de Berchtesgaden, como en el valle Klausbachtal). ¡Quédense en el sendero: foto sí, cortar no!"
     }
   },
-  "links": ["sac-nicte"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "links": ["sacnicte"],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://www.lfu.bayern.de/natur/artenhilfsprogramme/merkblaetter_botanik/doc/43lfumerkblatt_frauenschuh.pdf",
+        "title": "Bayerisches Landesamt für Umwelt: Merkblatt Artenschutz 43 – Frauenschuh (2018)",
+        "supports": ["frauenschuh.fact.1", "frauenschuh.fact.2", "frauenschuh.fact.3", "frauenschuh.fact.4", "frauenschuh.parent.1", "frauenschuh.parent.3", "frauenschuh.parent.4", "frauenschuh.parent.5", "profile.size", "profile.status", "habitats", "attributes", "seasons", "realWorld"] },
+      { "url": "https://www.nabu.de/natur-und-artenwissen/pflanzen-und-moose/pflanzenportraets/verfuehrerische-insektenfalle",
+        "title": "NABU: Der Frauenschuh im Porträt – verführerische Insektenfalle",
+        "supports": ["frauenschuh.fact.2", "frauenschuh.fact.3", "frauenschuh.parent.1", "frauenschuh.parent.5", "profile.size", "profile.status"] },
+      { "url": "https://www.zh.ch/de/umwelt-tiere/wald/waldplanung-bewirtschaftung/praxishilfe-waldbiodiversitaet/praxishilfe-waldbiodiversitaet/gelber-frauenschuh.html",
+        "title": "Kanton Zürich: Praxishilfe Waldbiodiversität – Gelber Frauenschuh (kein Nektar, Kesselfalle, Sandbienen)",
+        "supports": ["frauenschuh.parent.1", "frauenschuh.parent.2"] },
+      { "url": "https://www.hlnug.de/fileadmin/dokumente/naturschutz/artenschutz/steckbriefe/Farn_und_Bluetenpflanzen/Gutachten/CypripediumCalceolus_Bestauber.pdf",
+        "title": "HLNUG: Gutachten Bestäuber des Frauenschuhs (Sandbienen, Andrena)",
+        "supports": ["frauenschuh.parent.1"] },
+      { "url": "https://www.berchtesgaden.de/nationalpark/pflanzen/der-frauenschuh",
+        "title": "Berchtesgadener Land Tourismus: Der Frauenschuh (größte heimische Orchidee, Blüte bis 8 cm, Fundorte im Nationalpark)",
+        "supports": ["frauenschuh.parent.1", "frauenschuh.parent.4", "profile.size", "realWorld"] },
+      { "url": "https://www.t-online.de/nachrichten/wissen/id_91020568/natur-braunrote-staendelwurz-ist-orchidee-des-jahres-2022.html",
+        "title": "dpa/t-online: Orchidee des Jahres 2022 (gut 60 heimische Orchideenarten in Deutschland)",
+        "supports": ["frauenschuh.parent.4"] },
+      { "url": "https://www.naturpark-tiroler-lech.at/en/wandern/frauenschuhgebiet-in-der-martinauer-au/",
+        "title": "Naturpark Tiroler Lech: Frauenschuhgebiet in der Martinauer Au",
+        "supports": ["frauenschuh.parent.5", "realWorld"] },
+      { "url": "https://herbaria.plants.ox.ac.uk/bol/plants400/Profiles/OP/Plumeria",
+        "title": "University of Oxford Plants400: Plumeria (keine Nektarproduktion, Täuschung der Bestäuber)",
+        "supports": ["frauenschuh.parent.2"] },
+      { "url": "https://scilit.com/publications/c50e5d32c7e9b7fd4faf2ee3ee3d4710",
+        "title": "Haber (1984), Biotropica 16: Pollination by Deceit in a Mass-Flowering Tropical Tree Plumeria rubra",
+        "supports": ["frauenschuh.parent.2"] }
+    ]
+  }
 }

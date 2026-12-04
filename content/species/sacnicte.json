@@ -26,14 +26,17 @@
       "es": "Sac Nicté quiere decir flor blanca en maya." },
     { "stage": 1, "key": "sacnicte.fact.3",
       "de": "Nachts besuchen große Nachtfalter ihre Blüten.",
-      "es": "En la noche la visitan mariposas nocturnas grandes." }
+      "es": "En la noche la visitan mariposas nocturnas grandes." },
+    { "stage": 1, "key": "sacnicte.fact.4",
+      "de": "Ihre Blüte hat fünf Blätter, wie ein kleines Windrad.",
+      "es": "Su flor tiene cinco pétalos, como un rehilete." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "Strauch oder Baum, 3–8 m", "es": "Arbusto o árbol de 3–8 m" },
+      "size": { "de": "Strauch oder kleiner Baum, meist 1–5 m", "es": "Arbusto o árbol pequeño, por lo general de 1–5 m" },
       "status": {
-        "de": "Symbolblume Yucatáns; nicht gefährdet",
-        "es": "Flor símbolo de Yucatán; no amenazada"
+        "de": "In Yucatán heimisch (die weißblühende Form) und in Gärten sehr beliebt; weltweit nicht gefährdet (IUCN: LC, Plumeria rubra)",
+        "es": "Nativa de Yucatán (la forma de flor blanca) y muy común en jardines; no amenazada a nivel mundial (UICN: LC, Plumeria rubra)"
       }
     },
     "facts": [
@@ -43,51 +46,51 @@
           "es": "Huele a néctar, pero no tiene."
         },
         "deeper": {
-          "de": "Nachts verströmen die Blüten ihren stärksten Duft und locken Schwärmer (große Nachtfalter). Die suchen vergeblich nach Nektar, bestäuben dabei aber die Blüte. Botaniker nennen das Täuschblume.",
-          "es": "De noche las flores sueltan su perfume más fuerte y atraen esfinges (mariposas nocturnas grandes). Buscan néctar sin encontrarlo, pero de paso polinizan la flor. Los botánicos la llaman flor de engaño."
+          "de": "Abends und nachts locken die duftenden Blüten Schwärmer (große Nachtfalter) an. Die suchen vergeblich nach Nektar, tragen dabei aber den Pollen von Blüte zu Blüte. Fachleute nennen das Bestäubung durch Täuschung.",
+          "es": "En la tarde y en la noche las flores perfumadas atraen esfinges (mariposas nocturnas grandes). Buscan néctar sin encontrarlo, pero de paso llevan el polen de flor en flor. Los especialistas le llaman polinización por engaño."
         },
         "connection": {
-          "de": "Der Frauenschuh in Oberbayern trickst Bienen genauso aus.",
-          "es": "El zapatito de dama en Baviera engaña a las abejas de la misma manera."
+          "de": "Der Frauenschuh in Oberbayern trickst Bienen auch aus: Er lockt sie ohne Nektar in seine Kesselfalle.",
+          "es": "El zapatito de dama en Baviera también engaña a las abejas: las atrae sin néctar a su flor-trampa."
         } },
       { "key": "sacnicte.parent.2",
         "hook": {
-          "de": "Ihr Name kommt aus einer Maya-Liebesgeschichte.",
-          "es": "Su nombre viene de una leyenda maya de amor."
+          "de": "Ihr Name kommt aus einer Liebeslegende aus Yucatán.",
+          "es": "Su nombre viene de una leyenda de amor de Yucatán."
         },
         "deeper": {
-          "de": "Die Legende erzählt von Prinzessin Sac Nicté aus Mayapán und Prinz Canek aus Chichén Itzá, die sich liebten, obwohl ihre Städte verfeindet waren. Seitdem blüht die weiße Blume als Zeichen für eine Liebe, die stärker ist als Streit.",
-          "es": "La leyenda cuenta de la princesa Sac Nicté de Mayapán y el príncipe Canek de Chichén Itzá, que se amaban aunque sus ciudades eran enemigas. Desde entonces la flor blanca florece como señal de un amor más fuerte que los pleitos."
+          "de": "Die Legende erzählt von Prinzessin Sac Nicté aus Mayapán und Prinz Canek aus Chichén Itzá, die sich liebten – doch die Prinzessin war dem Prinzen von Uxmal versprochen. Berühmt wurde die Geschichte durch das Buch „La tierra del faisán y del venado“ (1922) des yucatekischen Dichters Antonio Mediz Bolio. In einer Szene lässt die kleine Sac Nicté einen Wanderer trinken, und in der Trinkschale blüht eine weiße Blume.",
+          "es": "La leyenda cuenta de la princesa Sac Nicté de Mayapán y el príncipe Canek de Chichén Itzá, que se amaban, pero la princesa estaba prometida al príncipe de Uxmal. La historia se hizo famosa con el libro “La tierra del faisán y del venado” (1922) del poeta yucateco Antonio Mediz Bolio. En una parte, la pequeña Sac Nicté le da de beber a un caminante y en la jícara brota una flor blanca."
         },
         "connection": null },
       { "key": "sacnicte.parent.3",
         "hook": {
-          "de": "Sie blüht, wenn sie keine Blätter hat.",
-          "es": "Florece cuando no tiene hojas."
+          "de": "Oft blüht sie, wenn sie keine Blätter hat.",
+          "es": "Muchas veces florece cuando no tiene hojas."
         },
         "deeper": {
-          "de": "In der Trockenzeit wirft sie ihre Blätter ab und steht mit nackten, dicken Zweigen da – dann erscheinen die Blüten. Weil die Blüte im Mai ihren Höhepunkt hat, heißt sie in Mexiko auch „flor de mayo“.",
-          "es": "En la temporada de secas tira sus hojas y se queda con sus ramas gruesas peladas; entonces aparecen las flores. Como florece sobre todo en mayo, en México también se llama “flor de mayo”."
+          "de": "In der Trockenzeit wirft sie ihre Blätter ab und steht mit dicken, kahlen Zweigen da – dann erscheinen oft die Blüten. In der Trockenzeit blüht sie am üppigsten; in Yucatán heißt sie „flor de mayo“.",
+          "es": "En la temporada de secas tira sus hojas y se queda con sus ramas gruesas peladas; muchas veces entonces aparecen las flores. Florece más en la temporada de secas; en Yucatán se le dice “flor de mayo”."
         },
         "connection": null },
       { "key": "sacnicte.parent.4",
         "hook": {
-          "de": "Hawaiianische Blumenketten stammen oft aus Mexiko.",
-          "es": "Muchos collares de flores de Hawái vienen de México."
+          "de": "Die Blumen hawaiianischer Blütenketten stammen aus Amerika.",
+          "es": "Las flores de los collares de Hawái vienen de América."
         },
         "deeper": {
-          "de": "Die Plumeria stammt aus Mexiko, Mittelamerika und der Karibik. Seefahrer brachten sie in alle Tropen – heute ist sie die typische Blume für Leis in Hawaii und für Tempel in Südostasien.",
-          "es": "La plumeria es originaria de México, Centroamérica y el Caribe. Los navegantes la llevaron a todos los trópicos; hoy es la flor típica de los collares de Hawái y de los templos del sudeste de Asia."
+          "de": "Die Plumeria stammt aus dem tropischen Amerika, auch aus Mexiko. Nach Hawaii kam sie erst 1860 – heute ist sie dort eine der beliebtesten Blumen für Leis. In Indien und Sri Lanka pflanzt man sie oft bei Tempeln, und in Nicaragua ist sie Nationalblume.",
+          "es": "La plumeria es originaria de la América tropical, también de México. A Hawái llegó apenas en 1860, y hoy es una de las flores favoritas para los collares “lei”. En India y Sri Lanka se siembra junto a los templos, y en Nicaragua es la flor nacional."
         },
         "connection": null },
       { "key": "sacnicte.parent.5",
         "hook": {
-          "de": "Ihr weißer Milchsaft ist giftig.",
-          "es": "Su savia blanca es venenosa."
+          "de": "Ihr weißer Milchsaft kann die Haut reizen.",
+          "es": "Su savia blanca puede irritar la piel."
         },
         "deeper": {
-          "de": "Bricht ein Zweig, tritt klebriger Milchsaft aus, der Haut und Augen reizen kann. Er schützt die Pflanze vor Fraß. Die Blüten darf man riechen, Zweige lieber nicht abbrechen.",
-          "es": "Si se rompe una rama sale una savia lechosa y pegajosa que irrita la piel y los ojos. Así se protege de los animales. Las flores se pueden oler, pero mejor no romper las ramas."
+          "de": "Bricht ein Zweig, tritt klebriger Milchsaft aus, der Haut und Augen reizen kann; verschluckt kann er Bauchweh machen. Die Blüten darf man riechen, Zweige lieber nicht abbrechen.",
+          "es": "Si se rompe una rama sale una savia lechosa y pegajosa que puede irritar la piel y los ojos; si se traga, puede dar dolor de panza. Las flores se pueden oler, pero mejor no romper las ramas."
         },
         "connection": null }
     ],
@@ -96,10 +99,51 @@
       "es": ["¿Cómo huele la flor?", "¿Qué quiere decir Sac Nicté?", "¿Cuántos pétalos tiene? ¡Contemos!"]
     },
     "realWorld": {
-      "de": "An Hotelanlagen und Plätzen in Cancún blüht sie oft. Eine heruntergefallene Blüte aufheben und daran riechen – und die fünf Blütenblätter zählen.",
-      "es": "En los hoteles y plazas de Cancún suele florecer. Recojan una flor caída, huélanla y cuenten los cinco pétalos."
+      "de": "In Gärten, Hotelanlagen und auf Plätzen in Cancún blüht sie oft. Eine heruntergefallene Blüte aufheben und daran riechen – und die fünf Blütenblätter zählen.",
+      "es": "En jardines, hoteles y plazas de Cancún suele florecer. Recojan una flor caída, huélanla y cuenten los cinco pétalos."
     }
   },
-  "links": ["frauenschuh"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "links": ["frauenschuh", "ceiba"],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://cicy.repositorioinstitucional.mx/jspui/bitstream/1003/2217/1/2012-08-09-Carnevali-Plumeria-rubra.pdf",
+        "title": "Carnevali 2012, Desde el Herbario CICY 4: 58-60 – Plumeria rubra o flor de mayo, una embajadora parcial",
+        "supports": ["sacnicte.fact.1", "sacnicte.parent.3", "sacnicte.parent.4", "profile.status", "realWorld", "seasons", "attributes", "kid.hint"] },
+      { "url": "https://cicy.repositorioinstitucional.mx/jspui/bitstream/1003/2446/1/2017-04-27-Castillo-Acal-Las-flores-del-huerto-maya.pdf",
+        "title": "Castillo-Acal 2017, Desde el Herbario CICY – Las flores del huerto maya (flor de mayo, nombres mayas nikté, uso ritual)",
+        "supports": ["sacnicte.fact.2", "sacnicte.parent.3", "profile.status", "status", "habitats"] },
+      { "url": "https://ntbg.org/database/plants/detail/plumeria-rubra",
+        "title": "National Tropical Botanical Garden – Plumeria rubra (size, hawkmoth pollination by mimicry, Hawaii 1860, leis, temple flower)",
+        "supports": ["sacnicte.fact.1", "sacnicte.fact.3", "sacnicte.parent.1", "sacnicte.parent.3", "sacnicte.parent.4", "profile.size"] },
+      { "url": "https://scilit.com/publications/c50e5d32c7e9b7fd4faf2ee3ee3d4710",
+        "title": "Haber 1984, Biotropica 16(4): 269-275 – Pollination by deceit in a mass-flowering tropical tree Plumeria rubra",
+        "supports": ["sacnicte.fact.3", "sacnicte.parent.1"] },
+      { "url": "https://chalk.richmond.edu/flora-kaxil-kiuic/p/plumeria_rubra.html",
+        "title": "University of Richmond – Flora of Kaxil Kiuic (Yucatán): Plumeria rubra (Maya name nikte', five corolla lobes, white latex)",
+        "supports": ["sacnicte.fact.2", "sacnicte.fact.4", "sacnicte.parent.5", "talkPrompts", "realWorld"] },
+      { "url": "https://archive.org/details/latierradelfaisa00medi",
+        "title": "Antonio Mediz Bolio (1922): La tierra del faisán y del venado (full text, Internet Archive)",
+        "supports": ["sacnicte.fact.2", "sacnicte.parent.2"] },
+      { "url": "https://crane.osu.edu/files/2020/01/libro-7-La-leyenda-de-Mayapan.pdf",
+        "title": "Ohio State University CRANE – La leyenda de Mayapán (bilingual Yucatec Maya–Spanish children's book: Sak Nikte')",
+        "supports": ["sacnicte.fact.2", "sacnicte.parent.2"] },
+      { "url": "https://hort.extension.wisc.edu/articles/plumeria/",
+        "title": "University of Wisconsin–Madison Extension – Plumeria (milky sap can irritate eyes and skin)",
+        "supports": ["sacnicte.parent.5"] },
+      { "url": "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/frangipani-plumeria",
+        "title": "Queensland Poisons Information Centre – Frangipani (sap skin irritant; ingestion can cause vomiting and diarrhoea)",
+        "supports": ["sacnicte.parent.5"] },
+      { "url": "https://musei.unipa.it/en/node/388",
+        "title": "Università di Palermo, Museo/Orto Botanico – Plumeria rubra (IUCN: Least Concern)",
+        "supports": ["profile.status"] },
+      { "url": "https://www.nabu.de/natur-und-artenwissen/pflanzen-und-moose/pflanzenportraets/verfuehrerische-insektenfalle",
+        "title": "NABU – Der Frauenschuh im Porträt (Insektenfalle ohne Nektar)",
+        "supports": ["sacnicte.parent.1"] },
+      { "url": "https://www.lfu.bayern.de/natur/artenhilfsprogramme/merkblaetter_botanik/doc/43lfumerkblatt_frauenschuh.pdf",
+        "title": "Bayerisches Landesamt für Umwelt – Merkblatt Artenschutz 43: Frauenschuh (Kesselfalle)",
+        "supports": ["sacnicte.parent.1"] }
+    ]
+  }
 }

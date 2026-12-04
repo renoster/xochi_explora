@@ -26,14 +26,17 @@
       "es": "¡Sus alas son más largas que papá!" },
     { "stage": 1, "key": "bartgeier.fact.3",
       "de": "Er hat einen kleinen Bart unter dem Schnabel.",
-      "es": "Tiene una barbita debajo del pico." }
+      "es": "Tiene una barbita debajo del pico." },
+    { "stage": 1, "key": "bartgeier.fact.4",
+      "de": "Er hat gelbe Augen mit einem roten Ring.",
+      "es": "Tiene ojos amarillos con un anillo rojo." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "Flügelspannweite 2,6–2,9 m, 5–7 kg", "es": "Envergadura 2,6–2,9 m, 5–7 kg" },
+      "size": { "de": "Flügelspannweite 2,3–2,9 m, 5–7 kg", "es": "Envergadura 2,3–2,9 m, 5–7 kg" },
       "status": {
-        "de": "In den Alpen ausgerottet, seit 1986 wieder angesiedelt; in Bayern seit 2021 (Nationalpark Berchtesgaden)",
-        "es": "Exterminado en los Alpes; reintroducido desde 1986, en Baviera desde 2021 (Parque Nacional de Berchtesgaden)"
+        "de": "In den Alpen Anfang des 20. Jh. ausgerottet, seit 1986 wieder angesiedelt; in Bayern Auswilderung seit 2021 (Nationalpark Berchtesgaden); weltweit potenziell gefährdet (IUCN)",
+        "es": "Exterminado en los Alpes a principios del siglo XX; reintroducido desde 1986, en Baviera desde 2021 (Parque Nacional de Berchtesgaden); a nivel mundial casi amenazado (UICN)"
       }
     },
     "facts": [
@@ -43,8 +46,8 @@
           "es": "Es el único pájaro que come casi solo huesos."
         },
         "deeper": {
-          "de": "Rund drei Viertel seiner Nahrung sind Knochen von toten Gämsen, Steinböcken und Schafen. Seine Magensäure ist so stark, dass sie Knochen in etwa einem Tag auflöst. Knochenmark ist sehr nahrhaft – und um Knochen streitet sich sonst niemand.",
-          "es": "Unas tres cuartas partes de su comida son huesos de gamuzas, cabras montesas y ovejas muertas. Su ácido del estómago es tan fuerte que deshace un hueso en más o menos un día. La médula es muy nutritiva, y nadie más compite por los huesos."
+          "de": "Rund 85–90 % seiner Nahrung sind Knochen toter Tiere, in den Alpen etwa von Gämsen, Steinböcken und Schafen. Knochen bis etwa 25–30 cm schluckt er im Ganzen, und seine extrem saure Magensäure löst sie fast vollständig auf. Knochenmark ist sehr nahrhaft – und um Knochen streitet sich sonst kaum jemand.",
+          "es": "Entre el 85 y el 90 % de su comida son huesos de animales muertos; en los Alpes, por ejemplo, de gamuzas, cabras montesas y ovejas. Se traga enteros huesos de unos 25–30 cm, y su ácido del estómago, que es muy fuerte, los deshace casi por completo. La médula es muy nutritiva, y casi nadie más compite por los huesos."
         },
         "connection": null },
       { "key": "bartgeier.parent.2",
@@ -53,8 +56,8 @@
           "es": "Los huesos muy grandes los suelta desde el aire sobre las rocas."
         },
         "deeper": {
-          "de": "Er fliegt damit 50 Meter und höher und lässt sie auf eine Felsplatte fallen, bis sie zerspringen – oft immer an derselben Stelle, einer „Knochenschmiede“. Daher sein spanischer Name: quebrantahuesos, der Knochenbrecher.",
-          "es": "Sube con ellos 50 metros o más y los deja caer sobre una roca plana hasta que se rompen, muchas veces siempre en el mismo lugar. De ahí su nombre: quebrantahuesos."
+          "de": "Er fliegt damit 50 bis 80 Meter hoch und lässt sie auf eine Felsplatte fallen, bis sie zerspringen – oft immer an derselben Stelle, einer „Knochenschmiede“. Daher sein spanischer Name: quebrantahuesos, der Knochenbrecher.",
+          "es": "Sube con ellos de 50 a 80 metros y los deja caer sobre una roca plana hasta que se rompen, muchas veces siempre en el mismo lugar. De ahí su nombre: quebrantahuesos."
         },
         "connection": null },
       { "key": "bartgeier.parent.3",
@@ -63,8 +66,8 @@
           "es": "Su color naranja es maquillaje."
         },
         "deeper": {
-          "de": "Von Natur aus sind Brust und Kopf weiß. Bartgeier baden absichtlich in eisenhaltigem, rötlichem Schlamm oder Quellwasser und färben sich so rostrot. Warum, ist nicht ganz geklärt – vielleicht als Zeichen von Stärke.",
-          "es": "De nacimiento, su pecho y cabeza son blancos. Los quebrantahuesos se bañan a propósito en lodo o agua rojiza con hierro y así se pintan de color óxido. Nadie sabe bien por qué; quizá para mostrar que son fuertes."
+          "de": "Von Natur aus sind Brust und Kopf hell, fast weiß. Bartgeier baden in eisenoxidhaltigem, rötlichem Schlamm und färben sich so rostrot. Warum, ist nicht geklärt – eine Idee ist, dass die Farbe Stärke zeigt: Dominante Tiere sind oft kräftiger gefärbt.",
+          "es": "De nacimiento, su pecho y cabeza son claros, casi blancos. Los quebrantahuesos se bañan en lodo rojizo con óxido de hierro y así se pintan de color óxido. Nadie sabe bien por qué; una idea es que el color muestra fuerza, porque los más dominantes suelen estar más pintados."
         },
         "connection": null },
       { "key": "bartgeier.parent.4",
@@ -73,8 +76,8 @@
           "es": "Un error lo hizo desaparecer de los Alpes."
         },
         "deeper": {
-          "de": "Man nannte ihn „Lämmergeier“ und glaubte, er raube Lämmer und sogar Kinder. Darum wurde er gejagt, bis er um 1900 in den Alpen verschwunden war. Dabei ist er völlig harmlos – er frisst nur, was schon tot ist.",
-          "es": "Lo llamaban “buitre de corderos” y creían que robaba corderos y hasta niños. Por eso lo cazaron hasta que alrededor de 1900 desapareció de los Alpes. En realidad es totalmente inofensivo: solo come animales que ya están muertos."
+          "de": "Man nannte ihn „Lämmergeier“ und glaubte, er raube Lämmer und sogar Kinder. Darum wurde er gejagt, vergiftet und in Fallen gefangen, bis er Anfang des 20. Jahrhunderts in den Alpen verschwunden war. Dabei ist er für Menschen harmlos – er frisst Aas und Knochen, also Tiere, die schon tot sind.",
+          "es": "Lo llamaban “buitre de corderos” y creían que robaba corderos y hasta niños. Por eso lo cazaron, envenenaron y atraparon con trampas hasta que a principios del siglo XX desapareció de los Alpes. En realidad no es peligroso para las personas: come carroña y huesos, o sea, animales que ya están muertos."
         },
         "connection": null },
       { "key": "bartgeier.parent.5",
@@ -83,20 +86,55 @@
           "es": "Desde 2021 vuelven a volar quebrantahuesos sobre Berchtesgaden."
         },
         "deeper": {
-          "de": "Im Nationalpark Berchtesgaden werden jedes Jahr junge Bartgeier in einer Felsnische im Klausbachtal ausgewildert. Sie tragen GPS-Sender, und ihre Flüge kann man im Internet verfolgen. Die ersten beiden hießen Wally und Bavaria.",
-          "es": "En el Parque Nacional de Berchtesgaden sueltan cada año quebrantahuesos jóvenes desde un nicho de roca en el valle Klausbachtal. Llevan transmisores GPS y se pueden seguir sus vuelos en internet. Los dos primeros se llamaban Wally y Bavaria."
+          "de": "LBV und Nationalpark Berchtesgaden wildern jedes Jahr zwei bis drei junge Bartgeier in einer Felsnische im Klausbachtal aus. Sie tragen GPS-Sender, und ihre Flugrouten kann man im Internet verfolgen (zum Schutz mit ein paar Tagen Verzögerung). Die ersten beiden hießen Wally und Bavaria.",
+          "es": "Cada año, la asociación LBV y el Parque Nacional de Berchtesgaden sueltan dos o tres quebrantahuesos jóvenes desde un nicho de roca en el valle Klausbachtal. Llevan transmisores GPS y se pueden seguir sus vuelos en internet (con unos días de retraso, para protegerlos). Los dos primeros se llamaban Wally y Bavaria."
         },
-        "connection": null }
+        "connection": {
+          "de": "Das Klausbachtal bei Ramsau ist von Traunstein aus ein schöner Tagesausflug.",
+          "es": "El valle Klausbachtal, cerca de Ramsau, es un buen paseo de un día desde Traunstein."
+        } }
     ],
     "talkPrompts": {
       "de": ["Was frisst der Bartgeier?", "Wie macht er große Knochen klein?", "Wie breit sind deine Arme, wenn du fliegst?"],
       "es": ["¿Qué come el quebrantahuesos?", "¿Cómo rompe los huesos grandes?", "¿Qué tan largos son tus brazos cuando vuelas?"]
     },
     "realWorld": {
-      "de": "Ausflug ins Klausbachtal (Nationalpark Berchtesgaden): An der Infostelle gibt es Fernrohre zur Bartgeier-Nische. Zuhause zusammen die Arme ausbreiten und mit einem Maßband 2,8 m abmessen!",
-      "es": "Paseo al valle Klausbachtal (Parque Nacional de Berchtesgaden): en el punto de información hay telescopios para ver el nicho. ¡En casa extiendan los brazos y midan juntos 2,8 m con una cinta métrica!"
+      "de": "Ausflug ins Klausbachtal (Nationalpark Berchtesgaden): Vom Klausbachhaus (Infostelle Hintersee) sieht man die große Felsnische; am Bartgeier-Infopunkt Halsgrube (gut 1 Stunde zu Fuß) beantworten Nationalpark-Leute bei gutem Wetter Fragen. Zuhause zusammen die Arme ausbreiten und mit einem Maßband 2,8 m abmessen!",
+      "es": "Paseo al valle Klausbachtal (Parque Nacional de Berchtesgaden): desde el Klausbachhaus (punto de información Hintersee) se ve el gran nicho de roca; en el punto de información del quebrantahuesos en Halsgrube (a poco más de 1 hora a pie), con buen clima, el personal del parque contesta preguntas. ¡En casa extiendan los brazos y midan juntos 2,8 m con una cinta métrica!"
     }
   },
   "links": [],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://www.wwf.ch/sites/default/files/doc-2017-06/2016-07-factsheet-bartgeier.pdf",
+        "title": "WWF Schweiz: Factsheet Bartgeier (2016)",
+        "supports": ["bartgeier.fact.1", "bartgeier.fact.2", "bartgeier.fact.3", "bartgeier.fact.4", "bartgeier.parent.1", "bartgeier.parent.2", "bartgeier.parent.3", "bartgeier.parent.4", "profile.size", "profile.status", "attributes", "habitats", "seasons"] },
+      { "url": "https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/bartgeier/",
+        "title": "NABU: Bartgeier – Steckbrief",
+        "supports": ["bartgeier.fact.1", "bartgeier.fact.2", "bartgeier.parent.1", "bartgeier.parent.4", "bartgeier.parent.5", "profile.size", "profile.status", "attributes"] },
+      { "url": "https://nationalpark-berchtesgaden.bayern.de/forschung/monitoring/bartgeier/index_2021.htm",
+        "title": "Nationalpark Berchtesgaden: Erste Bartgeier in Deutschland in die Wildnis (2021)",
+        "supports": ["bartgeier.parent.1", "bartgeier.parent.5", "profile.size", "profile.status", "realWorld"] },
+      { "url": "https://nationalpark-berchtesgaden.bayern.de/forschung/monitoring/bartgeier/index.htm",
+        "title": "Nationalpark Berchtesgaden: Bartgeier-Auswilderung (Projektseite)",
+        "supports": ["bartgeier.parent.5", "profile.status"] },
+      { "url": "https://www.lbv.de/naturschutz/artenschutz/voegel/bartgeier/",
+        "title": "LBV: Bartgeier (Auswilderung 2–3 Jungvögel pro Jahr seit 2021; Ausrottung Anfang 20. Jh.)",
+        "supports": ["bartgeier.parent.4", "bartgeier.parent.5", "profile.status"] },
+      { "url": "https://nationalpark-berchtesgaden.bayern.de/infostellen/einrichtungen/beobachtungspunkt/index.htm",
+        "title": "Nationalpark Berchtesgaden: Steinadler-Beobachtungsstation und Bartgeier-Infopunkt Halsgrube",
+        "supports": ["realWorld", "bartgeier.parent.5"] },
+      { "url": "https://nationalpark-berchtesgaden.bayern.de/infostellen/einrichtungen/info2go/kbt_01.htm",
+        "title": "Nationalpark Berchtesgaden: Infostelle Klausbachhaus (Blick auf die Felsnische in der Halsgrube)",
+        "supports": ["realWorld"] },
+      { "url": "https://datazone.birdlife.org/species/factsheet/bearded-vulture-gypaetus-barbatus",
+        "title": "BirdLife International / IUCN Red List: Bearded Vulture – Near Threatened",
+        "supports": ["profile.status"] },
+      { "url": "https://peerj.com/articles/6783",
+        "title": "Margalida et al. (2019), PeerJ: Cosmetic colouring by Bearded Vultures – still no evidence for an antibacterial function",
+        "supports": ["bartgeier.parent.3"] }
+    ]
+  }
 }

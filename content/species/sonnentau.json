@@ -26,14 +26,17 @@
       "es": "¡Atrapa mosquitos chiquitos y se los come!" },
     { "stage": 1, "key": "sonnentau.fact.3",
       "de": "Er wächst im Moor, wo der Boden ganz nass ist.",
-      "es": "Crece en el pantano, donde la tierra está muy mojada." }
+      "es": "Crece en el pantano, donde la tierra está muy mojada." },
+    { "stage": 1, "key": "sonnentau.fact.4",
+      "de": "Seine weißen Blüten gehen nur bei Sonne auf.",
+      "es": "Sus florecitas blancas solo se abren cuando hay sol." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "Blattrosette 2–5 cm, Blütenstiel bis 20 cm", "es": "Roseta de 2–5 cm, tallo de flor hasta 20 cm" },
+      "size": { "de": "Blattrosette 2–10 cm, Blütenstiel bis ca. 20–25 cm", "es": "Roseta de 2–10 cm, tallo de flor hasta aprox. 20–25 cm" },
       "status": {
-        "de": "Besonders geschützt (Bundesartenschutzverordnung)",
-        "es": "Especialmente protegida en Alemania"
+        "de": "Besonders geschützt (Bundesartenschutzverordnung, alle heimischen Sonnentau-Arten)",
+        "es": "Especialmente protegida en Alemania (como todas las especies nativas de rocío del sol)"
       }
     },
     "facts": [
@@ -43,8 +46,8 @@
           "es": "Una planta que come animales, porque su suelo no le da suficiente."
         },
         "deeper": {
-          "de": "Moorboden ist nass, sauer und sehr arm an Stickstoff. Andere Pflanzen kümmern dort. Der Sonnentau holt sich die fehlenden Nährstoffe aus gefangenen Insekten – Licht und Wasser bekommt er wie jede Pflanze.",
-          "es": "La tierra del pantano es mojada, ácida y muy pobre en nitrógeno; otras plantas casi no crecen ahí. El rocío del sol saca los nutrientes que le faltan de los insectos que atrapa; luz y agua las obtiene como cualquier planta."
+          "de": "Moorboden ist nass, sauer und sehr arm an Nährstoffen. Nur wenige Pflanzen kommen dort zurecht. Der Sonnentau gleicht einen Teil der fehlenden Nährstoffe mit gefangenen Insekten aus – Licht und Wasser bekommt er wie jede Pflanze. Seine Wurzeln reichen nur wenige Zentimeter tief und dienen vor allem zum Festhalten.",
+          "es": "La tierra del pantano es mojada, ácida y muy pobre en nutrientes; pocas plantas pueden vivir ahí. El rocío del sol compensa parte de los nutrientes que le faltan con los insectos que atrapa; luz y agua las obtiene como cualquier planta. Sus raíces solo llegan a unos centímetros de profundidad y sirven sobre todo para sostenerse."
         },
         "connection": null },
       { "key": "sonnentau.parent.2",
@@ -53,8 +56,8 @@
           "es": "Sus pelitos se mueven."
         },
         "deeper": {
-          "de": "Landet eine Mücke auf den Klebetropfen, biegen sich die Drüsenhaare innerhalb von Minuten zu ihr hin, und das ganze Blatt rollt sich in einigen Stunden ein. Dann geben die Drüsen Verdauungssäfte ab.",
-          "es": "Cuando un mosquito se pega en las gotitas, los pelitos se doblan hacia él en unos minutos y la hoja entera se enrolla en unas horas. Luego las glándulas sueltan jugos para digerirlo."
+          "de": "Landet eine Mücke auf den Klebetropfen, beginnen sich die Drüsenhaare schon nach Sekunden zu ihr hin zu biegen, deutlich sichtbar oft in unter einer Minute. Nach einigen Stunden krümmt sich oft auch das Blatt um die Beute. Dann lösen Verdauungssäfte das Insekt über mehrere Tage auf – übrig bleibt nur der harte Panzer.",
+          "es": "Cuando un mosquito se pega en las gotitas, los pelitos empiezan a doblarse hacia él en segundos, y muchas veces se nota claramente en menos de un minuto. Después de unas horas, a menudo la hoja entera también se curva alrededor de la presa. Luego unos jugos digestivos deshacen el insecto durante varios días; solo queda su caparazón duro."
         },
         "connection": null },
       { "key": "sonnentau.parent.3",
@@ -63,18 +66,21 @@
           "es": "Un pantano de turba crece solo un milímetro al año."
         },
         "deeper": {
-          "de": "Torfmoos wächst oben weiter und stirbt unten ab, ohne zu verrotten. Ein Meter Torf braucht also rund 1000 Jahre. Moore wie die Kendlmühlfilzen am Chiemsee speichern dabei sehr viel Kohlenstoff – darum ist Moorschutz Klimaschutz.",
-          "es": "El musgo de turba crece por arriba y muere por abajo sin pudrirse. Un metro de turba tarda unos mil años. Pantanos como el Kendlmühlfilzen junto al lago Chiemsee guardan mucho carbono; por eso cuidarlos ayuda al clima."
+          "de": "Torfmoos wächst oben weiter und stirbt unten ab, ohne ganz zu verrotten. Ein Meter Torf braucht also rund 1000 Jahre. Dabei bleibt der Kohlenstoff für Jahrtausende im Moor gespeichert – wird ein Moor entwässert, entweicht er wieder. Darum ist Moorschutz Klimaschutz.",
+          "es": "El musgo de turba crece por arriba y muere por abajo sin pudrirse del todo. Un metro de turba tarda unos mil años. Así el carbono queda guardado en el pantano por miles de años; si se seca el pantano, se escapa otra vez. Por eso cuidarlos ayuda al clima."
         },
-        "connection": null },
+        "connection": {
+          "de": "Die Kendlmühlfilzen bei Grassau, eines der größten Hochmoore Bayerns, liegen ganz in der Nähe – nach dem Torfabbau wird das Moor dort wieder vernässt.",
+          "es": "El Kendlmühlfilzen, cerca de Grassau, es uno de los pantanos de turba más grandes de Baviera y está muy cerca de nosotros; después de sacarle la turba, lo están volviendo a mojar para que se recupere."
+        } },
       { "key": "sonnentau.parent.4",
         "hook": {
           "de": "Charles Darwin war ganz verrückt nach ihm.",
           "es": "Charles Darwin estaba fascinado con ella."
         },
         "deeper": {
-          "de": "Darwin experimentierte jahrelang mit Sonnentau – er fütterte ihn mit Fleischstückchen, Haaren und sogar Glas und schrieb ein ganzes Buch über fleischfressende Pflanzen (1875). In einem Brief meinte er, der Sonnentau interessiere ihn gerade mehr als der Ursprung aller Arten.",
-          "es": "Darwin experimentó durante años con el rocío del sol: le daba pedacitos de carne, pelos y hasta vidrio, y escribió todo un libro sobre plantas carnívoras (1875). En una carta dijo que en ese momento le interesaba más esta planta que el origen de todas las especies."
+          "de": "Darwin experimentierte jahrelang mit Sonnentau – er legte ihm Fleischstückchen, Haare und sogar winzige Glassplitter auf und schrieb ein ganzes Buch über insektenfressende Pflanzen (1875). 1860 schrieb er an seinen Freund Charles Lyell, der Sonnentau interessiere ihn gerade mehr als der Ursprung aller Arten der Welt.",
+          "es": "Darwin experimentó durante años con el rocío del sol: le ponía pedacitos de carne, pelos y hasta astillitas de vidrio, y escribió todo un libro sobre plantas insectívoras (1875). En 1860 le escribió a su amigo Charles Lyell que en ese momento le interesaba más esta planta que el origen de todas las especies del mundo."
         },
         "connection": null },
       { "key": "sonnentau.parent.5",
@@ -83,8 +89,8 @@
           "es": "Es tan pequeña que casi no se ve."
         },
         "deeper": {
-          "de": "Die ganze Blattrosette ist kaum größer als ein Zwei-Euro-Stück und liegt flach im roten und grünen Torfmoos. Am besten sieht man ihn bei Sonne, wenn die Tropfen funkeln – deshalb der Name.",
-          "es": "Toda la roseta de hojas es apenas más grande que una moneda y está plana sobre el musgo rojo y verde. Se ve mejor con sol, cuando brillan las gotitas; de ahí viene su nombre."
+          "de": "Die ganze Blattrosette ist oft nur wenige Zentimeter breit – etwa so groß wie ein Keks – und liegt flach im roten und grünen Torfmoos. Die glitzernden Tropfen erinnern an Morgentau; daher der Name, eine Übersetzung des alten lateinischen „ros solis“ (Tau der Sonne). Am besten sieht man ihn bei Sonne, wenn die Tropfen funkeln.",
+          "es": "Toda la roseta de hojas mide muchas veces solo unos centímetros, más o menos como una galleta, y está plana sobre el musgo rojo y verde. Sus gotitas brillantes parecen rocío de la mañana; de ahí viene su nombre, del latín antiguo “ros solis” (rocío del sol). Se ve mejor con sol, cuando brillan las gotitas."
         },
         "connection": null }
     ],
@@ -93,10 +99,39 @@
       "es": ["¿Qué brilla en el rocío del sol?", "¿Por qué come mosquitos?", "¿Cómo se siente caminar sobre un pantano?"]
     },
     "realWorld": {
-      "de": "Auf einem Moor-Bohlenweg (z. B. Kendlmühlfilzen bei Grassau) an einem sonnigen Tag nach roten Glitzerpunkten im Moos suchen. Auf dem Steg bleiben!",
-      "es": "En un camino de tablas sobre el pantano (por ejemplo Kendlmühlfilzen, cerca de Grassau), en un día de sol, busquen puntitos rojos que brillan en el musgo. ¡Sin salirse de las tablas!"
+      "de": "Auf dem Moorerlebnisweg in den Kendlmühlfilzen (zwischen Grassau und Rottau) an einem sonnigen Sommertag nach roten Glitzerpunkten im Moos suchen. Auf dem Weg bleiben!",
+      "es": "En el sendero del pantano Kendlmühlfilzen (entre Grassau y Rottau), en un día de sol en verano, busquen puntitos rojos que brillan en el musgo. ¡Sin salirse del camino!"
     }
   },
   "links": [],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://www.newsd.admin.ch/newsd/message/attachments/10235.pdf",
+        "title": "Schweizer Bundesamt für Umwelt (BAFU): Faktenblatt Flaggschiffarten Moore – Rundblättriger Sonnentau (2007)",
+        "supports": ["sonnentau.fact.1", "sonnentau.fact.2", "sonnentau.fact.3", "sonnentau.fact.4", "sonnentau.parent.1", "sonnentau.parent.2", "sonnentau.parent.4", "sonnentau.parent.5", "profile.size", "attributes", "habitats", "seasons"] },
+      { "url": "https://www.gesetze-im-internet.de/bartschv_2005/anlage_1.html",
+        "title": "Bundesartenschutzverordnung, Anlage 1 (Drosera spp., alle heimischen Arten: besonders geschützt)",
+        "supports": ["profile.status"] },
+      { "url": "https://archive.org/download/insectivorouspla00darwuoft/insectivorouspla00darwuoft_djvu.txt",
+        "title": "Charles Darwin (1875): Insectivorous Plants (Volltext, archive.org)",
+        "supports": ["sonnentau.fact.2", "sonnentau.parent.2", "sonnentau.parent.4"] },
+      { "url": "https://darwinproject.ac.uk/DCP-LETT-2996",
+        "title": "Darwin Correspondence Project: Darwin an Charles Lyell, 24. November 1860",
+        "supports": ["sonnentau.parent.4"] },
+      { "url": "https://darwinproject.ac.uk/commentary/curious/plant-or-animal-or-don-t-try-home",
+        "title": "Darwin Correspondence Project: Plant or animal? (Darwins Fütterungsversuche mit Drosera)",
+        "supports": ["sonnentau.parent.4"] },
+      { "url": "https://www.nabu.de/positionen-und-themen/moorschutz/moore-und-klimawandel",
+        "title": "NABU: Moore und Klimawandel (Kohlenstoff über Jahrtausende gespeichert, Freisetzung bei Entwässerung)",
+        "supports": ["sonnentau.parent.3"] },
+      { "url": "https://www.planet-wissen.de/natur/landschaften/lebensraum_moor/pwwblebensraummoor100.html",
+        "title": "Planet Wissen (WDR): Deshalb sind Moore so wichtig fürs Klima",
+        "supports": ["sonnentau.parent.3"] },
+      { "url": "https://www.umweltbundesamt.de/themen/boden-flaeche/un-jahr-des-bodens/moorerlebnis-kendlmuehlfilze",
+        "title": "Umweltbundesamt: Moorerlebnis Kendlmühlfilze (Grassau/Rottau; Sonnentau; Renaturierung)",
+        "supports": ["sonnentau.parent.3", "sonnentau.fact.3", "realWorld"] }
+    ]
+  }
 }

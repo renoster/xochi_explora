@@ -68,17 +68,23 @@
       "key": "seeloewe.fact.3",
       "de": "Er kann auf seinen Flossen laufen.",
       "es": "Puede caminar con sus aletas."
+    },
+    {
+      "stage": 1,
+      "key": "seeloewe.fact.4",
+      "de": "Mit seinen Schnurrhaaren spürt er Fische im Wasser.",
+      "es": "Con sus bigotes siente a los peces en el agua."
     }
   ],
   "parentCard": {
     "profile": {
       "size": {
-        "de": "Männchen bis 2,4 m und 350 kg, Weibchen bis 1,8 m und 100 kg",
-        "es": "Machos hasta 2.4 m y 350 kg, hembras hasta 1.8 m y 100 kg"
+        "de": "Männchen bis etwa 2,3 m und 350 kg, Weibchen bis 1,8 m und 110 kg",
+        "es": "Machos hasta unos 2.3 m y 350 kg, hembras hasta 1.8 m y 110 kg"
       },
       "status": {
-        "de": "Nicht gefährdet; in Mexiko geschützt",
-        "es": "No amenazado; protegido en México"
+        "de": "Weltweit nicht gefährdet (IUCN); in Mexiko unter besonderem Schutz (NOM-059: Pr)",
+        "es": "No amenazado en el mundo (UICN); en México sujeto a protección especial (NOM-059: Pr)"
       }
     },
     "facts": [
@@ -112,12 +118,12 @@
       {
         "key": "seeloewe.parent.3",
         "hook": {
-          "de": "Am Arco von Cabo San Lucas lebt eine ganze Kolonie.",
-          "es": "En el Arco de Cabo San Lucas vive toda una colonia."
+          "de": "Am Arco von Cabo San Lucas ruhen Seelöwen auf den Felsen.",
+          "es": "En el Arco de Cabo San Lucas los lobos marinos descansan en las rocas."
         },
         "deeper": {
-          "de": "Auf den Felsen von Land's End ruhen sich Seelöwen zwischen ihren Jagdausflügen aus. Im Meer fressen sie Fische und Tintenfische und tauchen dafür mehrere Minuten lang.",
-          "es": "En las rocas de Land's End los lobos marinos descansan entre sus salidas a cazar. En el mar comen peces y calamares, y para eso bucean varios minutos."
+          "de": "Auf den Felsen von Land's End ruhen sich Seelöwen zwischen ihren Jagdausflügen aus. Im Meer fressen sie Fische und Tintenfische. Die meisten Tauchgänge dauern nur ein, zwei Minuten, manche aber über zehn Minuten.",
+          "es": "En las rocas de Land's End los lobos marinos descansan entre sus salidas a cazar. En el mar comen peces y calamares. Casi siempre bucean uno o dos minutos, pero a veces más de diez."
         },
         "connection": null
       },
@@ -136,12 +142,12 @@
       {
         "key": "seeloewe.parent.5",
         "hook": {
-          "de": "Sie können nicht schwitzen.",
-          "es": "No pueden sudar."
+          "de": "Bei Hitze kühlen sie sich über ihre Flossen.",
+          "es": "Cuando hace calor, se refrescan con las aletas."
         },
         "deeper": {
-          "de": "Wird es ihnen in der Sonne zu warm, wedeln sie mit den Flossen oder gehen ins Wasser. Deshalb sieht man sie oft mit einer Flosse in der Luft im Wasser treiben – so regeln sie ihre Temperatur.",
-          "es": "Cuando les da mucho calor, abanican las aletas o se meten al agua. Por eso a veces flotan con una aleta levantada: así controlan su temperatura."
+          "de": "Ihre Flossen sind gut durchblutet und geben Wärme ab. Wird es ihnen in der Sonne zu warm, gehen sie ins Wasser. Dort treiben sie oft mit einer Flosse in der Luft – so ruhen sie und regeln ihre Temperatur.",
+          "es": "Sus aletas tienen mucha sangre y sueltan calor. Cuando les da mucho calor en el sol, se meten al agua. Ahí a veces flotan con una aleta levantada: así descansan y controlan su temperatura."
         },
         "connection": null
       }
@@ -165,8 +171,108 @@
   },
   "links": [],
   "factChecked": {
-    "by": "",
-    "date": "",
-    "sources": []
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://www.marinemammalcenter.org/animal-care/learn-about-marine-mammals/pinnipeds/california-sea-lion",
+        "title": "The Marine Mammal Center – California Sea Lion",
+        "supports": [
+          "seeloewe.fact.1",
+          "seeloewe.fact.3",
+          "seeloewe.parent.1",
+          "seeloewe.parent.2",
+          "seeloewe.parent.4",
+          "seeloewe.parent.3",
+          "profile.size",
+          "attributes",
+          "talkPrompts",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://www.fisheries.noaa.gov/species/california-sea-lion",
+        "title": "NOAA Fisheries – California Sea Lion (mother-pup recognition, rafting, range incl. Gulf of California)",
+        "supports": [
+          "seeloewe.fact.2",
+          "seeloewe.parent.2",
+          "seeloewe.parent.3",
+          "seeloewe.parent.4",
+          "seeloewe.parent.5",
+          "profile.size",
+          "habitats",
+          "seasons"
+        ]
+      },
+      {
+        "url": "https://www.fisheries.noaa.gov/feature-story/it-seal-or-sea-lion",
+        "title": "NOAA Fisheries – Is it a seal or a sea lion? (ear flaps, walking on rotated hind flippers vs. seals wriggling on bellies)",
+        "supports": [
+          "seeloewe.fact.3",
+          "seeloewe.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.eopugetsound.org/node/15561",
+        "title": "Aurioles & Trillmich / IUCN SSC Pinniped Specialist Group – Zalophus californianus assessment (Least Concern)",
+        "supports": [
+          "profile.status",
+          "status"
+        ]
+      },
+      {
+        "supports": [
+          "profile.status",
+          "status"
+        ],
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5578808&fecha=14/11/2019",
+        "title": "DOF 14/11/2019 – Modificación del Anexo Normativo III de la NOM-059-SEMARNAT-2010 (Lista de especies en riesgo) – Zalophus californianus: Pr"
+      },
+      {
+        "url": "https://programadestinosmexico.com/es/maravillas-naturales/observacion-de-lobos-marinos-en-los-cabos/",
+        "title": "Programa Destinos México – Observación de lobos marinos en Los Cabos (colony on the rocks at El Arco / Land’s End)",
+        "supports": [
+          "seeloewe.parent.3",
+          "realWorld",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://atlasobscura.com/places/the-arch-of-cabo-san-lucas-cabo-san-lucas-mexico",
+        "title": "Atlas Obscura – The Arch of Cabo San Lucas (sea lion colony at Land’s End)",
+        "supports": [
+          "seeloewe.parent.3",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://repository.library.noaa.gov/view/noaa/13646/noaa_13646_DS1.pdf",
+        "title": "NOAA report – California sea lion migration diving: 83% of dives < 2 min, max > 13 min",
+        "supports": [
+          "seeloewe.parent.3"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3172597",
+        "title": "Gläser et al. 2011, PLoS ONE – Harbour seals and California sea lions follow hydrodynamic trails with their whiskers",
+        "supports": [
+          "seeloewe.fact.4"
+        ]
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3502088/",
+        "title": "Khamas et al. 2012, Acta Vet Scand – Skin histology and its role in heat dissipation in three pinniped species (incl. California sea lion)",
+        "supports": [
+          "seeloewe.parent.5"
+        ]
+      },
+      {
+        "url": "https://aquariumofpacific.org/blogs/comments/thermoregulation",
+        "title": "Aquarium of the Pacific – Thermoregulation in sea lions and seals",
+        "supports": [
+          "seeloewe.parent.5"
+        ]
+      }
+    ]
   }
 }

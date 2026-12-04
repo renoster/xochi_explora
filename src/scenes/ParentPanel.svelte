@@ -158,6 +158,16 @@
         </div>
         {#if species.factChecked.sources.length === 0}
           <p class="note">⚠️ {t.unchecked}</p>
+        {:else}
+          <details class="sources">
+            <summary>📚 {t.sources} ({species.factChecked.sources.length})</summary>
+            <p class="hint">{t.sourcesNote}</p>
+            <ul>
+              {#each species.factChecked.sources as s (s.url)}
+                <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title || s.url}</a></li>
+              {/each}
+            </ul>
+          </details>
         {/if}
         {#if species.media.photoCredit || species.media.callCredit}
           <p class="credits-small">
@@ -416,6 +426,24 @@
   }
   .credits-small {
     margin-top: 10px;
+  }
+  .sources {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .sources summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .sources ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 4px;
+  }
+  .sources a {
+    color: inherit;
+    word-break: break-word;
   }
   .credit-list {
     list-style: none;

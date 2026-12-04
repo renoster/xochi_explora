@@ -59,25 +59,31 @@
     {
       "stage": 1,
       "key": "orca.fact.2",
-      "de": "Sie sprechen mit Klicken und Pfeifen.",
-      "es": "Hablan con clics y silbidos."
+      "de": "Sie rufen einander mit Klicks und Pfiffen.",
+      "es": "Se llaman con clics y silbidos."
     },
     {
       "stage": 1,
       "key": "orca.fact.3",
       "de": "Der Orca ist eigentlich ein großer Delfin.",
       "es": "La orca en realidad es un delfín grande."
+    },
+    {
+      "stage": 1,
+      "key": "orca.fact.4",
+      "de": "Schon ein Orca-Baby ist länger als Papa!",
+      "es": "¡Una orca bebé ya es más larga que papá!"
     }
   ],
   "parentCard": {
     "profile": {
       "size": {
-        "de": "6–8 m lang, bis 6 Tonnen",
-        "es": "6–8 m de largo, hasta 6 toneladas"
+        "de": "meist 5–7 m lang und 1,5–5,5 Tonnen; die größten Männchen bis fast 10 m und rund 10 Tonnen",
+        "es": "normalmente 5–7 m de largo y 1.5–5.5 toneladas; los machos más grandes, hasta casi 10 m y unas 10 toneladas"
       },
       "status": {
-        "de": "Zu wenig Daten für eine Einstufung; in Mexiko geschützt; im Meer von Cortés selten zu sehen",
-        "es": "Sin datos suficientes; protegida en México; se ve rara vez en el mar de Cortés"
+        "de": "Weltweit: zu wenig Daten für eine Einstufung (IUCN); in Mexiko unter besonderem Schutz (NOM-059: Pr); im Meer von Cortés nicht häufig, aber fast jedes Jahr zu sehen",
+        "es": "En el mundo: datos insuficientes (UICN); en México sujeta a protección especial (NOM-059: Pr); en el mar de Cortés no es común, pero se ve casi cada año"
       }
     },
     "facts": [
@@ -88,8 +94,8 @@
           "es": "La orca es el delfín más grande del mundo."
         },
         "deeper": {
-          "de": "Obwohl er „Killerwal“ oder „Schwertwal“ genannt wird, gehört er zur Familie der Delfine. Die Rückenflosse eines Männchens kann fast zwei Meter hoch werden.",
-          "es": "Aunque le dicen “ballena asesina”, pertenece a la familia de los delfines. La aleta de la espalda de un macho puede medir casi dos metros."
+          "de": "Obwohl er „Killerwal“ oder „Schwertwal“ genannt wird, gehört er zur Familie der Delfine. Die Rückenflosse eines alten Männchens kann bis zu 1,8 Meter hoch werden.",
+          "es": "Aunque le dicen “ballena asesina”, pertenece a la familia de los delfines. La aleta de la espalda de un macho viejo puede medir hasta 1.8 metros."
         },
         "connection": null
       },
@@ -100,8 +106,8 @@
           "es": "La familia la guía la abuela."
         },
         "deeper": {
-          "de": "Orca-Weibchen können über 80 Jahre alt werden. Die Großmütter kennen die besten Futterplätze und führen die Gruppe dorthin, besonders wenn das Futter knapp ist. Söhne bleiben oft ihr ganzes Leben bei der Mutter.",
-          "es": "Las orcas hembra pueden vivir más de 80 años. Las abuelas conocen los mejores lugares para comer y guían al grupo, sobre todo cuando hay poca comida. Los hijos muchas veces se quedan con su mamá toda la vida."
+          "de": "Orca-Weibchen können 80 bis 90 Jahre alt werden. Bei den gut erforschten fischfressenden Orcas vor Kanada und den USA führen oft die Großmütter die Gruppe zu den Futterplätzen, besonders wenn der Lachs knapp ist. Bei diesen Orcas bleiben Söhne und Töchter ihr ganzes Leben bei der Mutter.",
+          "es": "Las orcas hembra pueden vivir de 80 a 90 años. En las orcas que comen peces frente a Canadá y Estados Unidos, que están muy estudiadas, muchas veces las abuelas guían al grupo a los lugares para comer, sobre todo cuando hay poco salmón. En esas orcas, hijos e hijas se quedan con su mamá toda la vida."
         },
         "connection": {
           "de": "Wie bei uns: Oma und Opa wissen viel!",
@@ -130,8 +136,8 @@
           "es": "“Ven” con los oídos."
         },
         "deeper": {
-          "de": "Orcas senden Klicklaute aus und hören auf das Echo. So erkennen sie selbst im trüben oder dunklen Wasser, wo Fische schwimmen und wie groß sie sind. Das nennt man Echoortung.",
-          "es": "Las orcas mandan clics y escuchan el eco. Así saben, aunque el agua esté turbia u oscura, dónde están los peces y qué tan grandes son. A eso se le llama ecolocalización."
+          "de": "Viele Orcas senden Klicklaute aus und hören auf das Echo. So finden sie selbst im trüben oder dunklen Wasser Fische – das nennt man Echoortung. Orcas, die Robben oder andere Meeressäuger jagen, schwimmen dagegen oft ganz leise und lauschen nur, damit ihre Beute sie nicht hört.",
+          "es": "Muchas orcas mandan clics y escuchan el eco. Así encuentran peces aunque el agua esté turbia u oscura; a eso se le llama ecolocalización. Las orcas que cazan lobos marinos u otros mamíferos marinos, en cambio, nadan muy calladas y solo escuchan, para que su presa no las oiga."
         },
         "connection": null
       },
@@ -142,8 +148,8 @@
           "es": "Su mancha blanca parece un ojo, pero no lo es."
         },
         "deeper": {
-          "de": "Das echte Auge sitzt klein und dunkel vor dem weißen Fleck. Das Schwarz-Weiß-Muster macht die Umrisse im Wasser schwer erkennbar, eine Art Tarnung.",
-          "es": "El ojo de verdad es pequeño y oscuro, delante de la mancha blanca. El dibujo blanco y negro hace difícil ver su forma en el agua: es una especie de camuflaje."
+          "de": "Das echte Auge sitzt klein und dunkel vor dem weißen Fleck. Forscher vermuten, dass das Schwarz-Weiß-Muster die Umrisse im Wasser schwer erkennbar macht, eine Art Tarnung, und dass die hellen Flecken den Orcas helfen, einander beim gemeinsamen Schwimmen zu sehen.",
+          "es": "El ojo de verdad es pequeño y oscuro, delante de la mancha blanca. Los científicos creen que el dibujo blanco y negro hace difícil ver su forma en el agua, una especie de camuflaje, y que las manchas claras les ayudan a verse entre ellas cuando nadan juntas."
         },
         "connection": null
       }
@@ -167,8 +173,110 @@
   },
   "links": [],
   "factChecked": {
-    "by": "",
-    "date": "",
-    "sources": []
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://www.fisheries.noaa.gov/species/killer-whale",
+        "title": "NOAA Fisheries – Killer Whale (species profile)",
+        "supports": [
+          "orca.fact.1",
+          "orca.fact.2",
+          "orca.fact.3",
+          "orca.parent.1",
+          "orca.parent.2",
+          "orca.parent.3",
+          "profile.size",
+          "attributes",
+          "habitats"
+        ]
+      },
+      {
+        "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/killer_whale_orca",
+        "title": "Aquarium of the Pacific – Orca (Killer Whale)",
+        "supports": [
+          "orca.fact.2",
+          "orca.fact.4",
+          "orca.parent.1",
+          "orca.parent.2",
+          "orca.parent.4",
+          "orca.parent.5",
+          "profile.size",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://iucn-csg.org/red-list-status-of-cetaceans/",
+        "title": "IUCN SSC Cetacean Specialist Group – Red List status of cetaceans (Orcinus orca: Data Deficient)",
+        "supports": [
+          "profile.status",
+          "status"
+        ]
+      },
+      {
+        "supports": [
+          "profile.status",
+          "status"
+        ],
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5578808&fecha=14/11/2019",
+        "title": "DOF 14/11/2019 – Modificación del Anexo Normativo III de la NOM-059-SEMARNAT-2010 (Lista de especies en riesgo) – Orcinus orca: Pr"
+      },
+      {
+        "url": "https://www.elfinanciero.com.mx/ciencia/2021/09/09/las-orcas-mexicanas-son-mas-bravas-y-devoran-delfines/",
+        "title": "El Financiero (2021) – Orcas in the Gulf of California seen almost every year, in any month (news, cites researchers)",
+        "supports": [
+          "profile.status",
+          "seasons",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://frontiersin.org/articles/10.3389/fmars.2024.1448254/full",
+        "title": "Pancaldi et al. 2024, Frontiers in Marine Science – Killer whales hunt whale sharks in the Gulf of California (also preying on Munk’s devil rays)",
+        "supports": [
+          "profile.status",
+          "attributes",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://ore.exeter.ac.uk/repository/handle/10871/16488",
+        "title": "Brent et al. 2015, Current Biology – Ecological knowledge, leadership, and the evolution of menopause in killer whales",
+        "supports": [
+          "orca.parent.2",
+          "talkPrompts"
+        ]
+      },
+      {
+        "url": "https://link.springer.com/doi/10.1007/s00265-021-02992-8",
+        "title": "Behavioral Ecology and Sociobiology (2021) – resident killer whales: both sexes stay in their natal group for life",
+        "supports": [
+          "orca.fact.1",
+          "orca.parent.2"
+        ]
+      },
+      {
+        "url": "https://fisheries.noaa.gov/feature-story/sound-strategy-hunting-southern-residents-part-2",
+        "title": "NOAA Fisheries – Sound strategy: hunting with the Southern Residents (echolocation clicks)",
+        "supports": [
+          "orca.fact.2",
+          "orca.parent.4"
+        ]
+      },
+      {
+        "url": "https://seaworld.org/animals/all-about/killer-whale/characteristics/",
+        "title": "SeaWorld/Busch Gardens Animal Info – Killer whale physical characteristics (eye position, disruptive coloration, countershading)",
+        "supports": [
+          "orca.parent.5"
+        ]
+      },
+      {
+        "url": "https://home.nps.gov/kefj/learn/nature/orca.htm",
+        "title": "US National Park Service, Kenai Fjords – Orca (male dorsal fin up to six feet)",
+        "supports": [
+          "orca.parent.1"
+        ]
+      }
+    ]
   }
 }

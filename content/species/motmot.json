@@ -23,18 +23,21 @@
       "de": "Er wackelt mit dem Schwanz wie eine Uhr: tick, tack!",
       "es": "¡Mueve la cola como un reloj: tic, tac!" },
     { "stage": 1, "key": "motmot.fact.2",
-      "de": "Er wohnt in einem Loch in der Wand vom Cenote.",
-      "es": "Vive en un hoyito en la pared del cenote." },
+      "de": "Sein Nest baut er oft in die Wand vom Cenote.",
+      "es": "Muchas veces hace su nido en la pared del cenote." },
     { "stage": 1, "key": "motmot.fact.3",
       "de": "Über seinen Augen hat er türkise Streifen.",
-      "es": "Arriba de los ojos tiene rayitas turquesa." }
+      "es": "Arriba de los ojos tiene rayitas turquesa." },
+    { "stage": 1, "key": "motmot.fact.4",
+      "de": "Am Schwanzende hat er zwei kleine Paddel.",
+      "es": "Al final de la cola tiene dos paletitas." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "ca. 34 cm, davon mehr als die Hälfte Schwanz", "es": "aprox. 34 cm, más de la mitad es cola" },
+      "size": { "de": "ca. 34 cm (ein großer Teil davon Schwanz), ca. 65 g", "es": "aprox. 34 cm (buena parte es cola), aprox. 65 g" },
       "status": {
-        "de": "Nicht gefährdet; Nationalvogel von El Salvador und Nicaragua",
-        "es": "No amenazado; ave nacional de El Salvador y Nicaragua"
+        "de": "Weltweit nicht gefährdet (IUCN: LC); Nationalvogel von El Salvador (Torogoz) und Nicaragua (Guardabarranco)",
+        "es": "No amenazado a nivel mundial (UICN: LC); ave nacional de El Salvador (torogoz) y Nicaragua (guardabarranco)"
       }
     },
     "facts": [
@@ -44,18 +47,18 @@
           "es": "Con la cola le dice al enemigo: ¡ya te vi!"
         },
         "deeper": {
-          "de": "Entdeckt er eine Schlange oder einen Greifvogel, pendelt er den Schwanz deutlich hin und her. Forschende haben gezeigt: Das ist eine Botschaft an den Räuber – „Anschleichen lohnt sich nicht, ich bin wachsam.“",
-          "es": "Cuando descubre una serpiente o un ave rapaz, mueve la cola como péndulo. Los investigadores comprobaron que es un mensaje para el depredador: “No vale la pena acercarte, ya te vi.”"
+          "de": "Entdeckt er einen Räuber, pendelt er den Schwanz deutlich hin und her. Ein Forscher hat gezeigt: Das ist eine Botschaft an den Räuber – „Anschleichen lohnt sich nicht, ich bin wachsam.“ Davon haben beide etwas: Der Motmot muss nicht fliehen, der Räuber spart sich eine vergebliche Jagd.",
+          "es": "Cuando descubre a un depredador, mueve la cola como péndulo. Un investigador comprobó que es un mensaje para el depredador: “No vale la pena acercarte, ya te vi.” Así los dos ganan: el momoto no tiene que huir y el depredador no pierde tiempo en una cacería inútil."
         },
         "connection": null },
       { "key": "motmot.parent.2",
         "hook": {
-          "de": "Die kahlen Stellen am Schwanz macht er sich selbst.",
-          "es": "Las partes peladas de su cola se las hace él solo."
+          "de": "Die kahlen Stellen am Schwanz entstehen von ganz allein.",
+          "es": "Las partes peladas de su cola salen solitas."
         },
         "deeper": {
-          "de": "Die Federäste in der Mitte der beiden langen Schwanzfedern sitzen locker und fallen beim Putzen ab. Übrig bleibt ein nackter Schaft mit einem „Paddel“ am Ende – deshalb sieht der Schwanz aus wie ein Uhrpendel.",
-          "es": "Las barbas en medio de las dos plumas largas de la cola están flojas y se caen cuando se acicala. Queda el eje pelado con una “paleta” al final; por eso la cola parece el péndulo de un reloj."
+          "de": "An den zwei langen mittleren Schwanzfedern sitzen die Federäste in der Mitte nur locker – ihnen fehlt der stärkende Farbstoff Melanin. Beim Putzen und Reiben fallen sie ab. Übrig bleibt ein nackter Schaft mit einem „Paddel“ am Ende – deshalb sieht der Schwanz aus wie ein Uhrpendel. Früher dachte man, er zupfe sie selbst aus.",
+          "es": "En las dos plumas largas del centro de la cola, las barbas de la parte media están flojas porque les falta melanina, un pigmento que las hace fuertes. Al acicalarse y rozar se caen. Queda el eje pelado con una “paleta” al final; por eso la cola parece el péndulo de un reloj. Antes se creía que él mismo se las arrancaba."
         },
         "connection": null },
       { "key": "motmot.parent.3",
@@ -64,8 +67,8 @@
           "es": "Anida en túneles, muchas veces en las paredes de los cenotes."
         },
         "deeper": {
-          "de": "Auf der flachen Kalk-Halbinsel Yucatán gibt es kaum Flussufer. Die steilen Wände der Cenotes, Steinbrüche und sogar Maya-Ruinen sind deshalb seine Brutplätze. Der Tunnel kann über einen Meter lang sein.",
-          "es": "En la península de Yucatán, plana y de piedra caliza, casi no hay orillas de río. Por eso anida en las paredes de cenotes, canteras y hasta ruinas mayas. El túnel puede medir más de un metro."
+          "de": "Normalerweise gräbt er seine Bruthöhle in Erdufer. Auf der flachen Kalk-Halbinsel Yucatán nutzt er dafür oft die Wände von Cenotes, Steinbrüchen und alten Brunnen. Der Tunnel ist im Schnitt gut einen Meter lang, manchmal über zwei Meter.",
+          "es": "Por lo general cava su nido en barrancos de tierra. En la península de Yucatán, plana y de piedra caliza, muchas veces usa las paredes de cenotes, canteras y pozos viejos. El túnel mide en promedio un poco más de un metro, a veces más de dos."
         },
         "connection": {
           "de": "Genau wie der Eisvogel an der Traun gräbt er eine Bruthöhle in eine Wand.",
@@ -73,22 +76,22 @@
         } },
       { "key": "motmot.parent.4",
         "hook": {
-          "de": "Auf Maya heißt er „Toh“.",
-          "es": "En maya se llama “Toh”."
+          "de": "In Yucatán heißt er „Toh“.",
+          "es": "En Yucatán se le llama “Toh”."
         },
         "deeper": {
-          "de": "Der Name ahmt seinen tiefen Ruf nach. In einer Maya-Legende versteckt sich der eitle Toh bei einem Sturm, während die anderen Vögel helfen – und verliert dabei Federn vom Schwanz. Heute gilt er als Glücksbringer, weil er den Menschen Wasser in den Cenotes zeigt.",
-          "es": "El nombre imita su canto grave. En una leyenda maya, el vanidoso Toh se esconde durante una tormenta mientras las demás aves ayudan, y pierde plumas de la cola. Hoy se le tiene cariño porque señala el agua de los cenotes."
+          "de": "In einer in Yucatán erzählten Fabel helfen alle Vögel vor einem großen Sturm zusammen – nur der eitle Toh versteckt sich und schläft. Sein Schwanz schaut aus dem Versteck, und der Sturm zerzaust ihn, bis nur zwei lange Federn übrig bleiben. Nach der Geschichte zeigt er seitdem den Menschen den Weg zu den Cenotes.",
+          "es": "En una fábula que se cuenta en Yucatán, todas las aves se ayudan antes de una gran tormenta; solo el vanidoso Toh se esconde y se duerme. Su cola se queda afuera y la tormenta se la deshace hasta que solo le quedan dos plumas largas. Según la historia, desde entonces enseña a la gente el camino a los cenotes."
         },
         "connection": null },
       { "key": "motmot.parent.5",
         "hook": {
-          "de": "Wo ein Motmot sitzt, ist oft Wasser in der Nähe.",
-          "es": "Donde hay un momoto, muchas veces hay agua cerca."
+          "de": "In Yucatán sagt man: Der Toh zeigt den Weg zum Wasser.",
+          "es": "En Yucatán se dice que el Toh enseña el camino al agua."
         },
         "deeper": {
-          "de": "Weil er gern an Cenotes brütet, sagt man in Yucatán, der Toh zeige den Weg zum Wasser. Er sitzt oft lange still auf einem Ast und schnappt sich dann Insekten, Eidechsen oder kleine Frösche.",
-          "es": "Como le gusta anidar en los cenotes, en Yucatán se dice que el Toh enseña el camino al agua. Se queda mucho rato quieto en una rama y luego atrapa insectos, lagartijas o ranitas."
+          "de": "Weil er gern in Cenotes brütet, ist man oft nicht weit von einem, wenn man ihn sieht. Er sitzt lange still auf einem Ast, Zaun oder einer Leitung und schnappt sich dann Insekten, Spinnen oder kleine Eidechsen.",
+          "es": "Como le gusta anidar en los cenotes, cuando lo ves muchas veces hay uno cerca. Se queda mucho rato quieto en una rama, una cerca o un cable y luego atrapa insectos, arañas o lagartijas chiquitas."
         },
         "connection": null }
     ],
@@ -97,10 +100,42 @@
       "es": ["¿Cómo mueve el momoto la cola?", "¿Dónde vive?", "¿Puedes hacer tic-tac con el brazo?"]
     },
     "realWorld": {
-      "de": "Beim nächsten Cenote-Besuch zuerst leise nach oben an die Felswände schauen – der Motmot sitzt oft am Eingang.",
-      "es": "En la próxima visita a un cenote, primero miren en silencio hacia las paredes de roca: el momoto suele estar en la entrada."
+      "de": "Beim nächsten Cenote-Besuch zuerst leise nach oben an die Felswände schauen – der Motmot sitzt oft in der Nähe des Eingangs.",
+      "es": "En la próxima visita a un cenote, primero miren en silencio hacia las paredes de roca: el momoto suele estar cerca de la entrada."
     }
   },
   "links": ["eisvogel"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://doi.org/10.1093/beheco/arj064",
+        "title": "Murphy 2006, Behavioral Ecology 17: 547-553 – Predator-elicited visual signal: why the turquoise-browed motmot wag-displays its racketed tail (also nest tunnels 0.4–2.2 m, mean 1.3 m)",
+        "supports": ["motmot.fact.1", "motmot.parent.1", "motmot.parent.3", "kid.hint"] },
+      { "url": "https://digitalcommons.trinity.edu/bio_faculty/18",
+        "title": "Murphy 2007, Journal of Avian Biology 38: 139-143 – Lack of melanized keratin and barbs that fall off: how the racketed tail of the turquoise-browed motmot is formed",
+        "supports": ["motmot.fact.4", "motmot.parent.2"] },
+      { "url": "https://en.wikipedia.org/wiki/Turquoise-browed_motmot",
+        "title": "Wikipedia – Turquoise-browed motmot (lead; size, nesting in quarries, wells and cenotes, perches on wires, legend, national bird)",
+        "supports": ["motmot.fact.2", "motmot.fact.3", "motmot.parent.3", "motmot.parent.4", "motmot.parent.5", "profile.size", "profile.status", "habitats", "seasons"] },
+      { "url": "https://animaldiversity.org/accounts/Eumomota_superciliosa/",
+        "title": "Animal Diversity Web (University of Michigan) – Eumomota superciliosa (diet: insects, spiders, lizards; perches motionless)",
+        "supports": ["motmot.parent.5", "motmot.fact.3", "attributes"] },
+      { "url": "https://datazone.birdlife.org/species/factsheet/turquoise-browed-motmot-eumomota-superciliosa",
+        "title": "BirdLife International DataZone – Turquoise-browed Motmot (IUCN Red List: Least Concern)",
+        "supports": ["profile.status", "status"] },
+      { "url": "https://faolex.fao.org/docs/pdf/els19816.pdf",
+        "title": "El Salvador, Decreto Legislativo No. 735 (1999): declara Ave Nacional el Torogoz (FAOLEX)",
+        "supports": ["profile.status"] },
+      { "url": "https://yucatantoday.com/en/blog/the-toh-bird-or-turquoise-browed-motmot-guardian-of-the-cenotes",
+        "title": "Yucatán Today – The Toh bird or turquoise-browed motmot, guardian of the cenotes",
+        "supports": ["motmot.fact.2", "motmot.parent.4", "motmot.parent.5", "realWorld"] },
+      { "url": "https://yucatantoday.com/en/blog/the-maya-legend-of-the-toh-bird",
+        "title": "Yucatán Today – The Maya legend of the Toh bird",
+        "supports": ["motmot.parent.4"] },
+      { "url": "https://www.sunsetworldresorts.com/i-am-mexico/the-toh-bird-guardian-of-the-mayan-cenotes",
+        "title": "Sunset World – The Toh bird, guardian of the Mayan cenotes (popular version: Toh guides travellers to cenotes)",
+        "supports": ["motmot.parent.4", "motmot.parent.5"] }
+    ]
+  }
 }

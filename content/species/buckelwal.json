@@ -65,17 +65,23 @@
       "key": "buckelwal.fact.3",
       "de": "Sie springen aus dem Wasser – platsch!",
       "es": "Saltan fuera del agua y, ¡splash!"
+    },
+    {
+      "stage": 1,
+      "key": "buckelwal.fact.4",
+      "de": "Das Walbaby trinkt Milch bei seiner Mama.",
+      "es": "La ballenita toma leche de su mamá."
     }
   ],
   "parentCard": {
     "profile": {
       "size": {
-        "de": "12–16 m lang, bis 30 Tonnen",
-        "es": "12–16 m de largo, hasta 30 toneladas"
+        "de": "meist 12–16 m lang, bis etwa 18 m und 40 Tonnen",
+        "es": "normalmente 12–16 m de largo, hasta unos 18 m y 40 toneladas"
       },
       "status": {
-        "de": "Weltweit nicht gefährdet; alle Wale sind in Mexiko geschützt",
-        "es": "No amenazada en el mundo; todas las ballenas están protegidas en México"
+        "de": "Weltweit nicht gefährdet (IUCN); in Mexiko unter besonderem Schutz (NOM-059: Pr); seit 2002 sind alle Meeresgebiete Mexikos ein Schutzgebiet für Großwale",
+        "es": "No amenazada en el mundo (UICN); en México sujeta a protección especial (NOM-059: Pr); desde 2002 todos los mares de México son refugio para las grandes ballenas"
       }
     },
     "facts": [
@@ -86,8 +92,8 @@
           "es": "Los machos cantan canciones que cambian cada año."
         },
         "deeper": {
-          "de": "Ein Lied kann über 20 Minuten dauern und wird stundenlang wiederholt. Alle Männchen einer Gegend singen dasselbe Lied – und alle ändern es gemeinsam, Jahr für Jahr ein bisschen. Warum genau, wissen Forscher noch nicht.",
-          "es": "Una canción puede durar más de 20 minutos y se repite por horas. Todos los machos de una zona cantan la misma canción, y todos la van cambiando juntos, un poquito cada año. Los científicos todavía no saben bien por qué."
+          "de": "Ein Lied kann bis zu etwa 20 Minuten dauern und wird stundenlang wiederholt. Alle Männchen einer Gegend singen dasselbe Lied – und es verändert sich mit der Zeit, Jahr für Jahr ein bisschen. Warum genau, wissen Forscher noch nicht.",
+          "es": "Una canción puede durar hasta unos 20 minutos y se repite por horas. Todos los machos de una zona cantan la misma canción, y va cambiando con el tiempo, un poquito cada año. Los científicos todavía no saben bien por qué."
         },
         "connection": null
       },
@@ -98,8 +104,8 @@
           "es": "Nadan miles de kilómetros para tener a sus bebés aquí."
         },
         "deeper": {
-          "de": "Im Sommer fressen sie sich in kalten, nahrungsreichen Gewässern im Norden satt, zum Beispiel vor Kanada und Alaska. Im Winter ziehen sie ins warme Wasser vor Baja California, wo die Kälber zur Welt kommen. Während dieser Zeit fressen sie kaum etwas.",
-          "es": "En verano comen mucho en aguas frías del norte, por ejemplo frente a Canadá y Alaska. En invierno viajan a las aguas tibias de Baja California, donde nacen las crías. Durante ese tiempo casi no comen."
+          "de": "Im Sommer fressen sie sich in kalten, nahrungsreichen Gewässern im Norden satt, von Kalifornien bis Alaska. Im Winter ziehen sie ins warme Wasser vor Mexiko, auch nach Los Cabos, wo die Kälber zur Welt kommen. In dieser Zeit leben sie vor allem von ihren Fettreserven.",
+          "es": "En verano comen mucho en aguas frías del norte, desde California hasta Alaska. En invierno viajan a las aguas tibias de México, también a Los Cabos, donde nacen las crías. En ese tiempo viven sobre todo de su grasa."
         },
         "connection": null
       },
@@ -110,8 +116,8 @@
           "es": "Su cola es como una huella digital."
         },
         "deeper": {
-          "de": "Das Muster aus Schwarz und Weiß auf der Unterseite der Fluke ist bei jedem Wal anders. Forscher fotografieren die Fluken und erkennen so einzelne Wale über Jahrzehnte wieder – auch hier in Los Cabos.",
-          "es": "El dibujo blanco y negro de la parte de abajo de la cola es distinto en cada ballena. Los científicos les toman fotos y así reconocen a cada una durante décadas, también aquí en Los Cabos."
+          "de": "Das Muster aus Schwarz und Weiß auf der Unterseite der Fluke ist bei jedem Wal anders. Forscher fotografieren die Fluken und erkennen so einzelne Wale über viele Jahre wieder – auch hier in Los Cabos.",
+          "es": "El dibujo blanco y negro de la parte de abajo de la cola es distinto en cada ballena. Los científicos les toman fotos y así reconocen a cada una durante muchos años, también aquí en Los Cabos."
         },
         "connection": {
           "de": "Wie die Punkte beim Walhai und der Bauch der Gelbbauchunke!",
@@ -125,8 +131,8 @@
           "es": "Su nombre científico significa “ala grande”."
         },
         "deeper": {
-          "de": "Megaptera heißt großer Flügel: Ihre Brustflossen werden bis zu 5 Meter lang, etwa ein Drittel des Körpers. Damit können sie erstaunlich enge Kurven schwimmen.",
-          "es": "Megaptera quiere decir ala grande: sus aletas pectorales miden hasta 5 metros, como un tercio del cuerpo. Con ellas pueden dar vueltas sorprendentemente cerradas."
+          "de": "Megaptera heißt großer Flügel: Ihre Brustflossen werden etwa 4,5 Meter lang, rund ein Drittel des Körpers. Kleine Höcker an der Vorderkante helfen ihnen, erstaunlich enge Kurven zu schwimmen.",
+          "es": "Megaptera quiere decir ala grande: sus aletas pectorales miden unos 4.5 metros, como un tercio del cuerpo. Unas bolitas en el borde de enfrente les ayudan a dar vueltas sorprendentemente cerradas."
         },
         "connection": null
       },
@@ -137,8 +143,8 @@
           "es": "Nadie sabe exactamente por qué saltan fuera del agua."
         },
         "deeper": {
-          "de": "Vielleicht verständigen sie sich mit dem lauten Platscher, vielleicht schütteln sie Hautparasiten ab oder spielen einfach. Kälber üben das Springen oft viele Male hintereinander.",
-          "es": "Tal vez se comunican con el ruidazo del chapuzón, tal vez se quitan parásitos de la piel o simplemente juegan. Las crías practican el salto muchas veces seguidas."
+          "de": "Vielleicht verständigen sie sich mit dem lauten Platscher, der weit durchs Wasser zu hören ist. Vielleicht schütteln sie auch Hautparasiten ab oder spielen. Kälber springen besonders oft – vielleicht trainiert das ihre Muskeln für die lange Reise.",
+          "es": "Tal vez se comunican con el ruidazo del chapuzón, que se oye lejos bajo el agua. Tal vez se quitan parásitos de la piel o simplemente juegan. Las crías saltan muy seguido; quizá así entrenan sus músculos para el gran viaje."
         },
         "connection": null
       }
@@ -164,8 +170,109 @@
     "walhai"
   ],
   "factChecked": {
-    "by": "",
-    "date": "",
-    "sources": []
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://www.fisheries.noaa.gov/species/humpback-whale",
+        "title": "NOAA Fisheries – Humpback Whale (species profile; Mexico DPS)",
+        "supports": [
+          "buckelwal.fact.2",
+          "buckelwal.fact.3",
+          "buckelwal.fact.4",
+          "buckelwal.parent.2",
+          "buckelwal.parent.3",
+          "buckelwal.parent.4",
+          "buckelwal.parent.5",
+          "profile.size",
+          "attributes",
+          "habitats",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://www.nps.gov/sajh/learn/nature/humpback-whale.htm",
+        "title": "US National Park Service – Humpback Whale (song up to 20 min, all males same evolving song, flippers ~15 ft)",
+        "supports": [
+          "buckelwal.fact.1",
+          "buckelwal.parent.1",
+          "buckelwal.parent.4",
+          "talkPrompts"
+        ]
+      },
+      {
+        "url": "https://dosits.org/nrvl",
+        "title": "Discovery of Sound in the Sea (Univ. of Rhode Island) – Humpback whale (song changes year to year; flippers ~1/3 body length)",
+        "supports": [
+          "buckelwal.fact.1",
+          "buckelwal.parent.1",
+          "buckelwal.parent.4"
+        ]
+      },
+      {
+        "url": "https://iucn-csg.org/red-list-status-of-cetaceans/",
+        "title": "IUCN SSC Cetacean Specialist Group – Red List status of cetaceans (Megaptera novaeangliae: Least Concern)",
+        "supports": [
+          "profile.status",
+          "status"
+        ]
+      },
+      {
+        "supports": [
+          "profile.status",
+          "status"
+        ],
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5578808&fecha=14/11/2019",
+        "title": "DOF 14/11/2019 – Modificación del Anexo Normativo III de la NOM-059-SEMARNAT-2010 (Lista de especies en riesgo) – Megaptera novaeangliae: Pr"
+      },
+      {
+        "url": "https://dof.gob.mx/normasOficiales/4526/SEMARNAT/SEMARNAT.htm",
+        "title": "DOF – NOM-131-SEMARNAT-2010 (whale watching); cites the 22 May 2002 Acuerdo declaring Mexico’s marine zones a refuge for large cetaceans",
+        "supports": [
+          "profile.status",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://escholarship.org/content/qt2mb0t98f/qt2mb0t98f.pdf",
+        "title": "UC San Diego dissertation – social calls of tagged humpbacks incl. mother/calf pairs on the Los Cabos breeding ground",
+        "supports": [
+          "buckelwal.fact.2",
+          "buckelwal.parent.2"
+        ]
+      },
+      {
+        "url": "https://marinemammalscience.org/wp-content/uploads/2024/05/Melvin-Report-SMM-2023-MC.pdf",
+        "title": "Society for Marine Mammalogy grant report (2023) – humpback photo-ID Dec–Apr at Los Cabos and other breeding sites, mothers with calves",
+        "supports": [
+          "buckelwal.fact.2",
+          "buckelwal.parent.3",
+          "seasons",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://openpolar.no/Record/crwiley:10.1002%2Fjmor.1052250105/Description",
+        "title": "Fish & Battle 1995, Journal of Morphology – Hydrodynamic design of the humpback whale flipper (tubercles, high maneuverability)",
+        "supports": [
+          "buckelwal.parent.4"
+        ]
+      },
+      {
+        "url": "https://hakaimagazine.com/news/why-whales-leap-air/",
+        "title": "Hakai Magazine – Why whales leap into the air (Kavanagh et al. 2017 Scientific Reports: breaching as communication)",
+        "supports": [
+          "buckelwal.fact.3",
+          "buckelwal.parent.5"
+        ]
+      },
+      {
+        "url": "https://amp.cbc.ca/radio/quirks/quirks-quarks-for-feb-27-2016-1.3465782/bouncing-baby-humpback-whales-1.3466216",
+        "title": "CBC Quirks & Quarks – Bouncing baby humpback whales (Cartwright: calves breach often, may build muscle myoglobin)",
+        "supports": [
+          "buckelwal.parent.5"
+        ]
+      }
+    ]
   }
 }

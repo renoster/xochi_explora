@@ -26,14 +26,17 @@
       "es": "Tan grande, pero solo come comida chiquitita." },
     { "stage": 1, "key": "walhai.fact.3",
       "de": "Er hat Punkte wie ein Dominostein.",
-      "es": "Tiene puntitos como una ficha de dominó." }
+      "es": "Tiene puntitos como una ficha de dominó." },
+    { "stage": 1, "key": "walhai.fact.4",
+      "de": "Er kann so lang werden wie ein Bus!",
+      "es": "¡Puede llegar a ser tan largo como un camión!" }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "meist 5–12 m, selten bis ca. 18 m", "es": "por lo general 5–12 m, rara vez hasta aprox. 18 m" },
+      "size": { "de": "meist 5,5–10 m; das größte gemessene Tier war 18,8 m lang", "es": "por lo general 5.5–10 m; el más grande medido llegó a 18.8 m" },
       "status": {
-        "de": "Stark gefährdet (Rote Liste IUCN); vor Holbox und Isla Mujeres etwa Juni–September",
-        "es": "En peligro (Lista Roja UICN); frente a Holbox e Isla Mujeres aprox. de junio a septiembre"
+        "de": "Weltweit stark gefährdet (IUCN: EN, seit 2016); in Mexiko bedroht (NOM-059: A). Vor Holbox und Isla Mujeres darf man vom 15. Mai bis 17. September mit ihm schwimmen",
+        "es": "En peligro a nivel mundial (UICN: EN, desde 2016); amenazado en México (NOM-059: A). Frente a Holbox e Isla Mujeres se puede nadar con él del 15 de mayo al 17 de septiembre"
       }
     },
     "facts": [
@@ -43,18 +46,18 @@
           "es": "Es un tiburón, pero totalmente inofensivo."
         },
         "deeper": {
-          "de": "Trotz Namen ist er kein Wal, sondern ein Fisch: Er atmet mit Kiemen. Sein Maul ist über einen Meter breit, aber er filtert damit nur Plankton, Fischeier und kleine Krebschen aus dem Wasser. Etwas Großes könnte er gar nicht schlucken.",
-          "es": "Aunque se llama ballena, no es ballena sino pez: respira con branquias. Su boca mide más de un metro de ancho, pero solo filtra plancton, huevos de pez y camaroncitos del agua. No podría tragarse nada grande."
+          "de": "Trotz Namen ist er kein Wal, sondern ein Fisch: Er atmet mit Kiemen. Sein Maul kann über einen Meter breit sein, aber er filtert damit nur Plankton, Fischeier, kleine Krebschen und kleine Fische aus dem Wasser. Sein Schlund ist so eng, dass er nur kleine Happen schlucken kann.",
+          "es": "Aunque se llama ballena, no es ballena sino pez: respira con branquias. Su boca puede medir más de un metro de ancho, pero solo filtra plancton, huevos de pez, camaroncitos y pececitos del agua. Su garganta es tan angosta que solo puede tragar bocados chiquitos."
         },
         "connection": null },
       { "key": "walhai.parent.2",
         "hook": {
-          "de": "Er hat rund 3000 Zähne – und benutzt sie nicht.",
-          "es": "Tiene unos 3000 dientes y no los usa."
+          "de": "Er hat Tausende winzige Zähnchen – und braucht sie wohl nicht.",
+          "es": "Tiene miles de dientitos y parece que no los necesita."
         },
         "deeper": {
-          "de": "Die winzigen Zähnchen sitzen in vielen Reihen, sind aber nur wenige Millimeter groß. Zum Fressen braucht er sie nicht. Sogar seine Augäpfel sind mit kleinen zahnähnlichen Schuppen gepanzert.",
-          "es": "Los dientitos están en muchas filas, pero miden apenas unos milímetros. No los necesita para comer. Hasta sus ojos están protegidos con pequeñas escamas parecidas a dientes."
+          "de": "Die Zähnchen sitzen in rund 300 Reihen pro Kiefer; zum Fressen spielen sie vermutlich keine Rolle. Sogar seine Augäpfel sind mit fast 3000 kleinen, zahnähnlichen Schuppen gepanzert – und er kann die Augen in die Augenhöhlen zurückziehen.",
+          "es": "Los dientitos están en unas 300 filas en cada mandíbula; al parecer no los usa para comer. Hasta sus ojos están protegidos con casi 3000 escamitas parecidas a dientes, y puede meter los ojos hacia adentro de la cabeza."
         },
         "connection": null },
       { "key": "walhai.parent.3",
@@ -63,21 +66,21 @@
           "es": "Cada tiburón ballena tiene su propio dibujo de puntos."
         },
         "deeper": {
-          "de": "Forschende erkennen einzelne Tiere an den Punkten hinter den Kiemen – mit einer Software, die ursprünglich für Sternbilder entwickelt wurde. Taucherinnen und Touristen können Fotos einschicken und so mitforschen.",
-          "es": "Los investigadores reconocen a cada uno por los puntos detrás de las branquias, con un programa hecho originalmente para las constelaciones. Buzos y turistas pueden mandar fotos y así ayudar a investigar."
+          "de": "Forschende erkennen einzelne Tiere an den Punkten hinter den Kiemen – mit einem Rechenverfahren, das ursprünglich Astronomen für Sternmuster entwickelt haben. Taucherinnen und Touristen können Fotos an eine Online-Datenbank schicken und so mitforschen.",
+          "es": "Los investigadores reconocen a cada uno por los puntos detrás de las branquias, con un método de cálculo que los astrónomos inventaron para los patrones de estrellas. Buzos y turistas pueden mandar fotos a una base de datos en internet y así ayudar a investigar."
         },
         "connection": {
-          "de": "Wie bei den Bauchmustern der Gelbbauchunke in Oberbayern!",
+          "de": "Wie bei den Bauchmustern der Gelbbauchunke in Bayern!",
           "es": "¡Como el dibujo de la panza del sapito de vientre amarillo en Baviera!"
         } },
       { "key": "walhai.parent.4",
         "hook": {
-          "de": "Auf Holbox heißt er „pez dominó“.",
-          "es": "En Holbox le dicen “pez dominó”."
+          "de": "In Mexiko nennt man ihn auch „pez dominó“.",
+          "es": "En México también le dicen “pez dominó”."
         },
         "deeper": {
-          "de": "Wegen seiner weißen Punkte auf dunklem Grund nennen ihn die Fischer dort Domino-Fisch. Im Sommer sammeln sich vor der Nordspitze Yucatáns Hunderte Walhaie, weil das Wasser dann voller Plankton und Fischlaich ist – eine der größten Ansammlungen der Welt.",
-          "es": "Por sus puntos blancos sobre fondo oscuro, los pescadores le dicen pez dominó. En verano se juntan cientos de tiburones ballena frente a la punta norte de Yucatán porque el agua está llena de plancton y huevos de pez: una de las reuniones más grandes del mundo."
+          "de": "Wegen seiner weißen Punkte auf dunklem Grund – das Schutzprojekt der CONANP heißt sogar „Proyecto Dominó“. Im Sommer sammeln sich im Nordosten Yucatáns sehr viele Walhaie, weil das Wasser dann voller Plankton und Fischeier ist. 2009 zählten Forschende hier 420 Tiere auf einmal – die größte Walhai-Ansammlung, die je beobachtet wurde.",
+          "es": "Por sus puntos blancos sobre fondo oscuro; el proyecto de la CONANP para protegerlo se llama “Proyecto Dominó”. En verano se juntan muchísimos tiburones ballena en el noreste de Yucatán porque el agua está llena de plancton y huevos de pez. En 2009 los investigadores contaron aquí 420 a la vez: la reunión más grande que se ha visto."
         },
         "connection": null },
       { "key": "walhai.parent.5",
@@ -86,8 +89,8 @@
           "es": "Se puede nadar con él, pero no tocarlo."
         },
         "deeper": {
-          "de": "Für Walhai-Touren gibt es strenge Regeln: wenige Schwimmer pro Tier, Abstand halten, kein Blitz, nicht berühren. Seine Haut ist mit einer Schleimschicht geschützt, die durch Berührung beschädigt werden kann. Die Touren bringen den Fischerdörfern heute mehr ein als der Fischfang.",
-          "es": "Los paseos con tiburón ballena tienen reglas estrictas: pocos nadadores por animal, guardar distancia, sin flash y sin tocar. Su piel tiene una capa de moco protector que se daña al tocarla. Hoy esos paseos dejan más dinero a los pueblos pesqueros que la pesca."
+          "de": "Für Walhai-Touren gibt es strenge Regeln: Mit jedem Guide dürfen höchstens zwei Schwimmer gleichzeitig ins Wasser, man hält mindestens zwei Meter Abstand und berührt ihn nie. Die Fischer von Holbox kannten die Walhaie seit Generationen und jagten sie nicht. Seit 2003 hat der Walhai-Tourismus das Fischerdorf zu einem Ziel für Ökotourismus gemacht.",
+          "es": "Los paseos con tiburón ballena tienen reglas estrictas: con cada guía pueden entrar al agua máximo dos nadadores a la vez, hay que guardar al menos dos metros de distancia y nunca tocarlo. Los pescadores de Holbox conocían a los tiburones ballena desde hace generaciones y no los pescaban. Desde 2003, el turismo con tiburón ballena convirtió al pueblo pesquero en un destino de ecoturismo."
         },
         "connection": null }
     ],
@@ -96,10 +99,42 @@
       "es": ["¿Qué come el tiburón ballena?", "¿Cuántos puntos puedes contar?", "¿Qué es más grande: el tiburón ballena o un camión?"]
     },
     "realWorld": {
-      "de": "Im Sommer ab Holbox oder Isla Mujeres: eine zertifizierte Tour (ab ca. 6–8 Jahren gut machbar). Zuhause: mit Kreide 12 Meter auf den Gehweg zeichnen – so lang kann ein Walhai sein!",
-      "es": "En verano desde Holbox o Isla Mujeres: un paseo certificado (más adecuado a partir de 6–8 años). En casa: dibujen con gis 12 metros en la banqueta, ¡así de largo puede ser un tiburón ballena!"
+      "de": "Im Sommer ab Holbox oder Isla Mujeres: eine zertifizierte Tour (eher für größere Kinder, ab ca. 6–8 Jahren). Zuhause: mit Kreide 12 Meter auf den Gehweg zeichnen – so lang kann ein Walhai sein!",
+      "es": "En verano desde Holbox o Isla Mujeres: un paseo certificado (más adecuado para niños grandes, a partir de unos 6–8 años). En casa: dibujen con gis 12 metros en la banqueta, ¡así de largo puede ser un tiburón ballena!"
     }
   },
-  "links": ["gelbbauchunke", "riesenmanta"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "links": ["gelbbauchunke", "manta"],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://www.georgiaaquarium.org/animal/whale-shark/",
+        "title": "Georgia Aquarium – Whale shark (largest fish, size, ~4 ft mouth, ~300 rows of tiny teeth, diet, narrow throat, unique spots, IUCN EN since 2016)",
+        "supports": ["walhai.fact.1", "walhai.fact.2", "walhai.fact.3", "walhai.fact.4", "walhai.parent.1", "walhai.parent.2", "walhai.parent.3", "profile.size", "profile.status", "status", "attributes", "kid.hint", "talkPrompts", "realWorld"] },
+      { "url": "https://www.iucnredlist.org/species/19488/2365291",
+        "title": "IUCN Red List – Rhincodon typus (Endangered, 2016)",
+        "supports": ["profile.status", "status"] },
+      { "url": "https://paot.mx/centro/normas_a/2014/NOM-059-SEMARNAT-2010.pdf",
+        "title": "NOM-059-SEMARNAT-2010, Anexo III (Rhincodon typus: A – amenazada)",
+        "supports": ["profile.status"] },
+      { "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5399983",
+        "title": "DOF – Resumen del Programa de Manejo, Reserva de la Biosfera Tiburón Ballena (season 15 May–17 Sept; max. 2 visitors per guide; min. 2 m; no physical contact)",
+        "supports": ["walhai.parent.5", "profile.status", "seasons", "realWorld"] },
+      { "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0018994",
+        "title": "de la Parra Venegas et al. 2011, PLoS ONE – An unprecedented aggregation of whale sharks in Mexican coastal waters of the Caribbean Sea (420 sharks, little tunny eggs, Proyecto Dominó, Holbox fishermen, ecotourism since 2003)",
+        "supports": ["walhai.parent.4", "walhai.parent.5", "walhai.fact.2", "seasons", "habitats"] },
+      { "url": "https://www.livescience.com/13132-whale-sharks-underwater-photos/2.html",
+        "title": "Live Science – Mysterious lives of whale sharks (white spots earn them the nickname 'domino' in Mexico)",
+        "supports": ["walhai.parent.4", "walhai.fact.3"] },
+      { "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7323965",
+        "title": "Tomita et al. 2020, PLOS ONE – Armored eyes of the whale shark (~2,900 dermal denticles per eye, eyeball retraction)",
+        "supports": ["walhai.parent.2"] },
+      { "url": "https://ntrs.nasa.gov/citations/20050242953",
+        "title": "Arzoumanian, Holmberg & Norman 2005, J. Applied Ecology – An astronomical pattern-matching algorithm for computer-aided identification of whale sharks (NASA NTRS)",
+        "supports": ["walhai.parent.3"] },
+      { "url": "https://www.bfn.de/sites/default/files/2021-05/Bombina_variegata_Merkm.pdf",
+        "title": "Bundesamt für Naturschutz – Gelbbauchunke, Merkmale (Bauchmuster individuell, Individualerkennung möglich)",
+        "supports": ["walhai.parent.3"] }
+    ]
+  }
 }

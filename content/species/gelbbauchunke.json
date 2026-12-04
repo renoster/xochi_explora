@@ -26,14 +26,17 @@
       "es": "¡Tiene corazoncitos en los ojos!" },
     { "stage": 1, "key": "gelbbauchunke.fact.3",
       "de": "Sie ruft ganz leise: uh, uh, uh.",
-      "es": "Canta bajito: uh, uh, uh." }
+      "es": "Canta bajito: uh, uh, uh." },
+    { "stage": 1, "key": "gelbbauchunke.fact.4",
+      "de": "Sie legt ihre Eier in Pfützen und Reifenspuren.",
+      "es": "Pone sus huevitos en charcos y huellas de llantas." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "4–5 cm", "es": "4–5 cm" },
+      "size": { "de": "meist 4–5 cm, selten über 5,5 cm", "es": "casi siempre 4–5 cm, rara vez más de 5,5 cm" },
       "status": {
-        "de": "Streng geschützt (FFH Anhang II und IV), in Bayern stark gefährdet",
-        "es": "Estrictamente protegido en la UE; en Baviera muy amenazado"
+        "de": "Streng geschützt (FFH-Richtlinie Anhang II und IV); stark gefährdet in Bayern (Rote Liste 2019) und in Deutschland (Rote Liste 2020)",
+        "es": "Estrictamente protegido en la UE (Directiva Hábitats, anexos II y IV); muy amenazado en Baviera (Lista Roja 2019) y en Alemania (Lista Roja 2020)"
       }
     },
     "facts": [
@@ -43,8 +46,8 @@
           "es": "Sus pupilas tienen forma de corazón."
         },
         "deeper": {
-          "de": "Unken haben dreieckige bis herzförmige Pupillen – im Gegensatz zu den waagrechten Pupillen der Kröten. Wer ganz nah herangeht (nur gucken!), kann sie im goldenen Auge erkennen.",
-          "es": "Los sapillos Bombina tienen pupilas triangulares o en forma de corazón, a diferencia de las pupilas horizontales de los sapos comunes. Si te acercas mucho (¡solo mirando!), se ven en su ojo dorado."
+          "de": "Bei Helligkeit sind die Pupillen der Unken dreieckig bis herzförmig – im Gegensatz zu den quer-ovalen Pupillen der Kröten. Wer ganz nah herangeht (nur gucken!), kann sie im goldenen Auge erkennen.",
+          "es": "Con luz, las pupilas de estos sapillos son triangulares o en forma de corazón, a diferencia de las pupilas ovaladas y acostadas de los sapos comunes. Si te acercas mucho (¡solo mirando!), se ven en su ojo dorado."
         },
         "connection": null },
       { "key": "gelbbauchunke.parent.2",
@@ -53,8 +56,8 @@
           "es": "Si siente peligro, arquea la espalda y enseña la panza."
         },
         "deeper": {
-          "de": "Dieser „Unkenreflex“ zeigt die gelb-schwarze Unterseite: eine Warnfarbe wie bei Wespen. Ihre Haut gibt ein Sekret ab, das in Schleimhäuten brennt und Fressfeinde niesen lässt. Gelb-Schwarz heißt im Tierreich oft: Vorsicht!",
-          "es": "Este “reflejo de la Bombina” muestra la panza amarilla con negro: un color de advertencia, como el de las avispas. Su piel suelta una sustancia que arde en la nariz y la boca de quien la muerde. En la naturaleza, amarillo con negro suele significar: ¡cuidado!"
+          "de": "Bei diesem „Unkenreflex“ (auch Kahnstellung) biegt sie Kopf und Hinterteil nach oben, sodass die gelbe Warnfarbe sichtbar wird – wie bei Wespen. Ihre Haut enthält Gifte, darum hat sie nur wenige Fressfeinde. Gelb-Schwarz heißt im Tierreich oft: Vorsicht!",
+          "es": "En este “reflejo del sapillo” levanta la cabeza y la parte de atrás para que se vea su color amarillo de advertencia, como el de las avispas. Su piel tiene sustancias venenosas, por eso pocos animales se la comen. En la naturaleza, amarillo con negro suele significar: ¡cuidado!"
         },
         "connection": {
           "de": "Welche gelb-schwarzen Tiere kennt ihr noch?",
@@ -66,8 +69,8 @@
           "es": "Sus crías crecen en charcos y huellas de llantas."
         },
         "deeper": {
-          "de": "Sie laicht am liebsten in kleinen, sonnigen Wasserstellen, die bald wieder austrocknen. Dort wird das Wasser schnell warm, und es gibt keine Fische, die den Laich fressen. Weil solche Pfützen auf geteerten Wegen fehlen, wird sie selten – in Bayern legen Naturschützer extra Tümpel an.",
-          "es": "Pone sus huevos en charquitos soleados que luego se secan. Ahí el agua se calienta rápido y no hay peces que se coman los huevos. Como en los caminos pavimentados ya no hay charcos, es cada vez más rara; en Baviera hacen charcas a propósito para ella."
+          "de": "Sie laicht am liebsten in kleinen, sonnigen Wasserstellen, die sich schnell erwärmen und in denen kaum Räuber wie Fische leben. Früher waren das Überschwemmungstümpel an Flüssen und Wildschweinsuhlen, heute oft wassergefüllte Fahrspuren auf Wald- und Feldwegen. Werden solche Wege befestigt, verschwindet ihre Kinderstube – darum legen Naturschützer in Bayern extra kleine Tümpel an.",
+          "es": "Pone sus huevos en charquitos soleados que se calientan rápido y donde casi no hay depredadores como peces. Antes eran charcas que dejaban los ríos al desbordarse y los lodazales de los jabalíes; hoy muchas veces son huellas de llantas llenas de agua en caminos de bosque y de campo. Cuando esos caminos se pavimentan, desaparece su guardería; por eso en Baviera los conservacionistas hacen charquitas a propósito para ella."
         },
         "connection": null },
       { "key": "gelbbauchunke.parent.4",
@@ -76,8 +79,8 @@
           "es": "El dibujo de cada panza es único, como una huella digital."
         },
         "deeper": {
-          "de": "Forschende fotografieren die Bäuche und erkennen so einzelne Tiere über Jahre wieder, ohne sie zu markieren. So wissen wir, dass Unken für ihre Größe sehr alt werden: über 15 Jahre in freier Natur.",
-          "es": "Los investigadores fotografían las panzas y así reconocen a cada sapito durante años sin marcarlo. Así sabemos que viven mucho para su tamaño: más de 15 años en la naturaleza."
+          "de": "Forschende fotografieren die Bäuche und erkennen so einzelne Tiere über Jahre wieder, ohne sie zu markieren. So wissen wir, dass Unken für ihre Größe sehr alt werden: in der Natur bis zu 19 Jahre.",
+          "es": "Los investigadores fotografían las panzas y así reconocen a cada sapito durante años sin marcarlo. Así sabemos que viven mucho para su tamaño: en la naturaleza hasta 19 años."
         },
         "connection": null },
       { "key": "gelbbauchunke.parent.5",
@@ -86,8 +89,8 @@
           "es": "De ella viene una expresión alemana para los pesimistas."
         },
         "deeper": {
-          "de": "Männchen rufen leise und melancholisch „uh … uh … uh“, oft nachts. Früher galt der traurige Ruf als schlechtes Omen – darum sagen wir heute „Unkenrufe“ zu düsteren Vorhersagen.",
-          "es": "Los machos cantan bajito y melancólico “uh… uh… uh”, muchas veces de noche. Antes se pensaba que ese canto triste traía mala suerte; por eso en alemán a las predicciones pesimistas se les dice “Unkenrufe”, “cantos de sapillo”."
+          "de": "Die Männchen rufen leise, melodisch und dumpf „uuh … uuh … uuh“, oft minutenlang. Nach diesem traurig klingenden Ruf nennen wir heute pessimistische Vorhersagen „Unkenrufe“.",
+          "es": "Los machos cantan bajito, suave y hueco “uuh… uuh… uuh”, a veces durante minutos. Por ese canto que suena triste, en alemán a las predicciones pesimistas se les dice “Unkenrufe”, “cantos de sapillo”."
         },
         "connection": null }
     ],
@@ -96,10 +99,30 @@
       "es": ["¿Qué enseña el sapito cuando tiene miedo?", "¿Qué tiene escondido en los ojos?", "¿Dónde encuentras charcos después de la lluvia?"]
     },
     "realWorld": {
-      "de": "Im Frühsommer auf Forstwegen in Pfützen und Fahrspuren nachsehen – leise sein, nur schauen. Vielleicht hört ihr abends das „uh … uh“!",
-      "es": "A principios del verano, revisen los charcos en los caminos del bosque, en silencio y solo mirando. ¡Quizás en la tarde escuchen el “uh… uh”!"
+      "de": "Von Mai bis Juli auf Forstwegen in sonnigen Pfützen und Fahrspuren nachsehen – leise sein, nur schauen. Vielleicht hört ihr das leise „uh … uh“!",
+      "es": "De mayo a julio, revisen los charcos soleados y las huellas de llantas en los caminos del bosque, en silencio y solo mirando. ¡Quizás escuchen el suave “uh… uh”!"
     }
   },
   "links": ["alpensalamander"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://dght.de/wp-content/uploads/2026/05/2014-Gelbbauchunke-Flyer.pdf",
+        "title": "DGHT / AG Feldherpetologie: Faltblatt Gelbbauchunke – Lurch des Jahres 2014",
+        "supports": ["gelbbauchunke.fact.1", "gelbbauchunke.fact.2", "gelbbauchunke.fact.3", "gelbbauchunke.fact.4", "gelbbauchunke.parent.1", "gelbbauchunke.parent.2", "gelbbauchunke.parent.3", "gelbbauchunke.parent.4", "gelbbauchunke.parent.5", "profile.size", "profile.status", "attributes", "habitats", "seasons", "realWorld"] },
+      { "url": "https://www.hlnug.de/fileadmin/dokumente/naturschutz/artenschutz/steckbriefe/Amphibien/Steckbriefe/Artensteckbrief_2020_Gelbbauchunke_Bombina_variegata_2.pdf",
+        "title": "HLNUG: Artensteckbrief Gelbbauchunke (2020) – herzförmige Pupillen, Unkenreflex, FFH II/IV, RL D 2",
+        "supports": ["gelbbauchunke.fact.2", "gelbbauchunke.parent.1", "gelbbauchunke.parent.2", "profile.size", "profile.status"] },
+      { "url": "https://www.rote-liste-zentrum.de/detail/pdf/54052",
+        "title": "Rote-Liste-Zentrum: Bombina variegata – Rote Liste Deutschland (2020): stark gefährdet",
+        "supports": ["profile.status"] },
+      { "url": "https://www.bund-naturschutz.de/fileadmin/Bilder_und_Dokumente/Themen/Tiere_und_Pflanzen/Tiere/Amphibien/Amphibienschutz_in_Bayern/Mit_Kopf_Herz_und_Gummistiefel/KHG2020_Drobny__Manfred_Gelbbauchunken-Projekt.pdf",
+        "title": "BUND Naturschutz in Bayern: Gelbbauchunken-Projekt (Rote Liste Bayern 2019: stark gefährdet; Anlage von Kleingewässern)",
+        "supports": ["gelbbauchunke.parent.3", "profile.status"] },
+      { "url": "https://www.dwds.de/wb/Unkenruf",
+        "title": "DWDS: Unkenruf (1. dumpfer Ruf der Unke, 2. pessimistische Äußerung)",
+        "supports": ["gelbbauchunke.parent.5"] }
+    ]
+  }
 }

@@ -68,29 +68,35 @@
       "key": "xantuskolibri.fact.3",
       "de": "Sein Nest klebt er mit Spinnenfäden zusammen.",
       "es": "Pega su nido con hilos de telaraña."
+    },
+    {
+      "stage": 1,
+      "key": "xantuskolibri.fact.4",
+      "de": "Das Männchen hat einen roten Schnabel mit schwarzer Spitze.",
+      "es": "El macho tiene el pico rojo con la punta negra."
     }
   ],
   "parentCard": {
     "profile": {
       "size": {
-        "de": "ca. 8–9 cm, 3–4 g",
-        "es": "aprox. 8–9 cm, 3–4 g"
+        "de": "ca. 8,5–9,5 cm, 3–4 g",
+        "es": "aprox. 8.5–9.5 cm, 3–4 g"
       },
       "status": {
-        "de": "Endemisch: lebt nur im Süden der Baja California",
-        "es": "Endémico: vive solo en el sur de Baja California"
+        "de": "Endemisch: lebt nur auf der Halbinsel Baja California, vor allem im Süden; weltweit nicht gefährdet (IUCN)",
+        "es": "Endémico: vive solo en la península de Baja California, sobre todo en el sur; no amenazado en el mundo (UICN)"
       }
     },
     "facts": [
       {
         "key": "xantuskolibri.parent.1",
         "hook": {
-          "de": "Diesen Kolibri gibt es nur im Süden der Baja California.",
-          "es": "Este colibrí solo existe en el sur de Baja California."
+          "de": "Diesen Kolibri gibt es nur auf der Halbinsel Baja California.",
+          "es": "Este colibrí solo existe en la península de Baja California."
         },
         "deeper": {
-          "de": "Die Halbinsel ist durch Meer und Wüste vom Festland getrennt. Über lange Zeit hat sich hier eine eigene Kolibriart entwickelt. Man findet sie in Gärten, Canyons und den Bergen der Sierra de la Laguna.",
-          "es": "La península está separada del continente por el mar y el desierto. Con el tiempo aquí se formó una especie propia de colibrí. Se encuentra en jardines, cañones y en la sierra de la Laguna."
+          "de": "Er lebt von der Mitte der Halbinsel bis zur Südspitze bei Los Cabos. Sein nächster Verwandter, der Weißohrkolibri, lebt auf dem mexikanischen Festland. Man findet ihn in Gärten, in Canyons, im Wüstenbusch und in den Wäldern der Sierra de la Laguna.",
+          "es": "Vive desde el centro de la península hasta la punta sur, en Los Cabos. Su pariente más cercano, el colibrí orejiblanco, vive en el continente. Se encuentra en jardines, cañones, matorral del desierto y en los bosques de la sierra de la Laguna."
         },
         "connection": {
           "de": "Sein Cousin in Cancún, der Scherenschwanzkolibri, lebt auch nur in Mexiko.",
@@ -104,8 +110,8 @@
           "es": "Lleva el nombre de un naturalista que vivió en Cabo San Lucas."
         },
         "deeper": {
-          "de": "Der ungarische Naturforscher John Xantus sammelte um 1860 in Cabo San Lucas Tiere und Pflanzen und schickte sie an Museen. Mehrere Arten der Gegend tragen seinen Namen.",
-          "es": "El naturalista húngaro John Xantus juntó animales y plantas en Cabo San Lucas hacia 1860 y los mandó a museos. Varias especies de la región llevan su nombre."
+          "de": "Der ungarische Naturforscher John Xantus arbeitete von 1859 bis 1861 in Cabo San Lucas, sammelte dort Tiere und Pflanzen und schickte sie an die Smithsonian Institution in Washington. Mehrere Arten tragen seinen Namen.",
+          "es": "El naturalista húngaro John Xantus trabajó de 1859 a 1861 en Cabo San Lucas, juntó animales y plantas y los mandó al Instituto Smithsonian en Washington. Varias especies llevan su nombre."
         },
         "connection": null
       },
@@ -116,8 +122,8 @@
           "es": "Su nido crece junto con los pollitos."
         },
         "deeper": {
-          "de": "Das Weibchen baut ein winziges Becher-Nest aus Pflanzenwolle und klebt es mit Spinnenseide zusammen. Die Seide ist dehnbar, so wird das Nest weiter, wenn die zwei Küken wachsen.",
-          "es": "La hembra hace un nido chiquito en forma de taza con pelusa de plantas y lo pega con seda de araña. La seda se estira, así el nido se agranda cuando crecen los dos pollitos."
+          "de": "Das Weibchen baut ein winziges Becher-Nest aus Pflanzenfasern und kleinen Federn und klebt es mit Spinnenseide zusammen. Die Seide ist dehnbar, so wird das Nest weiter, wenn die Küken wachsen.",
+          "es": "La hembra hace un nido chiquito en forma de taza con fibras de plantas y plumitas, y lo pega con seda de araña. La seda se estira, así el nido se agranda cuando crecen los pollitos."
         },
         "connection": null
       },
@@ -128,8 +134,8 @@
           "es": "El macho tiene el pico rojo con la punta negra."
         },
         "deeper": {
-          "de": "Außerdem trägt es einen weißen Streifen hinter dem Auge, eine glänzend grüne Kehle und einen zimtfarbenen Bauch und Schwanz.",
-          "es": "Además tiene una raya blanca detrás del ojo, la garganta verde brillante y la panza y la cola color canela."
+          "de": "Außerdem trägt es einen breiten weißen Streifen über dem Auge, ein glitzernd grünes Gefieder, einen hellbraunen Bauch und einen rötlich-zimtfarbenen Schwanz.",
+          "es": "Además tiene una raya blanca ancha arriba del ojo, plumas verdes brillantes, la panza café clarito y la cola rojiza color canela."
         },
         "connection": null
       },
@@ -140,7 +146,7 @@
           "es": "Los colibríes no pueden caminar."
         },
         "deeper": {
-          "de": "Ihre Füße sind so winzig, dass sie damit nur sitzen oder ein Stückchen seitwärts rutschen können. Für jeden Weg fliegen sie – auch für zehn Zentimeter.",
+          "de": "Ihre Beine und Füße sind so winzig, dass sie damit nur sitzen oder ein Stückchen seitwärts rutschen können. Für jeden Weg fliegen sie – auch für zehn Zentimeter.",
           "es": "Sus patitas son tan pequeñas que solo les sirven para pararse o moverse un poquito de lado. Para todo vuelan, aunque sean diez centímetros."
         },
         "connection": null
@@ -167,8 +173,113 @@
     "kolibri"
   ],
   "factChecked": {
-    "by": "",
-    "date": "",
-    "sources": []
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://audubon.org/field-guide/bird/xantuss-hummingbird",
+        "title": "National Audubon Society Field Guide – Xantus’s Hummingbird (resident only in Baja California; male: red bill with black tip, white eyebrow, glittering green, buff belly, reddish tail; related to White-eared Hummingbird)",
+        "supports": [
+          "xantuskolibri.fact.1",
+          "xantuskolibri.fact.4",
+          "xantuskolibri.parent.1",
+          "xantuskolibri.parent.4",
+          "profile.status",
+          "attributes",
+          "habitats",
+          "seasons"
+        ]
+      },
+      {
+        "url": "https://ebird.org/species/xanhum",
+        "title": "eBird / Cornell Lab – Xantus’s Hummingbird (endemic to Baja; scrubby woodland, pine-oak, desert scrub, gardens)",
+        "supports": [
+          "xantuskolibri.fact.1",
+          "xantuskolibri.parent.1",
+          "habitats",
+          "realWorld",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://datazone.birdlife.org/species/factsheet/xantuss-hummingbird-basilinna-xantusii",
+        "title": "BirdLife International DataZone – Xantus’s Hummingbird (IUCN Least Concern, Baja California endemic, ~3 g)",
+        "supports": [
+          "profile.status",
+          "profile.size",
+          "status"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Xantus%27s_hummingbird",
+        "title": "Wikipedia – Xantus’s hummingbird (8.5–9.5 cm, ~3.5 g; range central Baja to tip; nest of plant fibres and feathers bound with spiderweb) – lead only, confirmed by sources below",
+        "supports": [
+          "profile.size",
+          "xantuskolibri.parent.1",
+          "xantuskolibri.parent.3"
+        ]
+      },
+      {
+        "url": "https://sora.unm.edu/sites/default/files/journals/condor/v027n03/p0089-p0092.pdf",
+        "title": "The Condor 27(3), 1925 – nests of Xantus’s hummingbird: small feathers bound with spider webbing",
+        "supports": [
+          "xantuskolibri.fact.3",
+          "xantuskolibri.parent.3",
+          "talkPrompts"
+        ]
+      },
+      {
+        "url": "https://www.usgs.gov/media/images/female-black-chinned-hummingbird-nest",
+        "title": "USGS – Hummingbird nest expands as the babies grow (spider silk)",
+        "supports": [
+          "xantuskolibri.parent.3"
+        ]
+      },
+      {
+        "url": "https://archive.journeynorth.org/jnorth/tm/humm/sl/8/3.html",
+        "title": "Journey North – Hummingbird nests: spider silk is strong, sticky and stretchy; two eggs",
+        "supports": [
+          "xantuskolibri.fact.3",
+          "xantuskolibri.parent.3"
+        ]
+      },
+      {
+        "url": "https://siarchives.si.edu/collections/siris_sic_3633",
+        "title": "Smithsonian Institution Archives – A Hungarian in Baja (John Xantus at Cabo San Lucas)",
+        "supports": [
+          "xantuskolibri.parent.2"
+        ]
+      },
+      {
+        "url": "https://sandiegohistory.org/journal/1988/july/br-xantus",
+        "title": "Journal of San Diego History (1988) – Xantus: letters from Cabo San Lucas 1859–1861; tidal observer, collector for the Smithsonian",
+        "supports": [
+          "xantuskolibri.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.audubon.org/magazine/birds-that-cant-walk",
+        "title": "Audubon Magazine – Birds that can’t walk (hummingbirds’ tiny feet; can only inch sideways along a perch)",
+        "supports": [
+          "xantuskolibri.parent.5"
+        ]
+      },
+      {
+        "url": "https://www.niehs.nih.gov/health/kids/topics/natural-world/wildlife/animals/hummingbirds",
+        "title": "NIEHS Kids (NIH) – Why do hummingbirds hum? (sound of the wings)",
+        "supports": [
+          "xantuskolibri.fact.2",
+          "realWorld",
+          "kid.hint"
+        ]
+      },
+      {
+        "supports": [
+          "xantuskolibri.parent.1"
+        ],
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5578808&fecha=14/11/2019",
+        "title": "DOF 14/11/2019 – Modificación del Anexo Normativo III de la NOM-059-SEMARNAT-2010 (Lista de especies en riesgo) – Doricha eliza (colibrí tijereta) listed as endemic to Mexico; Xantus’s hummingbird not listed"
+      }
+    ]
   }
 }

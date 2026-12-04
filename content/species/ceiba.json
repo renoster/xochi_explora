@@ -26,14 +26,17 @@
       "es": "Sus raíces son grandes como paredes." },
     { "stage": 1, "key": "ceiba.fact.3",
       "de": "Nachts besuchen Fledermäuse ihre Blüten.",
-      "es": "En la noche los murciélagos visitan sus flores." }
+      "es": "En la noche los murciélagos visitan sus flores." },
+    { "stage": 1, "key": "ceiba.fact.4",
+      "de": "Ihre Samen fliegen mit weicher Watte durch die Luft.",
+      "es": "Sus semillas vuelan por el aire con algodoncito suave." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "bis 60–70 m hoch, Stamm bis 3 m dick", "es": "hasta 60–70 m de alto, tronco de hasta 3 m de grosor" },
+      "size": { "de": "meist 20–30 m hoch, in Ausnahmefällen bis 60–70 m; Stamm bis 3–4 m dick", "es": "por lo general 20–30 m de alto, excepcionalmente hasta 60–70 m; tronco de hasta 3–4 m de grosor" },
       "status": {
-        "de": "Heiliger Baum der Maya (Yaxché), Nationalbaum von Guatemala",
-        "es": "Árbol sagrado maya (Yaxché), árbol nacional de Guatemala"
+        "de": "Heiliger Baum der Maya (Yaaxché), Nationalbaum von Guatemala",
+        "es": "Árbol sagrado maya (Yaaxché), árbol nacional de Guatemala"
       }
     },
     "facts": [
@@ -43,8 +46,8 @@
           "es": "Para los mayas es el árbol que sostiene el mundo."
         },
         "deeper": {
-          "de": "Die Wurzeln reichen in die Unterwelt Xibalbá, der Stamm steht in der Menschenwelt, die Krone trägt den Himmel. Darum ließ man Ceibas beim Roden stehen – bis heute steht in vielen Dörfern Yucatáns eine Ceiba am Hauptplatz.",
-          "es": "Las raíces llegan al inframundo, Xibalbá; el tronco está en el mundo de las personas y la copa sostiene el cielo. Por eso no se cortaban, y hasta hoy en muchos pueblos de Yucatán hay una ceiba en la plaza principal."
+          "de": "Die Wurzeln reichen in die Unterwelt (Xibalbá), der Stamm steht in der Welt der Menschen, die Krone reicht in den Himmel. Bis heute steht in vielen Maya-Dörfern eine Ceiba mitten auf dem Hauptplatz, und in manchen Gemeinden danken Holzfäller dem Baum mit einer Zeremonie, bevor sie eine Ceiba fällen.",
+          "es": "Las raíces llegan al inframundo (Xibalbá), el tronco está en el mundo de las personas y la copa llega al cielo. Hasta hoy en muchos pueblos mayas hay una ceiba en medio de la plaza principal, y en algunas comunidades los leñadores le agradecen con una ceremonia antes de cortar una ceiba."
         },
         "connection": null },
       { "key": "ceiba.parent.2",
@@ -53,8 +56,8 @@
           "es": "Las ceibas jóvenes tienen espinas en el tronco."
         },
         "deeper": {
-          "de": "Dicke, kegelförmige Stacheln schützen den jungen Stamm vor Tieren. Wenn der Baum groß ist, verliert er sie oft. Manche Maya-Gefäße sind mit diesen Stacheln verziert.",
-          "es": "Unas espinas gruesas en forma de cono protegen el tronco joven de los animales. Cuando el árbol crece, muchas veces las pierde. Algunas vasijas mayas están decoradas con esas espinas."
+          "de": "Dicke, kegelförmige Stacheln bedecken den jungen Stamm. Mit dem Alter wird der Stamm meist glatt, an jungen Zweigen bleiben oft welche. Manche Maya-Räuchergefäße aus Ton tragen Stacheln, die die Rinde der Ceiba nachahmen.",
+          "es": "Unas espinas gruesas en forma de cono cubren el tronco joven. Con los años el tronco casi siempre se vuelve liso, pero en las ramas jóvenes suelen quedar algunas. Algunos incensarios mayas de barro tienen picos que imitan la corteza de la ceiba."
         },
         "connection": null },
       { "key": "ceiba.parent.3",
@@ -63,8 +66,8 @@
           "es": "Su algodón llenaba los chalecos salvavidas."
         },
         "deeper": {
-          "de": "Die Früchte sind voller seidiger Fasern, „Kapok“ genannt. Sie sind sehr leicht und wasserabweisend – deshalb stopfte man damit Kissen, Matratzen und früher auch Rettungswesten. Der Wind trägt die Samen an der Wolle weit weg.",
-          "es": "Sus frutos están llenos de fibras sedosas llamadas “kapok”. Son muy ligeras y no absorben agua; por eso se usaban para rellenar almohadas, colchones y antes también salvavidas. El viento se lleva las semillas con ese algodón."
+          "de": "Die Früchte sind voller seidiger Fasern, „Kapok“ genannt. Sie sind sehr leicht, wasserabweisend und schwimmen – deshalb stopfte man damit Kissen, Matratzen und, vor allem in der ersten Hälfte des 20. Jahrhunderts, auch Rettungswesten. Der Wind trägt die Samen an der Wolle weit weg.",
+          "es": "Sus frutos están llenos de fibras sedosas llamadas “kapok”. Son muy ligeras, no absorben agua y flotan; por eso se usaban para rellenar almohadas, colchones y, sobre todo en la primera mitad del siglo XX, también salvavidas. El viento se lleva las semillas con ese algodón."
         },
         "connection": null },
       { "key": "ceiba.parent.4",
@@ -73,18 +76,21 @@
           "es": "Sus flores se abren de noche, para los murciélagos."
         },
         "deeper": {
-          "de": "Die Ceiba blüht, wenn sie ihre Blätter abgeworfen hat. Die Blüten duften nachts und bieten viel Nektar. Fledermäuse trinken ihn und tragen dabei den Pollen von Baum zu Baum.",
-          "es": "La ceiba florece cuando ya tiró sus hojas. Las flores huelen de noche y tienen mucho néctar. Los murciélagos lo toman y llevan el polen de un árbol a otro."
+          "de": "Die Ceiba blüht an kahlen Zweigen, wenn sie ihre Blätter abgeworfen hat. Die Blüten öffnen sich nach Sonnenuntergang, riechen kräftig und bieten viel Nektar. Fledermäuse trinken ihn und tragen dabei den Pollen von Baum zu Baum; auch Nachtfalter kommen, und am Morgen die Bienen.",
+          "es": "La ceiba florece en sus ramas peladas, cuando ya tiró sus hojas. Las flores se abren al anochecer, huelen fuerte y tienen mucho néctar. Los murciélagos lo toman y llevan el polen de un árbol a otro; también llegan palomillas nocturnas y, en la mañana, las abejas."
         },
-        "connection": null },
+        "connection": {
+          "de": "Auch die Sac Nicté lockt nachts mit Duft – aber nur die Ceiba hat echten Nektar.",
+          "es": "La Sac Nicté también atrae de noche con su olor, pero solo la ceiba tiene néctar de verdad."
+        } },
       { "key": "ceiba.parent.5",
         "hook": {
-          "de": "Ihre Brettwurzeln sind höher als ein Mensch.",
-          "es": "Sus raíces de tabla son más altas que una persona."
+          "de": "Ihre Brettwurzeln können höher sein als ein Mensch.",
+          "es": "Sus raíces de tabla pueden ser más altas que una persona."
         },
         "deeper": {
-          "de": "Tropenböden sind oft flach. Damit der Riese nicht umfällt, bildet er Wurzeln wie Stützwände, die mehrere Meter vom Stamm abstehen. Zwischen ihnen entstehen kleine „Zimmer“, in denen Tiere Schutz finden.",
-          "es": "Los suelos tropicales suelen ser delgados. Para que el gigante no se caiga, forma raíces como paredes de apoyo que salen varios metros del tronco. Entre ellas quedan “cuartitos” donde se refugian los animales."
+          "de": "Wenn die Ceiba älter wird, bildet sie am Fuß riesige Brettwurzeln, die wie Stützwände aus dem Boden ragen und den hohen Baum halten. Zwischen ihnen entstehen kleine Nischen, in die ein Kind hineinpasst.",
+          "es": "Cuando la ceiba crece, forma en la base unas raíces enormes como tablas, que salen del suelo como paredes de apoyo y sostienen al árbol tan alto. Entre ellas quedan rinconcitos donde cabe un niño."
         },
         "connection": null }
     ],
@@ -93,10 +99,36 @@
       "es": ["¿Qué une la ceiba para los mayas?", "¿Quién visita sus flores en la noche?", "¿Cuál es el árbol más grande que conoces?"]
     },
     "realWorld": {
-      "de": "In Dörfern Yucatáns oder an Ruinen wie Cobá nach der Ceiba suchen. Gemeinsam die Arme um den Stamm legen: Wie viele Kinder bräuchte man?",
-      "es": "Busquen la ceiba en los pueblos de Yucatán o en ruinas como Cobá. Abrácenla juntos: ¿cuántos niños se necesitarían para rodearla?"
+      "de": "Auf dem Hauptplatz eines Dorfes in Yucatán oder an einer Maya-Stätte nach einer Ceiba suchen. Gemeinsam die Arme um den Stamm legen: Wie viele Kinder bräuchte man?",
+      "es": "Busquen una ceiba en la plaza principal de un pueblo de Yucatán o en una zona arqueológica maya. Abrácenla juntos: ¿cuántos niños se necesitarían para rodearla?"
     }
   },
-  "links": [],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "links": ["sacnicte"],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://maya.nmai.si.edu/sites/default/files/resources/site-glossary-es.pdf",
+        "title": "Smithsonian National Museum of the American Indian – Living Maya Time, Glosario (Ceiba)",
+        "supports": ["ceiba.fact.1", "ceiba.fact.2", "ceiba.parent.1", "ceiba.parent.5", "profile.size", "kid.hint", "realWorld", "status"] },
+      { "url": "https://www.gob.mx/cms/uploads/attachment/file/762466/Libro-Yaaxche-Ceiba-INPI.pdf",
+        "title": "INPI (2022): Yaaxché – Ceiba. Mitos y leyendas del árbol sagrado del pueblo maya",
+        "supports": ["ceiba.fact.1", "ceiba.parent.1", "ceiba.parent.2", "profile.size", "profile.status", "realWorld", "status"] },
+      { "url": "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2797",
+        "title": "NParks Singapore Flora & Fauna Web – Ceiba pentandra",
+        "supports": ["ceiba.fact.3", "ceiba.fact.4", "ceiba.parent.2", "ceiba.parent.3", "ceiba.parent.4", "ceiba.parent.5", "profile.size", "seasons", "attributes"] },
+      { "url": "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Ceiba_pentandra.PDF",
+        "title": "Orwa et al. 2009, Agroforestry Database 4.0 (ICRAF) – Ceiba pentandra",
+        "supports": ["ceiba.fact.3", "ceiba.fact.4", "ceiba.parent.2", "ceiba.parent.3", "ceiba.parent.4", "ceiba.parent.5", "habitats", "attributes"] },
+      { "url": "https://collections.mfa.org/objects/36226/human-effigy-cache-vessel-incense-burner",
+        "title": "Museum of Fine Arts Boston – Maya human effigy cache vessel / incense burner (spikes imitating ceiba bark)",
+        "supports": ["ceiba.parent.2"] },
+      { "url": "https://agn.gt/cuales-son-los-simbolos-patrios-de-guatemala/",
+        "title": "Agencia Guatemalteca de Noticias – Símbolos patrios de Guatemala (ceiba, árbol nacional desde 1955)",
+        "supports": ["profile.status"] },
+      { "url": "https://ntbg.org/database/plants/detail/plumeria-rubra",
+        "title": "National Tropical Botanical Garden – Plumeria rubra (nectarless, hawkmoth-pollinated; for the Sac Nicté comparison)",
+        "supports": ["ceiba.parent.4"] }
+    ]
+  }
 }

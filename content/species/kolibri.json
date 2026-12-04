@@ -26,14 +26,17 @@
       "es": "Sus alas zumban rapidísimo: ¡zzzz!" },
     { "stage": 1, "key": "kolibri.fact.3",
       "de": "Er trinkt süßen Saft aus Blüten.",
-      "es": "Toma juguito dulce de las flores." }
+      "es": "Toma juguito dulce de las flores." },
+    { "stage": 1, "key": "kolibri.fact.4",
+      "de": "Das Männchen hat einen Schwanz wie eine kleine Schere.",
+      "es": "El macho tiene la cola como unas tijeritas." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "ca. 9 cm (mit Schwanz), 3 g", "es": "aprox. 9 cm (con cola), 3 g" },
+      "size": { "de": "ca. 8,5–10 cm (mit Schwanz), nur etwa 2,3–2,7 g", "es": "aprox. 8.5–10 cm (con cola), apenas unos 2.3–2.7 g" },
       "status": {
-        "de": "Gibt es nur in Mexiko (Küste von Yucatán und Veracruz); in Mexiko als gefährdet geschützt",
-        "es": "Solo existe en México (costa de Yucatán y Veracruz); protegido en México como especie en peligro"
+        "de": "Gibt es nur in Mexiko (Nordküste Yucatáns und Zentral-Veracruz). In Mexiko gesetzlich „in Gefahr des Aussterbens“ (NOM-059: P); weltweit potenziell gefährdet (IUCN: NT)",
+        "es": "Solo existe en México (costa norte de Yucatán y centro de Veracruz). En México está en peligro de extinción (NOM-059: P); a nivel mundial, casi amenazado (UICN: NT)"
       }
     },
     "facts": [
@@ -43,21 +46,21 @@
           "es": "Este colibrí solo existe en México."
         },
         "deeper": {
-          "de": "Er lebt in einem schmalen Streifen Küstengebüsch im Norden Yucatáns und in einem kleinen Gebiet in Veracruz. Weil an der Küste viel gebaut wird, schrumpft sein Lebensraum – deshalb ist er in Mexiko besonders geschützt.",
-          "es": "Vive en una franja angosta de matorral costero en el norte de Yucatán y en una zona pequeña de Veracruz. Como en la costa se construye mucho, su hogar se hace más chico; por eso está protegido en México."
+          "de": "Er lebt in einem schmalen Streifen aus Küstengebüsch und Mangrovenrändern im Norden Yucatáns und in Trockenwäldern im Zentrum von Veracruz. In Yucatán schätzt man 6.000–10.000 Tiere, in Veracruz weniger als 2.500. Weil an der Küste viel gebaut wird, schrumpft sein Lebensraum – deshalb ist er in Mexiko besonders geschützt.",
+          "es": "Vive en una franja angosta de matorral costero y orillas de manglar en el norte de Yucatán y en selvas secas del centro de Veracruz. En Yucatán se calculan de 6,000 a 10,000, en Veracruz menos de 2,500. Como en la costa se construye mucho, su hogar se hace más chico; por eso está protegido en México."
         },
         "connection": {
-          "de": "In Los Cabos lebt sein Cousin, der Xantus-Kolibri – auch er gibt es nur dort.",
+          "de": "In Los Cabos lebt sein Cousin, der Xantus-Kolibri – auch ihn gibt es nur dort.",
           "es": "En Los Cabos vive su primo, el colibrí de Xantus, que también existe solo ahí."
         } },
       { "key": "kolibri.parent.2",
         "hook": {
-          "de": "Sein Herz schlägt über 1000-mal pro Minute.",
-          "es": "Su corazón late más de mil veces por minuto."
+          "de": "Ein Kolibriherz kann über 1000-mal pro Minute schlagen.",
+          "es": "El corazón de un colibrí puede latir más de mil veces por minuto."
         },
         "deeper": {
-          "de": "Kolibris haben den schnellsten Stoffwechsel aller Vögel. Sie müssen alle paar Minuten Nektar trinken. Nachts fallen sie in eine Kältestarre, um Energie zu sparen – Herzschlag und Körpertemperatur sinken stark.",
-          "es": "Los colibríes tienen el metabolismo más rápido de todas las aves. Tienen que tomar néctar cada pocos minutos. De noche entran en un sueño profundo para ahorrar energía: el corazón y la temperatura bajan mucho."
+          "de": "Kolibris haben für ihre Größe einen der schnellsten Stoffwechsel im Tierreich und müssen sehr oft Nektar trinken. Nachts fallen viele in eine Kältestarre, um Energie zu sparen – Herzschlag und Körpertemperatur sinken dann stark.",
+          "es": "Para su tamaño, los colibríes tienen uno de los metabolismos más rápidos del reino animal y tienen que tomar néctar muy seguido. De noche muchos entran en un sueño profundo para ahorrar energía: el corazón y la temperatura bajan mucho."
         },
         "connection": null },
       { "key": "kolibri.parent.3",
@@ -66,8 +69,8 @@
           "es": "Su garganta brillante solo se ve rosa desde un ángulo."
         },
         "deeper": {
-          "de": "Wie beim Eisvogel entsteht die Farbe durch winzige Strukturen in den Federn, die Licht zurückwerfen. Schaut man von der Seite, wirkt die Kehle plötzlich dunkel. Das Männchen dreht sich beim Balzen genau so, dass das Weibchen das Leuchten sieht.",
-          "es": "Como en el martín pescador, el color sale de estructuras diminutas en las plumas que reflejan la luz. Si lo miras de lado, la garganta se ve oscura. El macho se acomoda al cortejar para que la hembra vea el brillo."
+          "de": "Wie beim Eisvogel entsteht die Farbe nicht durch Farbstoff, sondern durch winzige Strukturen in den Federn, die Licht zurückwerfen. Schaut man von der Seite, wirkt die Kehle plötzlich dunkel. Bei einer anderen Kolibri-Art haben Forschende gemessen, wie die Kehle beim Balzflug für das Weibchen in Sekundenbruchteilen aufleuchtet und wieder dunkel wird.",
+          "es": "Como en el martín pescador, el color no viene de un pigmento, sino de estructuras diminutas en las plumas que reflejan la luz. Si lo miras de lado, la garganta se ve oscura. En otra especie de colibrí, los investigadores midieron cómo durante el vuelo de cortejo la garganta brilla para la hembra y se apaga en una fracción de segundo."
         },
         "connection": {
           "de": "Gleicher Trick wie der Eisvogel an der Traun!",
@@ -79,18 +82,18 @@
           "es": "Puede quedarse quieto en el aire y volar hacia atrás."
         },
         "deeper": {
-          "de": "Kolibris drehen ihre Flügel im Schultergelenk fast wie einen Propeller und erzeugen so beim Vor- und Rückschlag Auftrieb. Das schafft sonst kein Vogel so gut. Das Summen kommt vom schnellen Flügelschlag.",
-          "es": "Los colibríes giran las alas en el hombro casi como una hélice y así se sostienen tanto al ir como al regresar el aleteo. Ningún otro pájaro lo hace tan bien. El zumbido viene del aleteo tan rápido."
+          "de": "Kolibris drehen ihre Flügel im Schultergelenk und erzeugen so beim Abschlag und beim Aufschlag Auftrieb (beim Abschlag etwa drei Viertel). Kein anderer Vogel kann so ausdauernd auf der Stelle schweben. Das Summen kommt vom schnellen Flügelschlag.",
+          "es": "Los colibríes giran las alas en el hombro y así se sostienen tanto al bajar como al subir el ala (al bajar, como tres cuartas partes). Ningún otro pájaro puede quedarse tanto tiempo quieto en el aire. El zumbido viene del aleteo tan rápido."
         },
         "connection": null },
       { "key": "kolibri.parent.5",
         "hook": {
-          "de": "Bei den Maya heißt der Kolibri „Ts'unu'un“.",
-          "es": "En maya el colibrí se llama “Ts'unu'un”."
+          "de": "Auf Maya heißt der Kolibri „ts'unu'um“ – wie sein Summen.",
+          "es": "En maya el colibrí se llama “ts'unu'um”, como su zumbido."
         },
         "deeper": {
-          "de": "In einer Maya-Legende formten die Götter den Kolibri aus kleinen Resten – einer Jadeperle und einer Feder – und gaben ihm die Aufgabe, Gedanken und Wünsche zwischen den Menschen zu tragen. Darum sagt man: Wenn ein Kolibri vorbeifliegt, denkt jemand an dich.",
-          "es": "En una leyenda maya, los dioses hicieron al colibrí con pedacitos sobrantes, una cuenta de jade y una pluma, y le dieron la tarea de llevar pensamientos y deseos entre las personas. Por eso se dice: si pasa un colibrí, alguien está pensando en ti."
+          "de": "Eine bekannte Maya-Legende erzählt: Die Götter schnitzten aus einem Stück Jade einen winzigen Pfeil und bliesen ihn an – da flog er als Kolibri davon. Seine Aufgabe ist es, Wünsche und Gedanken von einem Ort zum anderen zu tragen. Darum sagt man: Wenn ein Kolibri vorbeifliegt, denkt jemand an dich.",
+          "es": "Una leyenda maya muy conocida cuenta que los dioses tallaron una flechita de jade, soplaron sobre ella y salió volando: era el colibrí. Su tarea es llevar los deseos y pensamientos de un lugar a otro. Por eso se dice: si pasa un colibrí, alguien está pensando en ti."
         },
         "connection": null }
     ],
@@ -104,5 +107,43 @@
     }
   },
   "links": ["eisvogel", "xantuskolibri"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://birdsoftheworld.org/bow/historic/nb/mexshe1/1.0/appearance",
+        "title": "Neotropical Birds / Birds of the World (Cornell Lab) – Mexican Sheartail, Appearance & Measurements",
+        "supports": ["kolibri.fact.4", "kolibri.parent.3", "profile.size", "attributes"] },
+      { "url": "https://en.wikipedia.org/wiki/Mexican_sheartail",
+        "title": "Wikipedia – Mexican sheartail (lead only; cites BirdLife/IUCN, used for habitat, population and diet details)",
+        "supports": ["kolibri.fact.3", "kolibri.parent.1", "profile.size", "profile.status", "habitats", "seasons", "attributes", "kid.hint", "realWorld"] },
+      { "url": "https://datazone.birdlife.org/species/factsheet/mexican-sheartail-doricha-eliza",
+        "title": "BirdLife International DataZone – Mexican Sheartail (IUCN Red List: Near Threatened)",
+        "supports": ["profile.status", "kolibri.parent.1"] },
+      { "url": "https://paot.mx/centro/normas_a/2014/NOM-059-SEMARNAT-2010.pdf",
+        "title": "NOM-059-SEMARNAT-2010, Anexo III (Doricha eliza: endémica, P – en peligro de extinción)",
+        "supports": ["profile.status", "status", "kolibri.parent.1"] },
+      { "url": "https://news.mongabay.com/2025/01/birdwatchers-rally-behind-endemic-hummingbird-spurring-conservation-movement-in-mexico/",
+        "title": "Mongabay (2025) – Birdwatchers rally behind endemic hummingbird in Mexico (Veracruz dry forest, habitat loss)",
+        "supports": ["kolibri.parent.1"] },
+      { "url": "https://www.smithsonianmag.com/blogs/national-museum-of-natural-history/2022/09/02/four-reasons-why-there-is-more-to-hummingbirds-than-meets-the-eye/",
+        "title": "Smithsonian NMNH – Four reasons why there is more to hummingbirds than meets the eye (heart rate up to 1,200/min, flies backward)",
+        "supports": ["kolibri.fact.1", "kolibri.fact.2", "kolibri.parent.2", "kolibri.parent.4"] },
+      { "url": "https://www.smithsonianmag.com/science-nature/uncovering-the-secrets-behind-hummingbirds-extreme-lifestyle-180985186/",
+        "title": "Smithsonian Magazine – Uncovering the secrets behind hummingbirds' extreme lifestyle (metabolism, torpor)",
+        "supports": ["kolibri.parent.2"] },
+      { "url": "https://www.nature.com/articles/nature03647",
+        "title": "Warrick, Tobalske & Powers 2005, Nature – Aerodynamics of the hovering hummingbird (75% lift downstroke, 25% upstroke)",
+        "supports": ["kolibri.fact.1", "kolibri.parent.4"] },
+      { "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6299134",
+        "title": "Hogan & Stoddard 2018, Nature Communications – Synchronization of speed, sound and iridescent color in a hummingbird aerial courtship dive",
+        "supports": ["kolibri.parent.3"] },
+      { "url": "https://www.mexicodesconocido.com.mx/la-leyenda-maya-del-colibri.html",
+        "title": "México Desconocido – La leyenda maya del colibrí (x ts'unu'um, flecha de jade, mensajero de deseos)",
+        "supports": ["kolibri.parent.5", "talkPrompts"] },
+      { "url": "https://unamglobal.unam.mx/global_revista/colibris-solo-aves-o-mensajeros-de-los-dioses/",
+        "title": "UNAM Global – Colibríes: ¿solo aves o mensajeros de los dioses? (ts'unu'um = onomatopeya del zumbido)",
+        "supports": ["kolibri.parent.5", "kolibri.fact.2"] }
+    ]
+  }
 }

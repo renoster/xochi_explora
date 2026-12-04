@@ -58,37 +58,43 @@
     {
       "stage": 1,
       "key": "cardon.fact.2",
-      "de": "Innen ist er voller Wasser.",
-      "es": "Por dentro está lleno de agua."
+      "de": "In seinem dicken Stamm speichert er Wasser.",
+      "es": "En su tronco gordo guarda agua."
     },
     {
       "stage": 1,
       "key": "cardon.fact.3",
       "de": "Vögel bauen in ihm ihre Nester.",
       "es": "Los pájaros hacen sus nidos en él."
+    },
+    {
+      "stage": 1,
+      "key": "cardon.fact.4",
+      "de": "Seine großen weißen Blüten öffnen sich am Abend.",
+      "es": "Sus grandes flores blancas se abren al atardecer."
     }
   ],
   "parentCard": {
     "profile": {
       "size": {
-        "de": "bis zu 19 m hoch, mehrere Tonnen schwer",
-        "es": "hasta 19 m de alto, varias toneladas de peso"
+        "de": "meist um 10 m, bis knapp 20 m hoch; Stamm bis 1,5 m dick",
+        "es": "normalmente unos 10 m, hasta casi 20 m de alto; tronco de hasta 1.5 m de grueso"
       },
       "status": {
-        "de": "Nicht gefährdet; wächst nur in Baja California und Sonora",
-        "es": "No amenazado; crece solo en Baja California y Sonora"
+        "de": "Nicht gefährdet (IUCN); wächst nur im Nordwesten Mexikos: auf der Halbinsel Baja California, auf Inseln im Golf von Kalifornien und an der Küste von Sonora",
+        "es": "No amenazado (UICN); crece solo en el noroeste de México: en la península de Baja California, en islas del golfo de California y en la costa de Sonora"
       }
     },
     "facts": [
       {
         "key": "cardon.parent.1",
         "hook": {
-          "de": "Er ist der größte Kaktus der Welt.",
-          "es": "Es el cactus más grande del mundo."
+          "de": "Er gilt als der größte Kaktus der Welt.",
+          "es": "Se le considera el cactus más grande del mundo."
         },
         "deeper": {
-          "de": "Cardones werden bis zu 19 Meter hoch – so hoch wie ein sechsstöckiges Haus – und können mehrere hundert Jahre alt werden. Die ersten Arme bekommen sie erst nach Jahrzehnten.",
-          "es": "Los cardones llegan a medir 19 metros, como un edificio de seis pisos, y pueden vivir varios cientos de años. Sus primeros brazos salen hasta después de décadas."
+          "de": "Cardones werden meist etwa 10 Meter hoch, der Rekord liegt bei über 19 Metern – so hoch wie ein sechsstöckiges Haus. Sie wachsen im Schnitt nur etwa 10 Zentimeter im Jahr und können wohl bis zu 200 Jahre alt werden.",
+          "es": "Los cardones suelen medir unos 10 metros, y el récord pasa de 19 metros, como un edificio de seis pisos. Crecen en promedio solo unos 10 centímetros al año y pueden vivir, según se calcula, hasta unos 200 años."
         },
         "connection": null
       },
@@ -99,8 +105,8 @@
           "es": "Tiene pliegues como un acordeón."
         },
         "deeper": {
-          "de": "Wenn es regnet, saugt er Wasser auf und die Rippen am Stamm gehen auseinander, der Kaktus wird dicker. In der Trockenzeit zehrt er davon und schrumpft wieder.",
-          "es": "Cuando llueve, absorbe agua y los pliegues del tronco se abren; el cactus se pone más gordo. En la época seca vive de esa agua y se encoge otra vez."
+          "de": "Wie beim verwandten Saguaro speichert der Stamm Regenwasser: Die Falten gehen auseinander und der Kaktus wird dicker. In der Trockenzeit zehrt er davon, und die Falten ziehen sich wieder zusammen.",
+          "es": "Como su pariente el saguaro, guarda agua de lluvia en el tronco: los pliegues se abren y el cactus se pone más gordo. En la época seca vive de esa agua y los pliegues se cierran otra vez."
         },
         "connection": null
       },
@@ -111,8 +117,8 @@
           "es": "Los murciélagos polinizan sus flores en la noche."
         },
         "deeper": {
-          "de": "Die großen weißen Blüten öffnen sich am Abend. Fledermäuse trinken den Nektar und tragen den Pollen weiter. Aus den Blüten werden stachelige Früchte, die Vögel und Menschen gern essen.",
-          "es": "Sus grandes flores blancas se abren al atardecer. Los murciélagos toman el néctar y llevan el polen. De las flores salen frutos con espinas que comen los pájaros y la gente."
+          "de": "Die großen weißen Blüten öffnen sich am späten Nachmittag und bleiben bis zum nächsten Mittag offen. Nachts trinken Fledermäuse den Nektar und tragen den Pollen weiter, tagsüber kommen Bienen und Vögel. Aus den Blüten werden borstige Früchte: Die Ureinwohner der Halbinsel aßen sie, und Vögel fressen die Samen.",
+          "es": "Sus grandes flores blancas se abren en la tarde y se quedan abiertas hasta el mediodía siguiente. De noche los murciélagos toman el néctar y llevan el polen; de día llegan abejas y pájaros. De las flores salen frutos con pelitos: los antiguos pobladores de la península los comían, y los pájaros se comen las semillas."
         },
         "connection": {
           "de": "Wie bei der Ceiba in Cancún!",
@@ -138,8 +144,8 @@
           "es": "Es un edificio para los animales."
         },
         "deeper": {
-          "de": "Spechte hacken Höhlen in den Stamm, später ziehen dort Eulen oder andere Vögel ein. Greifvögel nutzen die Spitzen als Aussichtsturm.",
-          "es": "Los pájaros carpinteros hacen huecos en el tronco y después ahí viven tecolotes y otros pájaros. Las aves de presa usan las puntas como mirador."
+          "de": "Spechte hacken Höhlen in den Stamm; leere Höhlen nutzen später andere Tiere, zum Beispiel kleine Eulen. Greifvögel wie der Karakara und der Fischadler bauen ihre Nester oben auf den Armen.",
+          "es": "Los pájaros carpinteros hacen huecos en el tronco; después otros animales usan los huecos vacíos, como tecolotitos. Aves de presa como el quelele (caracara) y el águila pescadora hacen sus nidos arriba, en los brazos."
         },
         "connection": null
       }
@@ -163,8 +169,114 @@
   },
   "links": [],
   "factChecked": {
-    "by": "",
-    "date": "",
-    "sources": []
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://www.sdnhm.org/oceanoasis/fieldguide/pach-pri.html",
+        "title": "San Diego Natural History Museum, Ocean Oasis Field Guide – Pachycereus pringlei (to 20 m, trunk to 1.5 m, white flowers open late afternoon until next noon, bats/birds/insects pollinate, fruit staple food of native people, birds eat seeds, range incl. Gulf islands and coastal Sonora)",
+        "supports": [
+          "cardon.fact.1",
+          "cardon.fact.4",
+          "cardon.parent.3",
+          "profile.size",
+          "profile.status",
+          "attributes",
+          "habitats",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://archive.bio.ed.ac.uk/jdeacon/desbiome/cardon.htm",
+        "title": "University of Edinburgh (J. Deacon) – Cardon: largest cactus, up to ~200 years and 20 m, 11–17 ribs, bats at night and bees by day, Baja California and coastal Sonora",
+        "supports": [
+          "cardon.fact.1",
+          "cardon.parent.1",
+          "cardon.parent.2",
+          "cardon.parent.3",
+          "profile.status",
+          "seasons",
+          "talkPrompts"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Pachycereus_pringlei",
+        "title": "Wikipedia – Pachycereus pringlei (record 19.2 m, tallest living cactus; IUCN LC citation e.T151996A121574684) – lead only",
+        "supports": [
+          "cardon.parent.1",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.iucnredlist.org/species/151996/121574684",
+        "title": "IUCN Red List – Pachycereus pringlei (Burquez Montijo et al., Least Concern; amended 2017)",
+        "supports": [
+          "profile.status",
+          "status"
+        ]
+      },
+      {
+        "url": "https://www.cambridge.org/core/journals/radiocarbon/article/abs/on-the-age-and-growth-rate-of-giant-cacti-radiocarbon-dating-of-the-spines-of-cardon-pachycereus-pringlei/DD90138528213FF829A67CC508892607",
+        "title": "Delgado-Fernández, Garcillán & Ezcurra 2016, Radiocarbon – Age and growth rate of cardón (mean 0.098 m/yr)",
+        "supports": [
+          "cardon.parent.1"
+        ]
+      },
+      {
+        "url": "https://webarchive.library.unt.edu/eot2008/20080923210122/http://www.nps.gov/sagu/naturescience/why_pleated.htm",
+        "title": "US National Park Service, Saguaro NP (archived) – Why pleated? Pleats expand like an accordion to store water and contract in drought (related columnar cactus)",
+        "supports": [
+          "cardon.fact.2",
+          "cardon.parent.2",
+          "talkPrompts"
+        ]
+      },
+      {
+        "url": "https://ezcurralab.ucr.edu/sites/default/files/2020-05/19_pollination.pdf",
+        "title": "Ezcurra lab (UC Riverside) – pollination of columnar cacti: Pachycereus pringlei relies heavily on the nectar bat Leptonycteris yerbabuenae",
+        "supports": [
+          "cardon.parent.3",
+          "cardon.fact.4"
+        ]
+      },
+      {
+        "url": "https://research.fs.usda.gov/treesearch/24794",
+        "title": "Puente, Bashan, Li & Lebsky 2004, Plant Biology 6 – Microbial populations in the rhizoplane of rock-weathering desert plants (cardón on bare rock in Baja California Sur)",
+        "supports": [
+          "cardon.parent.4"
+        ]
+      },
+      {
+        "url": "https://sora.unm.edu/sites/default/files/journals/auk/v115n01/p0119-p0126.pdf",
+        "title": "The Auk 115(1) 1998 – Gilded flicker and Gila woodpecker nest cavities in a cardón forest",
+        "supports": [
+          "cardon.fact.3",
+          "cardon.parent.5",
+          "talkPrompts"
+        ]
+      },
+      {
+        "url": "https://www.nwf.org/Magazines/National-Wildlife/2001/Spine-Tingling-Story",
+        "title": "National Wildlife Federation – Spine-tingling story (abandoned woodpecker holes in giant cacti used by owls and others)",
+        "supports": [
+          "cardon.parent.5"
+        ]
+      },
+      {
+        "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000190107/3/0190107.pdf",
+        "title": "UNAM thesis – Crested caracara in Baja California Sur: 76% of nests on cardón",
+        "supports": [
+          "cardon.fact.3",
+          "cardon.parent.5"
+        ]
+      },
+      {
+        "url": "https://www.usgs.gov/publications/osprey-distribution-abundance-and-status-western-north-america-iii-baja-california-and",
+        "title": "USGS – Osprey distribution, abundance and status in western North America III: Baja California (cardón as nest site)",
+        "supports": [
+          "cardon.parent.5"
+        ]
+      }
+    ]
   }
 }

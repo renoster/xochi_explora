@@ -53,8 +53,8 @@
     {
       "stage": 1,
       "key": "manta.fact.1",
-      "de": "Sie ist so breit wie ein Auto!",
-      "es": "¡Es tan ancha como un coche!"
+      "de": "Sie ist breiter als ein Auto!",
+      "es": "¡Es más ancha que un coche!"
     },
     {
       "stage": 1,
@@ -65,31 +65,37 @@
     {
       "stage": 1,
       "key": "manta.fact.3",
-      "de": "Sie frisst nur winzig kleines Futter.",
-      "es": "Solo come comida chiquitita."
+      "de": "Sie frisst winzig kleines Futter.",
+      "es": "Come comida chiquitita."
+    },
+    {
+      "stage": 1,
+      "key": "manta.fact.4",
+      "de": "Jede Manta hat andere Flecken am Bauch.",
+      "es": "Cada manta tiene manchas distintas en la panza."
     }
   ],
   "parentCard": {
     "profile": {
       "size": {
-        "de": "bis 7 m Spannweite, bis 2 Tonnen",
-        "es": "hasta 7 m de ancho, hasta 2 toneladas"
+        "de": "meist 4–5 m, bis knapp 7 m Spannweite; bis etwa 2 Tonnen",
+        "es": "normalmente 4–5 m, hasta casi 7 m de ancho; hasta unas 2 toneladas"
       },
       "status": {
-        "de": "Stark gefährdet (Rote Liste)",
-        "es": "En peligro (Lista Roja)"
+        "de": "Stark gefährdet (IUCN); in Mexiko unter besonderem Schutz (NOM-059: Pr)",
+        "es": "En peligro (UICN); en México sujeta a protección especial (NOM-059: Pr)"
       }
     },
     "facts": [
       {
         "key": "manta.parent.1",
         "hook": {
-          "de": "Mantas haben das größte Gehirn aller Fische.",
-          "es": "Las mantas tienen el cerebro más grande de todos los peces."
+          "de": "Mantas haben eines der größten Gehirne aller Fische.",
+          "es": "Las mantas tienen uno de los cerebros más grandes de todos los peces."
         },
         "deeper": {
-          "de": "Im Verhältnis zum Körper ist ihr Gehirn besonders groß. Bei den Revillagigedo-Inseln schwimmen Mantas oft neugierig auf Taucher zu und bleiben bei ihnen. Manche Forscher vermuten sogar, dass sie sich im Spiegel erkennen.",
-          "es": "En proporción a su cuerpo tienen un cerebro muy grande. En las islas Revillagigedo, las mantas se acercan con curiosidad a los buzos y se quedan con ellos. Algunos científicos creen que hasta se reconocen en un espejo."
+          "de": "Im Verhältnis zum Körper ist ihr Gehirn besonders groß. Taucher berichten, dass Mantas bei den Revillagigedo-Inseln oft nah an sie heranschwimmen. Ein Versuch mit einem Spiegel deutet an, dass sie sich vielleicht selbst erkennen – das ist unter Forschern aber umstritten.",
+          "es": "En proporción a su cuerpo tienen un cerebro muy grande. Los buzos cuentan que en las islas Revillagigedo las mantas muchas veces se acercan mucho a ellos. Un experimento con un espejo sugiere que tal vez se reconocen a sí mismas, pero los científicos todavía lo discuten."
         },
         "connection": null
       },
@@ -100,8 +106,8 @@
           "es": "Cada manta tiene su propio dibujo en la panza."
         },
         "deeper": {
-          "de": "Die dunklen Flecken auf der hellen Unterseite sind wie ein Fingerabdruck. Taucher fotografieren sie und helfen so Forschern, einzelne Mantas über Jahre zu erkennen.",
-          "es": "Las manchas oscuras de su panza blanca son como una huella digital. Los buzos les toman fotos y así ayudan a los científicos a reconocer a cada manta durante años."
+          "de": "Die dunklen Flecken auf der hellen Unterseite sind wie ein Fingerabdruck. Taucher fotografieren sie und helfen so Forschern, einzelne Mantas wiederzuerkennen – bei den Revillagigedo-Inseln manche über mehr als 30 Jahre.",
+          "es": "Las manchas oscuras de su panza blanca son como una huella digital. Los buzos les toman fotos y así ayudan a los científicos a reconocer a cada manta; en las islas Revillagigedo, a algunas durante más de 30 años."
         },
         "connection": {
           "de": "Wie die Flossen der Buckelwale und die Punkte des Walhais.",
@@ -115,8 +121,8 @@
           "es": "Los “cuernos” de la cabeza son cucharas para comer."
         },
         "deeper": {
-          "de": "Beim Fressen rollt die Manta zwei Kopflappen aus und lenkt damit Wasser voller Plankton ins weit offene Maul. Beim Schwimmen rollt sie sie wieder zusammen.",
-          "es": "Al comer, la manta desenrolla dos aletas de la cabeza y con ellas lleva agua llena de plancton a su bocota. Cuando nada, las vuelve a enrollar."
+          "de": "Beim Fressen rollt die Manta zwei Kopflappen aus und lenkt damit Wasser voller Plankton ins weit offene Maul. Beim Schwimmen rollt sie sie wieder zusammen. Mit Brustflossen, Bauchflossen und Kopflappen haben Mantas drei Paar „Anhänge“ – das gibt es bei keinem anderen Wirbeltier.",
+          "es": "Al comer, la manta desenrolla dos aletas de la cabeza y con ellas lleva agua llena de plancton a su bocota. Cuando nada, las vuelve a enrollar. Con aletas pectorales, aletas pélvicas y aletas de la cabeza, las mantas tienen tres pares de “extremidades”: ningún otro vertebrado las tiene."
         },
         "connection": null
       },
@@ -139,8 +145,8 @@
           "es": "Una manta tiene un solo bebé cada pocos años."
         },
         "deeper": {
-          "de": "Das Junge wächst etwa ein Jahr im Bauch der Mutter und kommt schon über einen Meter breit zur Welt. Weil Mantas so langsam Nachwuchs bekommen, sind sie leicht gefährdet und in Mexiko geschützt.",
-          "es": "La cría crece cerca de un año en la panza de la mamá y nace ya de más de un metro de ancho. Como tienen bebés muy despacio, están en peligro y protegidas en México."
+          "de": "Das Junge wächst etwa ein Jahr im Bauch der Mutter und kommt schon über einen Meter breit zur Welt. Meist gibt es nur alle zwei bis drei Jahre ein Junges. Weil Mantas so langsam Nachwuchs bekommen, sind sie leicht gefährdet und in Mexiko geschützt.",
+          "es": "La cría crece cerca de un año en la panza de la mamá y nace ya de más de un metro de ancho. Casi siempre hay solo una cría cada dos o tres años. Como tienen bebés muy despacio, están en peligro y protegidas en México."
         },
         "connection": null
       }
@@ -167,8 +173,108 @@
     "walhai"
   ],
   "factChecked": {
-    "by": "",
-    "date": "",
-    "sources": []
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://www.fisheries.noaa.gov/species/giant-manta-ray",
+        "title": "NOAA Fisheries – Giant Manta Ray (size, cephalic lobes, three paired appendages, zooplankton diet, cleaning sites, unique belly spots, 1 pup every 2–3 years, ~1-year gestation)",
+        "supports": [
+          "manta.fact.2",
+          "manta.fact.3",
+          "manta.fact.4",
+          "manta.parent.2",
+          "manta.parent.3",
+          "manta.parent.4",
+          "manta.parent.5",
+          "profile.size",
+          "attributes",
+          "habitats",
+          "talkPrompts",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://mantatrust.org/mobula-birostris",
+        "title": "Manta Trust – Oceanic manta ray (average 4–5 m, max 6.8 m, up to 2,000 kg)",
+        "supports": [
+          "manta.fact.1",
+          "profile.size",
+          "talkPrompts"
+        ]
+      },
+      {
+        "url": "https://www.cms.int/sites/default/files/publication/Factsheet_Mobulids.pdf",
+        "title": "CMS Mobulid factsheet – Mobula birostris IUCN Endangered (Marshall et al. 2020)",
+        "supports": [
+          "profile.status",
+          "status"
+        ]
+      },
+      {
+        "supports": [
+          "profile.status",
+          "status",
+          "manta.parent.5"
+        ],
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5578808&fecha=14/11/2019",
+        "title": "DOF 14/11/2019 – Modificación del Anexo Normativo III de la NOM-059-SEMARNAT-2010 (Lista de especies en riesgo) – Mobula birostris: Pr"
+      },
+      {
+        "url": "https://www.mantapacific.org/manta-brains",
+        "title": "Manta Pacific Research Foundation (C. Ari) – manta brains: largest brain of fish species studied so far",
+        "supports": [
+          "manta.parent.1"
+        ]
+      },
+      {
+        "url": "https://oceana.org/?p=11808",
+        "title": "Oceana – Manta ray brainpower (large brain-to-body ratio)",
+        "supports": [
+          "manta.parent.1"
+        ]
+      },
+      {
+        "url": "https://researchgate.net/profile/Csilla-Ari/publication/297913466_Contingency_checking_and_self-directed_behaviors_in_giant_manta_rays_Do_elasmobranchs_have_self-awareness/links/5c61dbe7a6fdccb608bba22d/Contingency-checking-and-self-directed-behaviors-in-giant-manta-rays-Do-elasmobranchs-have-self-awareness.pdf",
+        "title": "Ari & D’Agostino 2016, Journal of Ethology – mirror test with giant mantas",
+        "supports": [
+          "manta.parent.1"
+        ]
+      },
+      {
+        "url": "https://research.mantatrust.org/stewart-et-al-2016-3",
+        "title": "Stewart et al. 2016 – Are mantas self aware or simply social? (critical response)",
+        "supports": [
+          "manta.parent.1"
+        ]
+      },
+      {
+        "url": "https://dan.org/alert-diver/article/the-revillagigedos-islands/",
+        "title": "Divers Alert Network, Alert Diver – The Revillagigedos Islands (mantas approaching divers at The Boiler; liveaboards)",
+        "supports": [
+          "manta.parent.1",
+          "manta.parent.4",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://www.mantatrust.org/mexico-pacific",
+        "title": "Manta Trust / Pacific Manta Research Group – Revillagigedo photo-ID (> 1,500 individuals, resightings up to 33 years)",
+        "supports": [
+          "manta.fact.4",
+          "manta.parent.2",
+          "manta.parent.4",
+          "seasons",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://doc.govt.nz/nature/native-animals/marine-fish-and-reptiles/sharksrays/giant-manta-ray",
+        "title": "New Zealand Department of Conservation – Oceanic manta ray (pups 122–190 cm wide at birth)",
+        "supports": [
+          "manta.parent.5"
+        ]
+      }
+    ]
   }
 }

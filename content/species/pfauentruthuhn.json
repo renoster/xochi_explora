@@ -26,14 +26,17 @@
       "es": "Su cabeza es azul, con bolitas anaranjadas." },
     { "stage": 1, "key": "pfauentruthuhn.fact.3",
       "de": "Nachts schläft es oben in den Bäumen.",
-      "es": "En la noche duerme arriba en los árboles." }
+      "es": "En la noche duerme arriba en los árboles." },
+    { "stage": 1, "key": "pfauentruthuhn.fact.4",
+      "de": "Seine Küken können gleich nach dem Schlüpfen laufen.",
+      "es": "Sus pollitos pueden caminar en cuanto nacen." }
   ],
   "parentCard": {
     "profile": {
-      "size": { "de": "Hahn ca. 90 cm, bis 5 kg", "es": "Macho aprox. 90 cm, hasta 5 kg" },
+      "size": { "de": "Hahn ca. 90 cm und rund 4,5–5 kg, Henne ca. 3 kg", "es": "Macho aprox. 90 cm y unos 4.5–5 kg, hembra aprox. 3 kg" },
       "status": {
-        "de": "Potenziell gefährdet (IUCN); lebt nur auf der Halbinsel Yucatán und direkt angrenzend",
-        "es": "Casi amenazado (UICN); vive solo en la península de Yucatán y sus alrededores"
+        "de": "Weltweit potenziell gefährdet (IUCN: NT), in Mexiko bedroht (NOM-059: A); lebt nur auf der Halbinsel Yucatán (Mexiko, Belize, Guatemala) und direkt angrenzend",
+        "es": "Casi amenazado a nivel mundial (UICN: NT) y amenazado en México (NOM-059: A); vive solo en la península de Yucatán (México, Belice y Guatemala) y sus alrededores"
       }
     },
     "facts": [
@@ -43,12 +46,12 @@
           "es": "Solo hay dos especies de guajolote en el mundo, y esta es la colorida."
         },
         "deeper": {
-          "de": "Der Truthahn aus Nordamerika ist der Vorfahr unserer Haustruthähne. Sein Vetter, das Pfauentruthuhn, lebt nur auf der Halbinsel Yucatán und in kleinen angrenzenden Gebieten – nirgends sonst auf der Welt.",
-          "es": "El guajolote de Norteamérica es el antepasado del guajolote doméstico. Su primo, el pavo ocelado, vive solo en la península de Yucatán y en pequeñas zonas vecinas, en ningún otro lugar del mundo."
+          "de": "Der Truthahn aus Nordamerika und Mexiko ist der Vorfahr unserer Haustruthähne. Sein Vetter, das Pfauentruthuhn, lebt nur auf der Halbinsel Yucatán und in kleinen angrenzenden Gebieten – nirgends sonst auf der Welt.",
+          "es": "El guajolote silvestre de Norteamérica y México es el antepasado del guajolote doméstico. Su primo, el pavo ocelado, vive solo en la península de Yucatán y en pequeñas zonas vecinas, en ningún otro lugar del mundo."
         },
         "connection": {
-          "de": "Ein Verwandter vom Auerhuhn – beide sind Hühnervögel und balzen mit aufgefächertem Schwanz.",
-          "es": "Es pariente del urogallo de Baviera: los dos son galliformes y cortejan abriendo la cola."
+          "de": "Ein entfernter Verwandter vom Auerhuhn in Bayern – beide sind Hühnervögel, und auch der Auerhahn stellt bei der Balz den Schwanz auf.",
+          "es": "Es pariente lejano del urogallo de Baviera: los dos son galliformes, y el urogallo también levanta la cola al cortejar."
         } },
       { "key": "pfauentruthuhn.parent.2",
         "hook": {
@@ -56,8 +59,8 @@
           "es": "“Ocellata” quiere decir “con ojitos”."
         },
         "deeper": {
-          "de": "Die blau-bronzenen Augenflecken am Schwanz erinnern an den Pfau, daher der deutsche Name. Die Federn schimmern grün, bronze und blau – wie beim Eisvogel durch Lichtbrechung in der Federstruktur.",
-          "es": "Las manchas azul bronce de la cola parecen ojos, como en el pavo real. Las plumas brillan verde, bronce y azul, igual que el martín pescador, por cómo la luz se refleja en la estructura de la pluma."
+          "de": "Die blau-bronzenen Augenflecken mit goldener Spitze am Schwanz erinnern an den Pfau, daher der deutsche Name. Das Gefieder schimmert grün und bronze – solche schillernden Farben entstehen, wie beim Eisvogel, durch das Licht in der Federstruktur.",
+          "es": "Las manchas azul bronce con punta dorada de la cola parecen ojos, como en el pavo real. Las plumas brillan verde y bronce; esos colores tornasol salen, igual que en el martín pescador, de cómo la luz se refleja en la estructura de la pluma."
         },
         "connection": null },
       { "key": "pfauentruthuhn.parent.3",
@@ -66,28 +69,28 @@
           "es": "A diferencia del guajolote de granja, vuela muy bien."
         },
         "deeper": {
-          "de": "Bei Gefahr rennt es zuerst, fliegt aber auch kraftvoll kurze Strecken. Zum Schlafen fliegt es abends hoch in die Bäume, wo es vor Jaguar und Ozelot sicher ist.",
-          "es": "Si hay peligro primero corre, pero también vuela fuerte por tramos cortos. Para dormir vuela en la tarde a lo alto de los árboles, donde está a salvo del jaguar y del ocelote."
+          "de": "Bei Gefahr rennt es meist zuerst davon, kann aber schnell und kräftig kurze Strecken fliegen. Zum Schlafen fliegt es abends hoch in die Bäume, wo nachts jagende Räuber wie der Jaguar es schwer erreichen.",
+          "es": "Si hay peligro casi siempre corre primero, pero también vuela rápido y fuerte por tramos cortos. Para dormir vuela en la tarde a lo alto de los árboles, donde los cazadores nocturnos como el jaguar no lo alcanzan fácilmente."
         },
         "connection": null },
       { "key": "pfauentruthuhn.parent.4",
         "hook": {
-          "de": "Sein Balzruf klingt wie ein startender Motor.",
-          "es": "Su canto de cortejo suena como un motor que arranca."
+          "de": "Sein Balzruf beginnt wie ein startender Motor.",
+          "es": "Su canto de cortejo empieza como un motor que arranca."
         },
         "deeper": {
-          "de": "Statt zu kollern wie ein Haustruthahn, beginnt der Hahn mit tiefen, schneller werdenden Trommellauten und endet mit einem gurgelnden Ruf. Gleichzeitig spreizt er den Schwanz und lässt die Flügel schleifen.",
-          "es": "En vez del “glu-glu” del guajolote, el macho empieza con sonidos graves como tambor que van acelerando y termina con un llamado gorgoteante. Al mismo tiempo abre la cola y arrastra las alas."
+          "de": "Statt zu kollern wie ein Haustruthahn, beginnt der Hahn mit tiefen, trommelnden Lauten, die immer schneller werden, und endet mit einem hohen Ruf. Insgesamt ist das Pfauentruthuhn leiser als sein nordamerikanischer Vetter.",
+          "es": "En vez del “glu-glu” del guajolote, el macho empieza con sonidos graves como de tambor que van acelerando y termina con un llamado agudo. En general, el pavo ocelado es más callado que su primo de Norteamérica."
         },
         "connection": null },
       { "key": "pfauentruthuhn.parent.5",
         "hook": {
-          "de": "Schon die Maya kannten und malten es.",
-          "es": "Los mayas ya lo conocían y lo pintaban."
+          "de": "Schon die alten Maya malten es in ihre Bücher.",
+          "es": "Los antiguos mayas ya lo pintaban en sus libros."
         },
         "deeper": {
-          "de": "Auf Maya-Bildern und in Handschriften tauchen Truthähne auf, und Knochenfunde zeigen, dass das Pfauentruthuhn eine wichtige Nahrung war. In Maya-Ruinen wie Calakmul oder Tikal laufen heute wieder viele umher, weil sie dort geschützt sind.",
-          "es": "En pinturas y códices mayas aparecen guajolotes, y los huesos encontrados muestran que el pavo ocelado era un alimento importante. Hoy en ruinas mayas como Calakmul o Tikal se ven muchos, porque ahí están protegidos."
+          "de": "In den Maya-Handschriften von Dresden und Madrid ist das Pfauentruthuhn (Maya: kutz) zu sehen – oft als Bote der Götter oder bei Neujahrsritualen. Gezähmt wurde es aber nie. Heute lässt es sich in Schutzgebieten mit Maya-Stätten wie Tikal (Guatemala) oder Calakmul gut beobachten.",
+          "es": "En los códices mayas de Dresde y de Madrid aparece el pavo ocelado (en maya: kutz), muchas veces como mensajero de los dioses o en rituales de año nuevo. Pero nunca fue domesticado. Hoy se puede observar bien en áreas protegidas con sitios mayas como Tikal (Guatemala) o Calakmul."
         },
         "connection": null }
     ],
@@ -96,10 +99,45 @@
       "es": ["¿Qué colores ves en el pavo ocelado?", "¿Dónde duerme en la noche?", "¿Dónde has visto un guajolote?"]
     },
     "realWorld": {
-      "de": "Bei einem Ausflug zu Maya-Ruinen (z. B. Cobá oder Calakmul) früh am Morgen nach Pfauentruthühnern Ausschau halten – sie sind dort oft erstaunlich zutraulich.",
-      "es": "En una visita a ruinas mayas (por ejemplo Cobá o Calakmul), temprano en la mañana, busquen pavos ocelados: ahí suelen dejarse ver de cerca."
+      "de": "Bei einem Ausflug zu einer Maya-Stätte im Wald (z. B. Calakmul) früh am Morgen nach Pfauentruthühnern Ausschau halten – dort lassen sie sich oft gut beobachten.",
+      "es": "En una visita a una zona arqueológica maya en la selva (por ejemplo Calakmul), temprano en la mañana, busquen pavos ocelados: ahí muchas veces se dejan ver bien."
     }
   },
   "links": ["auerhuhn", "eisvogel"],
-  "factChecked": { "by": "", "date": "", "sources": [] }
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-04",
+    "sources": [
+      { "url": "https://animaldiversity.org/accounts/Meleagris_ocellata/",
+        "title": "Animal Diversity Web (University of Michigan) – Meleagris ocellata",
+        "supports": ["pfauentruthuhn.fact.1", "pfauentruthuhn.fact.2", "pfauentruthuhn.fact.3", "pfauentruthuhn.fact.4", "pfauentruthuhn.parent.2", "pfauentruthuhn.parent.3", "pfauentruthuhn.parent.4", "profile.size", "habitats", "attributes", "kid.hint", "seasons"] },
+      { "url": "https://abcbirds.org/birds/ocellated-turkey",
+        "title": "American Bird Conservancy – Ocellated Turkey (only other turkey species, NT, Tikal, roosts in trees)",
+        "supports": ["pfauentruthuhn.fact.3", "pfauentruthuhn.parent.1", "pfauentruthuhn.parent.2", "pfauentruthuhn.parent.3", "pfauentruthuhn.parent.5", "profile.status", "status"] },
+      { "url": "https://datazone.birdlife.org/species/factsheet/ocellated-turkey-meleagris-ocellata",
+        "title": "BirdLife International DataZone – Ocellated Turkey (IUCN Red List: Near Threatened)",
+        "supports": ["profile.status", "status"] },
+      { "url": "https://paot.mx/centro/normas_a/2014/NOM-059-SEMARNAT-2010.pdf",
+        "title": "NOM-059-SEMARNAT-2010, Anexo III (Meleagris ocellata: A – amenazada)",
+        "supports": ["profile.status"] },
+      { "url": "https://www.mesoweb.com/pari/publications/journal/1604/OcellatedTurkey.pdf",
+        "title": "Izquierdo y de la Cueva & Vega Villalobos (UNAM) 2016, The PARI Journal 16(4) – The Ocellated Turkey in Maya Thought",
+        "supports": ["pfauentruthuhn.parent.5", "pfauentruthuhn.parent.3"] },
+      { "url": "https://www.floridamuseum.ufl.edu/science/earliest-use-of-mexican-turkeys-by-ancient-maya/",
+        "title": "Florida Museum of Natural History – Earliest use of Mexican turkeys by ancient Maya (ocellated turkey never fully domesticated; domestic turkeys originate from Mexico)",
+        "supports": ["pfauentruthuhn.parent.1", "pfauentruthuhn.parent.5"] },
+      { "url": "https://en.wikipedia.org/wiki/Ocellated_turkey",
+        "title": "Wikipedia – Ocellated turkey (lead; call 'like a small gasoline motor starting', Calakmul)",
+        "supports": ["pfauentruthuhn.parent.4", "profile.size", "realWorld"] },
+      { "url": "https://datazone.birdlife.org/site/factsheet/calakmul-iba-mexico/details",
+        "title": "BirdLife International – Important Bird Area Calakmul (Meleagris ocellata resident)",
+        "supports": ["pfauentruthuhn.parent.5", "realWorld"] },
+      { "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/auerhuhn",
+        "title": "NABU – Vogelporträt Auerhuhn (Balz)",
+        "supports": ["pfauentruthuhn.parent.1"] },
+      { "url": "https://www.schule-bw.de/faecher-und-schularten/gesellschaftswissenschaftliche-und-philosophische-faecher/landeskunde-landesgeschichte/module/epochen/geowissenschaft/landwirtschaft/lebensraum_wald_hochmoor_beispiel_nordschwarzwald/m6.pdf",
+        "title": "Landesbildungsserver Baden-Württemberg – Auerhuhn (Hahn stellt Schwanz ähnlich wie ein Pfau auf)",
+        "supports": ["pfauentruthuhn.parent.1"] }
+    ]
+  }
 }
