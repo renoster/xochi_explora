@@ -1,0 +1,23 @@
+{
+  "name": "unke-nh2",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration of a yellow-bellied toad (Bombina variegata), a small flat toad with a warty olive-grey back, a flat rounded snout and heart-shaped pupils, thin smooth legs with rounded toe tips and no claws, the bright yellow belly with black blotches visible from a low side view, whole animal visible, scientifically accurate, precise fine ink linework with delicate watercolor, 19th century herpetological plate, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, multiple animals, cropped, background scenery, water, low quality, frog with smooth green skin, claws, talons, nails, sharp toes, paper texture, aged paper, second animal, plants",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    55,
+    66,
+    77,
+    88,
+    99,
+    111
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

@@ -1,0 +1,23 @@
+{
+  "name": "sp-alpensalamander2",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration of a single Alpine salamander (Salamandra atra) seen from directly above, dorsal view, body in a gentle S curve, stout plump body entirely glossy jet black, two large bulging oval glands behind the eyes, a row of rounded wart bumps along each flank, ribbed sides, broad rounded head, small eyes, four short sturdy legs spread out with four and five short rounded toes, tail as long as the body tapering to a point, 19th century herpetological plate, precise fine ink linework with delicate watercolor, scientifically accurate, whole animal visible, isolated on a plain pure white background, no shadow, no ground, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background scenery, paper texture, aged paper, low quality, multiple animals, yellow spots, orange, lizard scales, claws, water, rocks, plants, ground, rock, shadow, big eyes, frog, gecko, long thin toes, claws, curled tail",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

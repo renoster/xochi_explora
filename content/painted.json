@@ -1,0 +1,197 @@
+{
+  "_comment": "Written by scripts/paint-export.mjs from art-src/painted.json. Do not edit.",
+  "regions": {
+    "oberbayern": {
+      "bg": "art/oberbayern.webp",
+      "place": {
+        "bartgeier": {
+          "x": 640,
+          "y": 165,
+          "scale": 1
+        },
+        "alpensalamander": {
+          "x": 862,
+          "y": 828,
+          "scale": 1.25
+        },
+        "auerhuhn": {
+          "x": 290,
+          "y": 668,
+          "scale": 1
+        },
+        "frauenschuh": {
+          "x": 545,
+          "y": 745,
+          "scale": 0.8
+        },
+        "gelbbauchunke": {
+          "x": 700,
+          "y": 806,
+          "scale": 1.3
+        },
+        "sonnentau": {
+          "x": 1150,
+          "y": 808,
+          "scale": 1.4
+        },
+        "eisvogel": {
+          "x": 1335,
+          "y": 860,
+          "scale": 1.15
+        }
+      },
+      "flyers": [
+        {
+          "src": "art/oberbayern-fly-0.webp",
+          "w": 46,
+          "path": [
+            [
+              560,
+              800
+            ],
+            [
+              700,
+              760
+            ],
+            [
+              860,
+              800
+            ],
+            [
+              820,
+              870
+            ],
+            [
+              650,
+              880
+            ]
+          ],
+          "dur": 16
+        },
+        {
+          "src": "art/oberbayern-fly-1.webp",
+          "w": 50,
+          "path": [
+            [
+              230,
+              650
+            ],
+            [
+              360,
+              610
+            ],
+            [
+              500,
+              660
+            ],
+            [
+              430,
+              720
+            ],
+            [
+              290,
+              710
+            ]
+          ],
+          "dur": 14,
+          "delay": 5
+        },
+        {
+          "src": "art/oberbayern-fly-2.webp",
+          "w": 40,
+          "path": [
+            [
+              1170,
+              740
+            ],
+            [
+              1300,
+              700
+            ],
+            [
+              1420,
+              750
+            ],
+            [
+              1330,
+              800
+            ],
+            [
+              1200,
+              790
+            ]
+          ],
+          "dur": 13,
+          "delay": 2
+        }
+      ]
+    }
+  },
+  "species": {
+    "bartgeier": {
+      "src": "art/bartgeier.webp",
+      "box": [
+        -80,
+        -75,
+        160,
+        150
+      ]
+    },
+    "alpensalamander": {
+      "src": "art/alpensalamander.webp",
+      "box": [
+        -52,
+        -74,
+        104,
+        80
+      ],
+      "shadow": true
+    },
+    "auerhuhn": {
+      "src": "art/auerhuhn.webp",
+      "box": [
+        -69,
+        -171,
+        137,
+        175
+      ],
+      "shadow": true
+    },
+    "frauenschuh": {
+      "src": "art/frauenschuh.webp",
+      "box": [
+        -84,
+        -184,
+        167,
+        190
+      ]
+    },
+    "gelbbauchunke": {
+      "src": "art/gelbbauchunke.webp",
+      "box": [
+        -42,
+        -56,
+        84,
+        62
+      ]
+    },
+    "sonnentau": {
+      "src": "art/sonnentau.webp",
+      "box": [
+        -46,
+        -82,
+        92,
+        90
+      ]
+    },
+    "eisvogel": {
+      "src": "art/eisvogel.webp",
+      "box": [
+        -63,
+        -101,
+        125,
+        105
+      ]
+    }
+  }
+}

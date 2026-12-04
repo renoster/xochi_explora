@@ -4,7 +4,8 @@
   // One tappable species in a scene: artwork + tap animation + sound + hint glow.
   import type { Anim, Placement, Species } from '../core/content';
   import { playCall, playSfx } from '../core/audio.svelte';
-  import { art, artBox } from './art';
+  import { artOf, boxOf } from './art';
+  import { paintedSpecies } from './painted';
 
   let {
     sp,
@@ -14,8 +15,9 @@
     ontap
   }: { sp: Species; at: Placement; glow?: boolean; found?: boolean; ontap: (anim: Anim) => void } = $props();
 
-  const Art = $derived(art[sp.id]);
-  const box = $derived(artBox[sp.id] ?? [-80, -120, 160, 120]);
+  const Art = $derived(artOf(sp.id));
+  const box = $derived(boxOf(sp.id));
+  const shadow = $derived(paintedSpecies(sp.id)?.shadow);
   const cx = $derived(box[0] + box[2] / 2);
   const cy = $derived(box[1] + box[3] / 2);
   // Generous hit area (toddler fingers): at least ~ 2 cm on an iPad.
@@ -59,9 +61,13 @@
       </g>
     {/key}
   {/if}
+  {#if shadow}
+    <!-- a painting has no ground of its own: a soft shadow puts it in the scene (it stays put when the animal hops) -->
+    <ellipse class="shadow" cx={cx} cy="-2" rx={box[2] * 0.42} ry={Math.max(7, box[2] * 0.07)} fill="url(#shadow)" />
+  {/if}
   {#key moveId}
     <g class="anim {move}">
-      <Art />
+      {#if Art}<Art id={sp.id} />{/if}
     </g>
   {/key}
   {#if found}
@@ -76,6 +82,9 @@
   .actor {
     cursor: pointer;
     outline: none;
+  }
+  .shadow {
+    pointer-events: none;
   }
   .glow {
     opacity: 0;

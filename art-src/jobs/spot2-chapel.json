@@ -1,0 +1,27 @@
+{
+  "name": "spot2-chapel",
+  "template": "D:/AI/xochi/out/ob404-sketch.png",
+  "mask": "D:/AI/xochi/masks/s2-chapel.png",
+  "crop": [
+    985,
+    405,
+    160,
+    120
+  ],
+  "out": "D:/AI/xochi/out",
+  "prompt": "detail of a seamless classic 19th century natural history landscape painting, fine ink linework, delicate watercolor wash, calm natural colors, sunny summer day, a small white Bavarian chapel with a red-brown onion dome bell tower on a green meadow hillside, sunlit white walls, dark wooden door",
+  "negative": "photo, 3d render, cartoon, blurry, text, watermark, frame, border, plate, dish, bowl, book, page, map, compass, vignette, oval frame, picture in picture, inset, people, animals, birds",
+  "width": 1280,
+  "height": 960,
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "steps": 30,
+  "cfg": 6,
+  "denoise": 0.58,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors"
+}

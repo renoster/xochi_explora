@@ -1,0 +1,11 @@
+{
+  "name": "ob-nh-free",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific nature plate, precise fine ink linework with delicate watercolor wash, accurate botanical and geological detail, realistic proportions, calm natural colors, wide panoramic view of the Bavarian Alps foothills in summer, grey limestone mountains with snow in the background under a light blue sky, a calm lake in the middle distance with a small white chapel with a green onion dome on its shore, dark spruce forest on the left side, a green meadow with blue gentians and white daisies in the middle ground, a sandy path winding up the meadow from the bottom center, a brown peat moor with two birch trees on the right side, a clear river with pebbles running along the whole bottom edge, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cgi, vector art, cartoon, anime, impressionist, loose brushstrokes, abstract, blurry, sepia, aged paper stains, text, letters, labels, caption, title, plate number, margin, watermark, signature, frame, border, people, animals, birds, low quality, neon",
+  "width": 1344, "height": 832,
+  "seeds": [101, 202, 303, 404, 505, 606],
+  "steps": 30, "cfg": 6.5,
+  "denoise": 1, "control": 0, "vae": "sdxl-vae-fp16-fix.safetensors"
+}

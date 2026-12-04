@@ -1,0 +1,27 @@
+{
+  "name": "spot2-puddle",
+  "template": "D:/AI/xochi/out/ob404-sketch.png",
+  "mask": "D:/AI/xochi/masks/s2-puddle.png",
+  "crop": [
+    110,
+    650,
+    240,
+    180
+  ],
+  "out": "D:/AI/xochi/out",
+  "prompt": "detail of a seamless classic 19th century natural history landscape painting, fine ink linework, delicate watercolor wash, calm natural colors, sunny summer day, a shallow muddy rain puddle on a sandy dirt footpath, still water reflecting the pale sky, wet brown mud rim, a few pebbles, grass at the edges",
+  "negative": "photo, 3d render, cartoon, blurry, text, watermark, frame, border, plate, dish, bowl, book, page, map, compass, vignette, oval frame, picture in picture, inset, people, animals, birds",
+  "width": 1152,
+  "height": 864,
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "steps": 30,
+  "cfg": 6,
+  "denoise": 0.62,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors"
+}

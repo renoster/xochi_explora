@@ -1,0 +1,23 @@
+{
+  "name": "sp-frauenschuh",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic botanical illustration of a lady's slipper orchid (Cypripedium calceolus), the whole plant from the base, a single upright stem with three broad pleated oval green leaves, one large flower at the top with an inflated bright yellow slipper-shaped pouch and long twisted maroon-brown petals and sepals, 19th century botanical plate, precise fine ink linework with delicate watercolor, scientifically accurate, whole subject visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background scenery, paper texture, aged paper, low quality, multiple plants, pot, vase, roots, soil, insects, tulip, daffodil",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

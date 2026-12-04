@@ -1,4 +1,6 @@
 import type { Component } from 'svelte';
+import Painted from '../Painted.svelte';
+import { paintedSpecies } from '../painted';
 import Alpensalamander from './Alpensalamander.svelte';
 import Auerhuhn from './Auerhuhn.svelte';
 import Bartgeier from './Bartgeier.svelte';
@@ -77,9 +79,20 @@ export const artBox: Record<string, [number, number, number, number]> = {
   orca: [-154, -102, 290, 168]
 };
 
+/**
+ * The artwork to show for a species: its painting when painted art is on and one exists
+ * (render it as <Art id={sp.id} />; the drawn components ignore the id), otherwise the drawing.
+ */
+export const artOf = (id: string): Component<{ id: string }> | undefined =>
+  (paintedSpecies(id) ? Painted : art[id]) as Component<{ id: string }> | undefined;
+
+/** The box of whichever artwork artOf() gives. */
+export const boxOf = (id: string): [number, number, number, number] =>
+  paintedSpecies(id)?.box ?? artBox[id] ?? [-80, -120, 160, 120];
+
 /** viewBox that frames an artwork with some padding, square-ish. */
 export function frame(id: string, pad = 0.12): string {
-  const [x, y, w, h] = artBox[id] ?? [-100, -100, 200, 200];
+  const [x, y, w, h] = boxOf(id);
   const s = Math.max(w, h) * (1 + pad * 2);
   return `${x + w / 2 - s / 2} ${y + h / 2 - s / 2} ${s} ${s}`;
 }

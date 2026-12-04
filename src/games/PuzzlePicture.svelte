@@ -3,7 +3,8 @@
 <script lang="ts">
   /** The puzzle picture (400 x 300): a species in front of a simple habitat backdrop. */
   import type { Species } from '../core/content';
-  import { art, artBox } from '../species/art';
+  import { artOf, boxOf } from '../species/art';
+  import { paintedHome, paintedSpecies } from '../species/painted';
   import { PIC_H, PIC_W } from './puzzle';
 
   let { sp }: { sp: Species } = $props();
@@ -25,12 +26,32 @@
     coast: { sky: '#bfe3f5', far: '#c49b74', ground: '#9c7656', water: '#2f8fc4' }
   };
   const look = $derived(looks[sp.habitats[0]] ?? looks.forest);
-  const Art = $derived(art[sp.id]);
-  const box = $derived(artBox[sp.id] ?? [-80, -120, 160, 120]);
+  const Art = $derived(artOf(sp.id));
+  const box = $derived(boxOf(sp.id));
   const s = $derived(Math.min(330 / box[2], 220 / box[3]));
   const tx = $derived(PIC_W / 2 - (box[0] + box[2] / 2) * s);
   const ty = $derived(PIC_H * 0.56 - (box[1] + box[3] / 2) * s);
+
+  // A painted species stands in its own painted scene: the piece of it around its place,
+  // zoomed so the scene matches the animal's size (k = scene units per puzzle pixel).
+  const home = $derived(paintedSpecies(sp.id) ? paintedHome(sp.id) : undefined);
+  const view = $derived.by(() => {
+    if (!home) return null;
+    const k = Math.min(home.at.scale / s, 1600 / PIC_W, 1000 / PIC_H);
+    const left = Math.min(1600 - PIC_W * k, Math.max(0, home.at.x - tx * k));
+    const top = Math.min(1000 - PIC_H * k, Math.max(0, home.at.y - ty * k));
+    return { k, left, top };
+  });
 </script>
+
+{#if home && view}
+  <g transform="scale({1 / view.k}) translate({-view.left} {-view.top})">
+    <image href={import.meta.env.BASE_URL + home.region.bg} width="1600" height="1000" preserveAspectRatio="xMidYMid slice" />
+  </g>
+  {#if paintedSpecies(sp.id)?.shadow}
+    <ellipse cx={tx + (box[0] + box[2] / 2) * s} cy={ty - 2 * s} rx={box[2] * 0.42 * s} ry={Math.max(7, box[2] * 0.07) * s} fill="#2d3a22" opacity="0.2" />
+  {/if}
+{:else}
 
 <rect width={PIC_W} height={PIC_H} fill={look.sky} />
 {#if look.under}
@@ -51,6 +72,7 @@
 {#if look.water}
   <path d="M0 268 Q200 252 400 266 L400 300 L0 300 Z" fill={look.water} />
 {/if}
+{/if}
 <g transform="translate({tx} {ty}) scale({s})">
-  {#if Art}<Art />{/if}
+  {#if Art}<Art id={sp.id} />{/if}
 </g>

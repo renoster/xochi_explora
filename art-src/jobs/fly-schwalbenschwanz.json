@@ -1,0 +1,20 @@
+{
+  "name": "fly-schwalbenschwanz",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration of an Old World swallowtail butterfly (Papilio machaon), yellow wings with black veins and bands, blue band and a red eyespot on the hind wings, short tails, 19th century entomological plate, precise fine ink linework with delicate watercolor, scientifically accurate, seen from directly above, wings fully spread flat and symmetric, whole butterfly visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background, flowers, plants, paper texture, aged paper, pin, multiple butterflies, low quality",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

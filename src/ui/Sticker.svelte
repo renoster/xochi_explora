@@ -3,13 +3,13 @@
    * A species picture on a habitat-coloured card; `hidden` shows a soft silhouette with "?".
    * `photo` flips the card over to the real photo (field journal, spec §9.1).
    */
-  import { art, frame } from '../species/art';
+  import { artOf, frame } from '../species/art';
   import type { Species } from '../core/content';
 
   let { sp, hidden = false, photo = false }: { sp: Species; hidden?: boolean; photo?: boolean } = $props();
   const base = import.meta.env.BASE_URL;
   const flipped = $derived(photo && !hidden && !!sp.media.photo);
-  const Art = $derived(art[sp.id]);
+  const Art = $derived(artOf(sp.id));
   const bg: Record<string, string> = {
     mountain: '#dcebf7',
     sky: '#dcebf7',
@@ -38,7 +38,7 @@
       </filter>
     </defs>
     {#if Art}
-      <g filter={hidden ? `url(#sil-${sp.id})` : undefined}><Art /></g>
+      <g filter={hidden ? `url(#sil-${sp.id})` : undefined}><Art id={sp.id} /></g>
     {/if}
   </svg>
   {#if hidden}<span class="q">?</span>{/if}

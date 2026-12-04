@@ -7,6 +7,8 @@
   import OberbayernBg from './bg/OberbayernBg.svelte';
   import CancunBg from './bg/CancunBg.svelte';
   import LosCabosBg from './bg/LosCabosBg.svelte';
+  import PaintedBg from './bg/PaintedBg.svelte';
+  import { paintedRegion } from '../species/painted';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
   import { species, voicedOf, type Anim, type Region } from '../core/content';
@@ -34,6 +36,7 @@
 
   const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg };
   const Bg = $derived(backgrounds[region.id]);
+  const painted = $derived(paintedRegion(region.id));
 
   let glowId = $state<string | null>(null);
   let photo = $state<{ id: string | null; seq: number; delay: number }>({ id: null, seq: 0, delay: 700 });
@@ -141,17 +144,22 @@
 <div class="scene-wrap">
   <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-label={region.names.de}>
     <defs>
+      <radialGradient id="shadow">
+        <stop offset="0" stop-color="#2d3a22" stop-opacity="0.38" />
+        <stop offset="0.6" stop-color="#2d3a22" stop-opacity="0.16" />
+        <stop offset="1" stop-color="#2d3a22" stop-opacity="0" />
+      </radialGradient>
       <radialGradient id="glow">
         <stop offset="0" stop-color="#fff3a0" stop-opacity="0.95" />
         <stop offset="1" stop-color="#fff3a0" stop-opacity="0" />
       </radialGradient>
     </defs>
-    {#if Bg}<Bg />{/if}
+    {#if painted}<PaintedBg {painted} />{:else if Bg}<Bg />{/if}
     {#each region.species as p (p.id)}
       {#if species[p.id]}
         <SpeciesActor
           sp={species[p.id]}
-          at={p}
+          at={painted?.place[p.id] ? { ...p, ...painted.place[p.id] } : p}
           glow={glowId === p.id}
           found={p.id in progress.found}
           ontap={(anim) => tap(p.id, anim)}

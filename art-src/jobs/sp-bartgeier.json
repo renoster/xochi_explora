@@ -1,0 +1,23 @@
+{
+  "name": "sp-bartgeier",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration of a bearded vulture (Gypaetus barbatus) soaring in flight, long narrow wings spread wide, long wedge-shaped tail, rusty orange head, neck and underside, dark slate grey wings and tail, black eye mask and black beard bristles under the bill, red eye ring, 19th century ornithological plate, precise fine ink linework with delicate watercolor, scientifically accurate, whole subject visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background scenery, paper texture, aged paper, low quality, multiple birds, perched, standing, bald head, vulture with bare neck",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

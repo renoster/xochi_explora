@@ -1,0 +1,28 @@
+{
+  "name": "sp-bartgeier3",
+  "template": "D:/AI/xochi/out/bartgeier-sketch.png",
+  "mask": "D:/AI/xochi/masks/geier-head.png",
+  "crop": [
+    440,
+    380,
+    320,
+    240
+  ],
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, head of a bearded vulture (Gypaetus barbatus), pale cream feathered head, a black stripe through the eye ending in a black bristle beard under the bill, red eye ring around a pale eye, grey hooked bill, rusty orange neck, precise fine ink linework with delicate watercolor, highly detailed",
+  "negative": "black head, bald head, photo, 3d render, cartoon, blurry, text, frame",
+  "width": 1152,
+  "height": 864,
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "steps": 30,
+  "cfg": 6,
+  "denoise": 0.5,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

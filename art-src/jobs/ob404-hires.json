@@ -1,0 +1,18 @@
+{
+  "name": "ob404-hires",
+  "template": "D:/AI/xochi/out/ob404-composed.png",
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic 19th century natural history landscape painting of Upper Bavaria, precise fine ink linework with delicate watercolor wash, snowy Alps, a large blue lake, spruce forest, green meadows with wildflowers, a small village with an onion dome church and a maypole, a white chapel on a hill, a clear brook with stones, calm natural colors, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, blurry, text, letters, watermark, frame, border, people, animals, birds, low quality",
+  "width": 2016,
+  "height": 1248,
+  "seeds": [
+    1,
+    2
+  ],
+  "steps": 30,
+  "cfg": 5.5,
+  "denoise": 0.3,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors"
+}

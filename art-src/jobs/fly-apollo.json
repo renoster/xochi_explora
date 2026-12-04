@@ -1,0 +1,20 @@
+{
+  "name": "fly-apollo",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration of an Apollo butterfly (Parnassius apollo), white wings with black spots and round red eyespots ringed in black on the hind wings, slightly translucent grey wing edges, 19th century entomological plate, precise fine ink linework with delicate watercolor, scientifically accurate, seen from directly above, wings fully spread flat and symmetric, whole butterfly visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background, flowers, plants, paper texture, aged paper, pin, multiple butterflies, low quality",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

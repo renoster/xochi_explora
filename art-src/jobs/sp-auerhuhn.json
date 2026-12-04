@@ -1,0 +1,23 @@
+{
+  "name": "sp-auerhuhn",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration of a male western capercaillie (Tetrao urogallus) standing in courtship display, side view, fanned rounded black tail held upright, dark slate grey body, glossy bottle-green breast, red eyebrow comb above the eye, pale ivory hooked bill with a shaggy beard of throat feathers, brown wings, 19th century ornithological plate, precise fine ink linework with delicate watercolor, scientifically accurate, whole subject visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background scenery, paper texture, aged paper, low quality, multiple birds, turkey, peacock, chicken, rooster comb, wattle hanging from the bill, plants, grass",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

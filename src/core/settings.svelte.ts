@@ -18,6 +18,8 @@ export interface Settings {
   puzzlePieces: number;
   /** Session length in minutes before Xochi's goodbye ritual (0 = off). */
   sessionMinutes: number;
+  /** Painted pictures (where there are some) or the simple drawn ones. */
+  artStyle: 'painted' | 'drawn';
 }
 
 const KEY = 'xochi.settings.v1';
@@ -31,7 +33,8 @@ const defaults: Settings = {
   audioMode: 'playback',
   together: false,
   puzzlePieces: 6,
-  sessionMinutes: 15
+  sessionMinutes: 15,
+  artStyle: 'painted'
 };
 
 function load(): Settings {

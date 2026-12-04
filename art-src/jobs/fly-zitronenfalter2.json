@@ -1,0 +1,21 @@
+{
+  "name": "fly-zitronenfalter2",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration of a brimstone butterfly (Gonepteryx rhamni), plain clean bright lemon yellow wings with no black markings at all, each wing shaped like a leaf with a small hooked pointed tip, one tiny orange dot in the centre of each wing, thin brown veins, 19th century entomological plate, precise fine ink linework with delicate watercolor, scientifically accurate, seen from directly above, wings fully spread flat and symmetric, whole butterfly visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background, flowers, plants, paper texture, aged paper, pin, multiple butterflies, low quality, black spots, black dots, black wing edges, eyespots, green wings",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    44,
+    55,
+    66,
+    77
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

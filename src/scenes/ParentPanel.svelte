@@ -187,6 +187,13 @@
         </div>
         <p class="hint">{t.togetherHint}</p>
 
+        <h3>🎨 {t.artStyle}</h3>
+        <div class="seg">
+          <button class:active={settings.artStyle === 'painted'} onclick={() => (settings.artStyle = 'painted')}>{t.painted}</button>
+          <button class:active={settings.artStyle === 'drawn'} onclick={() => (settings.artStyle = 'drawn')}>{t.drawn}</button>
+        </div>
+        <p class="hint">{t.artStyleHint}</p>
+
         <h3>🧩 {t.puzzleSize}</h3>
         <div class="seg">
           {#each SIZES as n (n)}

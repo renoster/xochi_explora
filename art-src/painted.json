@@ -1,0 +1,169 @@
+{
+  "_comment": "Recipe for scripts/paint-export.mjs. Sources are the chosen ComfyUI outputs on the painting PC (see docs/ai-art.md and art-src/jobs/). Places are in scene units (1600 x 1000), y = where the feet touch.",
+  "regions": {
+    "oberbayern": {
+      "src": "D:/AI/xochi/out/ob404-final.png",
+      "place": {
+        "bartgeier": {
+          "x": 640,
+          "y": 165,
+          "scale": 1
+        },
+        "alpensalamander": {
+          "x": 862,
+          "y": 828,
+          "scale": 1.25
+        },
+        "auerhuhn": {
+          "x": 290,
+          "y": 668,
+          "scale": 1
+        },
+        "frauenschuh": {
+          "x": 545,
+          "y": 745,
+          "scale": 0.8
+        },
+        "gelbbauchunke": {
+          "x": 700,
+          "y": 806,
+          "scale": 1.3
+        },
+        "sonnentau": {
+          "x": 1150,
+          "y": 808,
+          "scale": 1.4
+        },
+        "eisvogel": {
+          "x": 1335,
+          "y": 860,
+          "scale": 1.15
+        }
+      },
+      "flyers": [
+        {
+          "src": "D:/AI/xochi/out/fly-apollo-22-cutout.png",
+          "w": 46,
+          "path": [
+            [
+              560,
+              800
+            ],
+            [
+              700,
+              760
+            ],
+            [
+              860,
+              800
+            ],
+            [
+              820,
+              870
+            ],
+            [
+              650,
+              880
+            ]
+          ],
+          "dur": 16
+        },
+        {
+          "src": "D:/AI/xochi/out/fly-schwalbenschwanz-22-cutout.png",
+          "w": 50,
+          "path": [
+            [
+              230,
+              650
+            ],
+            [
+              360,
+              610
+            ],
+            [
+              500,
+              660
+            ],
+            [
+              430,
+              720
+            ],
+            [
+              290,
+              710
+            ]
+          ],
+          "dur": 14,
+          "delay": 5
+        },
+        {
+          "src": "D:/AI/xochi/out/fly-zitronenfalter2-66-cutout.png",
+          "w": 40,
+          "path": [
+            [
+              1170,
+              740
+            ],
+            [
+              1300,
+              700
+            ],
+            [
+              1420,
+              750
+            ],
+            [
+              1330,
+              800
+            ],
+            [
+              1200,
+              790
+            ]
+          ],
+          "dur": 13,
+          "delay": 2
+        }
+      ]
+    }
+  },
+  "species": {
+    "bartgeier": {
+      "src": "D:/AI/xochi/out/sp-bartgeier-final.png",
+      "height": 150,
+      "center": true
+    },
+    "alpensalamander": {
+      "src": "D:/AI/xochi/out/sp-alpensalamander2-101-rot.png",
+      "height": 80,
+      "sink": 6,
+      "shadow": true
+    },
+    "auerhuhn": {
+      "src": "D:/AI/xochi/out/sp-auerhuhn-33-fixed.png",
+      "height": 175,
+      "sink": 4,
+      "shadow": true
+    },
+    "frauenschuh": {
+      "src": "D:/AI/xochi/out/sp-frauenschuh-22-cutout.png",
+      "height": 190,
+      "sink": 6
+    },
+    "gelbbauchunke": {
+      "src": "D:/AI/xochi/out/unke-nh2-88-cutout.png",
+      "height": 62,
+      "sink": 6
+    },
+    "sonnentau": {
+      "src": "D:/AI/xochi/out/sp-sonnentau4-3-cutout.png",
+      "height": 90,
+      "sink": 8
+    },
+    "eisvogel": {
+      "src": "D:/AI/xochi/out/eisvogel-nh-11-fixed2.png",
+      "height": 105,
+      "sink": 4
+    }
+  }
+}

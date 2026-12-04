@@ -1,0 +1,11 @@
+{
+  "name": "eisvogel-nh",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration of a common kingfisher (Alcedo atthis) perched on a short branch, side view facing right, whole bird visible, scientifically accurate plumage, bright metallic blue back and orange breast, long black dagger bill, small red feet, precise fine linework with delicate watercolor, 19th century ornithological plate, isolated on a plain white background, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, multiple birds, cropped, background scenery, low quality",
+  "width": 1024, "height": 1024,
+  "seeds": [11, 22],
+  "steps": 30, "cfg": 6.5,
+  "denoise": 1, "control": 0, "vae": null
+}

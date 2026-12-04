@@ -1,0 +1,23 @@
+{
+  "name": "sp-sonnentau3",
+  "template": "D:/AI/xochi/out/tau-sketch.png",
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic botanical illustration of a tiny carnivorous bog plant, round-leaved sundew (Drosera rotundifolia), seen from above at an angle, a flat ground rosette of about ten small round leaves spreading out horizontally close to the ground like a little star, each round leaf on a short flat stalk, every leaf red and fringed with long sticky red hairs tipped with glistening clear dew drops, the rosette sitting on a small cushion of green sphagnum moss, one short thin flower stalk with tiny white buds, 19th century botanical plate, precise fine ink linework with delicate watercolor, scientifically accurate, whole plant visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background scenery, paper texture, aged paper, low quality, pot, vase, insects, flytrap, venus flytrap, large leaves, roots, soil, tall stems, many stalks, dandelion, thistle, pom-pom, feathery leaves, ferns, circle, round frame, vignette, bouquet",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 0.6,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}
