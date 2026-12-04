@@ -29,6 +29,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:David_Palmer_Capercaillie.jpg",
       "title": "David Palmer Capercaillie.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/auerhuhn.mp3",
+    "callCredit": {
+      "author": "Christoph Moning",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.inaturalist.org/observations/75647433",
+      "title": "Tetrao urogallus, Bayern, DE",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "bartgeier": {
@@ -45,6 +54,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Gypaetus_barbatus_in_Alpenzoo_Innsbruck.jpg",
       "title": "Gypaetus barbatus in Alpenzoo Innsbruck.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/bartgeier.mp3",
+    "callCredit": {
+      "author": "Thomas SIGNEAU",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://xeno-canto.org/937989",
+      "title": "XC937989 - Bearded Vulture - Gypaetus barbatus - begging call",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "buckelwal": {
@@ -143,6 +161,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Phoenicopterus_ruber_Bonaire_1.jpg",
       "title": "Phoenicopterus ruber Bonaire 1.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/flamingo.mp3",
+    "callCredit": {
+      "author": "Justin Watts",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://xeno-canto.org/737280",
+      "title": "XC737280 - American Flamingo - Phoenicopterus ruber - call",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "frauenschuh": {
@@ -232,6 +259,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Doricha_eliza_109753702.jpg",
       "title": "Doricha eliza 109753702.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/kolibri.mp3",
+    "callCredit": {
+      "author": "Ross Gallardy",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/332156",
+      "title": "XC332156 - Mexican Sheartail - Doricha eliza - call",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "manta": {
@@ -280,6 +316,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Eumomota_superciliosa_182519032.jpg",
       "title": "Eumomota superciliosa 182519032.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/motmot.mp3",
+    "callCredit": {
+      "author": "Justin Flint",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.inaturalist.org/observations/126163919",
+      "title": "Eumomota superciliosa, Solidaridad, Quintana Roo, MX",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "orca": {
@@ -321,6 +366,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Meleagris_ocellata1.jpg",
       "title": "Meleagris ocellata1.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/pfauentruthuhn.mp3",
+    "callCredit": {
+      "author": "Sasha Robinson",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/1037091",
+      "title": "XC1037091 - Ocellated Turkey - Meleagris ocellata - song",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "sacnicte": {
@@ -353,6 +407,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:California_Sea_Lion,_Monterey,_California,_United_States_imported_from_iNaturalist_photo_203598492.jpg",
       "title": "California Sea Lion, Monterey, California, United States imported from iNaturalist photo 203598492.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/seeloewe.mp3",
+    "callCredit": {
+      "author": "Charla",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.inaturalist.org/observations/145868221",
+      "title": "Zalophus californianus, Ventura County, US-CA, US",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "sonnentau": {
@@ -401,6 +464,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Xantus%27s_Hummingbird_(Basilinna_xantusii)_(8079377044).jpg",
       "title": "Xantus's Hummingbird (Basilinna xantusii) (8079377044).jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/xantuskolibri.mp3",
+    "callCredit": {
+      "author": "Richard E. Webster",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/465635",
+      "title": "XC465635 - Xantus's Hummingbird - Basilinna xantusii - call",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   }
 }

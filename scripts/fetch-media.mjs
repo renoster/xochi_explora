@@ -1,18 +1,21 @@
 // Downloads the real photos and animal recordings listed in content/media-sources.json from
-// Wikimedia Commons, checks each license, and writes the files and their credits.
+// Wikimedia Commons, xeno-canto and iNaturalist, checks each license, and writes the files and their credits.
 // Run on the PC (never at play time):  npm run media      (add --force to download again)
 // npm run media also runs scripts/cut-calls.py (Python 3 with: pip install soundfile numpy).
 //
 //   content/media-sources.json   { "<speciesId>": { "photo": { "file": "File:…", "crop"?: [left, top, width, height] (0–1), "author"?: "…" },
-//                                                   "call":  { "file": "File:…", "start": s, "end": s } } }
+//                                                   "call":  { "file": "File:…" | "xc": <xeno-canto nr> | "inat": <sound id>, "obs": <observation id>,
+//                                                              "start": s, "end": s } } }
 //   -> public/photos/<id>.webp        (the photo's own shape, longest side at most 1280 px; big photo pop-up)
 //   -> public/photos/thumb/<id>.webp  (square, 400 px; journal stickers and small icons)
 //   -> .media-cache/<id>.<ext>        (original recording; scripts/cut-calls.py makes public/audio/calls/<id>.mp3)
 //   -> content/media.json             { "<id>": { photo, photoSize, photoThumb, photoCredit, call, callCredit } }, merged into
 //                                     the species data by src/core/content.ts
 //
-// Only licenses that allow this use without "share alike" or "non-commercial" strings are accepted:
-// CC0, public domain, CC BY. Anything else stops the script.
+// Photos: only CC0, public domain and CC BY. Recordings (no free ones exist for several species):
+// also CC BY-SA and CC BY-NC-SA, which fit this free, non-commercial app; the cut clips are shared
+// under the same license (see the credits page). "No derivatives" (ND) is never accepted, since we cut.
+// Anything else stops the script.
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -47,13 +50,65 @@ const strip = (h) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-function licenseOk(name) {
-  const n = (name ?? '').toLowerCase();
-  if (/\b(sa|nc|nd)\b|share.?alike|non.?commercial|no.?deriv/.test(n)) return false;
-  return /^cc0|public domain|^pd|^cc by \d|^cc-by-\d/.test(n);
+function licenseOk(name, { recording = false } = {}) {
+  const n = (name ?? '').toLowerCase().replace(/-/g, ' ');
+  if (/\bnd\b|no.?deriv/.test(n)) return false;
+  if (/\b(sa|nc)\b|share.?alike|non.?commercial/.test(n)) return recording && /^cc by (nc )?(sa )?\d/.test(n);
+  return /^cc0|public domain|^pd|^cc by \d/.test(n);
 }
 
-async function fileInfo(title) {
+const ccUrl = (code, v) => `https://creativecommons.org/licenses/${code}/${v}/`;
+
+/** A xeno-canto recording: its page names the recordist and the license. */
+async function xenoCanto(nr) {
+  const html = (await get(`https://xeno-canto.org/${nr}`, 'buffer')).toString('utf8');
+  const [, code, v] = html.match(/creativecommons\.org\/licenses\/([a-z-]+)\/([\d.]+)/) ?? [];
+  const license = code ? `CC ${code.toUpperCase()} ${v}` : '';
+  if (!licenseOk(license, { recording: true })) throw new Error(`license not allowed (${license}): XC${nr}`);
+  return {
+    url: `https://xeno-canto.org/${nr}/download`,
+    ext: 'mp3',
+    credit: {
+      author: strip(html.match(/recordist'>([^<]+)</)?.[1]) || 'unknown',
+      license,
+      licenseUrl: ccUrl(code, v),
+      source: `https://xeno-canto.org/${nr}`,
+      title: strip(html.match(/<title>([^<]+?)\s*::/)?.[1])
+    }
+  };
+}
+
+/** An iNaturalist sound, found through its observation. */
+async function iNaturalist(soundId, obs) {
+  const o = (await get(`https://api.inaturalist.org/v1/observations/${obs}`)).results[0];
+  const s = o?.sounds?.find((x) => x.id === soundId);
+  if (!s?.file_url) throw new Error(`iNaturalist sound ${soundId} not found in observation ${obs}`);
+  const code = (s.license_code ?? '').replace(/^cc-/, '');
+  const license = code === 'cc0' ? 'CC0' : code ? `CC ${code.toUpperCase()} 4.0` : 'all rights reserved';
+  if (!licenseOk(license, { recording: true })) throw new Error(`license not allowed (${license}): iNat sound ${soundId}`);
+  const url = s.file_url.split('?')[0];
+  return {
+    url,
+    ext: url.split('.').pop().toLowerCase(),
+    credit: {
+      author: o.user?.name || o.user?.login || 'unknown',
+      license,
+      licenseUrl: code === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : ccUrl(code, '4.0'),
+      source: `https://www.inaturalist.org/observations/${obs}`,
+      title: [o.taxon?.name, o.place_guess].filter(Boolean).join(', ')
+    }
+  };
+}
+
+/** Where a recording comes from: Wikimedia Commons, xeno-canto or iNaturalist. */
+async function recording(c) {
+  if (c.xc) return xenoCanto(c.xc);
+  if (c.inat) return iNaturalist(c.inat, c.obs);
+  const { ii, credit } = await fileInfo(c.file, { recording: true });
+  return { url: ii.url, ext: ii.url.split('?')[0].split('.').pop().toLowerCase(), credit };
+}
+
+async function fileInfo(title, opts) {
   const r = await api({
     action: 'query',
     prop: 'imageinfo',
@@ -66,7 +121,7 @@ async function fileInfo(title) {
   if (!ii) throw new Error(`not found on Commons: ${title}`);
   const m = ii.extmetadata ?? {};
   const license = m.LicenseShortName?.value ?? '';
-  if (!licenseOk(license)) throw new Error(`license not allowed (${license}): ${title}`);
+  if (!licenseOk(license, opts)) throw new Error(`license not allowed (${license}): ${title}`);
   return {
     ii,
     credit: {
@@ -140,11 +195,10 @@ for (const [id, src] of Object.entries(sources)) {
   }
 
   if (src.call) {
-    const { ii, credit } = await fileInfo(src.call.file);
-    const ext = ii.url.split('.').pop().toLowerCase();
+    const { url, ext, credit } = await recording(src.call);
     const raw = P('.media-cache', `${id}.${ext}`);
     if (force || !existsSync(raw)) {
-      await writeFile(raw, await get(ii.url, 'buffer'));
+      await writeFile(raw, await get(url, 'buffer'));
       console.log(`🔊 ${id}: ${credit.title} (${credit.license})`);
     }
     sp.media.call = `audio/calls/${id}.mp3`; // cut by scripts/cut-calls.py

@@ -1,8 +1,14 @@
 {
-  "_comment": "Real photos and recordings (Wikimedia Commons, CC0 / CC BY / public domain only). npm run media downloads them; see scripts/fetch-media.mjs. crop = [left, top, width, height] as fractions; author replaces an unreadable Commons author field; start/end in seconds.",
+  "_comment": "Real photos (Wikimedia Commons, CC0 / CC BY / public domain) and recordings (also CC BY-SA / CC BY-NC-SA). npm run media downloads them; a call comes from Commons (file), xeno-canto (xc = number) or iNaturalist (inat = sound id, obs = observation id); see scripts/fetch-media.mjs. crop = [left, top, width, height] as fractions; author replaces an unreadable Commons author field; start/end in seconds.",
   "alpensalamander": { "photo": { "file": "File:Alpensalamander.Schachen.jpg" } },
-  "auerhuhn": { "photo": { "file": "File:David Palmer Capercaillie.jpg" } },
-  "bartgeier": { "photo": { "file": "File:Gypaetus barbatus in Alpenzoo Innsbruck.jpg" } },
+  "auerhuhn": {
+    "photo": { "file": "File:David Palmer Capercaillie.jpg" },
+    "call": { "inat": 198121, "obs": 75647433, "start": 19, "end": 27.2 }
+  },
+  "bartgeier": {
+    "photo": { "file": "File:Gypaetus barbatus in Alpenzoo Innsbruck.jpg" },
+    "call": { "xc": 937989, "start": 13, "end": 19 }
+  },
   "buckelwal": {
     "photo": { "file": "File:Humpback whales in singing position.jpg" },
     "call": { "file": "File:Humpbackwhale2.ogg", "start": 28.5, "end": 35.5 }
@@ -13,7 +19,10 @@
     "photo": { "file": "File:Eisvogel kingfisher.jpg", "crop": [0.05, 0, 0.66, 1] },
     "call": { "file": "File:Ijsvogel in Nieuwegein - SoundCloud - luc de bruijn.ogg", "start": 87.5, "end": 95.5 }
   },
-  "flamingo": { "photo": { "file": "File:Phoenicopterus ruber Bonaire 1.jpg" } },
+  "flamingo": {
+    "photo": { "file": "File:Phoenicopterus ruber Bonaire 1.jpg" },
+    "call": { "xc": 737280, "start": 7.2, "end": 14.2 }
+  },
   "frauenschuh": { "photo": { "file": "File:Cypripedium calceolus 03-09.jpg", "author": "Johan N" } },
   "gelbbauchunke": {
     "photo": { "file": "File:289 Bombina variegata.jpg" },
@@ -21,18 +30,33 @@
   },
   "golfina": { "photo": { "file": "File:Olive ridley sea turtle.jpg" } },
   "karettschildkroete": { "photo": { "file": "File:Hawksbill sea turtle - NOAA.jpg" } },
-  "kolibri": { "photo": { "file": "File:Doricha eliza 109753702.jpg" } },
+  "kolibri": {
+    "photo": { "file": "File:Doricha eliza 109753702.jpg" },
+    "call": { "xc": 332156, "start": 0, "end": 6.8 }
+  },
   "manta": { "photo": { "file": "File:Mobula birostris 459064540.jpg" } },
   "mobula": { "photo": { "file": "File:Jumping Manta Ray.jpg", "crop": [0.44, 0.2, 0.42, 0.6] } },
-  "motmot": { "photo": { "file": "File:Eumomota superciliosa 182519032.jpg" } },
+  "motmot": {
+    "photo": { "file": "File:Eumomota superciliosa 182519032.jpg" },
+    "call": { "inat": 498752, "obs": 126163919, "start": 0, "end": 6.2 }
+  },
   "orca": {
     "photo": { "file": "File:Killerwhales jumping.jpg" },
     "call": { "file": "File:Killer whale simple.ogg", "start": 3, "end": 10 }
   },
-  "pfauentruthuhn": { "photo": { "file": "File:Meleagris ocellata1.jpg" } },
+  "pfauentruthuhn": {
+    "photo": { "file": "File:Meleagris ocellata1.jpg" },
+    "call": { "xc": 1037091, "start": 6.5, "end": 14.6 }
+  },
   "sacnicte": { "photo": { "file": "File:Plumeria-0006-Zachi-Evenor.jpg" } },
-  "seeloewe": { "photo": { "file": "File:California Sea Lion, Monterey, California, United States imported from iNaturalist photo 203598492.jpg", "author": "Jonathan Eisen" } },
+  "seeloewe": {
+    "photo": { "file": "File:California Sea Lion, Monterey, California, United States imported from iNaturalist photo 203598492.jpg", "author": "Jonathan Eisen" },
+    "call": { "inat": 581289, "obs": 145868221, "start": 2.6, "end": 9.6 }
+  },
   "sonnentau": { "photo": { "file": "File:Drosera rotundifolia 221465349.jpg" } },
   "walhai": { "photo": { "file": "File:Rhincodon typus fgbnms.jpg" } },
-  "xantuskolibri": { "photo": { "file": "File:Xantus's Hummingbird (Basilinna xantusii) (8079377044).jpg" } }
+  "xantuskolibri": {
+    "photo": { "file": "File:Xantus's Hummingbird (Basilinna xantusii) (8079377044).jpg" },
+    "call": { "xc": 465635, "start": 1, "end": 8.5 }
+  }
 }

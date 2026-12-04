@@ -35,6 +35,9 @@ for sid, src in sources.items():
     a, b = int(call.get('start', 0) * sr), int(call.get('end', 8) * sr)
     x = x[a:b].copy()
     x -= x.mean()  # remove DC offset
+    if sr > 48000:  # MP3 stops at 48 kHz: resample in the frequency domain (fine for a short clip)
+        n = int(len(x) * 48000 / sr)
+        x, sr = np.fft.irfft(np.fft.rfft(x)[: n // 2 + 1], n) * n / len(x), 48000
     n_in, n_out = int(FADE_IN * sr), int(FADE_OUT * sr)
     x[:n_in] *= np.linspace(0, 1, n_in) ** 2
     x[-n_out:] *= np.linspace(1, 0, n_out) ** 2
