@@ -5,9 +5,10 @@
 //
 //   content/media-sources.json   { "<speciesId>": { "photo": { "file": "File:…", "crop"?: [left, top, width, height] (0–1), "author"?: "…" },
 //                                                   "call":  { "file": "File:…", "start": s, "end": s } } }
-//   -> public/photos/<id>.webp        (square, 800 px)
+//   -> public/photos/<id>.webp        (the photo's own shape, longest side at most 1280 px; big photo pop-up)
+//   -> public/photos/thumb/<id>.webp  (square, 400 px; journal stickers and small icons)
 //   -> .media-cache/<id>.<ext>        (original recording; scripts/cut-calls.py makes public/audio/calls/<id>.mp3)
-//   -> content/media.json             { "<id>": { photo, photoCredit, call, callCredit } }, merged into
+//   -> content/media.json             { "<id>": { photo, photoSize, photoThumb, photoCredit, call, callCredit } }, merged into
 //                                     the species data by src/core/content.ts
 //
 // Only licenses that allow this use without "share alike" or "non-commercial" strings are accepted:
@@ -80,7 +81,7 @@ async function fileInfo(title) {
 
 // ---------- main ----------
 const sources = JSON.parse(await readFile(P('content/media-sources.json'), 'utf8'));
-await mkdir(P('public/photos'), { recursive: true });
+await mkdir(P('public/photos/thumb'), { recursive: true });
 await mkdir(P('.media-cache'), { recursive: true });
 
 const media = {};
@@ -91,8 +92,9 @@ for (const [id, src] of Object.entries(sources)) {
 
   if (src.photo) {
     const out = `photos/${id}.webp`;
+    const thumbOut = `photos/thumb/${id}.webp`;
     const { ii, credit } = await fileInfo(src.photo.file);
-    if (force || !existsSync(P('public', out))) {
+    if (force || !existsSync(P('public', out)) || !existsSync(P('public', thumbOut))) {
       // Images smaller than the thumbnail width come back as the original, which is rate-limited:
       // ask the thumbnail server for the same size instead.
       const orig = ii.url.split('?')[0];
@@ -101,7 +103,9 @@ for (const [id, src] of Object.entries(sources)) {
         ii.thumburl && !ii.thumburl.includes('thumbnail_unscaled')
           ? ii.thumburl
           : orig.replace('/commons/', '/commons/thumb/') + `/${ii.width}px-${name}`;
-      const img = sharp(await get(thumb, 'buffer')).rotate();
+      // The thumbnail server sometimes refuses a thumbnail at the original's own width (400): then fetch the original.
+      const bytes = await get(thumb, 'buffer').catch((e) => (thumb === ii.thumburl ? Promise.reject(e) : get(orig, 'buffer')));
+      const img = sharp(bytes).rotate();
       const { width, height } = await img.metadata();
       let pipe = img;
       if (src.photo.crop) {
@@ -113,15 +117,26 @@ for (const [id, src] of Object.entries(sources)) {
           height: Math.round(h * height)
         });
       }
-      await pipe
-        .resize(800, 800, { fit: 'cover', position: sharp.strategy.attention })
+      const buf = await pipe.toBuffer();
+      await sharp(buf)
+        .resize(1280, 1280, { fit: 'inside', withoutEnlargement: true })
         .webp({ quality: 78 })
         .toFile(P('public', out));
+      await sharp(buf)
+        .resize(400, 400, { fit: 'cover', position: sharp.strategy.attention })
+        .webp({ quality: 78 })
+        .toFile(P('public', thumbOut));
       console.log(`📷 ${id}: ${credit.title} (${credit.license})`);
     }
+    const { width: pw, height: ph } = await sharp(P('public', out)).metadata();
     sp.media.photo = out;
+    sp.media.photoSize = [pw, ph];
+    sp.media.photoThumb = thumbOut;
     if (src.photo.author) credit.author = src.photo.author;
-    sp.media.photoCredit = { ...credit, changes: src.photo.crop ? 'cropped, resized' : 'cropped to a square, resized' };
+    sp.media.photoCredit = {
+      ...credit,
+      changes: (src.photo.crop ? 'cropped, resized' : 'resized') + '; square crop for small pictures'
+    };
   }
 
   if (src.call) {

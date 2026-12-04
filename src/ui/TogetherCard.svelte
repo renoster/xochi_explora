@@ -30,7 +30,7 @@
     <aside class="card" aria-label={ui[L].tabCard}>
       <button class="close" onclick={hidePeek} aria-label={ui[L].close}>✕</button>
       <div class="name">
-        {#if sp.media.photo}<img src={import.meta.env.BASE_URL + sp.media.photo} alt="" />{/if}
+        {#if sp.media.photo}<img src={import.meta.env.BASE_URL + (sp.media.photoThumb ?? sp.media.photo)} alt="" />{/if}
         {sp.names[L]}
       </div>
       <button class="hook" onclick={() => (more = !more)}>

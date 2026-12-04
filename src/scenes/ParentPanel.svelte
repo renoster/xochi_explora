@@ -111,7 +111,7 @@
         {/each}
         <div class="card-head">
           {#if species.media.photo}
-            <img class="photo" src={base + species.media.photo} alt={species.names[L]} />
+            <img class="photo" src={base + (species.media.photoThumb ?? species.media.photo)} alt={species.names[L]} />
           {/if}
           <div>
             <h2>{species.names[L]}</h2>

@@ -45,7 +45,7 @@
   </div>
   {#if sp.media.photo && !hidden}
     <div class="face back">
-      <img src={base + sp.media.photo} alt="" loading="lazy" draggable="false" />
+      <img src={base + (sp.media.photoThumb ?? sp.media.photo)} alt="" loading="lazy" draggable="false" />
     </div>
   {/if}
 </div>

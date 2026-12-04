@@ -1,6 +1,7 @@
 <script lang="ts">
   // Xochi's field journal (spec §9.1): a sticker per species; undiscovered ones are soft silhouettes.
   import Sticker from '../ui/Sticker.svelte';
+  import PhotoPop from '../ui/PhotoPop.svelte';
   import { playCall, playSfx, sayAll } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
   import { isPlayable, regions, speciesOf, type Species } from '../core/content';
@@ -15,6 +16,8 @@
   let popId = $state<string | null>(null);
   /** Stickers turned over to the real photo (a tap flips back and forth). */
   let flipped = $state<Record<string, boolean>>({});
+  /** The big photo: a tap on a sticker that already shows its photo opens it (and turns the sticker back). */
+  let big = $state<{ sp: Species | null; seq: number }>({ sp: null, seq: 0 });
 
   function tap(sp: Species) {
     popId = sp.id;
@@ -24,7 +27,10 @@
       void sayAll(lines('xochi.notYet', xochi.notYet));
       return;
     }
-    if (sp.media.photo) flipped[sp.id] = !flipped[sp.id];
+    if (sp.media.photo) {
+      if (flipped[sp.id]) big = { sp, seq: big.seq + 1 };
+      flipped[sp.id] = !flipped[sp.id];
+    }
     const { tap: n } = discover(sp.id);
     const fact = sp.facts[n % sp.facts.length];
     showPeek(sp.id, n);
@@ -51,6 +57,7 @@
     </div>
   </div>
 </div>
+<PhotoPop sp={big.sp} seq={big.seq} delay={0} />
 
 <style>
   .journal {

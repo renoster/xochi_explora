@@ -38,8 +38,12 @@ export interface Species {
   names: Bi & { sci: string };
   media: {
     illustration: string;
-    /** Real photo (public/photos/<id>.webp), shown in the scene, field journal and parent card. */
+    /** Real photo in its own shape (public/photos/<id>.webp), shown big in the scene and journal. */
     photo: string | null;
+    /** The same photo cropped to a square (public/photos/thumb/<id>.webp): stickers and small icons. */
+    photoThumb?: string | null;
+    /** Width and height of `photo` in pixels. */
+    photoSize?: [number, number];
     photoCredit: Credit | null;
     /** Synthesized placeholder sound name (also the fallback when there is no real recording). */
     sound: string;
