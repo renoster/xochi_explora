@@ -71,3 +71,22 @@ The job files of the chosen pictures are copied to `art-src/jobs/`. Each one rec
 - **SDXL output:** the CreativeML Open RAIL++-M licence puts no claim on the pictures.
 - **BiRefNet:** MIT.
 - **Our pictures:** they are ours to use in the app.
+
+## Cancún and Los Cabos
+
+The jobs are written by `art-src/tools/region-jobs.cjs` (scenes and all 16 species from words) and `region-jobs2.cjs` (second round from sketches).
+
+1. **Scenes:** 8 seeds each from words only, then a high-resolution img2img pass at 2016 x 1248, denoise 0.3.
+   - Cancún is `cc-scene` seed 606, a lagoon with a Maya pyramid.
+   - Los Cabos is `lc-scene` seed 505, mirrored, so the beach and desert are on the left and the open sea is on the right.
+2. **Species:** 6 seeds each, painted alone on white.
+   - **Painted over sketches:** SDXL invents a cardón, a devil ray, a manta, a breaching humpback, a whale shark and a hawksbill turtle from words alone. These are drawn as shaded SVG sketches first (`mx-sketches.cjs`), then painted over with ControlNet outlines (control 0.5, end 0.45).
+     - **Whale shark:** a side-view sketch still gave a round grouper head. A three-quarter front view (control 0.6) shows the flat shovel head with the mouth across its front edge.
+     - **Hawksbill turtle:** the sketch fixed the flippers, but the shell came out blue-grey. `karett-tint.cjs` re-maps it onto an amber tortoiseshell ramp.
+   - **Fixed in code:**
+     - **Motmot:** the bare "racket" gap is cut into the tail (`motmot-racket.cjs`).
+     - **Xantus's hummingbird:** gets a red bill, an emerald throat and a white eye stripe (`xantus-fix.cjs`).
+     - **Ocellated turkey:** gets a blue head with orange knobs and red legs (`truthuhn-fix.cjs`).
+     - **Sea lion:** tinted brown.
+   - Write the colour or body part to fix into the prompt. Never use the word "sepia": it turns everything brown.
+3. **World map:** the three islands are round cut-outs of the region scenes (`"keep": true` in `art-src/ui.json`). This way they match the scenes.

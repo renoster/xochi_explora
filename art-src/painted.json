@@ -125,6 +125,96 @@
           "delay": 2
         }
       ]
+    },
+    "cancun": {
+      "src": "D:/AI/xochi/out/cc606-hires-1.png",
+      "place": {
+        "ceiba": {
+          "x": 330,
+          "y": 770,
+          "scale": 1
+        },
+        "pfauentruthuhn": {
+          "x": 610,
+          "y": 810,
+          "scale": 1
+        },
+        "sacnicte": {
+          "x": 1330,
+          "y": 830,
+          "scale": 1
+        },
+        "motmot": {
+          "x": 1390,
+          "y": 600,
+          "scale": 1
+        },
+        "flamingo": {
+          "x": 790,
+          "y": 700,
+          "scale": 1
+        },
+        "walhai": {
+          "x": 1190,
+          "y": 650,
+          "scale": 1
+        },
+        "karettschildkroete": {
+          "x": 1000,
+          "y": 780,
+          "scale": 1
+        },
+        "kolibri": {
+          "x": 930,
+          "y": 260,
+          "scale": 1
+        }
+      }
+    },
+    "loscabos": {
+      "src": "D:/AI/xochi/out/lc505-hires-1.png",
+      "place": {
+        "cardon": {
+          "x": 330,
+          "y": 740,
+          "scale": 1
+        },
+        "xantuskolibri": {
+          "x": 470,
+          "y": 460,
+          "scale": 1
+        },
+        "golfina": {
+          "x": 640,
+          "y": 810,
+          "scale": 1
+        },
+        "mobula": {
+          "x": 960,
+          "y": 600,
+          "scale": 1
+        },
+        "buckelwal": {
+          "x": 1340,
+          "y": 560,
+          "scale": 1
+        },
+        "seeloewe": {
+          "x": 1160,
+          "y": 575,
+          "scale": 1
+        },
+        "manta": {
+          "x": 960,
+          "y": 760,
+          "scale": 1
+        },
+        "orca": {
+          "x": 1250,
+          "y": 770,
+          "scale": 1
+        }
+      }
     }
   },
   "species": {
@@ -164,6 +254,88 @@
       "src": "D:/AI/xochi/out/eisvogel-nh-11-fixed2.png",
       "height": 105,
       "sink": 4
+    },
+    "ceiba": {
+      "src": "D:/AI/xochi/out/sp-ceiba-11-cutout.png",
+      "height": 430,
+      "sink": 8
+    },
+    "pfauentruthuhn": {
+      "src": "D:/AI/xochi/out/sp-pfauentruthuhn2-22-fixed.png",
+      "height": 160,
+      "sink": 4,
+      "shadow": true
+    },
+    "sacnicte": {
+      "src": "D:/AI/xochi/out/sp-sacnicte-11-cutout.png",
+      "height": 120,
+      "sink": 6
+    },
+    "motmot": {
+      "src": "D:/AI/xochi/out/sp-motmot-11-racket.png",
+      "height": 140,
+      "center": true
+    },
+    "flamingo": {
+      "src": "D:/AI/xochi/out/sp-flamingo-66-cutout.png",
+      "height": 170,
+      "sink": 6
+    },
+    "walhai": {
+      "src": "D:/AI/xochi/out/sp-walhai-c-44-cutout.png",
+      "height": 190,
+      "center": true
+    },
+    "karettschildkroete": {
+      "src": "D:/AI/xochi/out/sp-karettschildkroete-c-22-amber.png",
+      "height": 95,
+      "center": true
+    },
+    "kolibri": {
+      "src": "D:/AI/xochi/out/sp-kolibri-33-cutout.png",
+      "height": 75,
+      "center": true
+    },
+    "cardon": {
+      "src": "D:/AI/xochi/out/sp-cardon-c-66-cutout.png",
+      "height": 320,
+      "sink": 6
+    },
+    "xantuskolibri": {
+      "src": "D:/AI/xochi/out/sp-xantuskolibri-66-fixed.png",
+      "height": 75,
+      "center": true
+    },
+    "golfina": {
+      "src": "D:/AI/xochi/out/sp-golfina-66-cutout.png",
+      "height": 85,
+      "sink": 4,
+      "shadow": true
+    },
+    "mobula": {
+      "src": "D:/AI/xochi/out/sp-mobula-c-44-cutout.png",
+      "height": 120,
+      "center": true
+    },
+    "buckelwal": {
+      "src": "D:/AI/xochi/out/sp-buckelwal-c-22-cutout.png",
+      "height": 230,
+      "sink": 30
+    },
+    "seeloewe": {
+      "src": "D:/AI/xochi/out/sp-seeloewe-44-brown.png",
+      "height": 85,
+      "sink": 4
+    },
+    "manta": {
+      "src": "D:/AI/xochi/out/sp-manta-c-11-cutout.png",
+      "height": 85,
+      "center": true
+    },
+    "orca": {
+      "src": "D:/AI/xochi/out/sp-orca-55-cutout.png",
+      "height": 85,
+      "center": true
     }
   }
 }

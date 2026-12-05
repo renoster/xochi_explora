@@ -125,6 +125,96 @@
           "delay": 2
         }
       ]
+    },
+    "cancun": {
+      "bg": "art/cancun.webp",
+      "place": {
+        "ceiba": {
+          "x": 330,
+          "y": 770,
+          "scale": 1
+        },
+        "pfauentruthuhn": {
+          "x": 610,
+          "y": 810,
+          "scale": 1
+        },
+        "sacnicte": {
+          "x": 1330,
+          "y": 830,
+          "scale": 1
+        },
+        "motmot": {
+          "x": 1390,
+          "y": 600,
+          "scale": 1
+        },
+        "flamingo": {
+          "x": 790,
+          "y": 700,
+          "scale": 1
+        },
+        "walhai": {
+          "x": 1190,
+          "y": 650,
+          "scale": 1
+        },
+        "karettschildkroete": {
+          "x": 1000,
+          "y": 780,
+          "scale": 1
+        },
+        "kolibri": {
+          "x": 930,
+          "y": 260,
+          "scale": 1
+        }
+      }
+    },
+    "loscabos": {
+      "bg": "art/loscabos.webp",
+      "place": {
+        "cardon": {
+          "x": 330,
+          "y": 740,
+          "scale": 1
+        },
+        "xantuskolibri": {
+          "x": 470,
+          "y": 460,
+          "scale": 1
+        },
+        "golfina": {
+          "x": 640,
+          "y": 810,
+          "scale": 1
+        },
+        "mobula": {
+          "x": 960,
+          "y": 600,
+          "scale": 1
+        },
+        "buckelwal": {
+          "x": 1340,
+          "y": 560,
+          "scale": 1
+        },
+        "seeloewe": {
+          "x": 1160,
+          "y": 575,
+          "scale": 1
+        },
+        "manta": {
+          "x": 960,
+          "y": 760,
+          "scale": 1
+        },
+        "orca": {
+          "x": 1250,
+          "y": 770,
+          "scale": 1
+        }
+      }
     }
   },
   "species": {
@@ -191,6 +281,152 @@
         -101,
         125,
         105
+      ]
+    },
+    "ceiba": {
+      "src": "art/ceiba.webp",
+      "box": [
+        -221,
+        -422,
+        441,
+        430
+      ]
+    },
+    "pfauentruthuhn": {
+      "src": "art/pfauentruthuhn.webp",
+      "box": [
+        -80,
+        -156,
+        160,
+        160
+      ],
+      "shadow": true
+    },
+    "sacnicte": {
+      "src": "art/sacnicte.webp",
+      "box": [
+        -60,
+        -114,
+        119,
+        120
+      ]
+    },
+    "motmot": {
+      "src": "art/motmot.webp",
+      "box": [
+        -75,
+        -70,
+        150,
+        140
+      ]
+    },
+    "flamingo": {
+      "src": "art/flamingo.webp",
+      "box": [
+        -61,
+        -164,
+        121,
+        170
+      ]
+    },
+    "walhai": {
+      "src": "art/walhai.webp",
+      "box": [
+        -122,
+        -95,
+        243,
+        190
+      ]
+    },
+    "karettschildkroete": {
+      "src": "art/karettschildkroete.webp",
+      "box": [
+        -58,
+        -48,
+        115,
+        95
+      ]
+    },
+    "kolibri": {
+      "src": "art/kolibri.webp",
+      "box": [
+        -55,
+        -38,
+        110,
+        75
+      ]
+    },
+    "cardon": {
+      "src": "art/cardon.webp",
+      "box": [
+        -125,
+        -314,
+        250,
+        320
+      ]
+    },
+    "xantuskolibri": {
+      "src": "art/xantuskolibri.webp",
+      "box": [
+        -42,
+        -38,
+        83,
+        75
+      ]
+    },
+    "golfina": {
+      "src": "art/golfina.webp",
+      "box": [
+        -45,
+        -81,
+        89,
+        85
+      ],
+      "shadow": true
+    },
+    "mobula": {
+      "src": "art/mobula.webp",
+      "box": [
+        -74,
+        -60,
+        148,
+        120
+      ]
+    },
+    "buckelwal": {
+      "src": "art/buckelwal.webp",
+      "box": [
+        -115,
+        -200,
+        230,
+        230
+      ]
+    },
+    "seeloewe": {
+      "src": "art/seeloewe.webp",
+      "box": [
+        -46,
+        -81,
+        91,
+        85
+      ]
+    },
+    "manta": {
+      "src": "art/manta.webp",
+      "box": [
+        -61,
+        -43,
+        121,
+        85
+      ]
+    },
+    "orca": {
+      "src": "art/orca.webp",
+      "box": [
+        -66,
+        -43,
+        131,
+        85
       ]
     }
   }

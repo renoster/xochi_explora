@@ -25,10 +25,16 @@
     "beach": "D:/AI/xochi/out/ui-home-beach2-22-cutout.png"
   },
   "isles": {
-    "oberbayern": "D:/AI/xochi/out/ui-isle-oberbayern-1-cutout.png",
-    "cancun": "D:/AI/xochi/out/ui-isle-cancun-1-cutout.png",
+    "oberbayern": {
+      "src": "D:/AI/xochi/out/isle-oberbayern-scene.png",
+      "keep": true
+    },
+    "cancun": {
+      "src": "D:/AI/xochi/out/isle-cancun-scene.png",
+      "keep": true
+    },
     "loscabos": {
-      "src": "D:/AI/xochi/out/ui-isle-loscabos-3-round.png",
+      "src": "D:/AI/xochi/out/isle-loscabos-scene.png",
       "keep": true
     }
   },

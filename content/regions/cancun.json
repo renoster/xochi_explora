@@ -36,6 +36,12 @@
       "scale": 1
     },
     {
+      "id": "walhai",
+      "x": 1120,
+      "y": 885,
+      "scale": 0.95
+    },
+    {
       "id": "sacnicte",
       "x": 650,
       "y": 620,
@@ -52,12 +58,6 @@
       "x": 1150,
       "y": 645,
       "scale": 0.9
-    },
-    {
-      "id": "walhai",
-      "x": 1120,
-      "y": 885,
-      "scale": 0.95
     },
     {
       "id": "karettschildkroete",
