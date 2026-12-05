@@ -15,6 +15,7 @@
     voicesFor
   } from '../core/audio.svelte';
   import { applyUpdate, pwa } from '../core/pwa.svelte';
+  import { viewportInfo } from '../core/viewport';
   import { credited, isPlayable, regions, species as allSpecies, speciesOf } from '../core/content';
   import { progress, resetProgress } from '../core/progress.svelte';
   import { restartSession, secondsLeft, session } from '../core/session.svelte';
@@ -42,11 +43,12 @@
   const langs: Lang[] = ['de', 'es'];
 
   // ---------- tech check ----------
-  let diag = $state({ standalone: false, online: true, controlled: false, persisted: false, usage: '' });
+  let diag = $state({ screen: '', standalone: false, online: true, controlled: false, persisted: false, usage: '' });
 
   async function runDiag() {
     refreshVoices();
     const nav = navigator as Navigator & { standalone?: boolean };
+    diag.screen = viewportInfo();
     diag.standalone = matchMedia('(display-mode: standalone)').matches || nav.standalone === true;
     diag.online = navigator.onLine;
     diag.controlled = !!navigator.serviceWorker?.controller;
@@ -229,6 +231,7 @@
           </div>
         {/if}
 
+        <p class="note">🎙 {t.voicesNote}</p>
         {#each langs as lang (lang)}
           {@const list = voicesFor(lang)}
           <h3>{lang === 'de' ? t.voiceDe : t.voiceEs}</h3>
@@ -266,6 +269,7 @@
             <tr><td>{t.voicesDe}</td><td>{voicesFor('de').length} {voicesFor('de').filter((v) => v.local).length ? '✅' : '⚠️'}</td></tr>
             <tr><td>{t.voicesEs}</td><td>{voicesFor('es').length} {hasExactLocale('es') ? '✅ es-MX' : `⚠️ ${t.withoutMx}`}</td></tr>
             <tr><td>{t.upToDate}</td><td>{__APP_VERSION__}</td></tr>
+            <tr><td>{t.screenInfo}</td><td class="small">{diag.screen}</td></tr>
           </tbody>
         </table>
         {#if pwa.error}<p class="note">⚠️ {pwa.error}</p>{/if}
@@ -625,6 +629,9 @@
     white-space: pre-wrap;
     user-select: text;
     -webkit-user-select: text;
+  }
+  .small {
+    font-size: 12px;
   }
   .update {
     width: 100%;
