@@ -33,14 +33,9 @@ button {
   touch-action: manipulation;
 }
 
-/* --app-h is only set by core/viewport.ts on iOS home-screen apps whose viewport stops short of the
-   screen bottom. The transform makes #app the frame for all position:fixed scenes inside it. */
 #app {
   position: fixed;
   inset: 0;
-  bottom: auto;
-  height: var(--app-h, 100%);
-  transform: translateZ(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
