@@ -14,6 +14,14 @@ body {
   background: #2bb5b8;
 }
 
+/* iOS 26/27 home-screen apps get a viewport one status bar short; a document as tall as the screen makes
+   iOS grow it (WebKit bug 301108). core/viewport.ts adds the measured screen height. */
+@media (display-mode: standalone) {
+  html {
+    min-height: min(100lvh, calc(100% + env(safe-area-inset-top)));
+  }
+}
+
 body {
   position: fixed;
   inset: 0;
