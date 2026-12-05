@@ -20,6 +20,11 @@ body {
   html {
     min-height: min(100lvh, calc(100% + env(safe-area-inset-top)));
   }
+  /* the page starts under the 32 pt status bar, and env(safe-area-inset-top) can be 0 there:
+     all top buttons (var(--safe-top, …)) keep clear of the clock */
+  :root {
+    --safe-top: max(env(safe-area-inset-top), 44px);
+  }
 }
 
 body {
