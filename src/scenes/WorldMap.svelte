@@ -18,8 +18,8 @@
   }: { paused?: boolean; intro: Promise<boolean>; onpick: (id: string, intro: Promise<boolean>) => void } = $props();
 
   const spots: Record<string, { left: number; top: number }> = {
-    loscabos: { left: 5, top: 24 },
-    cancun: { left: 35, top: 50 },
+    loscabos: { left: 7, top: 15 },
+    cancun: { left: 35, top: 44 },
     oberbayern: { left: 64, top: 13 }
   };
 

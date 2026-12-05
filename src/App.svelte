@@ -201,7 +201,7 @@
 <style>
   .nav {
     position: fixed;
-    top: max(2vh, env(safe-area-inset-top));
+    top: max(2vh, var(--safe-top, env(safe-area-inset-top)));
     left: max(2vw, env(safe-area-inset-left));
     display: flex;
     gap: 16px;

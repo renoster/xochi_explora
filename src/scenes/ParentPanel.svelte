@@ -325,7 +325,7 @@
     display: grid;
     place-items: center;
     z-index: 100;
-    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    padding: max(16px, var(--safe-top, env(safe-area-inset-top))) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
   .panel {
     background: #fffdf7;

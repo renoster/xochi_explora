@@ -56,7 +56,7 @@
     inset: 0;
     display: grid;
     place-items: center;
-    padding: max(4vh, env(safe-area-inset-top)) 4vw max(4vh, env(safe-area-inset-bottom));
+    padding: max(4vh, var(--safe-top, env(safe-area-inset-top))) 4vw max(4vh, env(safe-area-inset-bottom));
     background: rgba(18, 32, 40, 0.55);
     border: none;
     z-index: 40;

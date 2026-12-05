@@ -213,7 +213,7 @@
   }
   .dots {
     position: absolute;
-    top: max(3vh, env(safe-area-inset-top));
+    top: max(3vh, var(--safe-top, env(safe-area-inset-top)));
     display: flex;
     gap: 10px;
     font-size: 36px;

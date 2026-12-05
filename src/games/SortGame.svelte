@@ -352,7 +352,7 @@
   }
   .dots {
     position: absolute;
-    top: max(3vh, env(safe-area-inset-top));
+    top: max(3vh, var(--safe-top, env(safe-area-inset-top)));
     left: 0;
     right: 0;
     display: flex;
@@ -503,7 +503,7 @@
   .xochi-btn {
     position: absolute;
     right: max(2vw, env(safe-area-inset-right));
-    top: max(1vh, env(safe-area-inset-top));
+    top: max(1vh, var(--safe-top, env(safe-area-inset-top)));
     width: min(15vw, 24vh);
     border: none;
     background: none;
