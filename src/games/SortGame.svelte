@@ -2,6 +2,9 @@
   // "Wer wohnt wo? / ¿Quién vive dónde?" – habitat sorting (spec §8, Seedling: simple drag, snap ~60 px).
   // Never fail, only hint: a wrong home sends the card back and Xochi plays the species' own hint
   // ("Tief im Meer …"), which names its habitat. After a while the right home glows and a hand shows the drag.
+  import Icon from '../ui/Icon.svelte';
+  import ui from '../../content/ui.json';
+  import { settings } from '../core/settings.svelte';
   import { onDestroy, onMount, untrack } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
   import Sticker from '../ui/Sticker.svelte';
@@ -267,6 +270,8 @@
     if (paused) clearTimeout(hintTimer);
     else if (untrack(() => phase === 'ask' && target)) untrack(scheduleHint);
   });
+  /** Painted habitat pictures (art/ui/homes-*), in the painted look. */
+  const pics = $derived(settings.artStyle === 'painted' ? (ui.homes as Record<string, string>) : {});
 </script>
 
 <div class="game">
@@ -277,8 +282,8 @@
   {#if phase === 'done'}
     <div class="done">
       <div class="actions">
-        <button class="round-btn" onclick={again} aria-label="Nochmal / Otra vez">🔁</button>
-        <button class="round-btn" onclick={onback} aria-label="Zurück / Regresar">🏞️</button>
+        <button class="round-btn paper-btn" onclick={again} aria-label="Nochmal / Otra vez"><Icon name="again" emoji="🔁" /></button>
+        <button class="round-btn paper-btn" onclick={onback} aria-label="Zurück / Regresar"><Icon name="back" emoji="🏞️" /></button>
       </div>
     </div>
   {:else if target}
@@ -300,7 +305,7 @@
         {/key}
       </button>
       {#if hand && !dragging}
-        <div class="hand" style="--hx:{hand.x}px; --hy:{hand.y}px" aria-hidden="true">👆</div>
+        <div class="hand" style="--hx:{hand.x}px; --hy:{hand.y}px" aria-hidden="true"><Icon name="hand" emoji="👆" /></div>
       {/if}
     {/key}
   {/if}
@@ -316,7 +321,11 @@
         aria-label={homeLook[h].label}
       >
         {#key wrongHome?.h === h ? wrongHome.n : 0}
-          <span class="icon" class:shake={wrongHome?.h === h}>{homeLook[h].icon}</span>
+          {#if pics[h]}
+            <img class="pic" class:shake={wrongHome?.h === h} src={import.meta.env.BASE_URL + pics[h]} alt="" draggable="false" />
+          {:else}
+            <span class="icon" class:shake={wrongHome?.h === h}>{homeLook[h].icon}</span>
+          {/if}
         {/key}
         <span class="residents">
           {#each placed[h] ?? [] as s (s.id)}
@@ -443,6 +452,13 @@
     line-height: 1;
     filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.15));
   }
+  .pic {
+    width: min(15vw, 21vh);
+    aspect-ratio: 1;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .pic.shake,
   .icon.shake {
     animation: shake 0.5s ease-in-out;
   }
@@ -469,6 +485,9 @@
     gap: 5vw;
   }
   .round-btn {
+    display: grid;
+    place-items: center;
+    padding: 0;
     width: 120px;
     height: 120px;
     border-radius: 50%;
@@ -518,5 +537,25 @@
     15% { opacity: 1; }
     70% { transform: translate(var(--hx), var(--hy)); opacity: 1; }
     100% { transform: translate(var(--hx), var(--hy)); opacity: 0; }
+  }
+  /* painted look (app.css) */
+  :global(html.painted) .home {
+    background: radial-gradient(circle at 50% 30%, var(--paper-light), var(--paper) 75%);
+    border: 3px solid var(--ink-soft);
+    border-radius: 28px 34px 30px 36px;
+    box-shadow: 0 4px 0 rgba(74, 52, 40, 0.2);
+  }
+  :global(html.painted) .home.hover {
+    border-color: var(--ochre);
+  }
+  :global(html.painted) .game {
+    background: var(--paper) var(--paper-img, none) center / cover no-repeat;
+  }
+  :global(html.painted) .dots i {
+    color: rgba(74, 52, 40, 0.18);
+  }
+  :global(html.painted) .dots i.on {
+    color: var(--ochre);
+    text-shadow: none;
   }
 </style>

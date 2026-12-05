@@ -1,0 +1,41 @@
+{
+  "_comment": "Recipe for scripts/ui-export.mjs. Chosen ComfyUI outputs on the painting PC (jobs written by art-src/tools/ui-jobs.cjs). A value may be { src, crop: [x, y, w, h] } to cut away stray bits.",
+  "icons": {
+    "map": {
+      "src": "D:/AI/xochi/out/ui-map-2-cutout.png",
+      "crop": [
+        0,
+        120,
+        560,
+        800
+      ]
+    },
+    "book": "D:/AI/xochi/out/ui-book-4-cutout.png",
+    "ear": "D:/AI/xochi/out/ui-ear-3-cutout.png",
+    "house": "D:/AI/xochi/out/ui-house-3-cutout.png",
+    "lens": "D:/AI/xochi/out/ui-lens-2-cutout.png",
+    "star": "D:/AI/xochi/out/ui-star-2-cutout.png"
+  },
+  "homes": {
+    "water": "D:/AI/xochi/out/ui-home-water3-22-cutout.png",
+    "forest": "D:/AI/xochi/out/ui-home-forest2-22-cutout.png",
+    "jungle": "D:/AI/xochi/out/ui-home-jungle2-23-cutout.png",
+    "mountain": "D:/AI/xochi/out/ui-home-mountain2-22-cutout.png",
+    "desert": "D:/AI/xochi/out/ui-home-desert2-23-cutout.png",
+    "beach": "D:/AI/xochi/out/ui-home-beach2-22-cutout.png"
+  },
+  "isles": {
+    "oberbayern": "D:/AI/xochi/out/ui-isle-oberbayern-1-cutout.png",
+    "cancun": "D:/AI/xochi/out/ui-isle-cancun-1-cutout.png",
+    "loscabos": {
+      "src": "D:/AI/xochi/out/ui-isle-loscabos-3-round.png",
+      "keep": true
+    }
+  },
+  "bg": {
+    "paper": "D:/AI/xochi/out/ui-paper-3.png",
+    "sea": "D:/AI/xochi/out/ui-sea2-14-tint.png",
+    "night": "D:/AI/xochi/out/ui-night-2.png",
+    "leather": "D:/AI/xochi/out/ui-leather-2.png"
+  }
+}

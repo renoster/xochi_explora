@@ -3,6 +3,9 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
   import Island from './bg/Island.svelte';
+  import Icon from '../ui/Icon.svelte';
+  import ui from '../../content/ui.json';
+  import { settings } from '../core/settings.svelte';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
   import { isPlayable, regions, type Region } from '../core/content';
@@ -66,6 +69,8 @@
     void speak(lines('xochi.mapHint', xochi.mapHint)).then((d) => d && scheduleHint());
   }
 
+  /** Painted island pictures (art/ui/isles-*), in the painted look. */
+  const isles = $derived(settings.artStyle === 'painted' ? (ui.isles as Record<string, string>) : {});
   const count = (r: Region) => r.species.filter((p) => p.id in progress.found).length;
 
   onMount(async () => {
@@ -108,13 +113,17 @@
       onclick={() => pick(r)}
       aria-label={r.names.de}
     >
-      <Island id={r.id} sleeping={!isPlayable(r)} />
+      {#if isles[r.id]}
+        <img class="isle" src={import.meta.env.BASE_URL + isles[r.id]} alt="" draggable="false" />
+      {:else}
+        <Island id={r.id} sleeping={!isPlayable(r)} />
+      {/if}
       <span class="label">{r.flag} {r.names.de}</span>
       {#if isPlayable(r)}
         <span class="stars" aria-hidden="true">
           {#each r.species as p (p.id)}<i class:on={p.id in progress.found}></i>{/each}
         </span>
-        {#if n === r.species.length}<span class="crown" aria-hidden="true">⭐</span>{/if}
+        {#if n === r.species.length}<span class="crown" aria-hidden="true"><Icon name="star" emoji="⭐" /></span>{/if}
       {/if}
     </button>
   {/each}
@@ -171,6 +180,11 @@
   .island-btn.sleeping :global(svg) {
     filter: saturate(0.7);
   }
+  .isle {
+    width: 100%;
+    display: block;
+    pointer-events: none;
+  }
   .label {
     display: inline-block;
     margin-top: -4px;
@@ -202,6 +216,9 @@
     top: -6%;
     right: 8%;
     font-size: min(5vw, 48px);
+    width: 1.2em;
+    height: 1.2em;
+    display: grid;
     animation: bob 1.6s ease-in-out infinite alternate;
   }
   .bubble {
@@ -233,5 +250,37 @@
   @keyframes bob {
     from { translate: 0 0; }
     to { translate: 0 -8px; }
+  }
+  /* painted look (app.css) */
+  :global(html.painted) .map {
+    background: #cfe3df var(--sea-img, none) center / cover no-repeat;
+  }
+  :global(html.painted) .sea path {
+    stroke: rgba(74, 52, 40, 0.55);
+  }
+  :global(html.painted) .waves {
+    display: none;
+  }
+  :global(html.painted) .island-btn.sleeping .isle {
+    filter: saturate(0.6) opacity(0.85);
+  }
+  :global(html.painted) .label {
+    background: rgba(251, 247, 238, 0.88);
+    border: 2px solid var(--ink-soft);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 600;
+  }
+  :global(html.painted) .stars i {
+    background: rgba(74, 52, 40, 0.18);
+  }
+  :global(html.painted) .stars i.on {
+    background: var(--ochre);
+    box-shadow: 0 0 0 2px rgba(74, 52, 40, 0.35);
+  }
+  :global(html.painted) .bubble {
+    border: 3px solid rgba(74, 52, 40, 0.4);
+    background: radial-gradient(circle at 40% 35%, rgba(251, 247, 238, 0.85), rgba(251, 247, 238, 0.45) 55%, rgba(159, 200, 196, 0.35));
+    box-shadow: 0 8px 22px rgba(74, 52, 40, 0.18);
   }
 </style>

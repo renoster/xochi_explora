@@ -1,0 +1,30 @@
+{
+  "_comment": "Written by scripts/ui-export.mjs from art-src/ui.json. Do not edit.",
+  "icons": {
+    "map": "art/ui/icons-map.webp",
+    "book": "art/ui/icons-book.webp",
+    "ear": "art/ui/icons-ear.webp",
+    "house": "art/ui/icons-house.webp",
+    "lens": "art/ui/icons-lens.webp",
+    "star": "art/ui/icons-star.webp"
+  },
+  "homes": {
+    "water": "art/ui/homes-water.webp",
+    "forest": "art/ui/homes-forest.webp",
+    "jungle": "art/ui/homes-jungle.webp",
+    "mountain": "art/ui/homes-mountain.webp",
+    "desert": "art/ui/homes-desert.webp",
+    "beach": "art/ui/homes-beach.webp"
+  },
+  "isles": {
+    "oberbayern": "art/ui/isles-oberbayern.webp",
+    "cancun": "art/ui/isles-cancun.webp",
+    "loscabos": "art/ui/isles-loscabos.webp"
+  },
+  "bg": {
+    "paper": "art/ui/bg-paper.webp",
+    "sea": "art/ui/bg-sea.webp",
+    "night": "art/ui/bg-night.webp",
+    "leather": "art/ui/bg-leather.webp"
+  }
+}

@@ -100,4 +100,19 @@
     font-weight: 800;
     color: #8fb0b4;
   }
+  /* painted look (app.css) */
+  :global(html.painted) .face {
+    border-radius: 18% 22% 20% 24%;
+    box-shadow: inset 0 0 0 4px var(--paper-light), 0 0 0 2px var(--ink-soft), 0 6px 14px rgba(74, 52, 40, 0.15);
+  }
+  :global(html.painted) .hidden .face {
+    background: #ece3d0;
+  }
+  :global(html.painted) feFlood {
+    flood-color: #6b5a48;
+  }
+  :global(html.painted) .q {
+    color: var(--ink-soft);
+    font-family: var(--serif);
+  }
 </style>

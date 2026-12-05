@@ -46,3 +46,32 @@ button {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---- Painted look (parent area 🎨 "Gemalt", see docs/ai-art.md): paper, sepia ink, watercolour. ----
+   html.painted is set by App.svelte; --paper-img, --sea-img, --night-img, --leather-img point at public/art/ui/. */
+:root {
+  --ink: #4a3428;
+  --ink-soft: rgba(74, 52, 40, 0.55);
+  --paper: #f4ecdb;
+  --paper-light: #fbf7ee;
+  --ochre: #d9a441;
+  --rose: #d98a8f;
+  --sage: #9fb58c;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+}
+html.painted,
+html.painted body {
+  background: var(--paper) var(--paper-img, none) center / cover no-repeat;
+}
+html.painted body {
+  font-family: var(--serif);
+  color: var(--ink);
+}
+/* A round paper button with an ink rim, used for all child buttons in the painted look. */
+html.painted .paper-btn {
+  background: radial-gradient(circle at 40% 35%, var(--paper-light), var(--paper) 70%, #e8dcc3);
+  border: 3px solid var(--ink-soft);
+  border-radius: 50% 47% 52% 49% / 48% 52% 47% 51%;
+  box-shadow: 0 4px 0 rgba(74, 52, 40, 0.22), 0 8px 18px rgba(74, 52, 40, 0.12);
+  color: var(--ink);
+}

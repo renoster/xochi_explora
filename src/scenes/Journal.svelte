@@ -125,4 +125,36 @@
     0%, 100% { transform: scale(1) rotate(0deg); }
     40% { transform: scale(1.12) rotate(3deg); }
   }
+  /* painted look (app.css) */
+  :global(html.painted) .journal {
+    background: #7a5134 var(--leather-img, none) center / cover no-repeat;
+  }
+  :global(html.painted) .book {
+    background: var(--paper) var(--paper-img, none) center / cover no-repeat;
+    border-radius: 10px 14px 12px 16px;
+    box-shadow: 0 10px 0 #5e3d26, 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+  }
+  :global(html.painted) .book::after {
+    content: '';
+    position: absolute;
+    top: 3%;
+    bottom: 3%;
+    left: calc(50% - 1px);
+    width: 2px;
+    background: rgba(74, 52, 40, 0.18);
+    box-shadow: 0 0 12px 4px rgba(74, 52, 40, 0.08);
+    pointer-events: none;
+  }
+  :global(html.painted) nav button {
+    font-family: var(--serif);
+    font-weight: 600;
+    background: transparent;
+    border: 2px solid var(--ink-soft);
+    color: var(--ink);
+  }
+  :global(html.painted) nav button.active {
+    background: rgba(217, 164, 65, 0.35);
+    border-color: var(--ink);
+  }
 </style>

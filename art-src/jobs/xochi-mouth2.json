@@ -1,0 +1,3 @@
+{"name":"xochi-mouth2","template":"D:/AI/xochi/xochi-mouth-sketch.png","mask":"D:/AI/xochi/xochi-mouth-mask.png","crop":[430,330,416,416],"out":"D:/AI/xochi/out",
+"prompt":"ink and watercolor illustration in the style of a classic natural history book, face of a happy pink speckled axolotl with its wide mouth open as if talking, soft dark red inside of the mouth, pale pink skin with watercolor washes and tiny speckles, fine sepia ink lines","negative":"photo, photorealistic, 3d render, cartoon, anime, vector art, flat colors, clip art, text, watermark, frame, border, low quality, teeth, tongue sticking out",
+"width":1024,"height":1024,"seeds":[1,2,3,4],"steps":32,"cfg":6,"denoise":0.42,"control":0,"vae":"sdxl-vae-fp16-fix.safetensors"}

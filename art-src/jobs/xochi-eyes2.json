@@ -1,0 +1,3 @@
+{"name":"xochi-eyes2","template":"D:/AI/xochi/xochi-eyes-sketch.png","mask":"D:/AI/xochi/xochi-eyes-mask.png","crop":[430,330,416,416],"out":"D:/AI/xochi/out",
+"prompt":"ink and watercolor illustration in the style of a classic natural history book, face of a pink speckled axolotl with both eyes gently closed, peaceful, sleeping, soft curved eyelid lines, pale pink skin with watercolor washes and tiny speckles","negative":"photo, photorealistic, 3d render, cartoon, anime, vector art, flat colors, clip art, text, watermark, frame, border, low quality, teeth, tongue sticking out",
+"width":1024,"height":1024,"seeds":[1,2,3,4],"steps":32,"cfg":6,"denoise":0.42,"control":0,"vae":"sdxl-vae-fp16-fix.safetensors"}

@@ -3,6 +3,7 @@
   // Never fail, only hint: a wrong tap plays that animal's own call, then the riddle sound again.
   import { onDestroy, onMount, untrack } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
+  import Icon from '../ui/Icon.svelte';
   import Sticker from '../ui/Sticker.svelte';
   import { playCall, playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
@@ -156,10 +157,10 @@
 
   {#if phase === 'done'}
     <div class="done">
-      <div class="big-stars" aria-hidden="true">👂⭐</div>
+      <div class="big-stars" aria-hidden="true"><span class="bs"><Icon name="ear" emoji="👂" /></span><span class="bs"><Icon name="star" emoji="⭐" /></span></div>
       <div class="actions">
-        <button class="round-btn" onclick={again} aria-label="Nochmal / Otra vez">🔁</button>
-        <button class="round-btn" onclick={onback} aria-label="Zurück / Regresar">🏞️</button>
+        <button class="round-btn paper-btn" onclick={again} aria-label="Nochmal / Otra vez"><Icon name="again" emoji="🔁" /></button>
+        <button class="round-btn paper-btn" onclick={onback} aria-label="Zurück / Regresar"><Icon name="back" emoji="🏞️" /></button>
       </div>
     </div>
   {:else}
@@ -171,7 +172,7 @@
     >
       <span class="wave w1"></span>
       <span class="wave w2"></span>
-      <span class="icon">🔊</span>
+      <span class="icon"><Icon name="ear" emoji="🔊" /></span>
     </button>
 
     <div class="cards">
@@ -361,5 +362,24 @@
   @keyframes ripple {
     from { transform: scale(1); opacity: 0.9; }
     to { transform: scale(1.7); opacity: 0; }
+  }
+  /* painted look (app.css) */
+  :global(html.painted) .game {
+    background: var(--paper) var(--paper-img, none) center / cover no-repeat;
+  }
+  :global(html.painted) .dots i {
+    color: rgba(74, 52, 40, 0.18);
+  }
+  :global(html.painted) .dots i.on {
+    color: var(--ochre);
+    text-shadow: none;
+  }
+  .bs {
+    display: inline-grid;
+    width: 1.1em;
+    height: 1.1em;
+  }
+  :global(html.painted) .ear.paper-btn {
+    background: radial-gradient(circle at 40% 35%, var(--paper-light), var(--paper) 70%, #e8dcc3);
   }
 </style>

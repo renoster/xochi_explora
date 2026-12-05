@@ -1,0 +1,14 @@
+{
+  "_comment": "Recipe for scripts/xochi-export.mjs. Pixels of the 1024 x 1024 paintings on the painting PC (docs/ai-art.md, jobs art-src/jobs/xochi-*.json).",
+  "base": "D:/AI/xochi/out/xochi-withbag.png",
+  "eyes": "D:/AI/xochi/out/xochi-eyes2-2.png",
+  "mouth": "D:/AI/xochi/out/xochi-mouth2-2.png",
+  "head": [623, 462, 168, 148],
+  "eyesAt": [[563, 455], [705, 452]],
+  "eyeR": 38,
+  "mouthAt": [636, 524, 108, 50],
+  "gills": {
+    "l": { "box": [225, 150, 560, 470], "pivot": [482, 365] },
+    "r": { "box": [700, 150, 1000, 575], "pivot": [768, 388] }
+  }
+}

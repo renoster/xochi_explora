@@ -1,0 +1,13 @@
+{
+  "_comment": "Written by scripts/xochi-export.mjs from art-src/xochi.json. Do not edit.",
+  "w": 640,
+  "h": 486,
+  "pivotL": [
+    45.9,
+    31.2
+  ],
+  "pivotR": [
+    79,
+    34.7
+  ]
+}

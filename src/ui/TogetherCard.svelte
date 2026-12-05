@@ -128,4 +128,10 @@
     from { transform: translateX(110%); }
     to { transform: translateX(0); }
   }
+  /* painted look (app.css) */
+  :global(html.painted) .card {
+    background: rgba(251, 247, 238, 0.97);
+    color: var(--ink);
+    border-left-color: var(--ochre);
+  }
 </style>

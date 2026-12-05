@@ -2,6 +2,7 @@
   // "Wo ist …? / ¿Dónde está …?" (spec §8 "Find it!", Seedling: 3 big choices, never fail, only hint).
   import { onDestroy, onMount, untrack } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
+  import Icon from '../ui/Icon.svelte';
   import Sticker from '../ui/Sticker.svelte';
   import { playCall, playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
@@ -125,10 +126,10 @@
 
   {#if phase === 'done'}
     <div class="done">
-      <div class="big-stars" aria-hidden="true">⭐⭐⭐</div>
+      <div class="big-stars" aria-hidden="true">{#each [0, 1, 2] as i (i)}<span class="bs"><Icon name="star" emoji="⭐" /></span>{/each}</div>
       <div class="actions">
-        <button class="round-btn" onclick={again} aria-label="Nochmal / Otra vez">🔁</button>
-        <button class="round-btn" onclick={onback} aria-label="Zurück / Regresar">🏞️</button>
+        <button class="round-btn paper-btn" onclick={again} aria-label="Nochmal / Otra vez"><Icon name="again" emoji="🔁" /></button>
+        <button class="round-btn paper-btn" onclick={onback} aria-label="Zurück / Regresar"><Icon name="back" emoji="🏞️" /></button>
       </div>
     </div>
   {:else}
@@ -275,5 +276,21 @@
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-10px) rotate(-3deg); }
     75% { transform: translateX(10px) rotate(3deg); }
+  }
+  /* painted look (app.css) */
+  :global(html.painted) .game {
+    background: var(--paper) var(--paper-img, none) center / cover no-repeat;
+  }
+  :global(html.painted) .dots i {
+    color: rgba(74, 52, 40, 0.18);
+  }
+  :global(html.painted) .dots i.on {
+    color: var(--ochre);
+    text-shadow: none;
+  }
+  .bs {
+    display: inline-grid;
+    width: 1.1em;
+    height: 1.1em;
   }
 </style>

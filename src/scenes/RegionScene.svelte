@@ -2,6 +2,7 @@
   // A region scene: tap to discover every species (spec §8 "Discover"), Xochi hints after idle time.
   import { onDestroy, onMount, untrack, type Component } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
+  import Icon from '../ui/Icon.svelte';
   import PhotoPop from '../ui/PhotoPop.svelte';
   import SpeciesActor from '../species/SpeciesActor.svelte';
   import OberbayernBg from './bg/OberbayernBg.svelte';
@@ -175,13 +176,13 @@
   </button>
 
   <div class="games">
-    <button class="game-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas">🧩</button>
+    <button class="game-btn paper-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
     {#if voicedFound >= 2}
-      <button class="game-btn sound" onclick={onsound} aria-label="Hörspiel / Juego de sonidos">👂</button>
+      <button class="game-btn paper-btn sound" onclick={onsound} aria-label="Hörspiel / Juego de sonidos"><Icon name="ear" emoji="👂" /></button>
     {/if}
     {#if foundCount >= 3}
-      <button class="game-btn sort" onclick={onsort} aria-label="Wer wohnt wo? / ¿Quién vive dónde?">🏡</button>
-      <button class="game-btn" class:ready={allFound} onclick={onfind} aria-label="Suchspiel / Juego de buscar">🔍</button>
+      <button class="game-btn paper-btn sort" onclick={onsort} aria-label="Wer wohnt wo? / ¿Quién vive dónde?"><Icon name="house" emoji="🏡" /></button>
+      <button class="game-btn paper-btn" class:ready={allFound} onclick={onfind} aria-label="Suchspiel / Juego de buscar"><Icon name="lens" emoji="🔍" /></button>
     {/if}
   </div>
 </div>
@@ -226,6 +227,9 @@
     line-height: 1;
     box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
     animation: pop-in 0.5s ease-out;
+    display: grid;
+    place-items: center;
+    padding: 0;
   }
   .game-btn.puzzle {
     background: #8fd3a4;
@@ -249,5 +253,9 @@
   @keyframes pulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.1); }
+  }
+  /* painted look (app.css): one paper colour for all game buttons */
+  :global(html.painted) .game-btn.paper-btn {
+    background: radial-gradient(circle at 40% 35%, var(--paper-light), var(--paper) 70%, #e8dcc3);
   }
 </style>

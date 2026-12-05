@@ -1,5 +1,6 @@
 <script lang="ts">
   import Xochi from '../ui/Xochi.svelte';
+  import Icon from '../ui/Icon.svelte';
 
   /** "Tap Xochi to start": the first tap unlocks audio and speech on iOS. */
   let { onstart }: { onstart: () => void } = $props();
@@ -14,7 +15,7 @@
 
   <button class="start" onclick={onstart} aria-label="Start">
     <div class="ring"><Xochi mood="idle" /></div>
-    <div class="tap" aria-hidden="true">👆</div>
+    <div class="tap" aria-hidden="true"><Icon name="hand" emoji="👆" /></div>
   </button>
 
   <p class="title">Xochi Explora</p>
@@ -56,6 +57,9 @@
     right: 4%;
     bottom: 2%;
     font-size: min(9vw, 12vh);
+    width: 1.1em;
+    height: 1.1em;
+    display: grid;
     animation: tap 1.4s ease-in-out infinite;
   }
   .title {
@@ -84,5 +88,23 @@
   @keyframes rise {
     from { transform: translateY(0); opacity: 0.9; }
     to { transform: translateY(-110vh); opacity: 0; }
+  }
+  /* painted look (app.css) */
+  :global(html.painted) .splash {
+    background: var(--paper) var(--paper-img, none) center / cover no-repeat;
+  }
+  :global(html.painted) .ring {
+    background: radial-gradient(circle at 46% 44%, rgba(159, 200, 196, 0.55), rgba(159, 200, 196, 0.32) 52%, rgba(196, 214, 170, 0.18) 68%, transparent 71%);
+    box-shadow: none;
+  }
+  :global(html.painted) .title {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    text-shadow: none;
+  }
+  :global(html.painted) .bubbles span {
+    background: rgba(143, 184, 196, 0.28);
   }
 </style>

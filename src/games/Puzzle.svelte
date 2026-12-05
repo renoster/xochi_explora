@@ -7,6 +7,7 @@
   // No timer, no score; after a while without progress Xochi shows where one piece goes.
   import { onDestroy, onMount, untrack } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
+  import Icon from '../ui/Icon.svelte';
   import PuzzlePicture from './PuzzlePicture.svelte';
   import { GRIDS, PIC_H, PIC_W, makeEdges, piecePath, type Edges } from './puzzle';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
@@ -249,8 +250,8 @@
 
     {#if phase === 'done'}
       <div class="actions">
-        <button class="round-btn" onclick={setup} aria-label="Neues Puzzle / Otro rompecabezas">🧩</button>
-        <button class="round-btn" onclick={onback} aria-label="Zurück / Regresar">🏞️</button>
+        <button class="round-btn paper-btn" onclick={setup} aria-label="Neues Puzzle / Otro rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
+        <button class="round-btn paper-btn" onclick={onback} aria-label="Zurück / Regresar"><Icon name="back" emoji="🏞️" /></button>
       </div>
     {/if}
   {/if}
@@ -385,5 +386,9 @@
   @keyframes pop-in {
     from { transform: scale(0); }
     to { transform: scale(1); }
+  }
+  /* painted look (app.css) */
+  :global(html.painted) .puzzle {
+    background: var(--paper) var(--paper-img, none) center / cover no-repeat;
   }
 </style>

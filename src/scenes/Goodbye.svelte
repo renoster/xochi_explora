@@ -85,4 +85,29 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-14px); }
   }
+  /* painted look (app.css) */
+  :global(html.painted) .night {
+    background: #1d2c45 var(--night-img, none) center / cover no-repeat;
+  }
+  :global(html.painted) .moon {
+    display: none;
+  }
+  :global(html.painted) .star {
+    opacity: 0.6;
+  }
+  :global(html.painted) .bubble {
+    border-color: rgba(251, 247, 238, 0.45);
+    background: radial-gradient(circle at 40% 35%, rgba(251, 247, 238, 0.32), rgba(251, 247, 238, 0.08) 60%);
+  }
+  :global(html.painted) .bye {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    color: #f6ecd2;
+    text-shadow: 0 1px 3px rgba(10, 20, 40, 0.8), 0 0 18px rgba(10, 20, 40, 0.6);
+  }
+  /* the sleeping "z z" reads light on the night sky */
+  :global(html.painted) .night :global(.zzz) {
+    color: #f6ecd2;
+  }
 </style>

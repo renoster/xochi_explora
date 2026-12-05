@@ -11,6 +11,8 @@
   import TogetherCard from './ui/TogetherCard.svelte';
   import ParentPanel from './scenes/ParentPanel.svelte';
   import HoldGate from './ui/HoldGate.svelte';
+  import Icon from './ui/Icon.svelte';
+  import ui from '../content/ui.json';
   import { audioBusy, playSfx, sayAll, stopAll, unlockAudio, type Line } from './core/audio.svelte';
   import { settings, type Narration } from './core/settings.svelte';
   import { session } from './core/session.svelte';
@@ -28,6 +30,13 @@
     | { name: 'sort'; id: string }
     | { name: 'goodbye' }
     | { name: 'journal'; back: Screen };
+
+  // The painted look (app.css html.painted): paper, ink and the painted backgrounds as CSS variables.
+  $effect(() => {
+    const html = document.documentElement;
+    html.classList.toggle('painted', settings.artStyle === 'painted');
+    for (const [k, v] of Object.entries(ui.bg as Record<string, string>)) html.style.setProperty(`--${k}-img`, `url(${import.meta.env.BASE_URL}${v})`);
+  });
 
   let started = $state(false);
   let parentOpen = $state(false);
@@ -159,17 +168,17 @@
   {#if screen.name !== 'goodbye'}
   <div class="nav">
     {#if screen.name !== 'map'}
-      <button class="nav-btn" onclick={back} aria-label="Zurück / Regresar">
-        {screen.name === 'region' ? '🗺️' : '⬅️'}
+      <button class="nav-btn paper-btn" onclick={back} aria-label="Zurück / Regresar">
+        {#if screen.name === 'region'}<Icon name="map" emoji="🗺️" />{:else}<Icon name="back" emoji="⬅️" />{/if}
       </button>
     {/if}
     {#if screen.name === 'map' || screen.name === 'region'}
       {#key foundTotal}
-        <button class="nav-btn journal" class:bump={foundTotal > 0} onclick={openJournal} aria-label="Forschertagebuch / Diario">📖</button>
+        <button class="nav-btn paper-btn journal" class:bump={foundTotal > 0} onclick={openJournal} aria-label="Forschertagebuch / Diario"><Icon name="book" emoji="📖" /></button>
       {/key}
     {/if}
     {#if settings.together}
-      <button class="nav-btn lang" onclick={cycleNarration} aria-label="Sprache / Idioma">{flag[settings.narration]}</button>
+      <button class="nav-btn paper-btn lang" onclick={cycleNarration} aria-label="Sprache / Idioma">{flag[settings.narration]}</button>
     {/if}
   </div>
   {/if}
@@ -207,6 +216,11 @@
     font-size: 46px;
     line-height: 1;
     box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+  }
+  .nav-btn {
+    display: grid;
+    place-items: center;
+    padding: 0;
   }
   .nav-btn:active {
     transform: scale(0.93);
@@ -252,5 +266,12 @@
   @keyframes turn {
     0%, 30% { transform: rotate(0deg); }
     60%, 100% { transform: rotate(-90deg); }
+  }
+  /* painted look (app.css) */
+  @media (orientation: portrait) {
+    :global(html.painted) .rotate {
+      background: var(--paper) var(--paper-img, none) center / cover no-repeat;
+      color: var(--ink);
+    }
   }
 </style>

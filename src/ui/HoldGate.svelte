@@ -79,4 +79,12 @@
     height: 100%;
     position: relative;
   }
+  /* painted look: an ink gear on a paper disc, the hold ring fills ochre */
+  :global(html.painted) .gate {
+    color: var(--ink-soft);
+    background: conic-gradient(var(--ochre) calc(var(--p) * 360deg), rgba(74, 52, 40, 0.25) 0) border-box;
+  }
+  :global(html.painted) .gate::before {
+    background: var(--paper-light);
+  }
 </style>
