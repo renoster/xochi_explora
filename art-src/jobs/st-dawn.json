@@ -1,0 +1,22 @@
+{
+  "name": "st-dawn",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific nature plate, precise fine ink linework with delicate watercolor wash, accurate detail, wide panoramic view of a prehistoric fern valley in the morning as the sun breaks through thinning grey clouds, warm golden sunbeams, fresh young green fern shoots sprouting from the ground, in the foreground three small brown feathered ground birds like quails pecking seeds on the ground, hopeful and gentle, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cgi, vector art, cartoon, anime, blurry, sepia, aged paper stains, text, letters, labels, caption, title, plate number, margin, watermark, signature, frame, border, people, boats, ships, buildings, houses, city, low quality, neon, fire, flames, lava, explosion, burning, smoke from fire, skull, bones, dead animals, scary, horror, dinosaurs, big animals, parrots, chickens, eagle, owl",
+  "width": 1344,
+  "height": 832,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "steps": 32,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors"
+}

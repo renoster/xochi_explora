@@ -6,7 +6,8 @@
     "ear": "art/ui/icons-ear.webp",
     "house": "art/ui/icons-house.webp",
     "lens": "art/ui/icons-lens.webp",
-    "star": "art/ui/icons-star.webp"
+    "star": "art/ui/icons-star.webp",
+    "comet": "art/ui/icons-comet.webp"
   },
   "homes": {
     "water": "art/ui/homes-water.webp",
@@ -28,6 +29,11 @@
     "paper": "art/ui/bg-paper.webp",
     "sea": "art/ui/bg-sea.webp",
     "night": "art/ui/bg-night.webp",
-    "leather": "art/ui/bg-leather.webp"
+    "leather": "art/ui/bg-leather.webp",
+    "story-meteor": "art/ui/bg-story-meteor.webp",
+    "story-impact": "art/ui/bg-story-impact.webp",
+    "story-dark": "art/ui/bg-story-dark.webp",
+    "story-dawn": "art/ui/bg-story-dawn.webp",
+    "story-today": "art/ui/bg-story-today.webp"
   }
 }

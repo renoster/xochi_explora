@@ -867,6 +867,29 @@ Each count covers 4 kid facts, 5 parent facts and the 2 profile fields. A fact c
 
 ---
 
+## Asteroid story in Dino-Zeit (`content/lines/story.json`)
+
+Checked by Claude web research on 2026-12-07. Parent review is still pending.
+
+The story is told for a 3-year-old, so it simplifies on purpose. It contains no fire and nobody in danger, and the big dinosaurs simply "were not there any more".
+
+| Line | Claim | Source |
+|---|---|---|
+| story.dinos | T. rex and Triceratops lived until the end of the dinosaur era | Both are known from the Hell Creek Formation, the last layers before the impact |
+| story.stone | A stone from space, "as big as a mountain" | About 10 km across: [Brugger et al. 2017, PNAS (PMC5594694)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5594694) |
+| story.fell | It fell into the sea at Yucatán, where Cancún is too; the crater is now hidden underground | The Chicxulub crater lies under the Yucatán Peninsula (Cancún is on the same peninsula, about 300 km from the crater centre). The impact was in a shallow sea. The crater is buried under younger rock. |
+| story.dark | Dust hid the sun, and it was dark and cold for a long time | [Brugger et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5594694) (darkness for 1–2 years, cold for 3–4 years); [Smithsonian 2023, fine dust](https://www.smithsonianmag.com/smart-news/dust-may-have-triggered-the-global-winter-that-killed-the-dinosaurs-180983165/) (no photosynthesis for about 620 days) |
+| story.gone | Plants stopped growing well, so the big dinosaurs found too little food | Same sources: photosynthesis collapsed and the food chains broke down |
+| story.birds | A few small feathered dinosaurs survived by eating seeds | [Audubon: how birds survived](https://www.audubon.org/news/how-birds-survived-asteroid-impact-wiped-out-dinosaurs) (small ground-living birds); [Larson et al. 2016, via CS Monitor](https://www.csmonitor.com/Science/2016/0421/Did-seeds-help-birds-become-the-only-living-dinosaurs) (seed eaters) |
+| story.today | Birds are the dinosaurs of today | Birds are living theropod dinosaurs (scientific consensus) |
+
+### Parent should double-check
+- "da, wo heute auch Cancún ist" means "on the same peninsula". The crater centre lies near Chicxulub Puerto on the north coast, about 300 km from Cancún.
+- Scientists still discuss whether soot or fine dust darkened the sky more. The story only says "Staub" (dust).
+- "Ihre Enkel sind die Vögel" is a picture for "descendants". The Urvogel (Archaeopteryx) in the last picture is a relative, not the direct ancestor of today's birds.
+
+---
+
 ## General notes for the parent
 - Spanish text was written as Mexican Spanish (tecolotitos, chapuzón, gis, banqueta, etc.). A native speaker review is still recommended under the spec.
 - Wikipedia is listed twice (cardón, Xantus) only as a lead. Each of those claims also has another source.

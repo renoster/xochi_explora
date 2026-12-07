@@ -27,7 +27,8 @@
     onpuzzle,
     onsound,
     onsort,
-    ondig
+    ondig,
+    onstory
   }: {
     region: Region;
     paused?: boolean;
@@ -37,6 +38,7 @@
     onsound: () => void;
     onsort: () => void;
     ondig: () => void;
+    onstory: () => void;
   } = $props();
 
   const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg, dinos: DinoBg };
@@ -186,6 +188,7 @@
   <div class="games">
     <button class="game-btn paper-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
     {#if canDig}
+      <button class="game-btn paper-btn story" onclick={onstory} aria-label="Geschichte / Historia"><Icon name="comet" emoji="☄️" /></button>
       <button class="game-btn paper-btn dig" onclick={ondig} aria-label="Ausgraben / Excavar"><Icon name="brush" emoji="🖌️" /></button>
     {/if}
     {#if voicedFound >= 2}
@@ -250,6 +253,9 @@
   }
   .game-btn.sort {
     background: #9fd8f2;
+  }
+  .game-btn.story {
+    background: #b9b3e0;
   }
   .game-btn.dig {
     background: #e9cf98;

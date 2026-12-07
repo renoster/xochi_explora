@@ -8,6 +8,8 @@
   import SoundGame from './games/SoundGame.svelte';
   import SortGame from './games/SortGame.svelte';
   import Dig from './games/Dig.svelte';
+  import Story from './games/Story.svelte';
+  import storyLines from '../content/lines/story.json';
   import Goodbye from './scenes/Goodbye.svelte';
   import TogetherCard from './ui/TogetherCard.svelte';
   import ParentPanel from './scenes/ParentPanel.svelte';
@@ -30,6 +32,7 @@
     | { name: 'sound'; id: string }
     | { name: 'sort'; id: string }
     | { name: 'dig'; id: string }
+    | { name: 'story'; id: string }
     | { name: 'goodbye' }
     | { name: 'journal'; back: Screen };
 
@@ -46,7 +49,7 @@
   let intro: Promise<boolean> = $state.raw(Promise.resolve(true));
 
   const region = $derived(
-    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig'
+    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story'
       ? regionById(screen.id) : undefined
   );
   const foundTotal = $derived(Object.keys(progress.found).length);
@@ -138,10 +141,16 @@
     go({ name: 'dig', id: screen.id }, lines('xochi.digIntro', xochi.digIntro));
   }
 
+  function openStory() {
+    if (screen.name !== 'region') return;
+    void playSfx('pop');
+    go({ name: 'story', id: screen.id }, lines('story.intro', storyLines.intro));
+  }
+
   function back() {
     void playSfx('pop');
     if (screen.name === 'journal') go(screen.back);
-    else if (screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig') go({ name: 'region', id: screen.id });
+    else if (screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story') go({ name: 'region', id: screen.id });
     else go({ name: 'map' });
   }
 
@@ -158,7 +167,7 @@
     {#if screen.name === 'map'}
       <WorldMap paused={parentOpen} {intro} onpick={(id, p) => go({ name: 'region', id }, p)} />
     {:else if screen.name === 'region' && region}
-      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} onsound={openSound} onsort={openSort} ondig={openDig} />
+      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} onsound={openSound} onsort={openSort} ondig={openDig} onstory={openStory} />
     {:else if screen.name === 'find' && region}
       <FindIt {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'puzzle' && region}
@@ -167,6 +176,8 @@
       <SoundGame {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'sort' && region}
       <SortGame {region} paused={parentOpen} {intro} onback={back} />
+    {:else if screen.name === 'story' && region}
+      <Story paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'dig' && region}
       <Dig {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'goodbye'}

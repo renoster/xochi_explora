@@ -1,0 +1,22 @@
+{
+  "name": "st-dark",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific nature plate, precise fine ink linework with delicate watercolor wash, accurate detail, wide panoramic view of a quiet prehistoric fern valley under a thick grey hazy dusty sky, the sun only a faint pale disk behind the haze, dim cold bluish grey light, drooping brown ferns and bare cycads, a few patches of frost on the ground, still and quiet, muted colors, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cgi, vector art, cartoon, anime, blurry, sepia, aged paper stains, text, letters, labels, caption, title, plate number, margin, watermark, signature, frame, border, people, boats, ships, buildings, houses, city, low quality, neon, fire, flames, lava, explosion, burning, smoke from fire, skull, bones, dead animals, scary, horror, dinosaurs, animals, birds, snow storm, people, night city",
+  "width": 1344,
+  "height": 832,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "steps": 32,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors"
+}

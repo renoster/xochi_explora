@@ -1,0 +1,22 @@
+{
+  "name": "st-impact2",
+  "template": "D:/AI/xochi/st-impact-sketch.png",
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific nature plate, precise fine ink linework with delicate watercolor wash, accurate detail, wide panoramic view of a calm prehistoric tropical sea from a quiet green coast with palms, far away on the horizon a huge billowing tower of grey and brown dust clouds rises from the sea high into the sky, like a giant thunderstorm cloud, calm water in front, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, sepia, text, letters, caption, watermark, signature, frame, border, people, boats, buildings, fire, flames, lava, explosion, red sky, nuclear, dinosaurs, animals",
+  "width": 1344,
+  "height": 832,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "steps": 32,
+  "cfg": 6.5,
+  "denoise": 0.6,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors"
+}

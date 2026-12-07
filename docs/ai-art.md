@@ -101,3 +101,10 @@ The jobs are written by `art-src/tools/dino-jobs.cjs` (`sketch` mode) and `dino-
    - **Archaeopteryx:** a long-legged sketch came back as a heron. A crow-sized sketch with short legs, a toothed snout, wing claws and feather tips on the wing gave `dn-archaeopteryx-c3` seed 22.
 3. **Sorting game ("plants or hunters"):** the plants picture is a fern bunch. A footprint looked like leaves and words alone gave whole T. rex heads, so the hunters picture is a fossil tooth painted over `tooth-sketch.cjs` (`ui-home-hunters4` seed 3).
 4. **World map:** `dino-isle.cjs` cuts the round island from the scene and puts the Brachiosaurus into it.
+5. **Asteroid story** (`src/games/Story.svelte`): the jobs are written by `art-src/tools/story-jobs.cjs`. Every picture was painted from words, 6 seeds each, and is kept calm on purpose, with no fire or lava.
+   - **Stone in the sky:** `st-meteor` seed 66.
+   - **Dust cloud:** from words alone SDXL only painted a calm coast. `story-impact.cjs` draws a rough dust bank onto `st-impact-44`, which is then repainted at denoise 0.6, giving `st-impact2` seed 3.
+   - **Dark and cold:** SDXL never paints really dark. `story-dark.cjs` darkens and cools `st-dark-55`, adds a pale hidden sun, and cuts off the caption and the paper edge.
+   - **Small birds:** `st-dawn` seed 44. The empty valley for the finale is `st-dawn` seed 66, with Archaeopteryx, Eisvogel and Kolibri placed by the app.
+   - **Button:** the stone `ui-comet` seed 5. SDXL painted no tail.
+   - The pictures are exported as `bg` entries in `art-src/ui.json`. The story uses them in both art styles; only the animals follow the 🎨 setting.

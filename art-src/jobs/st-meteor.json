@@ -1,0 +1,22 @@
+{
+  "name": "st-meteor",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific nature plate, precise fine ink linework with delicate watercolor wash, accurate detail, wide panoramic view of a calm prehistoric tropical sea coast at dusk, low green shore with cycads and tree ferns on the left, calm turquoise sea, a soft orange and violet evening sky with the first stars, one bright white meteor with a long glowing tail high in the sky crossing diagonally, peaceful, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cgi, vector art, cartoon, anime, blurry, sepia, aged paper stains, text, letters, labels, caption, title, plate number, margin, watermark, signature, frame, border, people, boats, ships, buildings, houses, city, low quality, neon, fire, flames, lava, explosion, burning, smoke from fire, skull, bones, dead animals, scary, horror, dinosaurs, animals, birds, moon, planets, many meteors",
+  "width": 1344,
+  "height": 832,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "steps": 32,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors"
+}

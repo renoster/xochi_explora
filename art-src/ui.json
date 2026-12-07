@@ -14,7 +14,8 @@
     "ear": "D:/AI/xochi/out/ui-ear-3-cutout.png",
     "house": "D:/AI/xochi/out/ui-house-3-cutout.png",
     "lens": "D:/AI/xochi/out/ui-lens-2-cutout.png",
-    "star": "D:/AI/xochi/out/ui-star-2-cutout.png"
+    "star": "D:/AI/xochi/out/ui-star-2-cutout.png",
+    "comet": "D:/AI/xochi/out/ui-comet-5-cutout.png"
   },
   "homes": {
     "water": "D:/AI/xochi/out/ui-home-water3-22-cutout.png",
@@ -48,6 +49,11 @@
     "paper": "D:/AI/xochi/out/ui-paper-3.png",
     "sea": "D:/AI/xochi/out/ui-sea2-14-tint.png",
     "night": "D:/AI/xochi/out/ui-night-2.png",
-    "leather": "D:/AI/xochi/out/ui-leather-2.png"
+    "leather": "D:/AI/xochi/out/ui-leather-2.png",
+    "story-meteor": "D:/AI/xochi/out/st-meteor-66.png",
+    "story-impact": "D:/AI/xochi/out/st-impact2-3.png",
+    "story-dark": "D:/AI/xochi/out/st-dark-55-dim.png",
+    "story-dawn": "D:/AI/xochi/out/st-dawn-44.png",
+    "story-today": "D:/AI/xochi/out/st-dawn-66.png"
   }
 }

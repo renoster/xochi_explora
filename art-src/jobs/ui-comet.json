@@ -1,0 +1,23 @@
+{
+  "name": "ui-comet",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific nature plate, precise fine ink linework with delicate watercolor wash, accurate detail, a single small round grey space rock meteor with a soft glowing white and pale yellow tail streaking diagonally, isolated on plain white background, centered, simple",
+  "negative": "photo, photorealistic, 3d render, cgi, vector art, cartoon, anime, blurry, sepia, aged paper stains, text, letters, labels, caption, title, plate number, margin, watermark, signature, frame, border, people, boats, ships, buildings, houses, city, low quality, neon, fire, flames, lava, explosion, burning, smoke from fire, skull, bones, dead animals, scary, horror, planet, moon, sun, landscape, ground, sky background, many stars",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "cutout": true,
+  "vae": "sdxl-vae-fp16-fix.safetensors"
+}
