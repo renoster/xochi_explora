@@ -44,6 +44,10 @@
     "eats": {
       "de": "Der Stegosaurus frisst Pflanzen – Farne und niedrige Büsche!",
       "es": "El Estegosaurio come plantas: ¡helechos y arbustos bajitos!"
+    },
+    "fossil": {
+      "de": "Den Stegosaurus hat man in Amerika ausgegraben. Seine Platten sind aus Knochen!",
+      "es": "Al Estegosaurio lo desenterraron en Estados Unidos. ¡Sus placas son de hueso!"
     }
   },
   "facts": [
@@ -154,7 +158,8 @@
         "title": "Natural History Museum London – Dino Directory: Stegosaurus (length up to 9 m, plum-sized brain)",
         "supports": [
           "stegosaurus.fact.3",
-          "profile.size"
+          "profile.size",
+          "kid.fossil"
         ]
       },
       {
@@ -167,7 +172,8 @@
           "stegosaurus.parent.1",
           "stegosaurus.parent.2",
           "profile.size",
-          "profile.status"
+          "profile.status",
+          "kid.fossil"
         ]
       },
       {

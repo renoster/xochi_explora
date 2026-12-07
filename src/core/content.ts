@@ -53,7 +53,7 @@ export interface Species {
   };
   anim: Anim[];
   /** `eats` (dinosaurs): what it eats, said when it lands in the wrong group of the diet sorting game. */
-  kid: { intro: Bi; hint: Bi; where: Bi; eats?: Bi };
+  kid: { intro: Bi; hint: Bi; where: Bi; eats?: Bi; fossil?: Bi };
   facts: Fact[];
   parentCard: {
     profile: { size: Bi; status: Bi };

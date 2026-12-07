@@ -17,6 +17,7 @@
   import { discover, isFound, progress } from '../core/progress.svelte';
   import { praise } from '../core/praise';
   import { showPeek } from '../core/together.svelte';
+  import { fossilById } from '../games/fossils';
 
   let {
     region,
@@ -25,7 +26,8 @@
     onfind,
     onpuzzle,
     onsound,
-    onsort
+    onsort,
+    ondig
   }: {
     region: Region;
     paused?: boolean;
@@ -34,6 +36,7 @@
     onpuzzle: () => void;
     onsound: () => void;
     onsort: () => void;
+    ondig: () => void;
   } = $props();
 
   const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg, dinos: DinoBg };
@@ -50,6 +53,8 @@
   const foundCount = $derived(region.species.filter((p) => p.id in progress.found).length);
   const allFound = $derived(foundCount === region.species.length);
   // The sound game needs two animals with a call of their own that she has already met.
+  // Dino-Zeit: dig up fossils (games/Dig.svelte) when the region has skeletons.
+  const canDig = $derived(region.species.some((p) => fossilById(p.id)));
   const voicedFound = $derived(voicedOf(region.id).filter((s) => s.id in progress.found).length);
 
   async function speak(ls: Line[], opts: { delay?: number; happyFirst?: boolean } = {}) {
@@ -180,6 +185,9 @@
 
   <div class="games">
     <button class="game-btn paper-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
+    {#if canDig}
+      <button class="game-btn paper-btn dig" onclick={ondig} aria-label="Ausgraben / Excavar"><Icon name="brush" emoji="🖌️" /></button>
+    {/if}
     {#if voicedFound >= 2}
       <button class="game-btn paper-btn sound" onclick={onsound} aria-label="Hörspiel / Juego de sonidos"><Icon name="ear" emoji="👂" /></button>
     {/if}
@@ -242,6 +250,9 @@
   }
   .game-btn.sort {
     background: #9fd8f2;
+  }
+  .game-btn.dig {
+    background: #e9cf98;
   }
   .game-btn.ready {
     animation: pulse 1.6s ease-in-out infinite;

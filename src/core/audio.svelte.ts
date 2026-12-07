@@ -35,7 +35,8 @@ const SFX = {
   song: 'audio/sfx/song.wav',
   bark: 'audio/sfx/bark.wav',
   clicks: 'audio/sfx/clicks.wav',
-  stomp: 'audio/sfx/stomp.wav'
+  stomp: 'audio/sfx/stomp.wav',
+  brush: 'audio/sfx/brush.wav'
 } as const;
 export type Sfx = keyof typeof SFX;
 

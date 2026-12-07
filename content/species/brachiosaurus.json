@@ -45,6 +45,10 @@
     "eats": {
       "de": "Der Brachiosaurus frisst Pflanzen – ganz oben aus den Bäumen!",
       "es": "El Braquiosaurio come plantas, ¡desde lo más alto de los árboles!"
+    },
+    "fossil": {
+      "de": "Ein einziger Armknochen vom Brachiosaurus ist größer als Papa!",
+      "es": "¡Un solo hueso del brazo del Braquiosaurio es más alto que papá!"
     }
   },
   "facts": [
@@ -161,7 +165,8 @@
           "brachiosaurus.parent.2",
           "brachiosaurus.parent.3",
           "profile.size",
-          "profile.status"
+          "profile.status",
+          "kid.fossil"
         ]
       },
       {

@@ -44,6 +44,10 @@
     "eats": {
       "de": "Der Triceratops frisst Pflanzen. Mit seinem Schnabel knabbert er Blätter!",
       "es": "El Tricerátops come plantas. ¡Mordisquea hojas con su pico!"
+    },
+    "fossil": {
+      "de": "Vom Triceratops hat man schon ganz viele Schädel gefunden – mit Hörnern!",
+      "es": "¡Del Tricerátops han encontrado muchísimos cráneos, con todo y cuernos!"
     }
   },
   "facts": [
@@ -196,6 +200,13 @@
         "title": "Museo del Desierto, Saltillo (Coahuila) – dinosaurs of Coahuila",
         "supports": [
           "realWorld"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Triceratops",
+        "title": "Wikipedia – Triceratops (one of the most common dinosaurs of the Hell Creek Formation; many skulls known)",
+        "supports": [
+          "kid.fossil"
         ]
       }
     ]

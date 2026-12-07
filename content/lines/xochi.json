@@ -154,5 +154,25 @@
   "skeletonPhoto": {
     "de": "Schau mal! So sehen seine echten Knochen im Museum aus.",
     "es": "¡Mira! Así se ven sus huesos de verdad en el museo."
+  },
+  "digIntro": {
+    "de": "Wir sind Dino-Forscher! Wisch mit dem Finger den Sand weg. Was liegt wohl darunter?",
+    "es": "¡Somos exploradores de dinos! Quita la arena con el dedo. ¿Qué habrá debajo?"
+  },
+  "digHint": {
+    "de": "Wisch den Sand weg! Da schaut schon ein Knochen raus.",
+    "es": "¡Quita la arena! Ya se asoma un hueso."
+  },
+  "digFound": {
+    "de": "Knochen! Oh, sie sind durcheinandergepurzelt. Setz sie wieder zusammen!",
+    "es": "¡Huesos! Ay, se revolvieron. ¡Ármalos otra vez!"
+  },
+  "digBuildHint": {
+    "de": "Zieh den Knochen an seinen Platz!",
+    "es": "¡Lleva el hueso a su lugar!"
+  },
+  "digDone": {
+    "de": "Schau mal! Aus den Knochen wird ein Dino!",
+    "es": "¡Mira! ¡Los huesos se convierten en un dino!"
   }
 }

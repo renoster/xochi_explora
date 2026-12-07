@@ -46,6 +46,10 @@
     "eats": {
       "de": "Der Urvogel ist ein Jäger. Er fängt kleine Tiere wie Käfer und Eidechsen!",
       "es": "El arqueópterix es un cazador. ¡Atrapa animalitos como escarabajos y lagartijas!"
+    },
+    "fossil": {
+      "de": "Den Urvogel hat man in Bayern ausgegraben – in ganz dünnen Steinplatten!",
+      "es": "¡Al arqueópterix lo encontraron en Baviera, en piedras planas y delgaditas!"
     }
   },
   "facts": [
@@ -161,7 +165,8 @@
         "supports": [
           "archaeopteryx.fact.1",
           "archaeopteryx.parent.1",
-          "profile.size"
+          "profile.size",
+          "kid.fossil"
         ]
       },
       {
@@ -170,7 +175,8 @@
         "supports": [
           "archaeopteryx.fact.1",
           "profile.status",
-          "habitats"
+          "habitats",
+          "kid.fossil"
         ]
       },
       {

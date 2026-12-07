@@ -230,8 +230,12 @@ for (let k = 0; k < 2; k++) {
   noise(stomp, 0.02 + k * 0.55, 0.45, 0.35, 0.08, 0.1);
 }
 
+// Brush: a soft swish of sand (fossil dig).
+const brush = new Float32Array(Math.floor(0.32 * RATE));
+noise(brush, 0, 0.3, 0.3, 0.55, 0.35);
+
 await mkdir(join(pub, 'audio', 'sfx'), { recursive: true });
-const sounds = { sparkle, success, unke, auerhuhn: auer, whoosh, bubbles, gobble, toh, honk, hum, song, bark, clicks, stomp, 'eisvogel-chirp': chirp, splash, pop };
+const sounds = { sparkle, success, unke, auerhuhn: auer, whoosh, bubbles, gobble, toh, honk, hum, song, bark, clicks, stomp, brush, 'eisvogel-chirp': chirp, splash, pop };
 for (const [name, data] of Object.entries(sounds)) {
   if (!only.length || only.includes(name)) await writeFile(join(pub, 'audio', 'sfx', `${name}.wav`), wav(data));
 }

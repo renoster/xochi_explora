@@ -44,6 +44,10 @@
     "eats": {
       "de": "Der Tyrannosaurus Rex ist ein Jäger. Er frisst andere Tiere!",
       "es": "El Tiranosaurio rex es un cazador. ¡Come otros animales!"
+    },
+    "fossil": {
+      "de": "Den Tyrannosaurus Rex hat man in Amerika ausgegraben. Ein berühmtes Skelett heißt Sue!",
+      "es": "¡Al Tiranosaurio rex lo desenterraron en Estados Unidos! Un esqueleto famoso se llama Sue."
     }
   },
   "facts": [
@@ -122,6 +126,18 @@
           "es": "Sue Hendrickson encontró el esqueleto en 1990 en Dakota del Sur. Es uno de los más completos y, con 12.3 m, uno de los más grandes. Hoy está en el Field Museum de Chicago."
         },
         "connection": null
+      },
+      {
+        "key": "trex.parent.4",
+        "hook": {
+          "de": "So wird ein Knochen zu Stein.",
+          "es": "Así se vuelve piedra un hueso."
+        },
+        "deeper": {
+          "de": "Fossilien entstehen, wenn ein Tier schnell von Schlamm oder Sand bedeckt wird. Über sehr lange Zeit sickert Wasser mit gelösten Mineralien in die Knochen und füllt ihre winzigen Hohlräume – der Knochen wird zu Stein. Paläontologinnen und Paläontologen legen sie später vorsichtig mit Pinseln und kleinen Werkzeugen frei, genau wie Xochi im Ausgrab-Spiel.",
+          "es": "Los fósiles se forman cuando un animal queda cubierto rápido por lodo o arena. Durante muchísimo tiempo, el agua con minerales disueltos se mete en los huesos y llena sus huequitos: el hueso se vuelve piedra. Después, los paleontólogos los descubren con cuidado usando brochas y herramientas pequeñas, igual que Xochi en el juego de excavar."
+        },
+        "connection": null
       }
     ],
     "talkPrompts": {
@@ -188,7 +204,8 @@
         "title": "Field Museum Chicago – SUE the T. rex (found 1990 by Sue Hendrickson in South Dakota, 12.3 m long)",
         "supports": [
           "trex.parent.3",
-          "profile.size"
+          "profile.size",
+          "kid.fossil"
         ]
       },
       {
@@ -203,6 +220,20 @@
         "title": "Museo del Desierto, Saltillo (Coahuila) – dinosaurs of Coahuila",
         "supports": [
           "realWorld"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Permineralization",
+        "title": "Wikipedia – Permineralization (minerals from groundwater fill the pores of buried bone)",
+        "supports": [
+          "trex.parent.4"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Paleontology",
+        "title": "Wikipedia – Paleontology (excavating and preparing fossils)",
+        "supports": [
+          "trex.parent.4"
         ]
       }
     ]
