@@ -151,7 +151,7 @@ The **hub** is an illustrated world map. Her three home regions are glowing isla
 | **Sac Nicté** (Frangipani / Plumeria) / flor de mayo | "White flower" in Maya, symbol of Yucatán, subject of a Maya love legend | Smells sweet, and night moths visit it |
 | **Kolibri** (e.g. Mexikanischer Scherenschwanzkolibri) / colibrí tijereta mexicano | Rare hummingbird found almost only on the coast of Yucatán | Its wings hum and it can fly backwards! (link to the Maya hummingbird legend, §6.7) |
 
-*Bonus / later:* Jaguar (*balam*), Karibik-Manati (manatí), spider monkey, mangrove, blind cave fish in cenotes
+*Bonus / later:* Jaguar (*balam*), Karibik-Manati (manatí), spider monkey, mangrove, blind cave fish in cenotes, Iguana
 
 ### 6.3 Module C – Los Cabos & Baja California Sur · **MVP**
 **Habitats:** Sea of Cortez, desert, rocky coast (El Arco), Cabo Pulmo reef

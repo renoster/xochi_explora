@@ -4,7 +4,7 @@
 |---|---|
 | Die gemalten Hintergründe wurden auf der echten Seite nicht geladen (falscher Bildpfad, 404) | behoben in `src/App.svelte`, noch nicht veröffentlicht |
 | Drei Tier-Fakten (Archaeopteryx, Compsognathus, Triceratops) hatten keine Quelle | geprüfte Quellen eingetragen |
-| Coahuilaceratops und Velafrons haben nur 2 statt 3 Fakten in der Elternkarte | bekannt, im Test vermerkt, Ergänzung offen |
+| Coahuilaceratops und Velafrons haben nur 2 statt 3 Fakten in der Elternkarte | dritter, belegter Fakt ergänzt, der Test verlangt jetzt überall mindestens 3 |
 | Die Wiederholen-Taste im Hörspiel hatte nicht den gemalten Stil | behoben (`paper-btn`) |
 
 ## Was die Tests nicht prüfen können

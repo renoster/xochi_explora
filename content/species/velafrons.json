@@ -115,6 +115,18 @@
           "de": "Wie der Coahuilaceratops – auch aus Coahuila!",
           "es": "¡Como el Coahuilaceratops, también de Coahuila!"
         }
+      },
+      {
+        "key": "velafrons.parent.3",
+        "hook": {
+          "de": "Sein Name heißt „Segel-Stirn“.",
+          "es": "Su nombre quiere decir “frente de vela”."
+        },
+        "deeper": {
+          "de": "Der Name beschreibt den Kamm auf dem Kopf, der wie ein Segel aussieht; der Artname „coahuilensis“ heißt „aus Coahuila“. Die Knochen wurden bei Rincón Colorado in Coahuila ausgegraben, die meisten zwischen 1992 und 2001. Beschrieben wurde der Dino erst 2007.",
+          "es": "El nombre describe la cresta de la cabeza, que parece una vela; el nombre de la especie, “coahuilensis”, significa “de Coahuila”. Los huesos se excavaron en Rincón Colorado, Coahuila, la mayoría entre 1992 y 2001. El dinosaurio se describió hasta 2007."
+        },
+        "connection": null
       }
     ],
     "talkPrompts": {
@@ -149,7 +161,8 @@
           "velafrons.fact.2",
           "velafrons.fact.3",
           "velafrons.parent.1",
-          "kid.fossil"
+          "kid.fossil",
+          "velafrons.parent.3"
         ]
       },
       {
@@ -162,7 +175,8 @@
           "velafrons.parent.1",
           "profile.size",
           "profile.status",
-          "kid.fossil"
+          "kid.fossil",
+          "velafrons.parent.3"
         ]
       },
       {
@@ -170,7 +184,8 @@
         "title": "National Geographic – V is for Velafrons (crest still growing, hollow crests of lambeosaurines)",
         "supports": [
           "velafrons.parent.1",
-          "velafrons.parent.2"
+          "velafrons.parent.2",
+          "velafrons.parent.3"
         ]
       },
       {

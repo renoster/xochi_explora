@@ -5,8 +5,6 @@ import { artBox } from '../../src/species/art';
 import { listFiles, readJson } from './helpers';
 
 const all = Object.values(species);
-/** Parent cards that still have only 2 facts (all others have 3 or more). Remove an animal from here once it has its third. */
-const SHORT_PARENT_CARDS = ['coahuilaceratops', 'velafrons'];
 const hasText = (t: unknown) => typeof t === 'string' && t.trim().length > 1;
 const bi = (b: any) => hasText(b?.de) && hasText(b?.es);
 
@@ -45,8 +43,7 @@ describe('species files', () => {
     it('the parent card is complete in both languages', () => {
       const c = s.parentCard;
       expect(bi(c.profile.size) && bi(c.profile.status)).toBe(true);
-      if (SHORT_PARENT_CARDS.includes(s.id)) expect(c.facts.length, 'known gap: remove from SHORT_PARENT_CARDS once fixed').toBe(2);
-      else expect(c.facts.length).toBeGreaterThanOrEqual(3);
+      expect(c.facts.length).toBeGreaterThanOrEqual(3);
       for (const f of c.facts) expect(bi(f.hook) && bi(f.deeper), f.key).toBe(true);
       expect(c.talkPrompts.de.length).toBeGreaterThan(0);
       expect(c.talkPrompts.es.length).toBe(c.talkPrompts.de.length);
