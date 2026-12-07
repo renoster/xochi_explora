@@ -45,6 +45,10 @@
     "eats": {
       "de": "Der Velafrons frisst Pflanzen. Mit seinem Entenschnabel rupft er Blätter!",
       "es": "El Velafrons come plantas. ¡Arranca hojas con su pico de pato!"
+    },
+    "fossil": {
+      "de": "Den Velafrons hat man in Mexiko ausgegraben. Es war noch ein junger Dino!",
+      "es": "Al Velafrons lo desenterraron en Coahuila, en México. ¡Era un dino jovencito!"
     }
   },
   "facts": [
@@ -144,7 +148,8 @@
         "supports": [
           "velafrons.fact.2",
           "velafrons.fact.3",
-          "velafrons.parent.1"
+          "velafrons.parent.1",
+          "kid.fossil"
         ]
       },
       {
@@ -156,7 +161,8 @@
           "velafrons.fact.4",
           "velafrons.parent.1",
           "profile.size",
-          "profile.status"
+          "profile.status",
+          "kid.fossil"
         ]
       },
       {

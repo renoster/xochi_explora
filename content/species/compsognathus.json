@@ -46,6 +46,10 @@
     "eats": {
       "de": "Der Compsognathus ist ein Jäger. Er fängt Eidechsen!",
       "es": "El Compsognathus es un cazador. ¡Atrapa lagartijas!"
+    },
+    "fossil": {
+      "de": "Den Compsognathus hat man in Bayern gefunden – im selben Stein wie den Urvogel!",
+      "es": "¡Al Compsognathus lo encontraron en Baviera, en la misma piedra que al arqueópterix!"
     }
   },
   "facts": [
@@ -160,7 +164,8 @@
           "compsognathus.fact.3",
           "compsognathus.parent.1",
           "profile.size",
-          "profile.status"
+          "profile.status",
+          "kid.fossil"
         ]
       },
       {

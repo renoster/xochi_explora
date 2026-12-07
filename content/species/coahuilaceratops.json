@@ -44,6 +44,10 @@
     "eats": {
       "de": "Der Coahuilaceratops frisst Pflanzen!",
       "es": "¡El Coahuilaceratops come plantas!"
+    },
+    "fossil": {
+      "de": "Den Coahuilaceratops hat man in Mexiko ausgegraben. Seine Hörner waren länger, als du groß bist!",
+      "es": "Al Coahuilaceratops lo desenterraron en Coahuila, en México. ¡Sus cuernos eran más largos que tú!"
     }
   },
   "facts": [
@@ -147,7 +151,8 @@
           "coahuilaceratops.parent.1",
           "coahuilaceratops.parent.2",
           "profile.size",
-          "profile.status"
+          "profile.status",
+          "kid.fossil"
         ]
       },
       {
@@ -157,7 +162,8 @@
           "coahuilaceratops.fact.1",
           "coahuilaceratops.parent.1",
           "coahuilaceratops.parent.2",
-          "realWorld"
+          "realWorld",
+          "kid.fossil"
         ]
       },
       {
