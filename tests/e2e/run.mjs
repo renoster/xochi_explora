@@ -1,0 +1,620 @@
+// Browser tests: the built app (dist/) in a real headless Chrome, at iPad sizes.
+//   npm run build && npm run test:e2e            (add  -- --only dig   to run a part)
+// Every test is judged on two things: it does what a child would see, and the browser console stays clean.
+import { readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { group, launch, readJson, root, runAll, serve, sleep, test } from './lib.mjs';
+
+const args = process.argv.slice(2);
+const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : undefined;
+const updateLayout = args.includes('--update-layout');
+const outFile = join(root, 'tests', 'e2e', 'results.json');
+const baselineFile = join(root, 'tests', 'e2e', 'layout-baseline.json');
+const shotDir = join(root, 'tests', 'e2e', 'shots');
+rmSync(shotDir, { recursive: true, force: true });
+
+const dist = join(root, 'dist');
+const regions = readdirSync(join(root, 'content/regions')).map((f) => readJson('content/regions', f)).sort((a, b) => a.order - b.order);
+const species = Object.fromEntries(readdirSync(join(root, 'content/species')).map((f) => readJson('content/species', f)).map((s) => [s.id, s]));
+const allIds = Object.keys(species);
+const region = (id) => regions.find((r) => r.id === id);
+
+const server = await serve(dist);
+const page = await launch({ width: 1180, height: 820 });
+
+// ---------- helpers ----------
+/** A clean start: empty storage (or the given one), then the splash screen. */
+async function fresh({ found = [], settings = {}, size = [1180, 820], raw } = {}) {
+  await page.viewport(...size);
+  await page.goto(server.url);
+  await page.eval('localStorage.clear()');
+  const prog = { found: Object.fromEntries(found.map((id) => [id, { first: '2026-12-07T10:00:00.000Z', taps: 1 }])), lastSpecies: null };
+  await page.eval(`localStorage.setItem('xochi.progress.v1', ${JSON.stringify(raw?.progress ?? JSON.stringify(prog))})`);
+  await page.eval(`localStorage.setItem('xochi.settings.v1', ${JSON.stringify(raw?.settings ?? JSON.stringify({ sessionMinutes: 0, ...settings }))})`);
+  await page.goto(server.url);
+  page.errors.length = 0;
+  page.failed.length = 0;
+  await page.waitFor("!!document.querySelector('.start')", 10000, 'splash screen');
+}
+async function toMap(opts) {
+  await fresh(opts);
+  await page.click('.start');
+  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'four islands');
+}
+async function toRegion(id, opts) {
+  await toMap(opts);
+  await page.click(`.island-btn[aria-label="${region(id).names.de}"]`);
+  await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'animals in the scene');
+}
+const back = async () => page.click('.nav-btn[aria-label^="Zur"]');
+const press = async (sel) => page.waitFor(`!!document.querySelector(${JSON.stringify(sel)})`, 8000, `button ${sel}`).then(() => page.click(sel));
+const dots = () => page.eval("document.querySelectorAll('.dots i.on').length");
+const all = (id) => region(id).species.map((p) => p.id);
+const shot = (name) => page.shot(join(shotDir, `${name}.png`));
+
+/** Rounds of Find it / Sound game / Sort: try the answers in turn (a wrong one costs nothing) until five stars. */
+async function playRounds(selector, label) {
+  let tries = 0;
+  let last = -1;
+  const wrongBefore = { n: 0 };
+  while (!(await page.has('.done'))) {
+    if (++tries > 120) throw new Error(`${label}: stuck after ${tries} clicks at ${await dots()} stars`);
+    const n = await dots();
+    if (n !== last) { last = n; wrongBefore.n = 0; await sleep(350); }
+    const k = wrongBefore.n++;
+    await page.eval(`(()=>{const c=[...document.querySelectorAll(${JSON.stringify(selector)})];if(c.length)c[${k}%c.length].click()})()`);
+    await sleep(450);
+  }
+  return `${tries} clicks`;
+}
+
+const PE = `window.pe=(el,type,x,y)=>el.dispatchEvent(new PointerEvent(type,{bubbles:true,clientX:x,clientY:y,pointerId:1,isPrimary:true}));`;
+const DIG = `${PE}
+window.wipe=(rows,frac)=>{const c=document.querySelector('canvas.sand');const r=c.getBoundingClientRect();for(let k=0;k<rows;k++){const y=r.top+r.height*(k+0.5)/rows;pe(c,'pointerdown',r.left,y);for(let x=0;x<=20;x++)pe(c,'pointermove',r.left+r.width*frac*x/20,y);pe(c,'pointerup',r.left+r.width*frac,y);}return 1};
+window.fix=()=>{const svg=document.querySelector('svg.board');const g=document.querySelector('g.piece:not(.placed)');if(!g)return 0;const b=g.getBoundingClientRect();const x=b.left+b.width/2,y=b.top+b.height/2;const i=+g.dataset.i;const gb=document.querySelectorAll('g.ghost')[i].getBoundingClientRect();const t=[gb.left+gb.width/2,gb.top+gb.height/2];pe(g,'pointerdown',x,y);pe(svg,'pointermove',(x+t[0])/2,(y+t[1])/2);pe(svg,'pointermove',t[0]+8,t[1]+5);pe(svg,'pointerup',t[0]+8,t[1]+5);return 1};`;
+
+/**
+ * The layout snapshot: where the fixed parts of a screen (buttons, stars, boards, Xochi) sit, in pixels.
+ * Compared with tests/e2e/layout-baseline.json, so a change to shared code cannot silently move things.
+ * Update the baseline on purpose with:  npm run test:e2e -- --update-layout
+ */
+const snapshots = {};
+const SNAP = '.nav-btn, .gate, .game-btn, .round-btn, .xochi-btn, .dots, .actions, .island-btn, .board, .home, .cards, .card, .big-stars, .count, .bye, .bubble';
+async function snap(label) {
+  await sleep(1700); // let the pop-in animations settle
+  snapshots[label] = await page.eval(`(()=>{const out={},seen={};
+    for(const e of document.querySelectorAll(${JSON.stringify(SNAP)})){const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;
+      const k=(e.tagName.toLowerCase()+'.'+[...e.classList].filter(c=>!/^s-|svelte|glow|dim|right|shake|hint|on|bump|ready|hover|bottom-left|center/.test(c)).sort().join('.')+(e.getAttribute('aria-label')&&!e.classList.contains('card')?'['+e.getAttribute('aria-label').slice(0,14)+']':''));
+      seen[k]=(seen[k]||0)+1;out[k+'#'+seen[k]]=[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]}
+    const cards=Object.keys(out).filter(k=>k.startsWith('button.card')).sort((a,b)=>out[a][0]-out[b][0]||out[a][1]-out[b][1]);
+    const moved=cards.map(k=>out[k]);cards.forEach(k=>delete out[k]);moved.forEach((v,i)=>out['button.card#'+(i+1)]=v);
+    return out})()`);
+}
+
+/** One full dig: sand away, four bones back, the dinosaur stomps. Returns the picture shown. */
+async function digOnce() {
+  await page.waitFor("!!document.querySelector('canvas.sand')", 8000, 'sand');
+  await page.eval(DIG);
+  await sleep(600);
+  for (let i = 0; i < 6 && !(await page.has('.sand.gone')); i++) { await page.eval('wipe(12,1)'); await sleep(400); }
+  await page.waitFor("!!document.querySelector('.sand.gone')", 5000, 'sand cleared');
+  await page.waitFor("document.querySelectorAll('g.ghost').length === 4", 8000, 'bones scattered');
+  await sleep(800);
+  for (let i = 0; i < 4; i++) { await page.eval('fix()'); await sleep(900); }
+  await page.waitFor("document.querySelector('.dino')", 8000, 'the dinosaur comes alive');
+  const pic = await page.eval("(document.querySelector('.dino image')||{getAttribute:()=>''}).getAttribute('href') || document.querySelector('.dino').innerHTML.slice(0,60)");
+  await page.waitFor("!!document.querySelector('.actions')", 60000, 'buttons after the story');
+  return pic;
+}
+
+/** How many different files the app's service worker keeps for offline use (from the built sw.js). */
+const precacheCount = () => new Set(readFileSync(join(dist, 'sw.js'), 'utf8').match(/url:"[^"]+"/g)).size;
+
+/** Layout checks of the screen as it is now: nothing sticks out, no tiny buttons. */
+async function layoutProblems(name) {
+  return page.eval(`(()=>{const W=innerWidth,H=innerHeight,bad=[];
+    if(document.documentElement.scrollWidth>W+1)bad.push('${name}: sideways scrolling ('+document.documentElement.scrollWidth+' > '+W+')');
+    if(document.documentElement.scrollHeight>H+1)bad.push('${name}: vertical scrolling ('+document.documentElement.scrollHeight+' > '+H+')');
+    for(const b of document.querySelectorAll('button')){const r=b.getBoundingClientRect(),cs=getComputedStyle(b);
+      if(!r.width||!r.height||cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)continue;
+      const label=(b.getAttribute('aria-label')||b.className||b.textContent||'').slice(0,28);
+      if(r.left<-1||r.top<-1||r.right>W+1||r.bottom>H+1)bad.push('${name}: button "'+label+'" sticks out of the screen');
+      if(Math.min(r.width,r.height)<44&&!b.closest('.panel'))bad.push('${name}: button "'+label+'" is only '+Math.round(r.width)+'x'+Math.round(r.height)+' px');}
+    return bad})()`);
+}
+
+// =====================================================================================================
+group('Start und Karte');
+test('Der Startbildschirm erscheint und führt zur Karte mit 4 Inseln', async () => {
+  await toMap();
+  await snap('map');
+  const labels = await page.eval("[...document.querySelectorAll('.island-btn')].map(b=>b.getAttribute('aria-label'))");
+  if (labels.join('|') !== regions.map((r) => r.names.de).join('|')) throw new Error('islands: ' + labels);
+  return labels.join(', ');
+});
+test('Die Karte zeigt die Sterne für gefundene Tiere', async () => {
+  await toMap({ found: all('oberbayern') });
+  if (!(await page.has('.island-btn .stars, .island-btn .crown'))) throw new Error('no stars on the island');
+});
+test('Die Seite hat einen Titel, eine Sprache und ein Manifest für den Home-Bildschirm', async () => {
+  await fresh();
+  const m = await page.eval("({title:document.title,lang:document.documentElement.lang,manifest:!!document.querySelector('link[rel=manifest]'),icon:!!document.querySelector('link[rel=apple-touch-icon]'),vp:document.querySelector('meta[name=viewport]')?.content})");
+  if (!m.title || !m.lang || !m.manifest) throw new Error(JSON.stringify(m));
+  return JSON.stringify(m);
+});
+
+group('Regionen und Tiere entdecken');
+for (const r of regions) {
+  test(`${r.names.de}: alle ${r.species.length} Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch`, async () => {
+    await toRegion(r.id);
+    const n = await page.count('.actor');
+    if (n !== r.species.length) throw new Error(`${n} animals in the scene, expected ${r.species.length}`);
+    for (let i = 0; i < n; i++) {
+      await page.eval(`document.querySelectorAll('.actor')[${i}].dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
+      await sleep(350);
+    }
+    const found = await page.eval("Object.keys(JSON.parse(localStorage.getItem('xochi.progress.v1')).found).length");
+    if (found !== n) throw new Error(`${found} animals saved, expected ${n}`);
+    await shot(`region-${r.id}`);
+    await press('.nav-btn.journal');
+    await page.waitFor("document.querySelectorAll('.journal .cell').length >= " + n, 6000, 'journal stickers');
+    if (r.id === 'oberbayern') await snap('journal');
+  }, { timeout: 120000 });
+}
+test('Gefundene Tiere bleiben nach dem Neuladen erhalten', async () => {
+  await toRegion('cancun');
+  await page.eval("document.querySelectorAll('.actor')[0].dispatchEvent(new MouseEvent('click',{bubbles:true}))");
+  await sleep(400);
+  await page.goto(server.url);
+  await page.eval("localStorage.getItem('xochi.progress.v1')");
+  const n = await page.eval("Object.keys(JSON.parse(localStorage.getItem('xochi.progress.v1')).found).length");
+  if (n !== 1) throw new Error('progress lost');
+});
+
+group('Suchspiel');
+for (const r of regions) {
+  test(`${r.names.de}: fünf Runden bis zum Ende, dann „Zurück“`, async () => {
+    await toRegion(r.id, { found: all(r.id) });
+    await snap(`scene-${r.id}`);
+    await press('.game-btn[aria-label^="Suchspiel"]');
+    await page.waitFor("document.querySelectorAll('.card').length >= 2", 10000, 'cards');
+    await snap(`find-${r.id}-ask`);
+    const note = await playRounds('.card', 'find');
+    await snap(`find-${r.id}-done`);
+    await shot(`find-${r.id}`);
+    await press('.done .round-btn[aria-label^="Zur"]');
+    await page.waitFor("document.querySelectorAll('.actor').length > 0", 6000, 'back in the scene');
+    return note;
+  }, { timeout: 150000 });
+}
+
+group('Geräusch-Spiel');
+for (const r of regions.filter((x) => x.id !== 'dinos')) {
+  test(`${r.names.de}: fünf Runden bis zum Ende`, async () => {
+    await toRegion(r.id, { found: all(r.id) });
+    await press('.game-btn.sound');
+    await page.waitFor("document.querySelectorAll('.card').length >= 2", 10000, 'cards');
+    await snap(`sound-${r.id}-ask`);
+    const note = await playRounds('.card', 'sound');
+    await snap(`sound-${r.id}-done`);
+    await shot(`sound-${r.id}`);
+    return note;
+  }, { timeout: 150000 });
+}
+test('Dino-Zeit hat (noch) kein Geräusch-Spiel, denn kein Dino hat eine echte Aufnahme', async () => {
+  await toRegion('dinos', { found: all('dinos') });
+  if (await page.has('.game-btn.sound')) throw new Error('a sound game is offered, but no dinosaur has a call');
+});
+
+group('„Wer wohnt wo?“');
+for (const r of regions) {
+  test(`${r.names.de}: fünf Runden, falsche Antworten kosten nichts`, async () => {
+    await toRegion(r.id, { found: all(r.id) });
+    await press('.game-btn.sort');
+    await page.waitFor("!!document.querySelector('.card') && document.querySelectorAll('.home').length >= 2", 45000, 'cards and homes');
+    const homes = await page.count('.home');
+    await snap(`sort-${r.id}-ask`);
+    const note = await playRounds('.home', 'sort');
+    await snap(`sort-${r.id}-done`);
+    await shot(`sort-${r.id}`);
+    return `${homes} Zuhause, ${note}`;
+  }, { timeout: 180000 });
+}
+
+group('Puzzle');
+test('6 Teile: ziehen, einrasten, Bild fertig, Xochi lobt', async () => {
+  await toRegion('oberbayern', { found: ['eisvogel'], settings: { puzzlePieces: 6 } });
+  await solvePuzzle(6);
+  await snap('puzzle-6-done');
+  await shot('puzzle-6');
+});
+test('25 Teile: das größte Puzzle lässt sich ebenfalls lösen', async () => {
+  await toRegion('cancun', { found: ['kolibri'], settings: { puzzlePieces: 25 } });
+  await solvePuzzle(25);
+}, { timeout: 200000 });
+test('Ein Puzzleteil, das zu weit weg losgelassen wird, rastet nicht ein', async () => {
+  await toRegion('loscabos', { found: ['cardon'], settings: { puzzlePieces: 6 } });
+  await press('.game-btn.puzzle');
+  await page.waitFor("document.querySelectorAll('.piece').length === 6", 10000, 'pieces');
+  await page.eval(PE);
+  await page.eval(`(()=>{const p=document.querySelector('.piece');const b=p.getBoundingClientRect();const x=b.left+b.width/2,y=b.top+b.height/2;pe(p,'pointerdown',x,y);pe(p,'pointermove',x+3,y+3);pe(p,'pointerup',x+3,y+3)})()`);
+  await sleep(300);
+  if ((await page.count('.piece.placed')) !== 0) throw new Error('a piece snapped into place from the wrong spot');
+});
+async function solvePuzzle(n) {
+  await press('.game-btn.puzzle');
+  await page.waitFor(`document.querySelectorAll('.piece').length === ${n}`, 10000, `${n} pieces`);
+  if (n === 6) await snap('puzzle-6-start');
+  await page.eval(PE);
+  for (let k = 0; k < n; k++) {
+    const ok = await page.eval(`(()=>{const p=document.querySelectorAll('.piece')[${k}],s=document.querySelectorAll('.slots path')[${k}];if(!p||!s)return false;
+      const a=p.getBoundingClientRect(),b=s.getBoundingClientRect();const x=a.left+a.width/2,y=a.top+a.height/2,tx=b.left+b.width/2,ty=b.top+b.height/2;
+      pe(p,'pointerdown',x,y);pe(p,'pointermove',(x+tx)/2,(y+ty)/2);pe(p,'pointermove',tx,ty);pe(p,'pointerup',tx,ty);return true})()`);
+    if (!ok) throw new Error(`piece ${k} not found`);
+    await sleep(120);
+  }
+  await page.waitFor("!!document.querySelector('.board.done')", 6000, 'the finished picture');
+  await page.waitFor("!!document.querySelector('.actions')", 40000, 'buttons after the praise');
+}
+
+group('Fossilien ausgraben');
+test('Alle 8 Dinos: Sand wegwischen, Knochen zusammensetzen, der Dino erwacht', async () => {
+  await toRegion('dinos', { found: all('dinos') });
+  await press('.game-btn.dig');
+  const seen = new Set();
+  for (let round = 0; round < 8; round++) {
+    if (round === 0) await snap('dig-start');
+    const pic = await digOnce();
+    seen.add(pic);
+    if (round === 0) { await snap('dig-done'); await shot('dig-done'); }
+    if (round < 7) await press('.actions .round-btn:first-child');
+  }
+  if (seen.size !== 8) throw new Error(`only ${seen.size} different dinosaurs in 8 rounds`);
+  return '8 verschiedene Dinos';
+}, { timeout: 480000 });
+test('Ein Knochen, der falsch losgelassen wird, geht an seinen Platz zurück (nichts geht kaputt)', async () => {
+  await toRegion('dinos', { found: all('dinos') });
+  await press('.game-btn.dig');
+  await page.waitFor("!!document.querySelector('canvas.sand')", 8000);
+  await page.eval(DIG);
+  await sleep(500);
+  for (let i = 0; i < 6 && !(await page.has('.sand.gone')); i++) { await page.eval('wipe(12,1)'); await sleep(400); }
+  await page.waitFor("document.querySelectorAll('g.ghost').length === 4", 8000, 'bones scattered');
+  await sleep(900);
+  await page.eval(`(()=>{const svg=document.querySelector('svg.board');const g=document.querySelector('g.piece');const b=g.getBoundingClientRect();const x=b.left+b.width/2,y=b.top+b.height/2;pe(g,'pointerdown',x,y);pe(svg,'pointermove',x+30,y+30);pe(svg,'pointerup',x+30,y+30)})()`);
+  await sleep(900);
+  if ((await page.count('g.piece.placed')) !== 0) throw new Error('a bone was placed although it was dropped far away');
+});
+test('Das Sand-Wischen funktioniert nur im Sand-Feld und endet bei ungefähr der Hälfte', async () => {
+  await toRegion('dinos', { found: all('dinos') });
+  await press('.game-btn.dig');
+  await page.waitFor("!!document.querySelector('canvas.sand')", 8000);
+  await page.eval(DIG);
+  await sleep(500);
+  await page.eval('wipe(2,1)');
+  await sleep(300);
+  if (await page.has('.sand.gone')) throw new Error('the sand was gone after only two swipes');
+  await page.eval('wipe(14,1)');
+  await page.waitFor("!!document.querySelector('.sand.gone')", 5000, 'sand cleared');
+});
+
+group('Der Stein aus dem Weltall (Geschichte)');
+test('Die Geschichte läuft durch alle 7 Bilder und bietet „Nochmal“ und „Zurück“ an', async () => {
+  await toRegion('dinos', { found: all('dinos') });
+  await page.eval('window.__audioRate = 1'); // this one runs at the real pace: how long does the story take?
+  const t0 = Date.now();
+  await press('.game-btn.story');
+  await page.waitFor("document.querySelectorAll('.dots span').length === 7", 20000, '7 pages');
+  await snap('story-first');
+  await page.waitFor("document.querySelectorAll('.dots span.on').length === 7", 120000, 'all 7 pages told');
+  const told = Math.round((Date.now() - t0) / 1000);
+  await page.waitFor("!!document.querySelector('.actions')", 30000, 'final buttons');
+  const broken = await page.eval("[...document.querySelectorAll('.pic img')].filter(i=>!i.naturalWidth).length");
+  if (broken) throw new Error(`${broken} picture(s) did not load`);
+  const birds = await page.count('.pic svg .actor');
+  if (birds !== 3) throw new Error(`${birds} birds in the finale, expected 3`);
+  await snap('story-done');
+  await shot('story-end');
+  await press('.actions .round-btn:first-child');
+  await page.waitFor("document.querySelectorAll('.dots span.on').length <= 2 && !document.querySelector('.actions')", 8000, 'story restarts');
+  await press('.nav-btn[aria-label^="Zur"]');
+  await page.waitFor("document.querySelectorAll('.actor').length > 0", 6000, 'back in the scene');
+  if (told < 30 || told > 150) throw new Error(`the story takes ${told} s at the real pace (wanted 30 to 150 s)`);
+  return `dauert in Echtzeit ${told} Sekunden`;
+}, { timeout: 250000 });
+test('Die Geschichte ist nur in der Dino-Zeit zu finden', async () => {
+  for (const id of ['oberbayern', 'cancun', 'loscabos']) {
+    await toRegion(id, { found: all(id) });
+    if (await page.has('.game-btn.story')) throw new Error(`story button in ${id}`);
+  }
+});
+
+group('Elternbereich');
+test('Der Zugang braucht 3 Sekunden Halten: ein kurzes Tippen öffnet nichts', async () => {
+  await toMap();
+  await page.eval(`(()=>{const g=document.querySelector('.gate');g.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}));setTimeout(()=>g.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:1})),400)})()`);
+  await sleep(3500);
+  if (await page.has('[role=dialog]')) throw new Error('opened without holding');
+});
+test('Nach 3 Sekunden Halten öffnet sich der Bereich; alle Reiter und beide Sprachen funktionieren', async () => {
+  await toRegion('cancun', { found: all('cancun') });
+  await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
+  await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
+  const tabs = await page.count('.panel nav button');
+  if (tabs !== 5) throw new Error(`${tabs} tabs, expected 5`);
+  for (let i = 0; i < tabs; i++) { await page.eval(`document.querySelectorAll('.panel nav button')[${i}].click()`); await sleep(250); }
+  await page.eval("document.querySelectorAll('.lang-switch button')[1].click()");
+  await sleep(250);
+  const es = await page.eval("document.querySelector('.panel h1').textContent");
+  await page.eval("document.querySelectorAll('.lang-switch button')[0].click()");
+  await page.eval("document.querySelectorAll('.panel nav button')[0].click()");
+  await sleep(250);
+  const de = await page.eval("document.querySelector('.panel h1').textContent");
+  if (es === de) throw new Error('language did not change: ' + es);
+  await shot('parent-panel');
+  await page.eval("document.querySelector('.panel .close').click()");
+  await page.waitFor("!document.querySelector('[role=dialog]')", 3000, 'panel closes');
+  return `${de} / ${es}`;
+});
+test('Die Elternkarte zeigt für jedes Tier Fakten und Quellen (alle 31, in beiden Sprachen)', async () => {
+  await toRegion('oberbayern');
+  await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
+  await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
+  const chips = await page.count('.chip');
+  if (chips !== allIds.length) throw new Error(`${chips} chips, expected ${allIds.length}`);
+  for (const lang of [0, 1]) {
+    await page.eval(`document.querySelectorAll('.lang-switch button')[${lang}].click()`);
+    for (let i = 0; i < chips; i++) {
+      await page.eval(`document.querySelectorAll('.chip')[${i}].click()`);
+      const ok = await page.eval("document.querySelectorAll('.facts li').length >= 2 && !!document.querySelector('.sources')");
+      if (!ok) throw new Error(`card ${i} (${lang ? 'es' : 'de'}) is incomplete`);
+    }
+  }
+}, { timeout: 120000 });
+test('Die Spracheinstellung (Spanisch) wird gespeichert und überlebt das Neuladen', async () => {
+  await toMap();
+  await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
+  await page.waitFor("!!document.querySelector('[role=dialog]')", 6000);
+  await page.eval("document.querySelectorAll('.lang-switch button')[1].click()");
+  await sleep(400);
+  await page.goto(server.url);
+  const s = await page.eval("JSON.parse(localStorage.getItem('xochi.settings.v1')).parentLang");
+  if (s !== 'es') throw new Error('parentLang = ' + s);
+});
+
+group('Gemalt und Gezeichnet');
+for (const style of ['painted', 'drawn']) {
+  test(`${style === 'painted' ? 'Gemalter' : 'Gezeichneter'} Stil: jede Region, jedes Spiel öffnet sich ohne Fehler`, async () => {
+    for (const r of regions) {
+      await toRegion(r.id, { found: all(r.id), settings: { artStyle: style } });
+      const btns = await page.eval("[...document.querySelectorAll('.game-btn')].map(b=>b.className.replace(/game-btn|paper-btn|ready/g,'').trim()||'find')");
+      for (let i = 0; i < btns.length; i++) {
+        await page.eval(`document.querySelectorAll('.game-btn')[${i}].click()`);
+        await sleep(1800);
+        const bad = await page.eval("document.querySelectorAll('.nav-btn').length === 0 ? 'no nav' : ''");
+        if (bad) throw new Error(`${r.id}/${btns[i]}: ${bad}`);
+        await back();
+        await page.waitFor("document.querySelectorAll('.actor').length > 0", 6000, `back in ${r.id}`);
+      }
+    }
+  }, { timeout: 300000 });
+}
+test('Gezeichnet: das Ausgraben funktioniert auch hier (der Stegosaurus schaut richtig herum)', async () => {
+  await toRegion('dinos', { found: all('dinos'), settings: { artStyle: 'drawn' } });
+  await press('.game-btn.dig');
+  await digOnce();
+  await shot('dig-drawn');
+}, { timeout: 120000 });
+
+group('Bildschirmgrößen (iPad)');
+const SIZES = [[1024, 768, 'iPad 9'], [1180, 820, 'iPad 10 / Air'], [1194, 834, 'iPad Pro 11'], [1366, 1024, 'iPad Pro 12,9']];
+for (const [w, h, name] of SIZES) {
+  test(`${name} (${w}×${h}): nichts ragt heraus, keine zu kleinen Knöpfe, auf Karte, Szenen und allen Spielen`, async () => {
+    const problems = [];
+    const look = async (label) => { problems.push(...(await layoutProblems(label))); };
+    await toMap({ found: allIds, size: [w, h] });
+    await look('Karte');
+    for (const r of regions) {
+      await page.click(`.island-btn[aria-label="${r.names.de}"]`);
+      await page.waitFor("document.querySelectorAll('.actor').length > 0", 8000);
+      await sleep(900); // the game buttons pop in
+      await look(r.names.de);
+      const kinds = await page.eval("[...document.querySelectorAll('.game-btn')].length");
+      for (let i = 0; i < kinds; i++) {
+        await page.eval(`document.querySelectorAll('.game-btn')[${i}].click()`);
+        await sleep(i === 0 ? 2500 : 2500);
+        const cls = (await page.eval(`document.querySelector('.game, .puzzle, .story') ? (document.querySelector('.puzzle')?'puzzle':document.querySelector('.story')?'geschichte':'spiel') : 'szene'`));
+        await look(`${r.names.de}/${cls}${i}`);
+        if (i === 0 && r.id === 'dinos') await shot(`size-${w}x${h}`);
+        await back();
+        await page.waitFor("document.querySelectorAll('.actor').length > 0", 8000);
+      }
+      await back();
+      await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 8000);
+    }
+    await page.click('.nav-btn.journal');
+    await sleep(800);
+    await look('Tagebuch');
+    // keep the list readable: the same problem in many places is reported once
+    const uniq = [...new Set(problems)];
+    if (uniq.length) throw new Error(uniq.slice(0, 12).join('\n') + (uniq.length > 12 ? `\n… und ${uniq.length - 12} weitere` : ''));
+  }, { timeout: 300000 });
+}
+test('Hochformat (iPad gedreht): die App stürzt nicht ab und bleibt bedienbar', async () => {
+  await toRegion('oberbayern', { size: [820, 1180] });
+  const n = await page.count('.actor');
+  if (!n) throw new Error('scene empty in portrait');
+  await page.viewport(1180, 820);
+});
+
+group('Ohne Internet (Flugzeugmodus)');
+test('Nach dem ersten Laden steckt alles im Zwischenspeicher: Seite, Bilder, Stimmen, Geräusche', async () => {
+  await fresh();
+  await page.waitFor("navigator.serviceWorker && navigator.serviceWorker.controller !== undefined", 15000, 'service worker');
+  const manifest = precacheCount();
+  await page.waitFor(`caches.keys().then(async k=>{let n=0;for(const x of k)n+=(await (await caches.open(x)).keys()).length;return n>=${manifest}})`, 120000, `${manifest} files cached`);
+  return `${manifest} Dateien vorgehalten`;
+}, { timeout: 180000 });
+test('Server aus, Internet weg: die App startet trotzdem und alle Spiele laufen mit Bild und Ton', async () => {
+  // a second server on the same address would be different origin; so reuse this one and switch it off for real
+  const off = await serve(dist);
+  const bg = await launch();
+  try {
+    await bg.goto(off.url);
+    await bg.waitFor("!!document.querySelector('.start')", 15000, 'splash');
+    await bg.waitFor("navigator.serviceWorker.getRegistration().then(r=>!!r&&!!r.active)", 30000, 'service worker active');
+    const manifest = precacheCount();
+    await bg.waitFor(`caches.keys().then(async k=>{let n=0;for(const x of k)n+=(await (await caches.open(x)).keys()).length;return n>=${manifest}})`, 120000, 'precache complete');
+    await bg.eval("localStorage.setItem('xochi.settings.v1', JSON.stringify({sessionMinutes:0}))");
+    await off.close();
+    await bg.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
+    await bg.goto(off.url);
+    bg.errors.length = 0;
+    await bg.waitFor("!!document.querySelector('.start')", 15000, 'offline splash');
+    await bg.click('.start');
+    await bg.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'offline map');
+    for (const r of regions) {
+      await bg.click(`.island-btn[aria-label="${r.names.de}"]`);
+      await bg.waitFor("document.querySelectorAll('.actor').length > 0", 10000, `offline ${r.id}`);
+      // pictures may still be decoding a moment after the scene shows up: give them a few seconds before calling one missing
+      const countBroken = "[...document.images].filter(i=>!i.complete||!i.naturalWidth).length";
+      await bg.waitFor(`${countBroken} === 0`, 5000, 'pictures loaded').catch(() => {});
+      const broken = await bg.eval(countBroken);
+      if (broken) throw new Error(`${r.id}: ${broken} picture(s) missing offline`);
+      const voice = await bg.eval(`fetch('./audio/voice/de/${all(r.id)[0]}.intro.mp3').then(x=>x.ok&&x.headers.get('content-type'))`);
+      if (!voice) throw new Error(`${r.id}: voice file not available offline`);
+      await bg.click('.nav-btn[aria-label^="Zur"]');
+      await bg.waitFor("document.querySelectorAll('.island-btn').length === 4", 8000);
+    }
+    const bad = bg.errors.filter((e) => !/Failed to load resource.*(ERR_INTERNET|net::)/.test(e));
+    if (bad.length) throw new Error('errors offline: ' + bad.slice(0, 3).join(' | '));
+    return `${manifest} Dateien offline verfügbar`;
+  } finally {
+    bg.close();
+    await off.close().catch(() => {});
+  }
+}, { timeout: 300000 });
+
+group('Robustheit');
+test('Kaputter Speicher (ungültige Daten) lässt die App nicht abstürzen', async () => {
+  await fresh({ raw: { progress: '{kaputt', settings: '[1,2' } });
+  await page.click('.start');
+  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'map after corrupt storage');
+});
+test('Wildes Drauftippen: 60 schnelle Tipps auf Tiere, Knöpfe und Xochi', async () => {
+  await toRegion('oberbayern', { found: all('oberbayern') });
+  for (let i = 0; i < 60; i++) {
+    await page.eval(`(()=>{const a=[...document.querySelectorAll('.actor,button.xochi-btn')];a[${i}%a.length].dispatchEvent(new MouseEvent('click',{bubbles:true}))})()`);
+    await sleep(40);
+  }
+  await sleep(600);
+  if (!(await page.count('.actor'))) throw new Error('scene gone after tapping');
+});
+test('Mitten im Spiel zurück und gleich wieder hinein: keine hängenden Stimmen, keine Fehler', async () => {
+  await toRegion('dinos', { found: all('dinos') });
+  for (const sel of ['.game-btn.dig', '.game-btn.story', '.game-btn.sort', '.game-btn.puzzle']) {
+    for (let i = 0; i < 3; i++) {
+      await page.click(sel);
+      await sleep(250);
+      await back();
+      await page.waitFor("document.querySelectorAll('.actor').length > 0", 6000);
+    }
+  }
+});
+test('Der Elternbereich lässt sich mitten in einer Geschichte öffnen und schließen', async () => {
+  await toRegion('dinos', { found: all('dinos') });
+  await press('.game-btn.story');
+  await sleep(2000);
+  await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
+  await page.waitFor("!!document.querySelector('[role=dialog]')", 6000);
+  await page.eval("document.querySelector('.panel .close').click()");
+  await page.waitFor("!document.querySelector('[role=dialog]')", 3000);
+});
+test('Die Sitzungszeit: nach Ablauf kommt Xochis Abschied, nur Eltern können weiterspielen', async () => {
+  await fresh({ settings: { sessionMinutes: 1 } });
+  await page.click('.start');
+  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000);
+  await page.waitFor("!!document.querySelector('.night')", 120000, 'goodbye screen after 1 minute');
+  const kidButtons = await page.eval("[...document.querySelectorAll('button')].filter(b=>!b.classList.contains('gate')).length");
+  if (kidButtons) throw new Error(`${kidButtons} button(s) on the goodbye screen: the child could skip it`);
+  await snap('goodbye');
+  await shot('goodbye');
+  await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
+  await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
+  await page.click('.btn.update');
+  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 8000, 'back on the map after the parent continues');
+}, { timeout: 200000 });
+
+group('Layout-Vergleich');
+test('Alle Knöpfe, Sterne und Bretter sitzen wie im Referenzstand (±3 Pixel)', async () => {
+  const labels = Object.keys(snapshots);
+  if (!labels.length) return 'übersprungen (Teilmenge der Tests)';
+  if (only) return 'übersprungen (nur ein Teil der Tests läuft)';
+  if (updateLayout) {
+    writeFileSync(baselineFile, JSON.stringify(snapshots, null, 1));
+    return `Referenzstand neu geschrieben (${labels.length} Bildschirme)`;
+  }
+  let base;
+  try { base = JSON.parse(readFileSync(baselineFile, 'utf8')); } catch { throw new Error('Kein Referenzstand. Einmal mit  npm run test:e2e -- --update-layout  anlegen.'); }
+  const diffs = [];
+  let compared = 0;
+  for (const [label, now] of Object.entries(snapshots)) {
+    const was = base[label];
+    if (!was) { diffs.push(`${label}: neuer Bildschirm ohne Referenz`); continue; }
+    for (const [k, r] of Object.entries(now)) {
+      const b = was[k];
+      if (!b) { diffs.push(`${label}: neu ${k}`); continue; }
+      compared++;
+      if (r.some((v, i) => Math.abs(v - b[i]) > 3)) diffs.push(`${label}: ${k} war ${b.join(',')} ist ${r.join(',')}`);
+    }
+    for (const k of Object.keys(was)) if (!(k in now)) diffs.push(`${label}: fehlt ${k}`);
+  }
+  if (diffs.length) throw new Error(`${diffs.length} Abweichungen:` + String.fromCharCode(10) + diffs.slice(0, 15).join(String.fromCharCode(10)));
+  return `${compared} Elemente auf ${labels.length} Bildschirmen`;
+});
+
+group('Kennzahlen');
+test('Größe und Ladezeit sind im Rahmen', async () => {
+  const files = [];
+  const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); e.isDirectory() ? walk(p) : files.push(p); } };
+  walk(dist);
+  const size = (f) => statSync(f).size;
+  const total = files.filter((f) => !f.includes('voice-samples')).reduce((s, f) => s + size(f), 0);
+  const js = files.filter((f) => f.endsWith('.js') && f.includes('assets'));
+  const jsGz = js.reduce((s, f) => s + gzipSync(readFileSync(f)).length, 0);
+  await fresh();
+  const t0 = Date.now();
+  await page.goto(server.url);
+  await page.waitFor("!!document.querySelector('.start')", 10000);
+  const load = Date.now() - t0;
+  const mb = (n) => (n / 1048576).toFixed(1);
+  const info = `App ${mb(total)} MB (Offline-Paket), Programm ${(jsGz / 1024).toFixed(0)} kB gepackt, Start nach ${load} ms`;
+  if (total > 60 * 1048576) throw new Error('offline package over 60 MB: ' + info);
+  if (jsGz > 400 * 1024) throw new Error('program code over 400 kB gzipped: ' + info);
+  if (load > 4000) throw new Error('start slower than 4 s: ' + info);
+  writeFileSync(join(root, 'tests', 'e2e', 'metrics.json'), JSON.stringify({ totalBytes: total, jsGzBytes: jsGz, loadMs: load, files: files.length }, null, 2));
+  return info;
+});
+
+// ---------- run ----------
+let failed = 0;
+let results;
+try {
+  // every test also fails if the browser console shows an error
+  const raw = await runAll({
+    only,
+    check: () => { if (page.errors.length) throw new Error('Die Browser-Konsole zeigt Fehler: ' + [...new Set(page.errors)].slice(0, 3).join(' | ')); },
+    onResult: (r) => {
+      if (r.status === 'failed') failed++;
+      console.log(`${r.status === 'passed' ? '✓' : '✗'} [${r.group}] ${r.name} (${(r.ms / 1000).toFixed(1)} s)${r.details && r.status === 'failed' ? '\n    ' + r.details.replace(/\n/g, '\n    ') : ''}`);
+    }
+  });
+  results = raw;
+} finally {
+  page.close();
+  await server.close();
+}
+writeFileSync(outFile, JSON.stringify({ date: new Date().toISOString(), browser: page.browser, node: process.version, results }, null, 2));
+console.log(`\n${results.length - failed} of ${results.length} browser tests passed`);
+process.exit(failed ? 1 : 0);

@@ -40,7 +40,10 @@
   $effect(() => {
     const html = document.documentElement;
     html.classList.toggle('painted', settings.artStyle === 'painted');
-    for (const [k, v] of Object.entries(ui.bg as Record<string, string>)) html.style.setProperty(`--${k}-img`, `url(${import.meta.env.BASE_URL}${v})`);
+    // An absolute address: a relative url() inside a CSS variable is resolved against the stylesheet that uses
+    // it (assets/index-*.css in the build), not against the page, and would 404 there.
+    for (const [k, v] of Object.entries(ui.bg as Record<string, string>))
+      html.style.setProperty(`--${k}-img`, `url("${new URL(import.meta.env.BASE_URL + v, document.baseURI).href}")`);
   });
 
   let started = $state(false);

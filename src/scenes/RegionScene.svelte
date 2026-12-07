@@ -1,7 +1,7 @@
 <script lang="ts">
   // A region scene: tap to discover every species (spec §8 "Discover"), Xochi hints after idle time.
   import { onDestroy, onMount, untrack, type Component } from 'svelte';
-  import Xochi from '../ui/Xochi.svelte';
+  import XochiButton from '../ui/XochiButton.svelte';
   import Icon from '../ui/Icon.svelte';
   import PhotoPop from '../ui/PhotoPop.svelte';
   import SpeciesActor from '../species/SpeciesActor.svelte';
@@ -181,9 +181,7 @@
 
   <PhotoPop sp={photo.id && !paused ? species[photo.id] : null} seq={photo.seq} delay={photo.delay} />
 
-  <button class="xochi-btn" onclick={tapXochi} aria-label="Xochi">
-    <Xochi {mood} />
-  </button>
+  <XochiButton {mood} onclick={tapXochi} width="min(26vw, 40vh)" />
 
   <div class="games">
     <button class="game-btn paper-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
@@ -211,18 +209,6 @@
     width: 100%;
     height: 100%;
     display: block;
-  }
-  .xochi-btn {
-    position: fixed;
-    left: max(2vw, env(safe-area-inset-left));
-    bottom: max(1vh, env(safe-area-inset-bottom));
-    width: min(26vw, 40vh);
-    border: none;
-    background: none;
-    padding: 0;
-  }
-  .xochi-btn:active {
-    transform: scale(0.96);
   }
   .games {
     position: fixed;

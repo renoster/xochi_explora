@@ -2,7 +2,10 @@
   // "Wer macht dieses Geräusch? / ¿Quién hace este sonido?" (spec §8, Seedling: 2 choices).
   // Never fail, only hint: a wrong tap plays that animal's own call, then the riddle sound again.
   import { onDestroy, onMount, untrack } from 'svelte';
-  import Xochi from '../ui/Xochi.svelte';
+  import RoundButton from '../ui/RoundButton.svelte';
+  import XochiButton from '../ui/XochiButton.svelte';
+  import StarDots from '../ui/StarDots.svelte';
+  import { createTalker } from '../core/talker.svelte';
   import Icon from '../ui/Icon.svelte';
   import Sticker from '../ui/Sticker.svelte';
   import { playCall, playSfx, sayAll, type Line } from '../core/audio.svelte';
@@ -29,7 +32,8 @@
   let wrong = $state<{ id: string; n: number } | null>(null);
   let glowTarget = $state(false);
   let playing = $state<string | null>(null);
-  let mood = $state<'idle' | 'talk' | 'happy'>('idle');
+  const talk = createTalker();
+  const speak = talk.speak;
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
   let hintLevel = 0;
   let dealId = $state(0);
@@ -39,13 +43,6 @@
   let seq = 0;
 
   const shuffle = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map(([, v]) => v);
-
-  async function speak(ls: Line[], happy = false) {
-    mood = happy ? 'happy' : 'talk';
-    const done = await sayAll(ls);
-    if (done) mood = 'idle';
-    return done;
-  }
 
   async function sound(s: Species, my: number) {
     if (!alive || my !== seq) return false;
@@ -134,7 +131,7 @@
   }
 
   onMount(async () => {
-    mood = 'talk';
+    talk.mood = 'talk';
     if ((await intro) && alive) newRound();
   });
 
@@ -151,21 +148,19 @@
 </script>
 
 <div class="game">
-  <div class="dots" aria-hidden="true">
-    {#each Array(ROUNDS) as _, i (i)}<i class:on={i < round}>★</i>{/each}
-  </div>
+  <StarDots {round} total={ROUNDS} off="rgba(255, 255, 255, 0.6)" />
 
   {#if phase === 'done'}
     <div class="done">
       <div class="big-stars" aria-hidden="true"><span class="bs"><Icon name="ear" emoji="👂" /></span><span class="bs"><Icon name="star" emoji="⭐" /></span></div>
       <div class="actions">
-        <button class="round-btn paper-btn" onclick={again} aria-label="Nochmal / Otra vez"><Icon name="again" emoji="🔁" /></button>
-        <button class="round-btn paper-btn" onclick={onback} aria-label="Zurück / Regresar"><Icon name="back" emoji="🏞️" /></button>
+        <RoundButton onclick={again} label="Nochmal / Otra vez" icon="again" emoji="🔁" size={120} />
+        <RoundButton onclick={onback} label="Zurück / Regresar" icon="back" emoji="🏞️" size={120} />
       </div>
     </div>
   {:else}
     <button
-      class="ear"
+      class="ear paper-btn"
       class:playing={playing !== null && playing === target?.id}
       onclick={replay}
       aria-label="Nochmal hören / Escuchar otra vez"
@@ -195,9 +190,7 @@
     </div>
   {/if}
 
-  <button class="xochi-btn" onclick={tapXochi} aria-label="Xochi">
-    <Xochi {mood} />
-  </button>
+  <XochiButton mood={talk.mood} onclick={tapXochi} place="bottom-left" width="min(20vw, 30vh)" />
 </div>
 
 <style>
@@ -210,23 +203,6 @@
     align-items: center;
     justify-content: center;
     gap: 3vh;
-  }
-  .dots {
-    position: absolute;
-    top: max(3vh, var(--safe-top, env(safe-area-inset-top)));
-    display: flex;
-    gap: 10px;
-    font-size: 36px;
-  }
-  .dots i {
-    font-style: normal;
-    color: rgba(255, 255, 255, 0.6);
-    transition: color 0.3s, transform 0.3s;
-  }
-  .dots i.on {
-    color: #ffd34d;
-    transform: scale(1.15);
-    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
   }
   .ear {
     position: relative;
@@ -315,31 +291,6 @@
     display: flex;
     gap: 5vw;
   }
-  .round-btn {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 6px solid #fff;
-    background: #ffd34d;
-    font-size: 60px;
-    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
-  }
-  .round-btn:active {
-    transform: scale(0.93);
-  }
-  .xochi-btn {
-    position: fixed;
-    left: max(2vw, env(safe-area-inset-left));
-    bottom: max(1vh, env(safe-area-inset-bottom));
-    width: min(20vw, 30vh);
-    border: none;
-    background: none;
-    padding: 0;
-  }
-  @keyframes deal {
-    from { transform: translateY(40px) scale(0.8); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
-  }
   @keyframes glow {
     0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.95); transform: scale(1); }
     50% { box-shadow: 0 0 40px 18px rgba(255, 255, 255, 0.95); transform: scale(1.05); }
@@ -366,13 +317,6 @@
   /* painted look (app.css) */
   :global(html.painted) .game {
     background: var(--paper) var(--paper-img, none) center / cover no-repeat;
-  }
-  :global(html.painted) .dots i {
-    color: rgba(74, 52, 40, 0.18);
-  }
-  :global(html.painted) .dots i.on {
-    color: var(--ochre);
-    text-shadow: none;
   }
   .bs {
     display: inline-grid;

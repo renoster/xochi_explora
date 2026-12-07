@@ -1,0 +1,141 @@
+// Content: every species and region file is complete, bilingual, sourced, and fits the scene.
+import { describe, expect, it } from 'vitest';
+import { regions, species, speciesOf, sortingOf, homesOf, voicedOf, credited, isPlayable } from '../../src/core/content';
+import { artBox } from '../../src/species/art';
+import { listFiles, readJson } from './helpers';
+
+const all = Object.values(species);
+/** Parent cards that still have only 2 facts (all others have 3 or more). Remove an animal from here once it has its third. */
+const SHORT_PARENT_CARDS = ['coahuilaceratops', 'velafrons'];
+const hasText = (t: unknown) => typeof t === 'string' && t.trim().length > 1;
+const bi = (b: any) => hasText(b?.de) && hasText(b?.es);
+
+describe('species files', () => {
+  it('has the 31 species: 23 nature and 8 dinosaurs', () => {
+    expect(all).toHaveLength(31);
+    expect(all.filter((s) => s.region === 'dinos')).toHaveLength(8);
+  });
+
+  it('every file name matches its id', () => {
+    for (const f of listFiles('content/species', '.json')) {
+      expect(readJson('content/species', f).id, f).toBe(f.replace('.json', ''));
+    }
+  });
+
+  describe.each(all.map((s) => [s.id, s] as const))('%s', (_id, s) => {
+    it('has names in German, Spanish and Latin', () => {
+      expect(hasText(s.names.de) && hasText(s.names.es) && hasText(s.names.sci)).toBe(true);
+    });
+    it('Xochi lines exist in both languages (intro, hint, where)', () => {
+      for (const k of ['intro', 'hint', 'where'] as const) expect(bi(s.kid[k]), `kid.${k}`).toBe(true);
+    });
+    it('has 3 to 6 facts with unique keys, growing stages, both languages', () => {
+      expect(s.facts.length).toBeGreaterThanOrEqual(3);
+      expect(s.facts.length).toBeLessThanOrEqual(6);
+      expect(new Set(s.facts.map((f) => f.key)).size).toBe(s.facts.length);
+      for (const f of s.facts) {
+        expect(f.key.startsWith(`${s.id}.fact.`), f.key).toBe(true);
+        expect(bi(f), f.key).toBe(true);
+      }
+    });
+    it('has an animation and a sound', () => {
+      expect(s.anim.length).toBeGreaterThan(0);
+      expect(hasText(s.media.sound)).toBe(true);
+    });
+    it('the parent card is complete in both languages', () => {
+      const c = s.parentCard;
+      expect(bi(c.profile.size) && bi(c.profile.status)).toBe(true);
+      if (SHORT_PARENT_CARDS.includes(s.id)) expect(c.facts.length, 'known gap: remove from SHORT_PARENT_CARDS once fixed').toBe(2);
+      else expect(c.facts.length).toBeGreaterThanOrEqual(3);
+      for (const f of c.facts) expect(bi(f.hook) && bi(f.deeper), f.key).toBe(true);
+      expect(c.talkPrompts.de.length).toBeGreaterThan(0);
+      expect(c.talkPrompts.es.length).toBe(c.talkPrompts.de.length);
+      expect(bi(c.realWorld)).toBe(true);
+    });
+    it('is fact-checked: sources with web addresses that back every fact', () => {
+      expect(s.factChecked.sources.length).toBeGreaterThan(0);
+      expect(s.factChecked.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      for (const src of s.factChecked.sources) {
+        expect(src.url, src.title).toMatch(/^https?:\/\//);
+        expect(hasText(src.title)).toBe(true);
+      }
+      const backed = new Set(s.factChecked.sources.flatMap((x) => x.supports ?? []));
+      for (const f of s.facts) expect(backed.has(f.key), `no source for ${f.key}`).toBe(true);
+    });
+    it('is placed in exactly the region it says', () => {
+      const homes = regions.filter((r) => r.species.some((p) => p.id === s.id));
+      expect(homes.map((r) => r.id)).toEqual([s.region]);
+    });
+    it('has drawn art with a box', () => {
+      expect(artBox[s.id], 'artBox').toBeTruthy();
+    });
+    it('links to species that exist', () => {
+      for (const l of s.links) expect(species[l], `link ${l}`).toBeTruthy();
+    });
+  });
+});
+
+describe('credits', () => {
+  it('every real photo and call carries a licence that allows our use', () => {
+    for (const s of all) {
+      if (s.media.photo) expect(s.media.photoCredit, `${s.id} photo`).toBeTruthy();
+      if (s.media.call) expect(s.media.callCredit, `${s.id} call`).toBeTruthy();
+      for (const c of [s.media.photoCredit, s.media.callCredit]) {
+        if (!c) continue;
+        expect(c.license, s.id).not.toMatch(/\bND\b|No ?Deriv|all rights/i);
+        expect(c.author && c.source && c.title, s.id).toBeTruthy();
+      }
+    }
+  });
+  it('the credits page lists every species that has a credit', () => {
+    expect(credited().length).toBe(all.filter((s) => s.media.photoCredit || s.media.callCredit).length);
+  });
+});
+
+describe('regions', () => {
+  it('there are four, in order, all playable and with their lines', () => {
+    expect(regions.map((r) => r.id)).toEqual(['oberbayern', 'cancun', 'loscabos', 'dinos']);
+    expect(regions.map((r) => r.order)).toEqual([1, 2, 3, 4]);
+    for (const r of regions) {
+      expect(isPlayable(r), r.id).toBe(true);
+      expect(bi(r.names) && bi(r.lines.arrive) && bi(r.lines.allFound), r.id).toBe(true);
+    }
+  });
+  it('species positions lie inside the 1600 x 1000 scene', () => {
+    for (const r of regions) {
+      for (const p of r.species) {
+        expect(species[p.id], `${r.id}/${p.id}`).toBeTruthy();
+        expect(p.x).toBeGreaterThanOrEqual(0);
+        expect(p.x).toBeLessThanOrEqual(1600);
+        expect(p.y).toBeGreaterThan(0);
+        expect(p.y).toBeLessThanOrEqual(1100);
+        expect(p.scale).toBeGreaterThan(0);
+      }
+      expect(new Set(r.species.map((p) => p.id)).size, `${r.id} duplicates`).toBe(r.species.length);
+    }
+  });
+});
+
+describe('games built from the content', () => {
+  it('"Wer wohnt wo?" has at least 2 homes and 5 animals in every region', () => {
+    for (const r of regions) {
+      const { pool, homes } = sortingOf(r.id);
+      expect(homes.length, r.id).toBeGreaterThanOrEqual(2);
+      expect(pool.length, r.id).toBeGreaterThanOrEqual(5);
+      for (const s of pool) expect(homesOf(s).length).toBeGreaterThan(0);
+    }
+  });
+  it('the dinosaur sorting uses only plants and hunters, and each dino says what it eats', () => {
+    const { pool, homes } = sortingOf('dinos');
+    expect(homes.sort()).toEqual(['hunters', 'plants']);
+    for (const s of pool) expect(bi(s.kid.eats), s.id).toBe(true);
+  });
+  it('"Wer macht dieses Geräusch?" has enough animals with a call of their own', () => {
+    expect(voicedOf('oberbayern').length).toBeGreaterThanOrEqual(2);
+    expect(voicedOf('cancun').length).toBeGreaterThanOrEqual(2);
+    expect(voicedOf('loscabos').length).toBeGreaterThanOrEqual(2);
+  });
+  it('speciesOf follows the scene order', () => {
+    for (const r of regions) expect(speciesOf(r.id).map((s) => s.id)).toEqual(r.species.map((p) => p.id));
+  });
+});

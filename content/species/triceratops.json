@@ -154,6 +154,13 @@
     "date": "2026-12-06",
     "sources": [
       {
+        "url": "https://www.merriam-webster.com/dictionary/Triceratops",
+        "title": "Merriam-Webster – Triceratops (New Latin from tri- + Greek keras = horn + ops = face: three-horned face)",
+        "supports": [
+          "triceratops.fact.1"
+        ]
+      },
+      {
         "url": "https://www.nhm.ac.uk/discover/dino-directory/Triceratops.html",
         "title": "Natural History Museum London – Dino Directory: Triceratops (parrot-like beak, horns, frill)",
         "supports": [

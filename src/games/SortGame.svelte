@@ -6,7 +6,10 @@
   import ui from '../../content/ui.json';
   import { settings } from '../core/settings.svelte';
   import { onDestroy, onMount, untrack } from 'svelte';
-  import Xochi from '../ui/Xochi.svelte';
+  import RoundButton from '../ui/RoundButton.svelte';
+  import XochiButton from '../ui/XochiButton.svelte';
+  import StarDots from '../ui/StarDots.svelte';
+  import { createTalker } from '../core/talker.svelte';
   import Sticker from '../ui/Sticker.svelte';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
@@ -44,7 +47,8 @@
   let target = $state<Species | null>(null);
   let phase = $state<'intro' | 'ask' | 'right' | 'done'>('intro');
   let placed = $state<Record<string, Species[]>>({});
-  let mood = $state<'idle' | 'talk' | 'happy'>('idle');
+  const talk = createTalker();
+  const speak = talk.speak;
   let glowHome = $state<Home | null>(null);
   let wrongHome = $state<{ h: Home; n: number } | null>(null);
   let hand = $state<{ x: number; y: number } | null>(null);
@@ -73,13 +77,6 @@
   const shuffle = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map(([, v]) => v);
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
   const homeLine = (h: Home) => lines(`xochi.${homeLook[h].line}`, xochi[homeLook[h].line]);
-
-  async function speak(ls: Line[], happy = false) {
-    mood = happy ? 'happy' : 'talk';
-    const done = await sayAll(ls);
-    if (done) mood = 'idle';
-    return done;
-  }
 
   /** Deal: species she already found first, so the game repeats what she knows. */
   function deal() {
@@ -261,7 +258,7 @@
 
   onMount(async () => {
     deal();
-    mood = 'talk';
+    talk.mood = 'talk';
     if (!(await intro) || !alive) return;
     if ((await introduceHomes()) && alive) newRound();
   });
@@ -281,15 +278,13 @@
 </script>
 
 <div class="game">
-  <div class="dots" aria-hidden="true">
-    {#each Array(ROUNDS) as _, i (i)}<i class:on={i < round}>★</i>{/each}
-  </div>
+  <StarDots {round} total={ROUNDS} center off="rgba(255, 255, 255, 0.85)" />
 
   {#if phase === 'done'}
     <div class="done">
       <div class="actions">
-        <button class="round-btn paper-btn" onclick={again} aria-label="Nochmal / Otra vez"><Icon name="again" emoji="🔁" /></button>
-        <button class="round-btn paper-btn" onclick={onback} aria-label="Zurück / Regresar"><Icon name="back" emoji="🏞️" /></button>
+        <RoundButton onclick={again} label="Nochmal / Otra vez" icon="again" emoji="🔁" size={120} />
+        <RoundButton onclick={onback} label="Zurück / Regresar" icon="back" emoji="🏞️" size={120} />
       </div>
     </div>
   {:else if target}
@@ -342,9 +337,7 @@
     {/each}
   </div>
 
-  <button class="xochi-btn" onclick={tapXochi} aria-label="Xochi">
-    <Xochi {mood} />
-  </button>
+  <XochiButton mood={talk.mood} onclick={tapXochi} place="top-right" width="min(15vw, 24vh)" />
 </div>
 
 <style>
@@ -355,26 +348,6 @@
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
-  }
-  .dots {
-    position: absolute;
-    top: max(3vh, var(--safe-top, env(safe-area-inset-top)));
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    font-size: 36px;
-  }
-  .dots i {
-    font-style: normal;
-    color: rgba(255, 255, 255, 0.85);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-    transition: color 0.3s, transform 0.3s;
-  }
-  .dots i.on {
-    color: #ffd34d;
-    transform: scale(1.15);
   }
   .card {
     position: absolute;
@@ -490,35 +463,6 @@
     display: flex;
     gap: 5vw;
   }
-  .round-btn {
-    display: grid;
-    place-items: center;
-    padding: 0;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 6px solid #fff;
-    background: #ffd34d;
-    font-size: 60px;
-    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
-    animation: deal 0.45s ease-out both;
-  }
-  .round-btn:active {
-    transform: scale(0.93);
-  }
-  .xochi-btn {
-    position: absolute;
-    right: max(2vw, env(safe-area-inset-right));
-    top: max(1vh, var(--safe-top, env(safe-area-inset-top)));
-    width: min(15vw, 24vh);
-    border: none;
-    background: none;
-    padding: 0;
-  }
-  @keyframes deal {
-    from { transform: translateY(40px) scale(0.8); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
-  }
   @keyframes land {
     0% { transform: scale(0.2); }
     60% { transform: scale(1.2); }
@@ -556,12 +500,5 @@
   }
   :global(html.painted) .game {
     background: var(--paper) var(--paper-img, none) center / cover no-repeat;
-  }
-  :global(html.painted) .dots i {
-    color: rgba(74, 52, 40, 0.18);
-  }
-  :global(html.painted) .dots i.on {
-    color: var(--ochre);
-    text-shadow: none;
   }
 </style>

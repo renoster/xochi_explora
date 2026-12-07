@@ -13,10 +13,14 @@
   // she drags them back into the outline (generous snap, nothing can go wrong), and the skeleton turns into
   // the dinosaur, which stomps. Xochi names it and tells where it was dug up.
   import { onDestroy, onMount, tick, untrack } from 'svelte';
-  import Xochi from '../ui/Xochi.svelte';
+  import RoundButton from '../ui/RoundButton.svelte';
+  import XochiButton from '../ui/XochiButton.svelte';
+  import { createTalker } from '../core/talker.svelte';
   import Icon from '../ui/Icon.svelte';
   import Bones from './Bones.svelte';
   import { fossilById, fossils, pieceBox, type Fossil } from './fossils';
+  import { centre, digLayout, shuffledSlots, type Box, type Pt } from './digLayout';
+  import { CLEAR_AT, brushRadius, clearSpot, clearedFraction, paintSand, rub as rubSand } from './sand';
   import { artOf, boxOf } from '../species/art';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
   import { lines, xochi } from '../core/i18n';
@@ -30,20 +34,11 @@
     onback
   }: { region: Region; paused?: boolean; intro: Promise<boolean>; onback: () => void } = $props();
 
-  type Box = [number, number, number, number];
-  type Pt = [number, number];
-
   const ids = untrack(() => fossils.map((f) => f.id).filter((id) => region.species.some((p) => p.id === id)));
 
   let fossil = $state<Fossil>(fossilById(nextId(ids))!);
   const sp = $derived(species[fossil.id]);
   const Art = $derived(artOf(fossil.id));
-
-  const union = (a: Box, b: Box): Box => {
-    const x = Math.min(a[0], b[0]);
-    const y = Math.min(a[1], b[1]);
-    return [x, y, Math.max(a[0] + a[2], b[0] + b[2]) - x, Math.max(a[1] + a[3], b[1] + b[3]) - y];
-  };
 
   /** Shuffled order of the four places beside the slab where the pieces wait. */
   let slotOrder = $state([0, 1, 2, 3]);
@@ -52,37 +47,7 @@
    * Slab around the dinosaur; four waiting places, two on each side of it, where the tumbled pieces
    * lie shrunk to fit; all in species units.
    */
-  const lay = $derived.by(() => {
-    const box = boxOf(fossil.id);
-    const size = Math.max(box[2], box[3]);
-    const pad = size * 0.07;
-    const slab: Box = [box[0] - pad, box[1] - pad, box[2] + 2 * pad, box[3] + 2 * pad];
-    const pb = fossil.pieces.map(pieceBox);
-    const colW = Math.max(slab[2] * 0.3, slab[3] * 0.42);
-    const gap = slab[2] * 0.03;
-    const slotH = slab[3] * 0.55; // a little taller than half the slab: the pieces may stick out above and below
-    const slots: Box[] = [
-      [slab[0] - gap - colW, slab[1] + slab[3] / 2 - slotH, colW, slotH],
-      [slab[0] - gap - colW, slab[1] + slab[3] / 2, colW, slotH],
-      [slab[0] + slab[2] + gap, slab[1] + slab[3] / 2 - slotH, colW, slotH],
-      [slab[0] + slab[2] + gap, slab[1] + slab[3] / 2, colW, slotH]
-    ];
-    const rest = pb.map((b, i) => {
-      const s = slots[slotOrder[i] % 4];
-      const scale = Math.min(1, (0.9 * s[2]) / b[2], (0.9 * s[3]) / b[3]);
-      const [cx, cy] = centre(b);
-      return { off: [s[0] + s[2] / 2 - cx, s[1] + s[3] / 2 - cy] as Pt, scale };
-    });
-    const all: Box = [slab[0] - gap - colW, slab[1] + slab[3] / 2 - slotH, slab[2] + 2 * (gap + colW), 2 * slotH];
-    const m = Math.max(all[2], all[3]) * 0.03;
-    // a few pebbles in the stone, always the same ones
-    const pebbles = Array.from({ length: 14 }, (_, k) => ({
-      x: slab[0] + slab[2] * ((k * 0.618 + 0.11) % 1),
-      y: slab[1] + slab[3] * ((k * 0.377 + 0.23) % 1),
-      r: size * (0.006 + ((k * 7) % 5) * 0.003)
-    }));
-    return { slab, pb, rest, size, vb: [all[0] - m, all[1] - m, all[2] + 2 * m, all[3] + 2 * m] as Box, pebbles };
-  });
+  const lay = $derived(digLayout(boxOf(fossil.id), fossil.pieces.map(pieceBox), slotOrder));
 
   let phase = $state<'dig' | 'build' | 'alive' | 'done'>('dig');
   let off = $state<Pt[]>([]);
@@ -90,7 +55,8 @@
   let scattered = $state(false);
   let transformed = $state(false);
   let stomp = $state(0);
-  let mood = $state<'idle' | 'talk' | 'happy'>('idle');
+  const talk = createTalker();
+  const speak = talk.speak;
   let wiggle = $state<{ i: number; n: number }>({ i: -1, n: 0 });
   let glow = $state(-1);
   let hand = $state<{ x: number; y: number; dx: number; dy: number } | null>(null);
@@ -116,13 +82,6 @@
     }
   };
 
-  async function speak(ls: Line[], happy = false) {
-    mood = happy ? 'happy' : 'talk';
-    const done = await sayAll(ls);
-    if (done) mood = 'idle';
-    return done;
-  }
-
   async function say(ls: Line[], happy = false) {
     clearTimeout(hintTimer);
     const my = ++seq;
@@ -131,7 +90,7 @@
 
   function reset() {
     phase = 'dig';
-    slotOrder = [0, 1, 2, 3].map((v) => [Math.random(), v] as const).sort((a, b) => a[0] - b[0]).map(([, v]) => v);
+    slotOrder = shuffledSlots();
     off = fossil.pieces.map(() => [0, 0] as Pt);
     placed = fossil.pieces.map(() => false);
     scattered = false;
@@ -150,7 +109,6 @@
     return m ? [m.a * x + m.e, m.d * y + m.f] : [0, 0];
   }
   const unitsPerPx = () => 1 / (svg?.getScreenCTM()?.a || 1);
-  const centre = (b: Box): Pt => [b[0] + b[2] / 2, b[1] + b[3] / 2];
 
   // ---------- sand ----------
   let lastPt: Pt | null = null;
@@ -171,33 +129,12 @@
     canvas.width = w;
     canvas.height = h;
     const g = canvas.getContext('2d')!;
-    g.globalCompositeOperation = 'source-over';
-    g.fillStyle = '#e4c58e';
-    g.fillRect(0, 0, w, h);
-    const tones = ['#d2ad70', '#f1dcae', '#bf9a5f', '#ead0a0', '#c9a46a'];
-    for (let k = 0; k < (w * h) / 90; k++) {
-      g.fillStyle = tones[k % tones.length];
-      g.globalAlpha = 0.35 + Math.random() * 0.5;
-      g.beginPath();
-      g.arc(Math.random() * w, Math.random() * h, 0.6 + Math.random() * 1.8, 0, Math.PI * 2);
-      g.fill();
-    }
-    for (let k = 0; k < 26; k++) {
-      g.fillStyle = tones[(k * 3) % tones.length];
-      g.globalAlpha = 0.6;
-      g.beginPath();
-      g.ellipse(Math.random() * w, Math.random() * h, 3 + Math.random() * 6, 2 + Math.random() * 4, Math.random() * 3, 0, Math.PI * 2);
-      g.fill();
-    }
-    g.globalAlpha = 1;
+    paintSand(g, w, h);
     // A bone peeks out already: the skull.
     const head = fossil.pieces.findIndex((p) => p.part === 'head');
     const [hx, hy] = centre(lay.pb[Math.max(0, head)]);
     const [cx, cy] = toCanvas(hx, hy);
-    g.globalCompositeOperation = 'destination-out';
-    g.beginPath();
-    g.arc(cx, cy, brushR() * 0.75, 0, Math.PI * 2);
-    g.fill();
+    clearSpot(g, cx, cy, brushR() * 0.75);
   }
 
   function toCanvas(x: number, y: number): Pt {
@@ -206,7 +143,7 @@
     const k = canvas!.width / r.width;
     return [(sx - r.left) * k, (sy - r.top) * k];
   }
-  const brushR = () => (canvas ? Math.max(28, canvas.width * 0.06) : 30);
+  const brushR = () => (canvas ? brushRadius(canvas.width) : 30);
 
   function canvasPt(e: PointerEvent): Pt {
     const r = canvas!.getBoundingClientRect();
@@ -235,7 +172,7 @@
     }
     if (now - lastCheck > 250) {
       lastCheck = now;
-      if (cleared() > 0.55) void digDone();
+      if (cleared() > CLEAR_AT) void digDone();
     }
   }
 
@@ -243,34 +180,17 @@
     if (!lastPt) return;
     lastPt = null;
     if (phase === 'dig' && !sandGone) {
-      if (cleared() > 0.55) void digDone();
+      if (cleared() > CLEAR_AT) void digDone();
       else scheduleHint();
     }
   }
 
   function rub(a: Pt, b: Pt) {
-    const g = canvas!.getContext('2d')!;
-    g.globalCompositeOperation = 'destination-out';
-    g.lineCap = 'round';
-    g.lineWidth = brushR() * 2;
-    g.beginPath();
-    g.moveTo(a[0], a[1]);
-    g.lineTo(b[0] + 0.01, b[1]);
-    g.stroke();
+    rubSand(canvas!.getContext('2d')!, a, b, brushR());
   }
 
-  /** How much of the sand is gone (0–1), from every 12th pixel. */
-  function cleared() {
-    if (!canvas) return 0;
-    const d = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
-    let gone = 0;
-    let n = 0;
-    for (let i = 3; i < d.length; i += 4 * 12) {
-      n++;
-      if (d[i] < 60) gone++;
-    }
-    return n ? gone / n : 0;
-  }
+  /** How much of the sand is gone (0–1). */
+  const cleared = () => (canvas ? clearedFraction(canvas.getContext('2d')!, canvas.width, canvas.height) : 0);
 
   async function digDone() {
     if (phase !== 'dig' || sandGone) return;
@@ -410,9 +330,9 @@
     await tick();
     drawSand();
     window.addEventListener('resize', placeSand);
-    mood = 'talk';
+    talk.mood = 'talk';
     if (!(await intro) || !alive) return;
-    mood = 'idle';
+    talk.mood = 'idle';
     scheduleHint();
   });
 
@@ -526,14 +446,12 @@
 
   {#if phase === 'done'}
     <div class="actions">
-      <button class="round-btn paper-btn" onclick={again} aria-label="Nochmal / Otra vez"><Icon name="again" emoji="🔁" /></button>
-      <button class="round-btn paper-btn" onclick={onback} aria-label="Zurück / Regresar"><Icon name="back" emoji="🏞️" /></button>
+      <RoundButton onclick={again} label="Nochmal / Otra vez" icon="again" emoji="🔁" size={110} />
+      <RoundButton onclick={onback} label="Zurück / Regresar" icon="back" emoji="🏞️" size={110} />
     </div>
   {/if}
 
-  <button class="xochi-btn" onclick={tapXochi} aria-label="Xochi">
-    <Xochi {mood} />
-  </button>
+  <XochiButton mood={talk.mood} onclick={tapXochi} place="top-right" width="min(13vw, 20vh)" z={10} />
 </div>
 
 <style>
@@ -646,32 +564,6 @@
     justify-content: center;
     gap: 5vw;
   }
-  .round-btn {
-    display: grid;
-    place-items: center;
-    padding: 0;
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    border: 6px solid #fff;
-    background: #ffd34d;
-    font-size: 56px;
-    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
-    animation: deal 0.45s ease-out both;
-  }
-  .round-btn:active {
-    transform: scale(0.93);
-  }
-  .xochi-btn {
-    position: absolute;
-    right: max(2vw, env(safe-area-inset-right));
-    top: max(1vh, var(--safe-top, env(safe-area-inset-top)));
-    width: min(13vw, 20vh);
-    border: none;
-    background: none;
-    padding: 0;
-    z-index: 10;
-  }
   @keyframes ghost-glow {
     0%, 100% { opacity: 0.2; }
     50% { opacity: 0.55; }
@@ -705,10 +597,6 @@
     15% { opacity: 1; }
     70% { transform: translate(var(--hx), var(--hy)); opacity: 1; }
     100% { transform: translate(var(--hx), var(--hy)); opacity: 0; }
-  }
-  @keyframes deal {
-    from { transform: translateY(40px) scale(0.8); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
   }
   /* painted look (app.css) */
   :global(html.painted) .game {

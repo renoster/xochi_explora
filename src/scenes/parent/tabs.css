@@ -1,0 +1,262 @@
+/* The parent area's tab contents (src/scenes/parent/*Tab.svelte): plain CSS under .panel, moved here unchanged from ParentPanel. */
+.content .seg button,
+.panel .btn {
+  border: 2px solid #cfe3e4;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 17px;
+  color: inherit;
+  min-height: 44px;
+}
+.panel .active {
+  background: #2bb5b8 !important;
+  border-color: #2bb5b8 !important;
+  color: #fff !important;
+}
+.content h2 {
+  margin: 4px 0 0;
+  font-size: 28px;
+}
+.content h3 {
+  font-size: 17px;
+  margin: 18px 0 8px;
+  color: #1d8fa3;
+}
+.content .sub {
+  margin: 2px 0 0;
+  color: #5c7378;
+}
+.content .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.content .chip-region {
+  font-weight: 700;
+  margin-right: 4px;
+}
+.content .chip {
+  border: 2px solid #cfe3e4;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 15px;
+  color: inherit;
+  min-height: 40px;
+}
+.content .photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.content .credits-small {
+  margin-top: 10px;
+}
+.content .sources {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.content .sources summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.content .sources ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+}
+.content .sources a {
+  color: inherit;
+  word-break: break-word;
+}
+.content .credit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.content .credit-list li {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.content .card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.content .profile {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 15px;
+  background: #f1f8f7;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.content .profile dt {
+  font-weight: 700;
+}
+.content .profile dd {
+  margin: 0;
+}
+.content .facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.content .facts li {
+  border: 2px solid #e3eeee;
+  border-radius: 14px;
+  background: #fff;
+}
+.content .facts li.open {
+  border-color: #2bb5b8;
+}
+.content .hook {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 12px 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: inherit;
+}
+.content .hook span:nth-child(2) {
+  flex: 1;
+}
+.content .num {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffd34d;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+.content .chev {
+  font-size: 24px;
+  color: #2bb5b8;
+}
+.content .deeper {
+  padding: 0 16px 12px 56px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.content .deeper p {
+  margin: 0 0 8px;
+}
+.content .conn {
+  color: #5c7378;
+}
+.content .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.content .box {
+  background: #f1f8f7;
+  border-radius: 14px;
+  padding: 2px 14px 10px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.content .box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.content .note {
+  font-size: 15px;
+  color: #8a5a00;
+  background: #fff6dc;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.content .seg {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.content .voice-row {
+  display: flex;
+  gap: 8px;
+}
+.content select {
+  flex: 1;
+  font-size: 17px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 2px solid #cfe3e4;
+  background: #fff;
+  min-height: 44px;
+}
+.content input[type='range'] {
+  width: 100%;
+}
+.content .diag {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.content .diag td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #e6eeee;
+}
+.content .diag td:last-child {
+  text-align: right;
+}
+.content .btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.content .label {
+  font-size: 15px;
+  margin: 4px 0 6px;
+}
+.content .hint {
+  font-size: 14px;
+  color: #5c7378;
+  margin: 8px 0;
+}
+.content .log {
+  background: #22343a;
+  color: #d8f3f1;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 10px 12px;
+  border-radius: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.content .small {
+  font-size: 12px;
+}
+.content .update {
+  width: 100%;
+  background: #ffd34d;
+  border-color: #ffd34d;
+  font-weight: 700;
+  margin-bottom: 10px;
+}

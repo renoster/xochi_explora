@@ -6,7 +6,9 @@
   // Jigsaw puzzle (spec §8): 6–25 pieces (parent setting), drag a piece near its place and it snaps in.
   // No timer, no score; after a while without progress Xochi shows where one piece goes.
   import { onDestroy, onMount, untrack } from 'svelte';
-  import Xochi from '../ui/Xochi.svelte';
+  import RoundButton from '../ui/RoundButton.svelte';
+  import XochiButton from '../ui/XochiButton.svelte';
+  import { createTalker } from '../core/talker.svelte';
   import Icon from '../ui/Icon.svelte';
   import PuzzlePicture from './PuzzlePicture.svelte';
   import { GRIDS, PIC_H, PIC_W, makeEdges, piecePath, type Edges } from './puzzle';
@@ -45,7 +47,8 @@
   let rows = $state(2);
   let pieces = $state<Piece[]>([]);
   let phase = $state<'play' | 'done'>('play');
-  let mood = $state<'idle' | 'talk' | 'happy'>('idle');
+  const talk = createTalker();
+  const speak = talk.speak;
   let hintId = $state<number | null>(null);
   let drag: { i: number; dx: number; dy: number } | null = null;
   let zTop = 1;
@@ -94,13 +97,6 @@
     phase = 'play';
     hintId = null;
     scheduleHint();
-  }
-
-  async function speak(ls: Line[], happy = false) {
-    mood = happy ? 'happy' : 'talk';
-    const done = await sayAll(ls);
-    if (done) mood = 'idle';
-    return done;
   }
 
   function scheduleHint() {
@@ -177,8 +173,8 @@
   }
 
   onMount(async () => {
-    mood = 'talk';
-    if (await intro) mood = 'idle';
+    talk.mood = 'talk';
+    if (await intro) talk.mood = 'idle';
   });
 
   // Build the puzzle once the play area is measured.
@@ -250,15 +246,13 @@
 
     {#if phase === 'done'}
       <div class="actions">
-        <button class="round-btn paper-btn" onclick={setup} aria-label="Neues Puzzle / Otro rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
-        <button class="round-btn paper-btn" onclick={onback} aria-label="Zurück / Regresar"><Icon name="back" emoji="🏞️" /></button>
+        <RoundButton onclick={setup} label="Neues Puzzle / Otro rompecabezas" icon="puzzle" emoji="🧩" size={120} />
+        <RoundButton onclick={onback} label="Zurück / Regresar" icon="back" emoji="🏞️" size={120} />
       </div>
     {/if}
   {/if}
 
-  <button class="xochi-btn" onclick={tapXochi} aria-label="Xochi">
-    <Xochi {mood} />
-  </button>
+  <XochiButton mood={talk.mood} onclick={tapXochi} place="bottom-left" width="min(16vw, 24vh)" z={0} />
 </div>
 
 <style>
@@ -337,29 +331,6 @@
     top: 40%;
     display: flex;
     gap: 4vw;
-  }
-  .round-btn {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 6px solid #fff;
-    background: #ffd34d;
-    font-size: 60px;
-    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
-    animation: pop-in 0.4s ease-out;
-  }
-  .round-btn:active {
-    transform: scale(0.93);
-  }
-  .xochi-btn {
-    position: fixed;
-    left: max(2vw, env(safe-area-inset-left));
-    bottom: max(1vh, env(safe-area-inset-bottom));
-    width: min(16vw, 24vh);
-    border: none;
-    background: none;
-    padding: 0;
-    z-index: 0;
   }
   @keyframes blink {
     0%, 100% { opacity: 1; }

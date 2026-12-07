@@ -156,6 +156,13 @@
     "date": "2026-12-06",
     "sources": [
       {
+        "url": "https://www.britannica.com/animal/Compsognathus",
+        "title": "Britannica – Compsognathus (long legs and light body, probably able to sprint after swift prey)",
+        "supports": [
+          "compsognathus.fact.4"
+        ]
+      },
+      {
         "url": "https://en.wikipedia.org/wiki/Compsognathus",
         "title": "Wikipedia – Compsognathus (Bavarian specimen, Wagner 1859/1861, Oberndorfer collection, Munich 1866, juvenile, hip height ~20 cm, 0.3–0.6 kg, lizard in the belly, French specimen)",
         "supports": [

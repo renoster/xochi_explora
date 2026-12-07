@@ -6,7 +6,7 @@
   // The scene paintings are used in both art styles; the animals follow the parent setting (artOf).
   import { onDestroy, onMount } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
-  import Icon from '../ui/Icon.svelte';
+  import RoundButton from '../ui/RoundButton.svelte';
   import { artOf, boxOf } from '../species/art';
   import { playSfx, sayAll, type Sfx } from '../core/audio.svelte';
   import { lines } from '../core/i18n';
@@ -133,8 +133,8 @@
 
   {#if done}
     <div class="actions">
-      <button class="round-btn paper-btn" onclick={again} aria-label="Nochmal / Otra vez"><Icon name="again" emoji="🔁" /></button>
-      <button class="round-btn paper-btn" onclick={onback} aria-label="Zurück / Regresar"><Icon name="back" emoji="🏞️" /></button>
+      <RoundButton onclick={again} label="Nochmal / Otra vez" icon="again" emoji="🔁" size={110} />
+      <RoundButton onclick={onback} label="Zurück / Regresar" icon="back" emoji="🏞️" size={110} />
     </div>
   {/if}
 
@@ -207,22 +207,6 @@
     justify-content: center;
     gap: 5vw;
   }
-  .round-btn {
-    display: grid;
-    place-items: center;
-    padding: 0;
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    border: 6px solid #fff;
-    background: #ffd34d;
-    font-size: 56px;
-    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
-    animation: deal 0.45s ease-out both;
-  }
-  .round-btn:active {
-    transform: scale(0.93);
-  }
   .xochi {
     position: absolute;
     left: max(1vw, env(safe-area-inset-left));
@@ -240,10 +224,6 @@
   }
   @keyframes rise {
     from { transform: translateY(12%) scale(0.6); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
-  }
-  @keyframes deal {
-    from { transform: translateY(40px) scale(0.8); opacity: 0; }
     to { transform: translateY(0) scale(1); opacity: 1; }
   }
 </style>

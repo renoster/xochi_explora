@@ -160,6 +160,13 @@
     "date": "2026-12-06",
     "sources": [
       {
+        "url": "https://www.livescience.com/amp/24745-archaeopteryx.html",
+        "title": "Live Science – Archaeopteryx: the transitional fossil (about the size of a common raven; PLOS ONE 2009 mass estimate)",
+        "supports": [
+          "archaeopteryx.fact.4"
+        ]
+      },
+      {
         "url": "https://en.wikipedia.org/wiki/Specimens_of_Archaeopteryx",
         "title": "Wikipedia – Specimens of Archaeopteryx (about a dozen body fossils, all from the Solnhofen limestone of Bavaria; Eichstätt, Solnhofen, Munich specimens)",
         "supports": [

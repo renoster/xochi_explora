@@ -2,6 +2,7 @@
   // Hub (spec §6): Xochi's bubble floats over the sea; tap an island to fly there.
   import { onDestroy, onMount, untrack } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
+  import { createTalker } from '../core/talker.svelte';
   import Island from './bg/Island.svelte';
   import Icon from '../ui/Icon.svelte';
   import ui from '../../content/ui.json';
@@ -24,20 +25,14 @@
     dinos: { left: 67, top: 52 }
   };
 
-  let mood = $state<'idle' | 'talk' | 'happy'>('idle');
+  const talk = createTalker();
+  const speak = (ls: Line[]) => talk.speak(ls);
   let flight = $state<{ dx: number; dy: number } | null>(null);
   let bubble: HTMLElement | undefined = $state();
   const islandEls: Record<string, HTMLElement> = {};
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
   let alive = true;
   let flyTimer: ReturnType<typeof setTimeout> | undefined;
-
-  async function speak(ls: Line[]) {
-    mood = 'talk';
-    const done = await sayAll(ls);
-    if (done) mood = 'idle';
-    return done;
-  }
 
   function scheduleHint() {
     clearTimeout(hintTimer);
@@ -57,7 +52,7 @@
     }
     // Speech starts inside the tap (iOS); the scene takes over the running promise.
     const p = sayAll(lines(`${r.id}.arrive`, r.lines.arrive));
-    mood = 'happy';
+    talk.mood = 'happy';
     void playSfx('whoosh');
     const a = bubble?.getBoundingClientRect();
     const b = islandEls[r.id]?.getBoundingClientRect();
@@ -75,8 +70,8 @@
   const count = (r: Region) => r.species.filter((p) => p.id in progress.found).length;
 
   onMount(async () => {
-    mood = 'talk';
-    if (await intro) mood = 'idle';
+    talk.mood = 'talk';
+    if (await intro) talk.mood = 'idle';
     scheduleHint();
   });
 
@@ -139,7 +134,7 @@
     onclick={tapXochi}
     aria-label="Xochi"
   >
-    <div class="in-bubble"><Xochi {mood} /></div>
+    <div class="in-bubble"><Xochi mood={talk.mood} /></div>
   </button>
 </div>
 

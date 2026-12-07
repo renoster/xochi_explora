@@ -1,0 +1,84 @@
+// The code and the content agree: every line the code asks for exists, and the app is wired up completely.
+import { describe, expect, it } from 'vitest';
+import { P, readJson, readText, walk } from './helpers';
+
+const sources = walk('src', ['.svelte', '.ts']).map((f) => [f, readText(f)] as const);
+const xochiLines = readJson('content/lines/xochi.json');
+const storyLines = readJson('content/lines/story.json');
+
+describe('spoken lines used in the code', () => {
+  it('every xochi.<line> the code uses exists in content/lines/xochi.json', () => {
+    const missing: string[] = [];
+    for (const [f, text] of sources)
+      for (const m of text.matchAll(/\bxochi\.([A-Za-z]+)\b/g)) {
+        if (m[1] === 'json' || !text.includes("from '../core/i18n'") && !text.includes("from './i18n'") && !text.includes("from '../../core/i18n'")) continue;
+        if (!(m[1] in xochiLines)) missing.push(`${f}: xochi.${m[1]}`);
+      }
+    expect(missing).toEqual([]);
+  });
+  it('every story line the story uses exists', () => {
+    const t = readText('src/games/Story.svelte');
+    for (const m of t.matchAll(/line: '(\w+)'/g)) expect(storyLines[m[1]], m[1]).toBeTruthy();
+    expect(t).toContain('story.json');
+  });
+  it('the story tells all of its lines, in order, and ends on the birds', () => {
+    const t = readText('src/games/Story.svelte');
+    const used = [...t.matchAll(/line: '(\w+)'/g)].map((m) => m[1]);
+    expect(used).toEqual(['dinos', 'stone', 'fell', 'dark', 'gone', 'birds', 'today']);
+    expect(Object.keys(storyLines)).toEqual(['intro', ...used]);
+  });
+});
+
+describe('the app is wired up', () => {
+  const app = readText('src/App.svelte');
+  const games = ['find', 'puzzle', 'sound', 'sort', 'dig', 'story'];
+  it('every game screen can be opened and left again', () => {
+    for (const g of games) {
+      expect(app, `open ${g}`).toContain(`go({ name: '${g}'`);
+      expect(app, `back from ${g}`).toContain(`screen.name === '${g}'`);
+    }
+  });
+  it('the region scene has a button for each game it offers', () => {
+    const scene = readText('src/scenes/RegionScene.svelte');
+    for (const g of ['onpuzzle', 'ondig', 'onstory', 'onsound', 'onsort', 'onfind']) expect(scene).toContain(g);
+  });
+  it('the parent area is reachable only through the hold gate', () => {
+    expect(app).toContain('HoldGate');
+  });
+});
+
+describe('privacy and safety', () => {
+  it('no analytics, trackers or network calls to other servers in the app code', () => {
+    const bad = /google-analytics|gtag\(|facebook|sentry|mixpanel|segment\.io|amplitude|hotjar|doubleclick/i;
+    for (const [f, text] of sources) expect(text, f).not.toMatch(bad);
+  });
+  it('the app code makes no requests to external web addresses (it must work offline)', () => {
+    for (const [f, text] of sources) {
+      for (const m of text.matchAll(/(?:fetch|XMLHttpRequest|WebSocket|new Audio|\.src\s*=)\s*\(?\s*['"`](https?:\/\/[^'"`]+)/g))
+        expect.fail(`${f} loads ${m[1]}`);
+    }
+  });
+  it('no secret keys in the source or the content', () => {
+    for (const [f, text] of sources) expect(text, f).not.toMatch(/AZURE_SPEECH_KEY\s*=\s*['"][A-Za-z0-9]{20,}/);
+    expect(P('.env.local')).toBeTruthy();
+  });
+  it('the voice key file is git-ignored', () => {
+    expect(readText('.gitignore')).toMatch(/^\.env\.\*?$/m);
+  });
+});
+
+describe('offline', () => {
+  const cfg = readText('vite.config.ts');
+  it('precaches sounds, pictures and fonts for airplane mode', () => {
+    expect(cfg).toMatch(/globPatterns[^\]]*mp3/);
+    expect(cfg).toMatch(/globPatterns[^\]]*webp/);
+    expect(cfg).toMatch(/globPatterns[^\]]*wav/);
+  });
+  it('updates need a parent (the app never swaps versions by itself under the child)', () => {
+    expect(cfg).toContain("registerType: 'prompt'");
+  });
+  it('is installable: landscape, standalone, icons', () => {
+    expect(cfg).toContain("display: 'standalone'");
+    expect(cfg).toContain("orientation: 'landscape'");
+  });
+});

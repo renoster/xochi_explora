@@ -10,3 +10,10 @@ dev-dist/
 
 # downloaded original recordings (scripts/fetch-media.mjs -> scripts/cut-calls.py)
 .media-cache/
+tests/e2e/shots/
+tests/e2e/results.json
+tests/e2e/metrics.json
+tests/unit/results.json
+coverage/
+tests/.mut.json
+tests/mutation-results.json
