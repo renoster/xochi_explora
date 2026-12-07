@@ -98,6 +98,8 @@
     const ls: Line[] = [
       ...(first ? praise() : []),
       ...lines(`${id}.intro`, sp.kid.intro, 'both'),
+      // Dinosaurs: the photo is their skeleton in a museum, so Xochi says so the first time.
+      ...(first && sp.status === 'extinct' && sp.media.photo ? lines('xochi.skeletonPhoto', xochi.skeletonPhoto) : []),
       ...lines(fact.key, fact)
     ];
     const completes = first && !nextHidden();

@@ -15,6 +15,8 @@
 // Photos: only CC0, public domain and CC BY. Recordings (no free ones exist for several species):
 // also CC BY-SA and CC BY-NC-SA, which fit this free, non-commercial app; the cut clips are shared
 // under the same license (see the credits page). "No derivatives" (ND) is never accepted, since we cut.
+// A photo may be CC BY-SA only with "shareAlike": true in media-sources.json (when no free photo exists,
+// e.g. Velafrons); the resized photo is then shared under the same license.
 // Anything else stops the script.
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -50,10 +52,11 @@ const strip = (h) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-function licenseOk(name, { recording = false } = {}) {
+function licenseOk(name, { recording = false, shareAlike = false } = {}) {
   const n = (name ?? '').toLowerCase().replace(/-/g, ' ');
   if (/\bnd\b|no.?deriv/.test(n)) return false;
-  if (/\b(sa|nc)\b|share.?alike|non.?commercial/.test(n)) return recording && /^cc by (nc )?(sa )?\d/.test(n);
+  if (/\b(sa|nc)\b|share.?alike|non.?commercial/.test(n))
+    return (recording && /^cc by (nc )?(sa )?\d/.test(n)) || (shareAlike && /^cc by sa \d/.test(n));
   return /^cc0|public domain|^pd|^cc by \d/.test(n);
 }
 
@@ -148,7 +151,7 @@ for (const [id, src] of Object.entries(sources)) {
   if (src.photo) {
     const out = `photos/${id}.webp`;
     const thumbOut = `photos/thumb/${id}.webp`;
-    const { ii, credit } = await fileInfo(src.photo.file);
+    const { ii, credit } = await fileInfo(src.photo.file, { shareAlike: src.photo.shareAlike });
     if (force || !existsSync(P('public', out)) || !existsSync(P('public', thumbOut))) {
       // Images smaller than the thumbnail width come back as the original, which is rate-limited:
       // ask the thumbnail server for the same size instead.

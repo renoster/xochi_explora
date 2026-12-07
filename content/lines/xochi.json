@@ -150,5 +150,9 @@
   "homeHunters": {
     "de": "Die Jäger! Sie fressen andere Tiere.",
     "es": "¡Los cazadores! Comen otros animales."
+  },
+  "skeletonPhoto": {
+    "de": "Schau mal! So sehen seine echten Knochen im Museum aus.",
+    "es": "¡Mira! Así se ven sus huesos de verdad en el museo."
   }
 }

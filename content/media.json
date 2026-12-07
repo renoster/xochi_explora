@@ -474,5 +474,133 @@
       "title": "XC465635 - Xantus's Hummingbird - Basilinna xantusii - call",
       "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
+  },
+  "trex": {
+    "photo": "photos/trex.webp",
+    "photoSize": [
+      1152,
+      665
+    ],
+    "photoThumb": "photos/thumb/trex.webp",
+    "photoCredit": {
+      "author": "IJReid",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_RTMP.jpg",
+      "title": "Tyrannosaurus rex RTMP.jpg",
+      "changes": "cropped, resized; square crop for small pictures"
+    }
+  },
+  "triceratops": {
+    "photo": "photos/triceratops.webp",
+    "photoSize": [
+      1280,
+      851
+    ],
+    "photoThumb": "photos/thumb/triceratops.webp",
+    "photoCredit": {
+      "author": "mrgarethm",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Triceratops_Skeleton_-_National_Museum_of_Natural_History_(14611729991).jpg",
+      "title": "Triceratops Skeleton - National Museum of Natural History (14611729991).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "brachiosaurus": {
+    "photo": "photos/brachiosaurus.webp",
+    "photoSize": [
+      875,
+      1280
+    ],
+    "photoThumb": "photos/thumb/brachiosaurus.webp",
+    "photoCredit": {
+      "author": "James St. John",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_altithorax.jpg",
+      "title": "Brachiosaurus altithorax.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "stegosaurus": {
+    "photo": "photos/stegosaurus.webp",
+    "photoSize": [
+      1280,
+      853
+    ],
+    "photoThumb": "photos/thumb/stegosaurus.webp",
+    "photoCredit": {
+      "author": "Gary Todd from Xinzheng, China",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Stegosaurus_Skeleton_(36094963090).jpg",
+      "title": "Stegosaurus Skeleton (36094963090).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "archaeopteryx": {
+    "photo": "photos/archaeopteryx.webp",
+    "photoSize": [
+      975,
+      1056
+    ],
+    "photoThumb": "photos/thumb/archaeopteryx.webp",
+    "photoCredit": {
+      "author": "Interfase",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Archaeopteryx_in_Berlin.jpg",
+      "title": "Archaeopteryx in Berlin.jpg",
+      "changes": "cropped, resized; square crop for small pictures"
+    }
+  },
+  "compsognathus": {
+    "photo": "photos/compsognathus.webp",
+    "photoSize": [
+      1093,
+      1280
+    ],
+    "photoThumb": "photos/thumb/compsognathus.webp",
+    "photoCredit": {
+      "author": "User:MatthiasKabel",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Compsognathus_longipes_cast_3.jpg",
+      "title": "Compsognathus longipes cast 3.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "coahuilaceratops": {
+    "photo": "photos/coahuilaceratops.webp",
+    "photoSize": [
+      1280,
+      960
+    ],
+    "photoThumb": "photos/thumb/coahuilaceratops.webp",
+    "photoCredit": {
+      "author": "Ferfive",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dimensiones_Prehist%C3%B3ricas_09.jpg",
+      "title": "Dimensiones Prehistóricas 09.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "velafrons": {
+    "photo": "photos/velafrons.webp",
+    "photoSize": [
+      1280,
+      960
+    ],
+    "photoThumb": "photos/thumb/velafrons.webp",
+    "photoCredit": {
+      "author": "Luis Alvaz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Esqueleto_de_Velafron_Coahuilensis.jpg",
+      "title": "Esqueleto de Velafron Coahuilensis.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
   }
 }

@@ -1,62 +1,254 @@
 {
   "_comment": "Real photos (Wikimedia Commons, CC0 / CC BY / public domain) and recordings (also CC BY-SA / CC BY-NC-SA). npm run media downloads them; a call comes from Commons (file), xeno-canto (xc = number) or iNaturalist (inat = sound id, obs = observation id); see scripts/fetch-media.mjs. crop = [left, top, width, height] as fractions; author replaces an unreadable Commons author field; start/end in seconds.",
-  "alpensalamander": { "photo": { "file": "File:Alpensalamander.Schachen.jpg" } },
+  "alpensalamander": {
+    "photo": {
+      "file": "File:Alpensalamander.Schachen.jpg"
+    }
+  },
   "auerhuhn": {
-    "photo": { "file": "File:David Palmer Capercaillie.jpg" },
-    "call": { "inat": 198121, "obs": 75647433, "start": 19, "end": 27.2 }
+    "photo": {
+      "file": "File:David Palmer Capercaillie.jpg"
+    },
+    "call": {
+      "inat": 198121,
+      "obs": 75647433,
+      "start": 19,
+      "end": 27.2
+    }
   },
   "bartgeier": {
-    "photo": { "file": "File:Gypaetus barbatus in Alpenzoo Innsbruck.jpg" },
-    "call": { "xc": 937989, "start": 13, "end": 19 }
+    "photo": {
+      "file": "File:Gypaetus barbatus in Alpenzoo Innsbruck.jpg"
+    },
+    "call": {
+      "xc": 937989,
+      "start": 13,
+      "end": 19
+    }
   },
   "buckelwal": {
-    "photo": { "file": "File:Humpback whales in singing position.jpg" },
-    "call": { "file": "File:Humpbackwhale2.ogg", "start": 28.5, "end": 35.5 }
+    "photo": {
+      "file": "File:Humpback whales in singing position.jpg"
+    },
+    "call": {
+      "file": "File:Humpbackwhale2.ogg",
+      "start": 28.5,
+      "end": 35.5
+    }
   },
-  "cardon": { "photo": { "file": "File:Pachycereus pringlei cardon sahueso.JPG" } },
-  "ceiba": { "photo": { "file": "File:Ceiba pentandra 359778465.jpg", "crop": [0, 0, 0.6, 1] } },
+  "cardon": {
+    "photo": {
+      "file": "File:Pachycereus pringlei cardon sahueso.JPG"
+    }
+  },
+  "ceiba": {
+    "photo": {
+      "file": "File:Ceiba pentandra 359778465.jpg",
+      "crop": [
+        0,
+        0,
+        0.6,
+        1
+      ]
+    }
+  },
   "eisvogel": {
-    "photo": { "file": "File:Eisvogel kingfisher.jpg", "crop": [0.05, 0, 0.66, 1] },
-    "call": { "file": "File:Ijsvogel in Nieuwegein - SoundCloud - luc de bruijn.ogg", "start": 87.5, "end": 95.5 }
+    "photo": {
+      "file": "File:Eisvogel kingfisher.jpg",
+      "crop": [
+        0.05,
+        0,
+        0.66,
+        1
+      ]
+    },
+    "call": {
+      "file": "File:Ijsvogel in Nieuwegein - SoundCloud - luc de bruijn.ogg",
+      "start": 87.5,
+      "end": 95.5
+    }
   },
   "flamingo": {
-    "photo": { "file": "File:Phoenicopterus ruber Bonaire 1.jpg" },
-    "call": { "xc": 737280, "start": 7.2, "end": 14.2 }
+    "photo": {
+      "file": "File:Phoenicopterus ruber Bonaire 1.jpg"
+    },
+    "call": {
+      "xc": 737280,
+      "start": 7.2,
+      "end": 14.2
+    }
   },
-  "frauenschuh": { "photo": { "file": "File:Cypripedium calceolus 03-09.jpg", "author": "Johan N" } },
+  "frauenschuh": {
+    "photo": {
+      "file": "File:Cypripedium calceolus 03-09.jpg",
+      "author": "Johan N"
+    }
+  },
   "gelbbauchunke": {
-    "photo": { "file": "File:289 Bombina variegata.jpg" },
-    "call": { "file": "File:Gelbbauchunke3.OGG", "start": 1.5, "end": 9.5 }
+    "photo": {
+      "file": "File:289 Bombina variegata.jpg"
+    },
+    "call": {
+      "file": "File:Gelbbauchunke3.OGG",
+      "start": 1.5,
+      "end": 9.5
+    }
   },
-  "golfina": { "photo": { "file": "File:Olive ridley sea turtle.jpg" } },
-  "karettschildkroete": { "photo": { "file": "File:Hawksbill sea turtle - NOAA.jpg" } },
+  "golfina": {
+    "photo": {
+      "file": "File:Olive ridley sea turtle.jpg"
+    }
+  },
+  "karettschildkroete": {
+    "photo": {
+      "file": "File:Hawksbill sea turtle - NOAA.jpg"
+    }
+  },
   "kolibri": {
-    "photo": { "file": "File:Doricha eliza 109753702.jpg" },
-    "call": { "xc": 332156, "start": 0, "end": 6.8 }
+    "photo": {
+      "file": "File:Doricha eliza 109753702.jpg"
+    },
+    "call": {
+      "xc": 332156,
+      "start": 0,
+      "end": 6.8
+    }
   },
-  "manta": { "photo": { "file": "File:Mobula birostris 459064540.jpg" } },
-  "mobula": { "photo": { "file": "File:Jumping Manta Ray.jpg", "crop": [0.44, 0.2, 0.42, 0.6] } },
+  "manta": {
+    "photo": {
+      "file": "File:Mobula birostris 459064540.jpg"
+    }
+  },
+  "mobula": {
+    "photo": {
+      "file": "File:Jumping Manta Ray.jpg",
+      "crop": [
+        0.44,
+        0.2,
+        0.42,
+        0.6
+      ]
+    }
+  },
   "motmot": {
-    "photo": { "file": "File:Eumomota superciliosa 182519032.jpg" },
-    "call": { "inat": 498752, "obs": 126163919, "start": 0, "end": 6.2 }
+    "photo": {
+      "file": "File:Eumomota superciliosa 182519032.jpg"
+    },
+    "call": {
+      "inat": 498752,
+      "obs": 126163919,
+      "start": 0,
+      "end": 6.2
+    }
   },
   "orca": {
-    "photo": { "file": "File:Killerwhales jumping.jpg" },
-    "call": { "file": "File:Killer whale simple.ogg", "start": 3, "end": 10 }
+    "photo": {
+      "file": "File:Killerwhales jumping.jpg"
+    },
+    "call": {
+      "file": "File:Killer whale simple.ogg",
+      "start": 3,
+      "end": 10
+    }
   },
   "pfauentruthuhn": {
-    "photo": { "file": "File:Meleagris ocellata1.jpg" },
-    "call": { "xc": 1037091, "start": 6.5, "end": 14.6 }
+    "photo": {
+      "file": "File:Meleagris ocellata1.jpg"
+    },
+    "call": {
+      "xc": 1037091,
+      "start": 6.5,
+      "end": 14.6
+    }
   },
-  "sacnicte": { "photo": { "file": "File:Plumeria-0006-Zachi-Evenor.jpg" } },
+  "sacnicte": {
+    "photo": {
+      "file": "File:Plumeria-0006-Zachi-Evenor.jpg"
+    }
+  },
   "seeloewe": {
-    "photo": { "file": "File:California Sea Lion, Monterey, California, United States imported from iNaturalist photo 203598492.jpg", "author": "Jonathan Eisen" },
-    "call": { "inat": 581289, "obs": 145868221, "start": 2.6, "end": 9.6 }
+    "photo": {
+      "file": "File:California Sea Lion, Monterey, California, United States imported from iNaturalist photo 203598492.jpg",
+      "author": "Jonathan Eisen"
+    },
+    "call": {
+      "inat": 581289,
+      "obs": 145868221,
+      "start": 2.6,
+      "end": 9.6
+    }
   },
-  "sonnentau": { "photo": { "file": "File:Drosera rotundifolia 221465349.jpg" } },
-  "walhai": { "photo": { "file": "File:Rhincodon typus fgbnms.jpg" } },
+  "sonnentau": {
+    "photo": {
+      "file": "File:Drosera rotundifolia 221465349.jpg"
+    }
+  },
+  "walhai": {
+    "photo": {
+      "file": "File:Rhincodon typus fgbnms.jpg"
+    }
+  },
   "xantuskolibri": {
-    "photo": { "file": "File:Xantus's Hummingbird (Basilinna xantusii) (8079377044).jpg" },
-    "call": { "xc": 465635, "start": 1, "end": 8.5 }
+    "photo": {
+      "file": "File:Xantus's Hummingbird (Basilinna xantusii) (8079377044).jpg"
+    },
+    "call": {
+      "xc": 465635,
+      "start": 1,
+      "end": 8.5
+    }
+  },
+  "trex": {
+    "photo": {
+      "file": "File:Tyrannosaurus rex RTMP.jpg",
+      "crop": [
+        0,
+        0.1,
+        0.9,
+        0.78
+      ]
+    }
+  },
+  "triceratops": {
+    "photo": {
+      "file": "File:Triceratops Skeleton - National Museum of Natural History (14611729991).jpg"
+    }
+  },
+  "brachiosaurus": {
+    "photo": {
+      "file": "File:Brachiosaurus altithorax.jpg"
+    }
+  },
+  "stegosaurus": {
+    "photo": {
+      "file": "File:Stegosaurus Skeleton (36094963090).jpg"
+    }
+  },
+  "archaeopteryx": {
+    "photo": {
+      "file": "File:Archaeopteryx in Berlin.jpg",
+      "crop": [
+        0.1,
+        0.06,
+        0.8,
+        0.88
+      ]
+    }
+  },
+  "compsognathus": {
+    "photo": {
+      "file": "File:Compsognathus longipes cast 3.jpg"
+    }
+  },
+  "coahuilaceratops": {
+    "photo": {
+      "file": "File:Dimensiones Prehistóricas 09.jpg"
+    }
+  },
+  "velafrons": {
+    "photo": {
+      "file": "File:Esqueleto de Velafron Coahuilensis.jpg",
+      "shareAlike": true
+    }
   }
 }
