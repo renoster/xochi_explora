@@ -1,0 +1,24 @@
+{
+  "name": "dn-brachiosaurus-c6",
+  "template": "D:/AI/xochi/sk-dn-brachiosaurus.png",
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific paleontology plate, precise fine ink linework with delicate watercolor wash, accurate anatomy, realistic proportions, a Brachiosaurus sauropod dinosaur standing on exactly four legs, two front legs and two hind legs, very long neck raised steeply upwards like a giraffe, small head with a rounded bump on top of the snout, front legs longer than the hind legs so the back slopes down to the hips, short thick tail, massive elephant-like legs with big round feet, grey-green skin with soft pale stripes, scientifically accurate reconstruction, whole animal visible from head to tail tip, side view, standing calmly on all its feet, mouth closed, gentle calm expression, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, toy, plastic, cartoon, anime, vector art, flat colors, clip art, blurry, text, letters, labels, watermark, signature, frame, border, cropped, cut off tail, background scenery, ground, plants, paper texture, aged paper, sepia, low quality, multiple animals, skeleton, bones, open mouth, roaring, fangs, blood, fighting, angry, diplodocus horizontal neck, long whip tail, spikes, frill, horns, giraffe spots, wings, six legs, five legs, extra legs, extra limbs, many legs, doubled legs",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "steps": 32,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0.68,
+  "controlEnd": 0.55,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

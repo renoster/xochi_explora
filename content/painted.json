@@ -497,9 +497,9 @@
     "brachiosaurus": {
       "src": "art/brachiosaurus.webp",
       "box": [
-        -242,
+        -247,
         -454,
-        484,
+        493,
         460
       ],
       "shadow": true
