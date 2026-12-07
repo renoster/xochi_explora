@@ -3,6 +3,7 @@
 //  - small synthesized sound effects (WAV) so the spike can test offline
 //    audio-file playback without third-party recordings.
 // Run: npm run assets   (outputs are committed, so builds don't need this)
+//      node scripts/gen-assets.mjs stomp   writes only the named sounds (the others use random noise and would change)
 import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,8 @@ import sharp from 'sharp';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = join(root, 'public');
+
+const only = process.argv.slice(2);
 
 // ---------- icons ----------
 const iconSvg = await readFile(join(root, 'scripts', 'icon.svg'));
@@ -20,10 +23,10 @@ const sizes = [
   ['icon-512.png', 512],
   ['icon-512-maskable.png', 512]
 ];
-for (const [name, size] of sizes) {
+for (const [name, size] of only.length ? [] : sizes) {
   await sharp(iconSvg, { density: 300 }).resize(size, size).png().toFile(join(pub, 'icons', name));
 }
-await copyFile(join(root, 'scripts', 'icon.svg'), join(pub, 'favicon.svg'));
+if (!only.length) await copyFile(join(root, 'scripts', 'icon.svg'), join(pub, 'favicon.svg'));
 
 // ---------- sounds ----------
 const RATE = 44100;
@@ -220,12 +223,17 @@ const clicks = new Float32Array(Math.floor(1.4 * RATE));
 for (let k = 0, t = 0.02, gap = 0.09; k < 10; k++, t += gap, gap *= 0.85) bell(clicks, t, 0.02, 3200, 0.5);
 sweep(clicks, 0.75, 0.55, 1800, 3400, 0.3);
 
-await mkdir(join(pub, 'audio', 'sfx'), { recursive: true });
-for (const [name, data] of Object.entries({ sparkle, success, unke, auerhuhn: auer, whoosh, bubbles, gobble, toh, honk, hum, song, bark, clicks })) {
-  await writeFile(join(pub, 'audio', 'sfx', `${name}.wav`), wav(data));
+// Dinosaur steps (nobody knows their voices): two heavy thuds with a little rumble of dust.
+const stomp = new Float32Array(Math.floor(1.3 * RATE));
+for (let k = 0; k < 2; k++) {
+  sweep(stomp, 0.02 + k * 0.55, 0.32, 190, 70, 0.9); // iPad speakers lose everything below ~100 Hz
+  noise(stomp, 0.02 + k * 0.55, 0.45, 0.35, 0.08, 0.1);
 }
-await writeFile(join(pub, 'audio', 'sfx', 'eisvogel-chirp.wav'), wav(chirp));
-await writeFile(join(pub, 'audio', 'sfx', 'splash.wav'), wav(splash));
-await writeFile(join(pub, 'audio', 'sfx', 'pop.wav'), wav(pop));
+
+await mkdir(join(pub, 'audio', 'sfx'), { recursive: true });
+const sounds = { sparkle, success, unke, auerhuhn: auer, whoosh, bubbles, gobble, toh, honk, hum, song, bark, clicks, stomp, 'eisvogel-chirp': chirp, splash, pop };
+for (const [name, data] of Object.entries(sounds)) {
+  if (!only.length || only.includes(name)) await writeFile(join(pub, 'audio', 'sfx', `${name}.wav`), wav(data));
+}
 
 console.log('Assets generated in public/');

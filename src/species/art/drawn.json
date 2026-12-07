@@ -1,0 +1,74 @@
+{
+  "trex": {
+    "src": "art/drawn/trex.webp",
+    "box": [
+      -185,
+      -226,
+      370,
+      230
+    ]
+  },
+  "triceratops": {
+    "src": "art/drawn/triceratops.webp",
+    "box": [
+      -130,
+      -166,
+      260,
+      170
+    ]
+  },
+  "brachiosaurus": {
+    "src": "art/drawn/brachiosaurus.webp",
+    "box": [
+      -243,
+      -456,
+      486,
+      460
+    ]
+  },
+  "stegosaurus": {
+    "src": "art/drawn/stegosaurus.webp",
+    "box": [
+      -122,
+      -171,
+      243,
+      175
+    ]
+  },
+  "archaeopteryx": {
+    "src": "art/drawn/archaeopteryx.webp",
+    "box": [
+      -50,
+      -86,
+      100,
+      90
+    ]
+  },
+  "compsognathus": {
+    "src": "art/drawn/compsognathus.webp",
+    "box": [
+      -53,
+      -66,
+      106,
+      70
+    ]
+  },
+  "coahuilaceratops": {
+    "src": "art/drawn/coahuilaceratops.webp",
+    "box": [
+      -133,
+      -166,
+      266,
+      170
+    ]
+  },
+  "velafrons": {
+    "src": "art/drawn/velafrons.webp",
+    "box": [
+      -160,
+      -171,
+      320,
+      175
+    ]
+  }
+}

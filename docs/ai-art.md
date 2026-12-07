@@ -90,3 +90,14 @@ The jobs are written by `art-src/tools/region-jobs.cjs` (scenes and all 16 speci
      - **Sea lion:** tinted brown.
    - Write the colour or body part to fix into the prompt. Never use the word "sepia": it turns everything brown.
 3. **World map:** the three islands are round cut-outs of the region scenes (`"keep": true` in `art-src/ui.json`). This way they match the scenes.
+
+## Dino-Zeit (dinosaurs)
+
+The jobs are written by `art-src/tools/dino-jobs.cjs` (`sketch` mode) and `dino-scene-job.cjs`.
+
+1. **Scene:** `dn-scene2` seed 202 (words only: an open valley with a lagoon, a volcano and araucarias), then the high-resolution pass at 2016 x 1248, denoise 0.3. Img2img over a screenshot of the drawn scene (`dn-scene3`) came out flat and was not used.
+2. **Dinosaurs:** from words alone SDXL gets the anatomy wrong, so all 8 are painted over shaded SVG sketches (`dino-sketches.cjs`, control 0.55, end 0.45). The same sketches, with `app` as the argument, are the drawn-look pictures (`public/art/drawn/`).
+   - **Triceratops:** the neck shield came out as a fan or sail. A bigger, solid shield in the sketch and control 0.85 (end 0.5, denoise 1) gave `dn-triceratops-c4` seed 33.
+   - **Archaeopteryx:** a long-legged sketch came back as a heron. A crow-sized sketch with short legs, a toothed snout, wing claws and feather tips on the wing gave `dn-archaeopteryx-c3` seed 22.
+3. **Sorting game ("plants or hunters"):** the plants picture is a fern bunch. A footprint looked like leaves and words alone gave whole T. rex heads, so the hunters picture is a fossil tooth painted over `tooth-sketch.cjs` (`ui-home-hunters4` seed 3).
+4. **World map:** `dino-isle.cjs` cuts the round island from the scene and puts the Brachiosaurus into it.

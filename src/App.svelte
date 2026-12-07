@@ -126,7 +126,8 @@
   function openSort() {
     if (screen.name !== 'region') return;
     void playSfx('pop');
-    go({ name: 'sort', id: screen.id }, lines('xochi.sortIntro', xochi.sortIntro));
+    const diet = regionById(screen.id)?.sort === 'diet';
+    go({ name: 'sort', id: screen.id }, diet ? lines('xochi.sortIntroDiet', xochi.sortIntroDiet) : lines('xochi.sortIntro', xochi.sortIntro));
   }
 
   function back() {

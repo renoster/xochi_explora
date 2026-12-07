@@ -215,6 +215,51 @@
           "scale": 1
         }
       }
+    },
+    "dinos": {
+      "src": "D:/AI/xochi/out/dn-hires-1.png",
+      "place": {
+        "brachiosaurus": {
+          "x": 550,
+          "y": 940,
+          "scale": 0.95
+        },
+        "archaeopteryx": {
+          "x": 243,
+          "y": 567,
+          "scale": 1
+        },
+        "compsognathus": {
+          "x": 720,
+          "y": 985,
+          "scale": 1
+        },
+        "stegosaurus": {
+          "x": 850,
+          "y": 965,
+          "scale": 1
+        },
+        "trex": {
+          "x": 990,
+          "y": 880,
+          "scale": 1
+        },
+        "velafrons": {
+          "x": 880,
+          "y": 775,
+          "scale": 0.6
+        },
+        "triceratops": {
+          "x": 1270,
+          "y": 860,
+          "scale": 0.85
+        },
+        "coahuilaceratops": {
+          "x": 1270,
+          "y": 705,
+          "scale": 0.5
+        }
+      }
     }
   },
   "species": {
@@ -336,6 +381,54 @@
       "src": "D:/AI/xochi/out/sp-orca-55-cutout.png",
       "height": 85,
       "center": true
+    },
+    "trex": {
+      "src": "D:/AI/xochi/out/dn-trex-c-44-cutout.png",
+      "height": 230,
+      "sink": 6,
+      "shadow": true
+    },
+    "triceratops": {
+      "src": "D:/AI/xochi/out/dn-triceratops-c4-33-cutout.png",
+      "height": 170,
+      "sink": 6,
+      "shadow": true
+    },
+    "brachiosaurus": {
+      "src": "D:/AI/xochi/out/dn-brachiosaurus-c-22-cutout.png",
+      "height": 460,
+      "sink": 6,
+      "shadow": true
+    },
+    "stegosaurus": {
+      "src": "D:/AI/xochi/out/dn-stegosaurus-c-44-cutout.png",
+      "height": 175,
+      "sink": 6,
+      "shadow": true
+    },
+    "archaeopteryx": {
+      "src": "D:/AI/xochi/out/dn-archaeopteryx-c3-22-cutout.png",
+      "height": 90,
+      "sink": 6,
+      "shadow": true
+    },
+    "compsognathus": {
+      "src": "D:/AI/xochi/out/dn-compsognathus-c-33-cutout.png",
+      "height": 70,
+      "sink": 6,
+      "shadow": true
+    },
+    "coahuilaceratops": {
+      "src": "D:/AI/xochi/out/dn-coahuilaceratops-c-33-cutout.png",
+      "height": 170,
+      "sink": 6,
+      "shadow": true
+    },
+    "velafrons": {
+      "src": "D:/AI/xochi/out/dn-velafrons-c-22-cutout.png",
+      "height": 175,
+      "sink": 6,
+      "shadow": true
     }
   }
 }

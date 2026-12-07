@@ -8,6 +8,7 @@
   import OberbayernBg from './bg/OberbayernBg.svelte';
   import CancunBg from './bg/CancunBg.svelte';
   import LosCabosBg from './bg/LosCabosBg.svelte';
+  import DinoBg from './bg/DinoBg.svelte';
   import PaintedBg from './bg/PaintedBg.svelte';
   import { paintedRegion } from '../species/painted';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
@@ -35,7 +36,7 @@
     onsort: () => void;
   } = $props();
 
-  const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg };
+  const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg, dinos: DinoBg };
   const Bg = $derived(backgrounds[region.id]);
   const painted = $derived(paintedRegion(region.id));
 

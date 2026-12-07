@@ -1,0 +1,203 @@
+{
+  "id": "triceratops",
+  "region": "dinos",
+  "kind": "animal",
+  "habitats": [
+    "forest"
+  ],
+  "sortHomes": [
+    "plants"
+  ],
+  "status": "extinct",
+  "names": {
+    "de": "Triceratops",
+    "es": "Tricerátops",
+    "sci": "Triceratops horridus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "stomp"
+  },
+  "anim": [
+    "stomp"
+  ],
+  "attributes": {
+    "size": "huge",
+    "diet": "plants",
+    "era": "late-cretaceous"
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Triceratops!",
+      "es": "¡Es el Tricerátops!"
+    },
+    "hint": {
+      "de": "Ein Dino mit drei Hörnern und einem großen Kragen am Kopf!",
+      "es": "¡Un dino con tres cuernos y un gran escudo en la cabeza!"
+    },
+    "where": {
+      "de": "Wo ist der Triceratops?",
+      "es": "¿Dónde está el Tricerátops?"
+    },
+    "eats": {
+      "de": "Der Triceratops frisst Pflanzen. Mit seinem Schnabel knabbert er Blätter!",
+      "es": "El Tricerátops come plantas. ¡Mordisquea hojas con su pico!"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "triceratops.fact.1",
+      "de": "Triceratops heißt: Drei-Horn-Gesicht!",
+      "es": "Tricerátops quiere decir: ¡cara con tres cuernos!"
+    },
+    {
+      "stage": 1,
+      "key": "triceratops.fact.2",
+      "de": "Vorne am Maul hatte er einen Schnabel wie ein Papagei!",
+      "es": "¡En la boca tenía un pico como de perico!"
+    },
+    {
+      "stage": 1,
+      "key": "triceratops.fact.3",
+      "de": "Seine großen Hörner waren länger als dein ganzer Arm!",
+      "es": "¡Sus cuernos grandes eran más largos que todo tu brazo!"
+    },
+    {
+      "stage": 1,
+      "key": "triceratops.fact.4",
+      "de": "Er war so schwer wie ein Elefant!",
+      "es": "¡Pesaba tanto como un elefante!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "etwa 8–9 m lang und so schwer wie ein bis zwei Elefanten (rund 6–12 Tonnen, Schätzungen schwanken)",
+        "es": "unos 8–9 m de largo y tan pesado como uno o dos elefantes (unas 6–12 toneladas; las estimaciones varían)"
+      },
+      "status": {
+        "de": "Ausgestorben. Lebte vor etwa 68–66 Millionen Jahren im Westen Nordamerikas – zur selben Zeit wie der T. rex",
+        "es": "Extinto. Vivió hace unos 68–66 millones de años en el oeste de Norteamérica, al mismo tiempo que el T. rex"
+      }
+    },
+    "facts": [
+      {
+        "key": "triceratops.parent.1",
+        "hook": {
+          "de": "Als Kind hatte er andere Hörner.",
+          "es": "De chiquito tenía otros cuernos."
+        },
+        "deeper": {
+          "de": "Bei jungen Triceratops bogen sich die Hörner nach hinten, bei Erwachsenen nach vorn; auch der Kragenrand veränderte sich. Einige Funde, die man früher für eigene Arten hielt, sind wohl nur verschieden alte Triceratops.",
+          "es": "En los Tricerátops jóvenes los cuernos se curvaban hacia atrás y en los adultos hacia adelante; también cambiaba el borde del escudo. Algunos fósiles que se creían especies distintas quizá solo eran Tricerátops de diferentes edades."
+        },
+        "connection": null
+      },
+      {
+        "key": "triceratops.parent.2",
+        "hook": {
+          "de": "Wozu der Kragen? Das weiß man noch nicht genau.",
+          "es": "¿Para qué el escudo? Todavía no se sabe bien."
+        },
+        "deeper": {
+          "de": "Vielleicht schützte er den Hals, vielleicht diente er zum Erkennen und Imponieren. An Knochen von Triceratops hat man Bissspuren vom T. rex gefunden – manche sind verheilt. Er hat also auch Angriffe überlebt.",
+          "es": "Quizá protegía el cuello, quizá servía para reconocerse y presumir. En huesos de Tricerátops se encontraron mordidas de T. rex, algunas cicatrizadas: sobrevivió a ataques."
+        },
+        "connection": {
+          "de": "Sein Verwandter aus Mexiko ist der Coahuilaceratops!",
+          "es": "¡Su pariente mexicano es el Coahuilaceratops!"
+        }
+      },
+      {
+        "key": "triceratops.parent.3",
+        "hook": {
+          "de": "Ein Gebiss mit Hunderten Zähnen.",
+          "es": "Una dentadura con cientos de dientes."
+        },
+        "deeper": {
+          "de": "Vorne hatte er einen zahnlosen Hornschnabel, hinten Hunderte Backenzähne in Reihen, die ständig nachwuchsen – wie eine Schere zum Zerschneiden harter Pflanzen.",
+          "es": "Adelante tenía un pico sin dientes y atrás cientos de muelas en hileras que se renovaban siempre, como tijeras para cortar plantas duras."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Hörner hat der Triceratops? Zähl mal!",
+        "Wo hast du schon mal einen Schnabel gesehen?",
+        "Was frisst der Triceratops?"
+      ],
+      "es": [
+        "¿Cuántos cuernos tiene el Tricerátops? ¡Cuéntalos!",
+        "¿Dónde has visto un pico?",
+        "¿Qué come el Tricerátops?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Dinosaurier Park Altmühltal steht ein lebensgroßer Triceratops. Zuhause: aus Pappe einen Kragen basteln und Triceratops spielen.",
+      "es": "En el Museo del Desierto de Saltillo hay dinosaurios con cuernos de Coahuila. En casa: hagan un escudo de cartón y jueguen a ser Tricerátops."
+    }
+  },
+  "links": [
+    "coahuilaceratops",
+    "trex"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-06",
+    "sources": [
+      {
+        "url": "https://www.nhm.ac.uk/discover/dino-directory/Triceratops.html",
+        "title": "Natural History Museum London – Dino Directory: Triceratops (parrot-like beak, horns, frill)",
+        "supports": [
+          "triceratops.fact.2",
+          "triceratops.parent.2",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://livescience.com/24011-triceratops-facts.html",
+        "title": "Live Science – Triceratops facts (horns up to 1 m, frill, Hell Creek, juvenile horns curve backwards)",
+        "supports": [
+          "triceratops.fact.3",
+          "triceratops.parent.1",
+          "triceratops.parent.2"
+        ]
+      },
+      {
+        "url": "https://ebsco.com/research-starters/earth-and-atmospheric-sciences/triceratops",
+        "title": "EBSCO Research Starters – Triceratops (toothless beak, hundreds of replaced cheek teeth, frill)",
+        "supports": [
+          "triceratops.parent.3",
+          "triceratops.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.discovermagazine.com/5-facts-about-triceratops-horridus-44852",
+        "title": "Discover – 5 facts about Triceratops horridus (about 9 m, 5.5–7 t, 66 million years)",
+        "supports": [
+          "triceratops.fact.4",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.dinopark-bayern.de/",
+        "title": "Dinosaurier Park Altmühltal, Denkendorf – life-size dinosaur models, Archaeopteryx",
+        "supports": [
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://www.museodeldesierto.org/",
+        "title": "Museo del Desierto, Saltillo (Coahuila) – dinosaurs of Coahuila",
+        "supports": [
+          "realWorld"
+        ]
+      }
+    ]
+  }
+}

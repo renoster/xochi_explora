@@ -2,6 +2,14 @@
   "_comment": "Pronunciation fixes applied to every generated line. Use \"ipa\" (exact, SSML phoneme) or \"alias\" (respelling, robust fallback). Words match whole words, case-sensitive.",
   "de": [
     {
+      "word": "Coahuilaceratops",
+      "alias": "Koawila-Zeratops"
+    },
+    {
+      "word": "Coahuila",
+      "ipa": "koaˈwila"
+    },
+    {
       "word": "Xochis",
       "ipa": "ˈsoːtʃis"
     },

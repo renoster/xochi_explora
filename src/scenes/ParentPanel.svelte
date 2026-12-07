@@ -121,7 +121,7 @@
           </div>
           <dl class="profile">
             <dt>{t.size}</dt><dd>{card.profile.size[L]}</dd>
-            <dt>{t.status}</dt><dd>{card.profile.status[L]}</dd>
+            <dt>{species.status === 'extinct' ? t.era : t.status}</dt><dd>{card.profile.status[L]}</dd>
           </dl>
         </div>
 

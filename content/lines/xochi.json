@@ -130,5 +130,25 @@
   "homeBeach": {
     "de": "Am Strand!",
     "es": "¡En la playa!"
+  },
+  "sortIntroDiet": {
+    "de": "Manche Dinos fressen Pflanzen, andere sind Jäger. Hilfst du mir sortieren?",
+    "es": "Unos dinos comen plantas y otros son cazadores. ¿Me ayudas a ordenarlos?"
+  },
+  "sortAskDiet": {
+    "de": "Was frisst er? Zieh ihn an den richtigen Platz!",
+    "es": "¿Qué come? ¡Arrástralo a su lugar!"
+  },
+  "sortDoneDiet": {
+    "de": "Bravo! Jetzt weißt du, wer Pflanzen frisst und wer jagt!",
+    "es": "¡Bravo! ¡Ya sabes quién come plantas y quién caza!"
+  },
+  "homePlants": {
+    "de": "Die Pflanzenfresser! Mampf, leckere Blätter!",
+    "es": "¡Los que comen plantas! ¡Ñam, hojitas ricas!"
+  },
+  "homeHunters": {
+    "de": "Die Jäger! Sie fressen andere Tiere.",
+    "es": "¡Los cazadores! Comen otros animales."
   }
 }

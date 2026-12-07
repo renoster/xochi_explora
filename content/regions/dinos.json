@@ -1,0 +1,70 @@
+{
+  "id": "dinos",
+  "order": 4,
+  "flag": "🦕",
+  "sort": "diet",
+  "names": {
+    "de": "Dino-Zeit",
+    "es": "Era de dinos"
+  },
+  "lines": {
+    "arrive": {
+      "de": "Mit meiner Zeitblase reisen wir ganz weit zurück – Millionen Jahre! Hier stapfen Dinosaurier herum. Wer wohnt hier wohl?",
+      "es": "¡Con mi burbuja del tiempo viajamos muy atrás, millones de años! Aquí caminan los dinosaurios. ¿Quién vivirá aquí?"
+    },
+    "allFound": {
+      "de": "Juhu! Du hast alle Dinos gefunden! Und weißt du was? Die Vögel von heute sind auch Dinos!",
+      "es": "¡Yupi! ¡Encontraste a todos los dinos! ¿Y sabes qué? ¡Los pájaros de hoy también son dinos!"
+    }
+  },
+  "species": [
+    {
+      "id": "brachiosaurus",
+      "x": 330,
+      "y": 720,
+      "scale": 1
+    },
+    {
+      "id": "archaeopteryx",
+      "x": 560,
+      "y": 610,
+      "scale": 1
+    },
+    {
+      "id": "stegosaurus",
+      "x": 600,
+      "y": 880,
+      "scale": 1
+    },
+    {
+      "id": "trex",
+      "x": 860,
+      "y": 770,
+      "scale": 1
+    },
+    {
+      "id": "velafrons",
+      "x": 1110,
+      "y": 640,
+      "scale": 1
+    },
+    {
+      "id": "coahuilaceratops",
+      "x": 1310,
+      "y": 770,
+      "scale": 1
+    },
+    {
+      "id": "triceratops",
+      "x": 1010,
+      "y": 900,
+      "scale": 1
+    },
+    {
+      "id": "compsognathus",
+      "x": 800,
+      "y": 975,
+      "scale": 1
+    }
+  ]
+}

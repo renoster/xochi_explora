@@ -111,6 +111,7 @@
   .swoop { animation: swoop 2.2s ease-in-out; }
   .swim { animation: swim 2.4s ease-in-out; }
   .zip { animation: zip 1.6s ease-in-out; }
+  .stomp { animation: stomp 1.2s ease-in-out; }
   .sparkles {
     animation: twinkle 1.6s ease-in-out infinite;
     pointer-events: none;
@@ -182,6 +183,16 @@
     40% { transform: translate(-50px, -50px) scaleX(-1); }
     60% { transform: translate(-70px, 20px) scaleX(-1); }
     80% { transform: translate(30px, 30px); }
+  }
+  /* two heavy steps, in time with the stomp sound (thuds at 0 s and 0.55 s) */
+  @keyframes stomp {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+    4% { transform: translateY(0) scale(1.04, 0.95); }
+    22% { transform: translateY(-14px) rotate(-2deg) scale(0.99, 1.02); }
+    46% { transform: translateY(0) rotate(0deg) scale(1.05, 0.94); }
+    56% { transform: translateY(0) scale(1, 1); }
+    74% { transform: translateY(-8px) rotate(1.5deg); }
+    88% { transform: translateY(0) rotate(0deg) scale(1.03, 0.97); }
   }
   @keyframes glow {
     0%, 100% { transform: scale(0.9); }

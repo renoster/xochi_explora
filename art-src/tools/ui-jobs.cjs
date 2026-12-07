@@ -27,7 +27,10 @@ const jobs = [
     ['jungle', 'a small round vignette of a lush tropical jungle with big leaves and a palm'],
     ['mountain', 'a small round vignette of snowy alpine mountains with a green meadow in front'],
     ['desert', 'a small round vignette of a sunny desert with tall cardon cacti and golden sand'],
-    ['beach', 'a small round vignette of a tropical beach with white sand, turquoise water and a palm tree']
+    ['beach', 'a small round vignette of a tropical beach with white sand, turquoise water and a palm tree'],
+    // dinosaurs sort by food: plant eaters and hunters (no meat: a big fossil tooth stands for the hunters; a footprint looked like leaves)
+    ['plants', 'a small round vignette of fresh green fern fronds, horsetails and cycad leaves'],
+    ['hunters', 'one big curved pointed fossil tyrannosaurus tooth with fine serrated edges, cream and brown, lying on a little patch of sand']
   ].map(([n, w]) => job(`ui-home-${n}`, `${style}, ${w}, soft round edges fading into white, ${iso}`)),
   // islands on the world map
   job('ui-isle-oberbayern', `${style}, a small round green island vignette rising from the sea: snowy Alps peaks, a green meadow, fir trees and a little white chapel with an onion dome, ${iso}`, { seeds: [1, 2, 3, 4, 5, 6] }),

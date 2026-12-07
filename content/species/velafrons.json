@@ -1,0 +1,179 @@
+{
+  "id": "velafrons",
+  "region": "dinos",
+  "kind": "animal",
+  "habitats": [
+    "forest",
+    "water"
+  ],
+  "sortHomes": [
+    "plants"
+  ],
+  "status": "extinct",
+  "names": {
+    "de": "Velafrons",
+    "es": "Velafrons",
+    "sci": "Velafrons coahuilensis"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "stomp"
+  },
+  "anim": [
+    "stomp"
+  ],
+  "attributes": {
+    "size": "big",
+    "diet": "plants",
+    "era": "late-cretaceous"
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Velafrons aus Mexiko!",
+      "es": "¡Es el Velafrons de México!"
+    },
+    "hint": {
+      "de": "Ein Dino mit einem Entenschnabel und einem Kamm auf dem Kopf!",
+      "es": "¡Un dino con pico de pato y una cresta en la cabeza!"
+    },
+    "where": {
+      "de": "Wo ist der Velafrons?",
+      "es": "¿Dónde está el Velafrons?"
+    },
+    "eats": {
+      "de": "Der Velafrons frisst Pflanzen. Mit seinem Entenschnabel rupft er Blätter!",
+      "es": "El Velafrons come plantas. ¡Arranca hojas con su pico de pato!"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "velafrons.fact.1",
+      "de": "Er hatte einen breiten Schnabel wie eine Ente!",
+      "es": "¡Tenía un pico ancho como de pato!"
+    },
+    {
+      "stage": 1,
+      "key": "velafrons.fact.2",
+      "de": "Auf dem Kopf hatte er einen Kamm!",
+      "es": "¡En la cabeza tenía una cresta!"
+    },
+    {
+      "stage": 1,
+      "key": "velafrons.fact.3",
+      "de": "Er wurde in Mexiko gefunden, in Coahuila!",
+      "es": "¡Lo encontraron en México, en Coahuila!"
+    },
+    {
+      "stage": 1,
+      "key": "velafrons.fact.4",
+      "de": "Sein Name heißt: Segel-Stirn!",
+      "es": "Su nombre quiere decir: ¡frente con vela!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "ausgewachsen geschätzt etwa 7,5 m lang und 2,5 Tonnen schwer (das gefundene Tier war ein Jungtier)",
+        "es": "de adulto, se calcula unos 7.5 m y 2.5 toneladas (el ejemplar encontrado era joven)"
+      },
+      "status": {
+        "de": "Ausgestorben. Lebte vor rund 72 Millionen Jahren an der Küste des heutigen Coahuila, Mexiko (Oberkreide)",
+        "es": "Extinto. Vivió hace unos 72 millones de años en la costa de lo que hoy es Coahuila, México (Cretácico superior)"
+      }
+    },
+    "facts": [
+      {
+        "key": "velafrons.parent.1",
+        "hook": {
+          "de": "Gefunden wurde ein Dino-Kind.",
+          "es": "Lo que se encontró fue un dino niño."
+        },
+        "deeper": {
+          "de": "Das Skelett von 2007 stammt von einem jungen Tier: Sein Kamm war noch nicht fertig gewachsen. Erwachsene trugen wohl einen größeren Helmkamm wie ihre Verwandten Corythosaurus und Hypacrosaurus. Er war die erste neue Gattung dieser Kamm-Dinos in Nordamerika seit über 70 Jahren.",
+          "es": "El esqueleto descrito en 2007 era de un animal joven: su cresta aún no terminaba de crecer. Los adultos probablemente tenían una cresta más grande, como sus parientes Corythosaurus e Hypacrosaurus. Fue el primer género nuevo de estos dinos con cresta en Norteamérica en más de 70 años."
+        },
+        "connection": null
+      },
+      {
+        "key": "velafrons.parent.2",
+        "hook": {
+          "de": "Mit dem Kamm konnte er vielleicht tröten.",
+          "es": "Con la cresta quizá podía hacer sonidos."
+        },
+        "deeper": {
+          "de": "Bei seinen Verwandten war der Kamm innen hohl, und die Nasengänge liefen hindurch. Forschende vermuten, dass er wie ein Instrument Töne verstärkte – und dem Erkennen diente. Wie er wirklich klang, weiß niemand.",
+          "es": "En sus parientes la cresta era hueca y por dentro pasaban los conductos de la nariz. Los investigadores creen que amplificaba sonidos como un instrumento y servía para reconocerse. Cómo sonaba de verdad, nadie lo sabe."
+        },
+        "connection": {
+          "de": "Wie der Coahuilaceratops – auch aus Coahuila!",
+          "es": "¡Como el Coahuilaceratops, también de Coahuila!"
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Welches Tier hat auch einen Schnabel wie der Velafrons?",
+        "Wie könnte er getrötet haben? Mach mal vor!",
+        "Was frisst der Velafrons?"
+      ],
+      "es": [
+        "¿Qué animal tiene un pico como el del Velafrons?",
+        "¿Cómo habrá sonado? ¡Imítalo!",
+        "¿Qué come el Velafrons?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Museo del Desierto in Saltillo (Coahuila) gibt es Dinosaurier aus Coahuila. Zuhause: Enten am Weiher anschauen und ihre Schnäbel vergleichen.",
+      "es": "En el Museo del Desierto de Saltillo hay dinosaurios de Coahuila. En casa: miren los picos de los patos en un estanque."
+    }
+  },
+  "links": [
+    "coahuilaceratops",
+    "flamingo"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-06",
+    "sources": [
+      {
+        "url": "https://www.usgs.gov/publications/velafrons-coahuilensis-a-new-labeosaurine-haddrosaurid-dinosauria-ornithopoda-late",
+        "title": "Gates et al. 2007, J. Vert. Paleontology – Velafrons coahuilensis, a new lambeosaurine hadrosaurid from Coahuila (juvenile, crest)",
+        "supports": [
+          "velafrons.fact.2",
+          "velafrons.fact.3",
+          "velafrons.parent.1"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Velafrons",
+        "title": "Wikipedia – Velafrons (name \"sailed forehead\", about 7.5 m, ~72 million years, Rincón Colorado, juvenile holotype)",
+        "supports": [
+          "velafrons.fact.1",
+          "velafrons.fact.3",
+          "velafrons.fact.4",
+          "velafrons.parent.1",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.nationalgeographic.com/science/article/v-is-for-velafrons",
+        "title": "National Geographic – V is for Velafrons (crest still growing, hollow crests of lambeosaurines)",
+        "supports": [
+          "velafrons.parent.1",
+          "velafrons.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.museodeldesierto.org/",
+        "title": "Museo del Desierto, Saltillo (Coahuila) – dinosaurs of Coahuila",
+        "supports": [
+          "realWorld"
+        ]
+      }
+    ]
+  }
+}

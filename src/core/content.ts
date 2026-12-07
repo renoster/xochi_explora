@@ -2,7 +2,7 @@
 // so new animals need no code changes beyond their artwork.
 import type { Bi } from './i18n';
 
-export type Anim = 'dive' | 'hop' | 'wiggle' | 'flip' | 'puff' | 'sway' | 'sparkle' | 'swoop' | 'swim' | 'zip';
+export type Anim = 'dive' | 'hop' | 'wiggle' | 'flip' | 'puff' | 'sway' | 'sparkle' | 'swoop' | 'swim' | 'zip' | 'stomp';
 
 /** Attribution for a downloaded photo or recording (CC0 / CC BY / public domain, from Wikimedia Commons). */
 export interface Credit {
@@ -52,7 +52,8 @@ export interface Species {
     callCredit?: Credit | null;
   };
   anim: Anim[];
-  kid: { intro: Bi; hint: Bi; where: Bi };
+  /** `eats` (dinosaurs): what it eats, said when it lands in the wrong group of the diet sorting game. */
+  kid: { intro: Bi; hint: Bi; where: Bi; eats?: Bi };
   facts: Fact[];
   parentCard: {
     profile: { size: Bi; status: Bi };
@@ -79,6 +80,8 @@ export interface Region {
   names: Bi;
   lines: Partial<Record<'arrive' | 'allFound', Bi>>;
   species: Placement[];
+  /** "diet": the sorting game asks "plants or hunter?" instead of "who lives where?" (dinosaurs). */
+  sort?: 'diet';
 }
 
 const speciesFiles = import.meta.glob<Species>('../../content/species/*.json', { eager: true, import: 'default' });
@@ -106,7 +109,7 @@ export const speciesOf = (regionId: string): Species[] =>
 export const isPlayable = (r: Region) => r.species.length > 0;
 
 /** Placeholder sounds that are not a real animal call (used for plants and silent animals). */
-const GENERIC_SOUNDS = new Set(['sparkle', 'pop', 'splash', 'whoosh', 'bubbles']);
+const GENERIC_SOUNDS = new Set(['sparkle', 'pop', 'splash', 'whoosh', 'bubbles', 'stomp']);
 
 /** Species with a call of their own: the "Wer macht dieses Geräusch?" game uses only these. */
 export const voicedOf = (regionId: string): Species[] =>
@@ -119,9 +122,10 @@ export const credited = (): Species[] =>
     .sort((a, b) => a.names.de.localeCompare(b.names.de));
 
 // ---------- habitat sorting ("Wer wohnt wo?") ----------
-/** The simple "homes" a 3-year-old can tell apart (spec §8: water / tree / mountain). */
-export type Home = 'water' | 'forest' | 'jungle' | 'mountain' | 'desert' | 'beach';
-export const HOMES: Home[] = ['water', 'forest', 'jungle', 'mountain', 'desert', 'beach'];
+/** The simple "homes" a 3-year-old can tell apart (spec §8: water / tree / mountain).
+ *  Dinosaurs are sorted by what they eat instead: plant eaters and hunters (`sortHomes` in their JSON). */
+export type Home = 'water' | 'forest' | 'jungle' | 'mountain' | 'desert' | 'beach' | 'plants' | 'hunters';
+export const HOMES: Home[] = ['water', 'forest', 'jungle', 'mountain', 'desert', 'beach', 'plants', 'hunters'];
 
 /** Detailed habitat -> home. Habitats not listed here (moor, cenote) need `sortHomes` in the JSON or are left out. */
 const HOME_OF: Record<string, Home> = {

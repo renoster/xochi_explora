@@ -1,0 +1,210 @@
+{
+  "id": "archaeopteryx",
+  "region": "dinos",
+  "kind": "animal",
+  "habitats": [
+    "forest",
+    "beach"
+  ],
+  "sortHomes": [
+    "hunters"
+  ],
+  "status": "extinct",
+  "names": {
+    "de": "Archaeopteryx (Urvogel)",
+    "es": "Arqueópterix",
+    "sci": "Archaeopteryx lithographica"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "whoosh"
+  },
+  "anim": [
+    "hop",
+    "flip"
+  ],
+  "attributes": {
+    "size": "small",
+    "diet": "animals",
+    "era": "late-jurassic"
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Archaeopteryx, der Urvogel!",
+      "es": "¡Es el arqueópterix, el ave más antigua!"
+    },
+    "hint": {
+      "de": "Ein kleiner Dino mit Federn und Flügeln – fast wie ein Vogel!",
+      "es": "¡Un dino chiquito con plumas y alas, casi como un pájaro!"
+    },
+    "where": {
+      "de": "Wo ist der Urvogel?",
+      "es": "¿Dónde está el arqueópterix?"
+    },
+    "eats": {
+      "de": "Der Urvogel ist ein Jäger. Er fängt kleine Tiere wie Käfer und Eidechsen!",
+      "es": "El arqueópterix es un cazador. ¡Atrapa animalitos como escarabajos y lagartijas!"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "archaeopteryx.fact.1",
+      "de": "Er wurde in Bayern gefunden, im Altmühltal!",
+      "es": "¡Lo encontraron en Baviera, en el valle del Altmühl!"
+    },
+    {
+      "stage": 1,
+      "key": "archaeopteryx.fact.2",
+      "de": "Er hatte Federn wie ein Vogel – und Zähne im Mund!",
+      "es": "¡Tenía plumas como un pájaro y dientes en la boca!"
+    },
+    {
+      "stage": 1,
+      "key": "archaeopteryx.fact.3",
+      "de": "An seinen Flügeln hatte er kleine Krallen!",
+      "es": "¡En las alas tenía garritas!"
+    },
+    {
+      "stage": 1,
+      "key": "archaeopteryx.fact.4",
+      "de": "Er war ungefähr so groß wie ein Rabe!",
+      "es": "¡Era más o menos del tamaño de un cuervo!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "etwa 30–50 cm lang (mit dem langen Schwanz), so groß wie ein Rabe",
+        "es": "unos 30–50 cm de largo (con su larga cola), del tamaño de un cuervo"
+      },
+      "status": {
+        "de": "Ausgestorben. Lebte vor rund 150 Millionen Jahren auf Inseln in einem warmen Meer – dort, wo heute das Altmühltal in Bayern ist",
+        "es": "Extinto. Vivió hace unos 150 millones de años en islas de un mar cálido, donde hoy está el valle del Altmühl en Baviera"
+      }
+    },
+    "facts": [
+      {
+        "key": "archaeopteryx.parent.1",
+        "hook": {
+          "de": "Der Urvogel kommt aus Bayern.",
+          "es": "El ave más antigua viene de Baviera."
+        },
+        "deeper": {
+          "de": "Alle rund ein Dutzend Skelette stammen aus dem Solnhofener Plattenkalk im Altmühltal. Ansehen kann man welche im Jura-Museum Eichstätt (das kleinste), im Bürgermeister-Müller-Museum Solnhofen (das größte) und im Paläontologischen Museum München.",
+          "es": "Todos los esqueletos, alrededor de una docena, vienen de la caliza de Solnhofen, en el valle del Altmühl. Se pueden ver en el Museo del Jura de Eichstätt (el más chico), en el Museo Bürgermeister Müller de Solnhofen (el más grande) y en el Museo Paleontológico de Múnich."
+        },
+        "connection": {
+          "de": "Ein Familienausflug von Traunstein aus: Eichstätt oder Solnhofen!",
+          "es": "¡Una excursión familiar desde Traunstein: Eichstätt o Solnhofen!"
+        }
+      },
+      {
+        "key": "archaeopteryx.parent.2",
+        "hook": {
+          "de": "Vögel sind Dinosaurier.",
+          "es": "Las aves son dinosaurios."
+        },
+        "deeper": {
+          "de": "Der Archaeopteryx zeigt beides: Federn und Flügel wie ein Vogel, aber Zähne, Fingerkrallen und einen langen Knochenschwanz wie ein kleiner Raubdino. Heute weiß man: Vögel sind die Dinosaurier, die den Asteroiden überlebt haben.",
+          "es": "El arqueópterix tiene ambas cosas: plumas y alas como un pájaro, pero dientes, garras en los dedos y una larga cola de hueso como un dino cazador chiquito. Hoy se sabe que las aves son los dinosaurios que sobrevivieron al asteroide."
+        },
+        "connection": {
+          "de": "Der Eisvogel an der Traun und der Kolibri in Cancún sind also kleine Dinos!",
+          "es": "¡Así que el martín pescador del Traun y el colibrí de Cancún son dinos chiquitos!"
+        }
+      },
+      {
+        "key": "archaeopteryx.parent.3",
+        "hook": {
+          "de": "Wir kennen sogar eine seiner Farben.",
+          "es": "Hasta conocemos uno de sus colores."
+        },
+        "deeper": {
+          "de": "In einer versteinerten Feder fanden Forschende 2012 winzige Farbkörnchen (Melanosomen). Ihre Form verrät: Die Feder war mit großer Wahrscheinlichkeit schwarz. Echte Detektivarbeit – darum ist unser Urvogel dunkel gemalt.",
+          "es": "En una pluma fosilizada, unos investigadores encontraron en 2012 granitos de color diminutos (melanosomas). Su forma indica que la pluma muy probablemente era negra. ¡Trabajo de detectives! Por eso nuestro arqueópterix está pintado oscuro."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Was hat der Urvogel, was ein Vogel nicht hat?",
+        "Welche Vögel kennst du aus unserem Garten?",
+        "Flatter mal wie ein Urvogel!"
+      ],
+      "es": [
+        "¿Qué tiene el arqueópterix que un pájaro no tiene?",
+        "¿Qué pájaros conoces de nuestro jardín?",
+        "¡Aletea como un arqueópterix!"
+      ]
+    },
+    "realWorld": {
+      "de": "Jura-Museum Eichstätt oder Bürgermeister-Müller-Museum Solnhofen. Zuhause: Vögel am Futterhaus beobachten – das sind kleine Dinos!",
+      "es": "En casa: observen pájaros en el jardín o en el parque, ¡son dinos chiquitos! En Baviera, el Museo del Jura de Eichstätt muestra un arqueópterix verdadero."
+    }
+  },
+  "links": [
+    "eisvogel",
+    "kolibri",
+    "compsognathus"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-06",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Specimens_of_Archaeopteryx",
+        "title": "Wikipedia – Specimens of Archaeopteryx (about a dozen body fossils, all from the Solnhofen limestone of Bavaria; Eichstätt, Solnhofen, Munich specimens)",
+        "supports": [
+          "archaeopteryx.fact.1",
+          "archaeopteryx.parent.1",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.lfu.bayern.de/geologie/bayerns_schoenste_geotope/71",
+        "title": "LfU Bayern – Fossillagerstätte Solnhofener Plattenkalke (Jurassic lagoon sea with islands)",
+        "supports": [
+          "archaeopteryx.fact.1",
+          "profile.status",
+          "habitats"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Jura_Museum",
+        "title": "Wikipedia – Jura-Museum Eichstätt (Eichstätt specimen of Archaeopteryx)",
+        "supports": [
+          "archaeopteryx.parent.1",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/B%C3%BCrgermeister-M%C3%BCller-Museum",
+        "title": "Wikipedia – Bürgermeister-Müller-Museum Solnhofen (largest Archaeopteryx specimen, first taken for a Compsognathus)",
+        "supports": [
+          "archaeopteryx.parent.1",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelwissen-und-verhalten/mythos-urvogel",
+        "title": "NABU – Mythos Urvogel (Archaeopteryx, teeth, claws on the wings, link between dinosaurs and birds)",
+        "supports": [
+          "archaeopteryx.fact.2",
+          "archaeopteryx.fact.3",
+          "archaeopteryx.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.nature.com/articles/ncomms1642",
+        "title": "Carney et al. 2012, Nature Communications – New evidence on the colour and nature of the isolated Archaeopteryx feather (black, 95 % probability)",
+        "supports": [
+          "archaeopteryx.parent.3"
+        ]
+      }
+    ]
+  }
+}

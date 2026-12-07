@@ -18,9 +18,10 @@
   }: { paused?: boolean; intro: Promise<boolean>; onpick: (id: string, intro: Promise<boolean>) => void } = $props();
 
   const spots: Record<string, { left: number; top: number }> = {
-    loscabos: { left: 7, top: 15 },
-    cancun: { left: 35, top: 44 },
-    oberbayern: { left: 64, top: 13 }
+    loscabos: { left: 5, top: 9 },
+    cancun: { left: 33, top: 44 },
+    oberbayern: { left: 66, top: 5 },
+    dinos: { left: 67, top: 52 }
   };
 
   let mood = $state<'idle' | 'talk' | 'happy'>('idle');
@@ -93,8 +94,10 @@
 
 <div class="map">
   <svg class="sea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M78 30 C70 52 60 62 50 68" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-    <path d="M42 70 C32 66 24 58 19 46" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <path d="M76 42 C68 56 62 62 56 64" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <path d="M40 66 C30 62 22 52 19 42" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <!-- the time-travel trip to the dinosaurs -->
+    <path d="M58 72 C62 76 65 76 69 73" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
   </svg>
   <div class="waves" aria-hidden="true">
     {#each [[12, 70], [55, 30], [85, 75], [28, 12], [60, 88], [90, 48]] as [x, y] (x)}
@@ -162,7 +165,7 @@
   }
   .island-btn {
     position: absolute;
-    width: min(30vw, 46vh);
+    width: min(27vw, 41vh);
     border: none;
     background: none;
     padding: 0;
@@ -173,6 +176,9 @@
   }
   .island-btn:nth-of-type(3) {
     animation-delay: -3.2s;
+  }
+  .island-btn:nth-of-type(4) {
+    animation-delay: -2.4s;
   }
   .island-btn:active {
     transform: scale(0.96);

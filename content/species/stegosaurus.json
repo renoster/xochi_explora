@@ -1,0 +1,191 @@
+{
+  "id": "stegosaurus",
+  "region": "dinos",
+  "kind": "animal",
+  "habitats": [
+    "forest"
+  ],
+  "sortHomes": [
+    "plants"
+  ],
+  "status": "extinct",
+  "names": {
+    "de": "Stegosaurus",
+    "es": "Estegosaurio",
+    "sci": "Stegosaurus stenops"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "stomp"
+  },
+  "anim": [
+    "stomp"
+  ],
+  "attributes": {
+    "size": "big",
+    "diet": "plants",
+    "era": "late-jurassic"
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Stegosaurus!",
+      "es": "¡Es el Estegosaurio!"
+    },
+    "hint": {
+      "de": "Ein Dino mit großen Platten auf dem Rücken und Stacheln am Schwanz!",
+      "es": "¡Un dino con placas grandes en la espalda y púas en la cola!"
+    },
+    "where": {
+      "de": "Wo ist der Stegosaurus?",
+      "es": "¿Dónde está el Estegosaurio?"
+    },
+    "eats": {
+      "de": "Der Stegosaurus frisst Pflanzen – Farne und niedrige Büsche!",
+      "es": "El Estegosaurio come plantas: ¡helechos y arbustos bajitos!"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "stegosaurus.fact.1",
+      "de": "Auf seinem Rücken hatte er große Knochenplatten!",
+      "es": "¡En la espalda tenía grandes placas de hueso!"
+    },
+    {
+      "stage": 1,
+      "key": "stegosaurus.fact.2",
+      "de": "Am Schwanz hatte er vier spitze Stacheln!",
+      "es": "¡En la cola tenía cuatro púas puntiagudas!"
+    },
+    {
+      "stage": 1,
+      "key": "stegosaurus.fact.3",
+      "de": "Sein Gehirn war ganz klein – nur so groß wie eine Pflaume!",
+      "es": "¡Su cerebro era chiquito, como una ciruela!"
+    },
+    {
+      "stage": 1,
+      "key": "stegosaurus.fact.4",
+      "de": "Er lebte lange, lange vor dem Tyrannosaurus Rex!",
+      "es": "¡Vivió mucho, mucho antes que el Tiranosaurio rex!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "etwa 6,5–9 m lang",
+        "es": "unos 6.5–9 m de largo"
+      },
+      "status": {
+        "de": "Ausgestorben. Lebte vor etwa 155–150 Millionen Jahren im Westen Nordamerikas (Oberjura)",
+        "es": "Extinto. Vivió hace unos 155–150 millones de años en el oeste de Norteamérica (Jurásico superior)"
+      }
+    },
+    "facts": [
+      {
+        "key": "stegosaurus.parent.1",
+        "hook": {
+          "de": "Der T. rex ist uns zeitlich näher als dem Stegosaurus.",
+          "es": "El T. rex está más cerca de nosotros en el tiempo que del Estegosaurio."
+        },
+        "deeper": {
+          "de": "Zwischen Stegosaurus (vor rund 150 Mio. Jahren) und T. rex (vor 68–66 Mio. Jahren) liegen über 80 Millionen Jahre – mehr als zwischen T. rex und uns. Die Dino-Zeit war unvorstellbar lang. Unsere Dino-Welt zeigt Dinos aus verschiedenen Zeiten zusammen.",
+          "es": "Entre el Estegosaurio (hace unos 150 millones de años) y el T. rex (hace 68–66 millones) pasaron más de 80 millones de años, más que entre el T. rex y nosotros. La era de los dinosaurios fue larguísima. Nuestro mundo de dinos junta dinos de distintas épocas."
+        },
+        "connection": null
+      },
+      {
+        "key": "stegosaurus.parent.2",
+        "hook": {
+          "de": "Wozu die Platten waren, weiß niemand sicher.",
+          "es": "Nadie sabe seguro para qué eran las placas."
+        },
+        "deeper": {
+          "de": "Die Platten waren von Blutgefäßen durchzogen und nicht sehr stabil – als Panzer taugten sie wenig. Vielleicht dienten sie zum Erkennen und Imponieren, vielleicht zum Wärmen oder Kühlen. Keine zwei Platten eines Tieres waren gleich.",
+          "es": "Las placas tenían vasos sanguíneos y no eran muy resistentes: como armadura servían poco. Quizá eran para reconocerse y presumir, o para calentarse o enfriarse. No había dos placas iguales en un mismo animal."
+        },
+        "connection": null
+      },
+      {
+        "key": "stegosaurus.parent.3",
+        "hook": {
+          "de": "Die Schwanzstacheln haben einen Comic-Namen.",
+          "es": "Las púas de la cola tienen nombre de caricatura."
+        },
+        "deeper": {
+          "de": "Fachleute nennen sie „Thagomizer“ – nach einem Cartoon von Gary Larson aus dem Jahr 1982. Die Stacheln waren eine echte Waffe: Man hat einen Raubdino-Knochen mit einem passenden Loch gefunden.",
+          "es": "Los expertos las llaman “thagomizer”, por una caricatura de Gary Larson de 1982. Eran un arma de verdad: se encontró un hueso de un dino cazador con un agujero que coincide."
+        },
+        "connection": {
+          "de": "Zur gleichen Zeit lebte in Bayern der Archaeopteryx!",
+          "es": "¡Al mismo tiempo vivía en Baviera el arqueópterix!"
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Stacheln hat der Stegosaurus am Schwanz?",
+        "Was meinst du: Wozu hatte er die Platten?",
+        "Wer ist älter: der Stegosaurus oder der T. rex?"
+      ],
+      "es": [
+        "¿Cuántas púas tiene el Estegosaurio en la cola?",
+        "¿Tú qué crees: para qué tenía las placas?",
+        "¿Quién es más antiguo: el Estegosaurio o el T. rex?"
+      ]
+    },
+    "realWorld": {
+      "de": "Zuhause: aus Papier Platten ausschneiden und mit Wäscheklammern auf einen Pulli stecken – fertig ist der Stegosaurus!",
+      "es": "En casa: recorten placas de papel y péguenlas con pinzas a un suéter: ¡listo el Estegosaurio!"
+    }
+  },
+  "links": [
+    "brachiosaurus",
+    "trex"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-06",
+    "sources": [
+      {
+        "url": "https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
+        "title": "Natural History Museum London – Dino Directory: Stegosaurus (length up to 9 m, plum-sized brain)",
+        "supports": [
+          "stegosaurus.fact.3",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.britannica.com/animal/Stegosaurus",
+        "title": "Britannica – Stegosaurus (6.5–9 m, alternating plates, 155–150 million years, Morrison Formation)",
+        "supports": [
+          "stegosaurus.fact.1",
+          "stegosaurus.fact.2",
+          "stegosaurus.fact.4",
+          "stegosaurus.parent.1",
+          "stegosaurus.parent.2",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.amnh.org/explore/videos/dinosaurs-and-fossils/11-questions-stegosaurus",
+        "title": "AMNH – 11 questions about Stegosaurus (tiny brain, plates, thagomizer, Gary Larson cartoon)",
+        "supports": [
+          "stegosaurus.fact.3",
+          "stegosaurus.parent.2",
+          "stegosaurus.parent.3"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+        "title": "Wikipedia – Tyrannosaurus (68–66 million years, length about 12 m, two-fingered arms, large olfactory bulbs, banana-sized teeth)",
+        "supports": [
+          "stegosaurus.parent.1"
+        ]
+      }
+    ]
+  }
+}

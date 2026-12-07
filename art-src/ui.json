@@ -22,7 +22,9 @@
     "jungle": "D:/AI/xochi/out/ui-home-jungle2-23-cutout.png",
     "mountain": "D:/AI/xochi/out/ui-home-mountain2-22-cutout.png",
     "desert": "D:/AI/xochi/out/ui-home-desert2-23-cutout.png",
-    "beach": "D:/AI/xochi/out/ui-home-beach2-22-cutout.png"
+    "beach": "D:/AI/xochi/out/ui-home-beach2-22-cutout.png",
+    "plants": "D:/AI/xochi/out/ui-home-plants-1-cutout.png",
+    "hunters": "D:/AI/xochi/out/ui-home-hunters4-3-cutout.png"
   },
   "isles": {
     "oberbayern": {
@@ -35,6 +37,10 @@
     },
     "loscabos": {
       "src": "D:/AI/xochi/out/isle-loscabos-scene.png",
+      "keep": true
+    },
+    "dinos": {
+      "src": "D:/AI/xochi/out/isle-dinos-scene.png",
       "keep": true
     }
   },

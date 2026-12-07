@@ -1,0 +1,185 @@
+{
+  "id": "brachiosaurus",
+  "region": "dinos",
+  "kind": "animal",
+  "habitats": [
+    "forest"
+  ],
+  "sortHomes": [
+    "plants"
+  ],
+  "status": "extinct",
+  "names": {
+    "de": "Brachiosaurus",
+    "es": "Braquiosaurio",
+    "sci": "Brachiosaurus altithorax"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "stomp"
+  },
+  "anim": [
+    "stomp",
+    "sway"
+  ],
+  "attributes": {
+    "size": "huge",
+    "diet": "plants",
+    "era": "late-jurassic"
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Brachiosaurus!",
+      "es": "¡Es el Braquiosaurio!"
+    },
+    "hint": {
+      "de": "Ein riesiger Dino mit einem ganz langen Hals – höher als ein Haus!",
+      "es": "¡Un dino gigante con un cuello larguísimo, más alto que una casa!"
+    },
+    "where": {
+      "de": "Wo ist der Brachiosaurus?",
+      "es": "¿Dónde está el Braquiosaurio?"
+    },
+    "eats": {
+      "de": "Der Brachiosaurus frisst Pflanzen – ganz oben aus den Bäumen!",
+      "es": "El Braquiosaurio come plantas, ¡desde lo más alto de los árboles!"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "brachiosaurus.fact.1",
+      "de": "Mit seinem langen Hals fraß er Blätter ganz oben aus den Bäumen – wie eine Giraffe!",
+      "es": "¡Con su cuello largo comía hojas de lo más alto de los árboles, como una jirafa!"
+    },
+    {
+      "stage": 1,
+      "key": "brachiosaurus.fact.2",
+      "de": "Seine Vorderbeine waren länger als seine Hinterbeine!",
+      "es": "¡Sus patas de adelante eran más largas que las de atrás!"
+    },
+    {
+      "stage": 1,
+      "key": "brachiosaurus.fact.3",
+      "de": "Er war so schwer wie viele Elefanten zusammen!",
+      "es": "¡Pesaba tanto como muchos elefantes juntos!"
+    },
+    {
+      "stage": 1,
+      "key": "brachiosaurus.fact.4",
+      "de": "Er hat nicht gekaut – er hat die Blätter einfach heruntergeschluckt!",
+      "es": "¡No masticaba: se tragaba las hojas enteras!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Schätzungen: etwa 20–26 m lang und 30–50 Tonnen schwer; der Kopf reichte vielleicht 9 m hoch",
+        "es": "Estimaciones: unos 20–26 m de largo y 30–50 toneladas; la cabeza llegaba quizá a 9 m de altura"
+      },
+      "status": {
+        "de": "Ausgestorben. Lebte vor etwa 154–153 Millionen Jahren im Westen Nordamerikas (Oberjura)",
+        "es": "Extinto. Vivió hace unos 154–153 millones de años en el oeste de Norteamérica (Jurásico superior)"
+      }
+    },
+    "facts": [
+      {
+        "key": "brachiosaurus.parent.1",
+        "hook": {
+          "de": "Sein Name heißt „Arm-Echse“.",
+          "es": "Su nombre quiere decir “lagarto brazo”."
+        },
+        "deeper": {
+          "de": "Weil seine Vorderbeine (Arme) länger waren als die Hinterbeine, fiel sein Rücken zum Schwanz hin ab – ganz anders als bei den meisten Langhals-Dinos. Elmer Riggs fand die ersten Knochen 1900 in Colorado und benannte ihn 1903.",
+          "es": "Como sus patas delanteras (brazos) eran más largas que las traseras, su espalda bajaba hacia la cola, muy distinto a casi todos los dinos de cuello largo. Elmer Riggs encontró los primeros huesos en 1900 en Colorado y lo nombró en 1903."
+        },
+        "connection": null
+      },
+      {
+        "key": "brachiosaurus.parent.2",
+        "hook": {
+          "de": "Das Riesenskelett in Berlin ist sein Cousin.",
+          "es": "El esqueleto gigante de Berlín es su primo."
+        },
+        "deeper": {
+          "de": "Vom echten Brachiosaurus kennt man nur wenige Knochen. Das berühmte, rund 13 m hohe Skelett im Museum für Naturkunde Berlin stammt aus Tansania und gilt heute als eigene Gattung: Giraffatitan. Es ist das höchste aufgebaute Dino-Skelett der Welt.",
+          "es": "Del Braquiosaurio verdadero se conocen pocos huesos. El famoso esqueleto de unos 13 m del Museo de Historia Natural de Berlín viene de Tanzania y hoy se considera otro género: Giraffatitan. Es el esqueleto de dinosaurio montado más alto del mundo."
+        },
+        "connection": {
+          "de": "Ein Ausflug nach Berlin lohnt sich!",
+          "es": "¡Vale la pena visitarlo en Berlín!"
+        }
+      },
+      {
+        "key": "brachiosaurus.parent.3",
+        "hook": {
+          "de": "Wie hoch hielt er den Hals? Das wird noch erforscht.",
+          "es": "¿Qué tan alto llevaba el cuello? Todavía se investiga."
+        },
+        "deeper": {
+          "de": "Um Blut bis in den hoch erhobenen Kopf zu pumpen, brauchte er ein sehr starkes Herz. Forschende streiten, ob er den Hals meist steil oder flacher trug. Gute Frage zum Weiterdenken: Wie macht das eine Giraffe?",
+          "es": "Para bombear sangre hasta la cabeza tan alta necesitaba un corazón muy fuerte. Los investigadores discuten si llevaba el cuello muy alzado o más bajo. Buena pregunta para pensar: ¿cómo lo hace una jirafa?"
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Streck dich mal ganz hoch wie ein Brachiosaurus!",
+        "Wer hat auch so einen langen Hals?",
+        "Was ist höher: der Brachiosaurus oder unser Haus?"
+      ],
+      "es": [
+        "¡Estírate muy alto como un Braquiosaurio!",
+        "¿Quién más tiene un cuello así de largo?",
+        "¿Qué es más alto: el Braquiosaurio o nuestra casa?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Museum für Naturkunde Berlin steht das riesige Skelett seines Cousins Giraffatitan. Zuhause: ein Kuscheltier oben aufs Regal setzen – so hoch fraß er!",
+      "es": "En casa: pongan un peluche en lo más alto de un librero: ¡a esa altura comía! Y si viajan a Berlín, el esqueleto gigante de su primo Giraffatitan está en el Museo de Historia Natural."
+    }
+  },
+  "links": [
+    "stegosaurus",
+    "archaeopteryx"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-06",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Brachiosaurus",
+        "title": "Wikipedia – Brachiosaurus (Morrison Formation, 154–153 million years, Riggs 1900/1903, few specimens, Giraffatitan split, size estimates)",
+        "supports": [
+          "brachiosaurus.fact.1",
+          "brachiosaurus.fact.3",
+          "brachiosaurus.fact.4",
+          "brachiosaurus.parent.1",
+          "brachiosaurus.parent.2",
+          "brachiosaurus.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://kids.britannica.com/students/article/Brachiosaurus/310341",
+        "title": "Britannica – Brachiosaurus (front legs longer than hind legs, name)",
+        "supports": [
+          "brachiosaurus.fact.2",
+          "brachiosaurus.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.museumfuernaturkunde.berlin/en/visit/exhibitions/dinosaurs-age-giants",
+        "title": "Museum für Naturkunde Berlin – Dinosaurs! Age of the giants (Giraffatitan brancai, tallest mounted dinosaur skeleton)",
+        "supports": [
+          "brachiosaurus.parent.2",
+          "realWorld"
+        ]
+      }
+    ]
+  }
+}

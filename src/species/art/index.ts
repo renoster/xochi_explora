@@ -24,6 +24,10 @@ import Cardon from './Cardon.svelte';
 import Xantuskolibri from './Xantuskolibri.svelte';
 import Manta from './Manta.svelte';
 import Orca from './Orca.svelte';
+import Drawn from './Drawn.svelte';
+import drawn from './drawn.json';
+
+const drawnPics = drawn as unknown as Record<string, { src: string; box: [number, number, number, number] }>;
 
 /** Species artwork (SVG <g> drawn around the origin). */
 export const art: Record<string, Component> = {
@@ -49,7 +53,8 @@ export const art: Record<string, Component> = {
   cardon: Cardon,
   xantuskolibri: Xantuskolibri,
   manta: Manta,
-  orca: Orca
+  orca: Orca,
+  ...Object.fromEntries(Object.keys(drawnPics).map((id) => [id, Drawn]))
 };
 
 /** Bounding box of each artwork [x, y, width, height] in its own units (for stickers, cards, hit areas). */
@@ -76,7 +81,8 @@ export const artBox: Record<string, [number, number, number, number]> = {
   cardon: [-150, -440, 300, 442],
   xantuskolibri: [-46, -34, 98, 60],
   manta: [-122, -78, 222, 156],
-  orca: [-154, -102, 290, 168]
+  orca: [-154, -102, 290, 168],
+  ...Object.fromEntries(Object.entries(drawnPics).map(([id, d]) => [id, d.box]))
 };
 
 /**

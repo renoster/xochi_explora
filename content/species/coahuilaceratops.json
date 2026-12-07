@@ -1,0 +1,181 @@
+{
+  "id": "coahuilaceratops",
+  "region": "dinos",
+  "kind": "animal",
+  "habitats": [
+    "forest"
+  ],
+  "sortHomes": [
+    "plants"
+  ],
+  "status": "extinct",
+  "names": {
+    "de": "Coahuilaceratops",
+    "es": "Coahuilaceratops",
+    "sci": "Coahuilaceratops magnacuerna"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "stomp"
+  },
+  "anim": [
+    "stomp"
+  ],
+  "attributes": {
+    "size": "big",
+    "diet": "plants",
+    "era": "late-cretaceous"
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Coahuilaceratops aus Mexiko!",
+      "es": "¡Es el Coahuilaceratops de México!"
+    },
+    "hint": {
+      "de": "Ein Dino mit zwei riesigen, langen Hörnern über den Augen!",
+      "es": "¡Un dino con dos cuernos enormes y largos sobre los ojos!"
+    },
+    "where": {
+      "de": "Wo ist der Coahuilaceratops?",
+      "es": "¿Dónde está el Coahuilaceratops?"
+    },
+    "eats": {
+      "de": "Der Coahuilaceratops frisst Pflanzen!",
+      "es": "¡El Coahuilaceratops come plantas!"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "coahuilaceratops.fact.1",
+      "de": "Er wurde in Mexiko gefunden, in Coahuila!",
+      "es": "¡Lo encontraron en México, en Coahuila!"
+    },
+    {
+      "stage": 1,
+      "key": "coahuilaceratops.fact.2",
+      "de": "Seine Hörner waren vielleicht länger als du groß bist!",
+      "es": "¡Sus cuernos quizá eran más largos de lo que tú mides!"
+    },
+    {
+      "stage": 1,
+      "key": "coahuilaceratops.fact.3",
+      "de": "Er ist ein Verwandter vom Triceratops!",
+      "es": "¡Es pariente del Tricerátops!"
+    },
+    {
+      "stage": 1,
+      "key": "coahuilaceratops.fact.4",
+      "de": "Sein Name heißt: Horngesicht aus Coahuila mit großem Horn!",
+      "es": "Su nombre quiere decir: ¡cara con cuernos de Coahuila, de cuerno grande!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "geschätzt etwa 6–7 m lang und 4–5 Tonnen schwer",
+        "es": "se calcula que medía unos 6–7 m y pesaba 4–5 toneladas"
+      },
+      "status": {
+        "de": "Ausgestorben. Lebte vor rund 72–71 Millionen Jahren an der Küste des heutigen Coahuila, Mexiko (Oberkreide)",
+        "es": "Extinto. Vivió hace unos 72–71 millones de años en la costa de lo que hoy es Coahuila, México (Cretácico superior)"
+      }
+    },
+    "facts": [
+      {
+        "key": "coahuilaceratops.parent.1",
+        "hook": {
+          "de": "Der erste Horn-Dino aus Mexiko.",
+          "es": "El primer dinosaurio con cuernos de México."
+        },
+        "deeper": {
+          "de": "Forschende aus Utah und vom Museo del Desierto in Saltillo beschrieben ihn 2010 nach Funden bei Rincón Colorado. Seine Stirnhörner waren nach Schätzung bis zu 1,2 m lang – die größten bekannten aller Horndinos. „Magnacuerna“ mischt Latein und Spanisch: großes Horn.",
+          "es": "Investigadores de Utah y del Museo del Desierto de Saltillo lo describieron en 2010 a partir de fósiles de Rincón Colorado. Se calcula que sus cuernos de la frente medían hasta 1.2 m: los más grandes de todos los dinosaurios con cuernos. “Magnacuerna” mezcla latín y español: cuerno grande."
+        },
+        "connection": null
+      },
+      {
+        "key": "coahuilaceratops.parent.2",
+        "hook": {
+          "de": "Damals war Coahuila Meeresküste.",
+          "es": "Entonces Coahuila era costa de mar."
+        },
+        "deeper": {
+          "de": "Wo heute Wüste ist, lag damals ein warmes, feuchtes Küstenland mit Flussdeltas und Sümpfen am Rand eines großen Binnenmeers. Dort lebte auch der Entenschnabel-Dino Velafrons. Neue Untersuchungen (2024) datieren die Fundschicht etwas jünger, auf rund 71 Millionen Jahre.",
+          "es": "Donde hoy hay desierto, entonces había una costa cálida y húmeda con deltas y pantanos junto a un gran mar interior. Ahí vivía también el dino pico de pato Velafrons. Estudios nuevos (2024) le dan a la capa del hallazgo una edad un poco menor, unos 71 millones de años."
+        },
+        "connection": {
+          "de": "Wie der Velafrons – auch aus Coahuila!",
+          "es": "¡Como el Velafrons, también de Coahuila!"
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Hörner hat er? Und der Triceratops?",
+        "Wer hat längere Hörner?",
+        "Weißt du, wo Coahuila ist?"
+      ],
+      "es": [
+        "¿Cuántos cuernos tiene? ¿Y el Tricerátops?",
+        "¿Quién tiene los cuernos más largos?",
+        "¿Sabes dónde está Coahuila?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Museo del Desierto in Saltillo (Coahuila) gibt es viele Dinosaurier aus Coahuila zu sehen.",
+      "es": "En el Museo del Desierto de Saltillo, Coahuila, pueden ver muchos dinosaurios de Coahuila."
+    }
+  },
+  "links": [
+    "triceratops",
+    "velafrons"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-06",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Coahuilaceratops",
+        "title": "Wikipedia – Coahuilaceratops (Loewen et al. 2010, Coahuila, brow horns about 1.2 m, 4–5 t, formation revised to Cerro Huerta 2024)",
+        "supports": [
+          "coahuilaceratops.fact.1",
+          "coahuilaceratops.fact.2",
+          "coahuilaceratops.fact.3",
+          "coahuilaceratops.parent.1",
+          "coahuilaceratops.parent.2",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://archive.unews.utah.edu/news_releases/first-horned-dinosaur-from-mexico/",
+        "title": "University of Utah (2010) – First horned dinosaur from Mexico (Coahuilaceratops magnacuerna, largest brow horns of any ceratopsid, ~72 million years, Museo del Desierto)",
+        "supports": [
+          "coahuilaceratops.fact.1",
+          "coahuilaceratops.parent.1",
+          "coahuilaceratops.parent.2",
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://www.livescience.com/9922-dinosaur-horns-size-baseball-bats.html",
+        "title": "Live Science – Dinosaur had horns the size of baseball bats (Coahuilaceratops, magnacuerna = great horn)",
+        "supports": [
+          "coahuilaceratops.fact.2",
+          "coahuilaceratops.fact.4",
+          "coahuilaceratops.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.museodeldesierto.org/",
+        "title": "Museo del Desierto, Saltillo (Coahuila) – dinosaurs of Coahuila",
+        "supports": [
+          "realWorld"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "trex",
+  "region": "dinos",
+  "kind": "animal",
+  "habitats": [
+    "forest"
+  ],
+  "sortHomes": [
+    "hunters"
+  ],
+  "status": "extinct",
+  "names": {
+    "de": "Tyrannosaurus rex",
+    "es": "Tiranosaurio rex",
+    "sci": "Tyrannosaurus rex"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "stomp"
+  },
+  "anim": [
+    "stomp"
+  ],
+  "attributes": {
+    "size": "huge",
+    "diet": "animals",
+    "era": "late-cretaceous"
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Tyrannosaurus Rex!",
+      "es": "¡Es el Tiranosaurio rex!"
+    },
+    "hint": {
+      "de": "Ein riesiger Dino mit einem großen Kopf und ganz kleinen Armen!",
+      "es": "¡Un dino gigante con una cabeza enorme y bracitos muy chiquitos!"
+    },
+    "where": {
+      "de": "Wo ist der Tyrannosaurus Rex?",
+      "es": "¿Dónde está el Tiranosaurio rex?"
+    },
+    "eats": {
+      "de": "Der Tyrannosaurus Rex ist ein Jäger. Er frisst andere Tiere!",
+      "es": "El Tiranosaurio rex es un cazador. ¡Come otros animales!"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "trex.fact.1",
+      "de": "Seine Arme waren ganz kurz – mit nur zwei Fingern an jeder Hand!",
+      "es": "¡Sus brazos eran cortitos, con solo dos dedos en cada mano!"
+    },
+    {
+      "stage": 1,
+      "key": "trex.fact.2",
+      "de": "Er war so lang wie ein Bus!",
+      "es": "¡Era tan largo como un camión!"
+    },
+    {
+      "stage": 1,
+      "key": "trex.fact.3",
+      "de": "Seine Zähne waren so groß wie Bananen!",
+      "es": "¡Sus dientes eran del tamaño de un plátano!"
+    },
+    {
+      "stage": 1,
+      "key": "trex.fact.4",
+      "de": "Er konnte richtig gut riechen!",
+      "es": "¡Tenía muy buen olfato!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "etwa 12 m lang und rund 8–9 Tonnen schwer",
+        "es": "unos 12 m de largo y alrededor de 8–9 toneladas"
+      },
+      "status": {
+        "de": "Ausgestorben. Lebte vor etwa 68–66 Millionen Jahren im Westen Nordamerikas (Oberkreide)",
+        "es": "Extinto. Vivió hace unos 68–66 millones de años en el oeste de Norteamérica (Cretácico superior)"
+      }
+    },
+    "facts": [
+      {
+        "key": "trex.parent.1",
+        "hook": {
+          "de": "Der T. rex hatte wohl Lippen.",
+          "es": "El T. rex probablemente tenía labios."
+        },
+        "deeper": {
+          "de": "Eine Studie von 2023 vergleicht Zähne und Schädel mit heutigen Echsen und Krokodilen: Bei geschlossenem Maul lagen die Zähne vermutlich unter schuppigen Lippen, wie bei einem Waran. Das schützte den Zahnschmelz. Darum malen wir Xochis T. rex mit geschlossenem Maul – ohne Zähnefletschen.",
+          "es": "Un estudio de 2023 comparó dientes y cráneos con lagartos y cocodrilos de hoy: con la boca cerrada, los dientes probablemente quedaban bajo labios escamosos, como en un varano. Así protegía el esmalte. Por eso el T. rex de Xochi tiene la boca cerrada, sin enseñar los dientes."
+        },
+        "connection": null
+      },
+      {
+        "key": "trex.parent.2",
+        "hook": {
+          "de": "Er erlebte das Ende der Dino-Zeit – bei Yucatán.",
+          "es": "Vivió el final de la era de los dinosaurios, junto a Yucatán."
+        },
+        "deeper": {
+          "de": "Vor 66 Millionen Jahren schlug ein etwa 10 km großer Asteroid bei Chicxulub im Norden Yucatáns ein. Der Krater ist rund 180–200 km breit und liegt heute unter der Erde. Staub und Ruß verdunkelten die Sonne, rund drei Viertel aller Arten starben aus – auch alle Dinosaurier außer den Vögeln.",
+          "es": "Hace 66 millones de años, un asteroide de unos 10 km cayó en Chicxulub, en el norte de Yucatán. El cráter mide unos 180–200 km y hoy está bajo tierra. El polvo y el hollín oscurecieron el Sol y murieron unas tres cuartas partes de las especies, también todos los dinosaurios menos las aves."
+        },
+        "connection": {
+          "de": "Der Krater liegt gar nicht weit von Cancún!",
+          "es": "¡El cráter no está nada lejos de Cancún!"
+        }
+      },
+      {
+        "key": "trex.parent.3",
+        "hook": {
+          "de": "Der berühmteste T. rex heißt Sue.",
+          "es": "El T. rex más famoso se llama Sue."
+        },
+        "deeper": {
+          "de": "Sue Hendrickson fand das Skelett 1990 in South Dakota. Es ist eines der vollständigsten und mit 12,3 m eines der größten. Heute steht es im Field Museum in Chicago.",
+          "es": "Sue Hendrickson encontró el esqueleto en 1990 en Dakota del Sur. Es uno de los más completos y, con 12.3 m, uno de los más grandes. Hoy está en el Field Museum de Chicago."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Zeig mal deine kurzen T.-rex-Arme!",
+        "Wie viele Finger hatte der T. rex an einer Hand?",
+        "Was ist länger: der T. rex oder unser Auto?"
+      ],
+      "es": [
+        "¡Enséñame tus bracitos de T. rex!",
+        "¿Cuántos dedos tenía el T. rex en cada mano?",
+        "¿Qué es más largo: el T. rex o nuestro coche?"
+      ]
+    },
+    "realWorld": {
+      "de": "Lebensgroße Dino-Modelle gibt es im Dinosaurier Park Altmühltal (Denkendorf). Zuhause: mit Kreide 12 m auf den Gehweg malen – so lang war ein T. rex!",
+      "es": "En el Museo del Desierto de Saltillo hay dinosaurios de tamaño real. En casa: dibujen con gis 12 m en la banqueta, ¡así de largo era un T. rex!"
+    }
+  },
+  "links": [
+    "triceratops",
+    "eisvogel"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-06",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+        "title": "Wikipedia – Tyrannosaurus (68–66 million years, length about 12 m, two-fingered arms, large olfactory bulbs, banana-sized teeth)",
+        "supports": [
+          "trex.fact.1",
+          "trex.fact.2",
+          "trex.fact.3",
+          "trex.fact.4",
+          "profile.size",
+          "profile.status",
+          "kid.hint"
+        ]
+      },
+      {
+        "url": "https://www.nhm.ac.uk/discover/news/2023/march/dinosaurs-may-have-had-scaly-lips-protect-teeth-from-damage.html",
+        "title": "Natural History Museum London (2023) – Dinosaurs may have had scaly lips (Cullen et al., Science 2023)",
+        "supports": [
+          "trex.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.nsf.gov/science-matters/moment-changed-earth",
+        "title": "NSF – A moment that changed Earth (Chicxulub: ~10 km asteroid, 66 million years ago, near Chicxulub Puerto, Yucatán; about 70 % of species died out)",
+        "supports": [
+          "trex.parent.2"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+        "title": "Wikipedia – Chicxulub crater (about 180–200 km wide, 66 million years, Yucatán)",
+        "supports": [
+          "trex.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.fieldmuseum.org/blog/sue-t-rex",
+        "title": "Field Museum Chicago – SUE the T. rex (found 1990 by Sue Hendrickson in South Dakota, 12.3 m long)",
+        "supports": [
+          "trex.parent.3",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.dinopark-bayern.de/",
+        "title": "Dinosaurier Park Altmühltal, Denkendorf – life-size dinosaur models, Archaeopteryx",
+        "supports": [
+          "realWorld"
+        ]
+      },
+      {
+        "url": "https://www.museodeldesierto.org/",
+        "title": "Museo del Desierto, Saltillo (Coahuila) – dinosaurs of Coahuila",
+        "supports": [
+          "realWorld"
+        ]
+      }
+    ]
+  }
+}

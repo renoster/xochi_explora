@@ -68,6 +68,19 @@
     <g transform="translate(40 190)">
       <path d="M0 0 Q-2 -12 -14 -20 Q-4 -18 0 -12 Q4 -18 14 -20 Q2 -12 0 0 Z" fill="#33536e" />
     </g>
+  {:else if id === 'dinos'}
+    <ellipse cx="150" cy="166" rx="128" ry="34" fill="#9cc36d" />
+    <!-- volcano with steam, a tree fern and a long-necked dino -->
+    <path d="M150 160 L205 70 L225 70 L280 160 Z" fill="#8fa3b8" />
+    <ellipse cx="222" cy="52" rx="16" ry="10" fill="#fff" /><ellipse cx="236" cy="36" rx="20" ry="11" fill="#fff" />
+    <g transform="translate(60 166)">
+      <path d="M0 0 Q4 -40 0 -86" stroke="#6b4a2b" stroke-width="7" fill="none" stroke-linecap="round" />
+      <path d="M0 -86 q-28 -4 -40 14 M0 -86 q28 -6 38 12 M0 -86 q-14 -20 -32 -18 M0 -86 q12 -22 30 -18" stroke="#3f8f4a" stroke-width="7" fill="none" stroke-linecap="round" />
+    </g>
+    <g transform="translate(130 168)" fill="#7d9a8e">
+      <path d="M-40 -18 Q-10 -40 20 -34 Q34 -60 40 -96 Q44 -104 52 -100 Q54 -92 48 -86 Q44 -50 40 -24 Q36 -8 20 -4 Q-10 -2 -50 -6 Z" />
+      <rect x="-30" y="-14" width="10" height="14" /><rect x="16" y="-14" width="10" height="14" />
+    </g>
   {/if}
   {#if sleeping}
     <g class="clouds" fill="#fff">

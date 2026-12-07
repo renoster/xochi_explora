@@ -215,6 +215,51 @@
           "scale": 1
         }
       }
+    },
+    "dinos": {
+      "bg": "art/dinos.webp",
+      "place": {
+        "brachiosaurus": {
+          "x": 550,
+          "y": 940,
+          "scale": 0.95
+        },
+        "archaeopteryx": {
+          "x": 243,
+          "y": 567,
+          "scale": 1
+        },
+        "compsognathus": {
+          "x": 720,
+          "y": 985,
+          "scale": 1
+        },
+        "stegosaurus": {
+          "x": 850,
+          "y": 965,
+          "scale": 1
+        },
+        "trex": {
+          "x": 990,
+          "y": 880,
+          "scale": 1
+        },
+        "velafrons": {
+          "x": 880,
+          "y": 775,
+          "scale": 0.6
+        },
+        "triceratops": {
+          "x": 1270,
+          "y": 860,
+          "scale": 0.85
+        },
+        "coahuilaceratops": {
+          "x": 1270,
+          "y": 705,
+          "scale": 0.5
+        }
+      }
     }
   },
   "species": {
@@ -428,6 +473,86 @@
         131,
         85
       ]
+    },
+    "trex": {
+      "src": "art/trex.webp",
+      "box": [
+        -185,
+        -224,
+        369,
+        230
+      ],
+      "shadow": true
+    },
+    "triceratops": {
+      "src": "art/triceratops.webp",
+      "box": [
+        -134,
+        -164,
+        267,
+        170
+      ],
+      "shadow": true
+    },
+    "brachiosaurus": {
+      "src": "art/brachiosaurus.webp",
+      "box": [
+        -242,
+        -454,
+        484,
+        460
+      ],
+      "shadow": true
+    },
+    "stegosaurus": {
+      "src": "art/stegosaurus.webp",
+      "box": [
+        -119,
+        -169,
+        237,
+        175
+      ],
+      "shadow": true
+    },
+    "archaeopteryx": {
+      "src": "art/archaeopteryx.webp",
+      "box": [
+        -58,
+        -84,
+        115,
+        90
+      ],
+      "shadow": true
+    },
+    "compsognathus": {
+      "src": "art/compsognathus.webp",
+      "box": [
+        -53,
+        -64,
+        105,
+        70
+      ],
+      "shadow": true
+    },
+    "coahuilaceratops": {
+      "src": "art/coahuilaceratops.webp",
+      "box": [
+        -137,
+        -164,
+        274,
+        170
+      ],
+      "shadow": true
+    },
+    "velafrons": {
+      "src": "art/velafrons.webp",
+      "box": [
+        -155,
+        -169,
+        309,
+        175
+      ],
+      "shadow": true
     }
   }
 }

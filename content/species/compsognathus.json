@@ -1,0 +1,197 @@
+{
+  "id": "compsognathus",
+  "region": "dinos",
+  "kind": "animal",
+  "habitats": [
+    "forest",
+    "beach"
+  ],
+  "sortHomes": [
+    "hunters"
+  ],
+  "status": "extinct",
+  "names": {
+    "de": "Compsognathus",
+    "es": "Compsognathus",
+    "sci": "Compsognathus longipes"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "zip",
+    "hop"
+  ],
+  "attributes": {
+    "size": "small",
+    "diet": "animals",
+    "era": "late-jurassic"
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Compsognathus!",
+      "es": "¡Es el Compsognathus!"
+    },
+    "hint": {
+      "de": "Ein ganz kleiner, flinker Dino – nicht größer als ein Huhn!",
+      "es": "¡Un dino chiquito y veloz, no más grande que una gallina!"
+    },
+    "where": {
+      "de": "Wo ist der Compsognathus?",
+      "es": "¿Dónde está el Compsognathus?"
+    },
+    "eats": {
+      "de": "Der Compsognathus ist ein Jäger. Er fängt Eidechsen!",
+      "es": "El Compsognathus es un cazador. ¡Atrapa lagartijas!"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "compsognathus.fact.1",
+      "de": "Er war ein ganz kleiner Dino – so groß wie ein Huhn!",
+      "es": "¡Era un dino chiquito, del tamaño de una gallina!"
+    },
+    {
+      "stage": 1,
+      "key": "compsognathus.fact.2",
+      "de": "Er wurde in Bayern gefunden!",
+      "es": "¡Lo encontraron en Baviera!"
+    },
+    {
+      "stage": 1,
+      "key": "compsognathus.fact.3",
+      "de": "In seinem Bauch hat man seine letzte Mahlzeit gefunden: eine Eidechse!",
+      "es": "¡En su panza encontraron su última comida: una lagartija!"
+    },
+    {
+      "stage": 1,
+      "key": "compsognathus.fact.4",
+      "de": "Mit seinen langen, dünnen Beinen konnte er bestimmt schnell rennen!",
+      "es": "¡Con sus patas largas y flacas seguro corría muy rápido!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "rund 70 cm lang (das meiste ist Schwanz), Hüfthöhe etwa 20 cm, etwa ein halbes Kilo – das bayerische Tier war wohl noch jung",
+        "es": "unos 70 cm de largo (casi todo es cola), unos 20 cm de alto a la cadera, medio kilo; el ejemplar de Baviera probablemente era joven"
+      },
+      "status": {
+        "de": "Ausgestorben. Lebte vor rund 150 Millionen Jahren auf den Inseln der Solnhofener Lagune in Bayern (ein zweites Skelett stammt aus Frankreich)",
+        "es": "Extinto. Vivió hace unos 150 millones de años en las islas de la laguna de Solnhofen, en Baviera (otro esqueleto viene de Francia)"
+      }
+    },
+    "facts": [
+      {
+        "key": "compsognathus.parent.1",
+        "hook": {
+          "de": "Lange war er der kleinste bekannte Dino.",
+          "es": "Por mucho tiempo fue el dinosaurio más pequeño conocido."
+        },
+        "deeper": {
+          "de": "Das Skelett wurde um 1859 bei Jachenhausen oder Riedenburg–Kelheim gefunden und von Johann Andreas Wagner beschrieben. Seit 1866 gehört es der Staatssammlung in München. Es ist eines der ersten fast vollständigen Dino-Skelette überhaupt.",
+          "es": "El esqueleto se encontró hacia 1859 cerca de Jachenhausen o de Riedenburg–Kelheim y lo describió Johann Andreas Wagner. Desde 1866 pertenece a la colección estatal de Múnich. Es uno de los primeros esqueletos de dinosaurio casi completos."
+        },
+        "connection": null
+      },
+      {
+        "key": "compsognathus.parent.2",
+        "hook": {
+          "de": "Seine letzte Mahlzeit hat einen lustigen Namen.",
+          "es": "Su última comida tiene un nombre chistoso."
+        },
+        "deeper": {
+          "de": "Im Bauch liegt eine etwa 25 cm lange Eidechse. 2018 bekam sie den Namen Schoenesmahl dyspepsia – „schönes Mahl“ mit Bauchweh. Ein Witz der Forschenden, aber ein echter wissenschaftlicher Name.",
+          "es": "En la panza hay una lagartija de unos 25 cm. En 2018 la nombraron Schoenesmahl dyspepsia: “comida bonita” (en alemán) con indigestión. Un chiste de los científicos, pero un nombre científico de verdad."
+        },
+        "connection": null
+      },
+      {
+        "key": "compsognathus.parent.3",
+        "hook": {
+          "de": "Ein Nachbar des Urvogels.",
+          "es": "Vecino del ave más antigua."
+        },
+        "deeper": {
+          "de": "Compsognathus und Archaeopteryx lebten zur selben Zeit auf denselben Inseln und sehen sich als Skelett sehr ähnlich: Das Solnhofener Archaeopteryx-Exemplar hielt man zuerst für einen Compsognathus – bis man die Federabdrücke bemerkte.",
+          "es": "Compsognathus y arqueópterix vivieron al mismo tiempo en las mismas islas y sus esqueletos se parecen mucho: el arqueópterix de Solnhofen primero se confundió con un Compsognathus, hasta que vieron las marcas de las plumas."
+        },
+        "connection": {
+          "de": "Beide kommen aus dem Altmühltal!",
+          "es": "¡Los dos vienen del valle del Altmühl!"
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Was ist größer: der Compsognathus oder ein Huhn?",
+        "Was hat er zuletzt gegessen?",
+        "Kannst du so schnell rennen wie ein kleiner Dino?"
+      ],
+      "es": [
+        "¿Qué es más grande: el Compsognathus o una gallina?",
+        "¿Qué fue lo último que comió?",
+        "¿Puedes correr tan rápido como un dino chiquito?"
+      ]
+    },
+    "realWorld": {
+      "de": "Zuhause: ein Huhn auf dem Bauernhof anschauen – so groß war der Compsognathus. Im Dinosaurier Park Altmühltal gibt es Dinos aus Bayern zu sehen.",
+      "es": "En casa: miren una gallina, ¡de ese tamaño era el Compsognathus!"
+    }
+  },
+  "links": [
+    "archaeopteryx",
+    "alpensalamander"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-06",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Compsognathus",
+        "title": "Wikipedia – Compsognathus (Bavarian specimen, Wagner 1859/1861, Oberndorfer collection, Munich 1866, juvenile, hip height ~20 cm, 0.3–0.6 kg, lizard in the belly, French specimen)",
+        "supports": [
+          "compsognathus.fact.1",
+          "compsognathus.fact.2",
+          "compsognathus.fact.3",
+          "compsognathus.parent.1",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.mentalfloss.com/article/62533/10-elegant-facts-about-compsognathus",
+        "title": "Mental Floss – 10 elegant facts about Compsognathus (chicken-sized, last meal a lizard)",
+        "supports": [
+          "compsognathus.fact.1",
+          "compsognathus.fact.3"
+        ]
+      },
+      {
+        "url": "https://publication.plazi.org/GgServer/html/03D4BA07CF324B283F8048CFFCD64F60",
+        "title": "Conrad 2018 – Schoenesmahl dyspepsia, the lizard in the Compsognathus (about 25 cm)",
+        "supports": [
+          "compsognathus.parent.2"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/B%C3%BCrgermeister-M%C3%BCller-Museum",
+        "title": "Wikipedia – Bürgermeister-Müller-Museum Solnhofen (largest Archaeopteryx specimen, first taken for a Compsognathus)",
+        "supports": [
+          "compsognathus.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.dinopark-bayern.de/",
+        "title": "Dinosaurier Park Altmühltal, Denkendorf – life-size dinosaur models, Archaeopteryx",
+        "supports": [
+          "realWorld"
+        ]
+      }
+    ]
+  }
+}

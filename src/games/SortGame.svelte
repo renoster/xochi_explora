@@ -31,8 +31,13 @@
     jungle: { icon: '🌴', line: 'homeJungle', label: 'Dschungel / Selva' },
     mountain: { icon: '🏔️', line: 'homeMountain', label: 'Berge / Montañas' },
     desert: { icon: '🌵', line: 'homeDesert', label: 'Wüste / Desierto' },
-    beach: { icon: '🏖️', line: 'homeBeach', label: 'Strand / Playa' }
+    beach: { icon: '🏖️', line: 'homeBeach', label: 'Strand / Playa' },
+    plants: { icon: '🌿', line: 'homePlants', label: 'Pflanzenfresser / Comen plantas' },
+    hunters: { icon: '🦷', line: 'homeHunters', label: 'Jäger / Cazadores' }
   };
+  // Dinosaurs: "who eats plants, who hunts?" (region.sort = 'diet'), with its own question and ending.
+  const diet = untrack(() => region.sort === 'diet');
+  const askLine = () => (diet ? lines('xochi.sortAskDiet', xochi.sortAskDiet) : lines('xochi.sortAsk', xochi.sortAsk));
 
   let queue: Species[] = [];
   let round = $state(0);
@@ -112,7 +117,7 @@
     wrongHome = null;
     hintLevel = 0;
     dealId++;
-    void ask([...lines(`${t.id}.intro`, t.kid.intro, 'both'), ...lines('xochi.sortAsk', xochi.sortAsk)]);
+    void ask([...lines(`${t.id}.intro`, t.kid.intro, 'both'), ...askLine()]);
   }
 
   function scheduleHint() {
@@ -189,7 +194,7 @@
     if (!moved) {
       // A plain tap on the card: say again who it is.
       dx = dy = 0;
-      if (target) void ask([...lines(`${target.id}.intro`, target.kid.intro), ...lines('xochi.sortAsk', xochi.sortAsk)]);
+      if (target) void ask([...lines(`${target.id}.intro`, target.kid.intro), ...askLine()]);
       return;
     }
     const h = homeAt();
@@ -234,14 +239,15 @@
       wrongHome = { h, n: (wrongHome?.n ?? 0) + 1 };
       dx = dy = 0;
       void playSfx('pop');
-      void ask([...lines('xochi.sortWrong', xochi.sortWrong), ...lines(`${t.id}.hint`, t.kid.hint)]);
+      const why = diet && t.kid.eats ? lines(`${t.id}.eats`, t.kid.eats) : lines(`${t.id}.hint`, t.kid.hint);
+      void ask([...lines('xochi.sortWrong', xochi.sortWrong), ...why]);
     }
   }
 
   function finish() {
     phase = 'done';
     void playSfx('success');
-    void speak(lines('xochi.sortDone', xochi.sortDone), true);
+    void speak(diet ? lines('xochi.sortDoneDiet', xochi.sortDoneDiet) : lines('xochi.sortDone', xochi.sortDone), true);
   }
 
   function again() {
@@ -250,7 +256,7 @@
   }
 
   function tapXochi() {
-    if (phase === 'ask' && target) void ask(lines('xochi.sortAsk', xochi.sortAsk));
+    if (phase === 'ask' && target) void ask(askLine());
   }
 
   onMount(async () => {
