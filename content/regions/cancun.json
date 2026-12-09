@@ -19,9 +19,10 @@
   "species": [
     {
       "id": "ceiba",
-      "x": 250,
-      "y": 700,
-      "scale": 1
+      "x": 1250,
+      "y": 880,
+      "scale": 1,
+      "page": 2
     },
     {
       "id": "kolibri",
@@ -51,12 +52,13 @@
       "id": "motmot",
       "x": 835,
       "y": 650,
-      "scale": 1
+      "scale": 1,
+      "page": 2
     },
     {
       "id": "flamingo",
-      "x": 1150,
-      "y": 645,
+      "x": 1000,
+      "y": 650,
       "scale": 0.9
     },
     {
@@ -69,15 +71,14 @@
       "id": "hoehlenfisch",
       "x": 700,
       "y": 850,
-      "scale": 2.0,
+      "scale": 2,
       "page": 2
     },
     {
       "id": "mangrove",
-      "x": 1250,
-      "y": 880,
-      "scale": 1.0,
-      "page": 2
+      "x": 250,
+      "y": 700,
+      "scale": 1
     },
     {
       "id": "jaguar",
@@ -90,7 +91,7 @@
       "id": "iguana",
       "x": 900,
       "y": 925,
-      "scale": 1.0,
+      "scale": 1,
       "page": 2
     },
     {
@@ -102,8 +103,8 @@
     },
     {
       "id": "manati",
-      "x": 1000,
-      "y": 650,
+      "x": 1150,
+      "y": 645,
       "scale": 0.9
     }
   ]

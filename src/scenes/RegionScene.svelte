@@ -86,12 +86,19 @@
 
   const nextHidden = () => region.species.find((p) => !isFound(p.id));
 
+  // Hints stay on the screen she is looking at; only when it is done does Xochi point at the arrow
+  // (jumping back to page 1 on its own was confusing).
   function showHint() {
-    const p = nextHidden();
-    if (!p || paused) return;
+    const p = region.species.find((q) => onPage(q) && !isFound(q.id));
+    if (paused) return;
+    if (!p) {
+      if (!nextHidden()) return;
+      glowId = null;
+      void speak(lines('xochi.otherPage', xochi.otherPage)).then((done) => done && scheduleHint(20000));
+      return;
+    }
     const sp = species[p.id];
     glowId = p.id;
-    page = p.page ?? 1;
     void speak(lines(`${sp.id}.hint`, sp.kid.hint)).then((done) => done && scheduleHint(20000));
   }
 

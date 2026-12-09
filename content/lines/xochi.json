@@ -174,5 +174,9 @@
   "digDone": {
     "de": "Schau mal! Aus den Knochen wird ein Dino!",
     "es": "¡Mira! ¡Los huesos se convierten en un dino!"
+  },
+  "otherPage": {
+    "de": "Auf der anderen Seite gibt es noch mehr zu entdecken! Tipp auf den Pfeil!",
+    "es": "¡Del otro lado hay más por descubrir! ¡Toca la flecha!"
   }
 }
