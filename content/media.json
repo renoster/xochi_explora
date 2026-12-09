@@ -617,6 +617,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Wild_jaguar.jpg",
       "title": "Wild jaguar.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/jaguar.mp3",
+    "callCredit": {
+      "author": "About Zoos",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jaguar_saw.flac",
+      "title": "Jaguar saw.flac",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "manati": {
@@ -665,6 +674,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Ateles_geoffroyi_210986563.jpg",
       "title": "Ateles geoffroyi 210986563.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/klammeraffe.mp3",
+    "callCredit": {
+      "author": "lesmicho",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/observations/344120036",
+      "title": "Ateles geoffroyi vellerosus, Campeche, MX",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "mangrove": {
@@ -761,6 +779,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Aquila_chrysaetos_(Linnaeus_1758).jpg",
       "title": "Aquila chrysaetos (Linnaeus 1758).jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/steinadler.mp3",
+    "callCredit": {
+      "author": "Bubulcus",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_eagle.ogg",
+      "title": "Golden eagle.ogg",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "murmeltier": {
@@ -777,6 +804,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Marmota_marmota_sp._03.jpg",
       "title": "Marmota marmota sp. 03.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/murmeltier.mp3",
+    "callCredit": {
+      "author": "TanguyLoïs",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpine_marmot_call.wav",
+      "title": "Alpine marmot call.wav",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "grauwal": {
@@ -793,6 +829,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Gray_Whale_Spyhopping_courtesy_of_Marc_Webber_USFWS.jpg",
       "title": "Gray Whale Spyhopping courtesy of Marc Webber USFWS.jpg",
       "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/grauwal.mp3",
+    "callCredit": {
+      "author": "Liam Ragan",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/observations/265986786",
+      "title": "Eschrichtius robustus, Alberni-Clayoquot, BC, Canada",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
     }
   },
   "hoehlenfisch": {

@@ -254,6 +254,11 @@
   "jaguar": {
     "photo": {
       "file": "File:Wild jaguar.jpg"
+    },
+    "call": {
+      "file": "File:Jaguar saw.flac",
+      "start": 0,
+      "end": 1.39
     }
   },
   "manati": {
@@ -269,6 +274,12 @@
   "klammeraffe": {
     "photo": {
       "file": "File:Ateles geoffroyi 210986563.jpg"
+    },
+    "call": {
+      "inat": 1815426,
+      "obs": 344120036,
+      "start": 9.5,
+      "end": 16.5
     }
   },
   "mangrove": {
@@ -299,16 +310,32 @@
   "steinadler": {
     "photo": {
       "file": "File:Aquila chrysaetos (Linnaeus 1758).jpg"
+    },
+    "call": {
+      "file": "File:Golden eagle.ogg",
+      "start": 0,
+      "end": 3.8
     }
   },
   "murmeltier": {
     "photo": {
       "file": "File:Marmota marmota sp. 03.jpg"
+    },
+    "call": {
+      "file": "File:Alpine marmot call.wav",
+      "start": 0.8,
+      "end": 5.5
     }
   },
   "grauwal": {
     "photo": {
       "file": "File:Gray Whale Spyhopping courtesy of Marc Webber USFWS.jpg"
+    },
+    "call": {
+      "inat": 1340736,
+      "obs": 265986786,
+      "start": 10.5,
+      "end": 15.5
     }
   },
   "hoehlenfisch": {

@@ -5,6 +5,7 @@ scripts/fetch-media.mjs downloaded to .media-cache/, writes public/audio/calls/<
 mono, fade in / fade out, peak normalized to -2 dBFS (no sudden loud sounds for small ears).
 
 Needs Python 3 with:  pip install soundfile numpy   (libsndfile reads Ogg/FLAC/WAV and writes MP3)
+iNaturalist recordings in .m4a (AAC) also need:  pip install av
 """
 import glob
 import json
@@ -30,8 +31,19 @@ for sid, src in sources.items():
     raw = glob.glob(os.path.join(ROOT, '.media-cache', f'{sid}.*'))
     if not raw:
         sys.exit(f'{sid}: original missing in .media-cache/ - run node scripts/fetch-media.mjs first')
-    x, sr = sf.read(raw[0], always_2d=True)
-    x = x.mean(axis=1)
+    if raw[0].endswith('.m4a'):  # AAC: libsndfile cannot read it, PyAV (bundled FFmpeg) can
+        try:
+            import av
+        except ImportError:
+            sys.exit(f'{sid}: the .m4a recording needs: pip install av')
+        with av.open(raw[0]) as c:
+            stream = c.streams.audio[0]
+            sr = stream.rate
+            frames = [f.to_ndarray() for f in c.decode(stream)]
+        x = np.concatenate([f.reshape(f.shape[0], -1).mean(axis=0) if f.ndim == 2 else f for f in frames]).astype(np.float64)
+    else:
+        x, sr = sf.read(raw[0], always_2d=True)
+        x = x.mean(axis=1)
     a, b = int(call.get('start', 0) * sr), int(call.get('end', 8) * sr)
     x = x[a:b].copy()
     x -= x.mean()  # remove DC offset
