@@ -77,7 +77,7 @@
       "id": "hirschkaefer",
       "x": 330,
       "y": 880,
-      "scale": 1.0,
+      "scale": 1,
       "page": 2
     },
     {
@@ -98,7 +98,14 @@
       "id": "apollofalter",
       "x": 880,
       "y": 640,
-      "scale": 1.0,
+      "scale": 1,
+      "page": 2
+    },
+    {
+      "id": "steinbock",
+      "x": 640,
+      "y": 640,
+      "scale": 0.9,
       "page": 2
     }
   ]

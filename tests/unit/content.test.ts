@@ -9,8 +9,8 @@ const hasText = (t: unknown) => typeof t === 'string' && t.trim().length > 1;
 const bi = (b: any) => hasText(b?.de) && hasText(b?.es);
 
 describe('species files', () => {
-  it('has the 44 species: 36 nature and 8 dinosaurs', () => {
-    expect(all).toHaveLength(44);
+  it('has the 50 species: 42 nature (14 per region) and 8 dinosaurs', () => {
+    expect(all).toHaveLength(50);
     expect(all.filter((s) => s.region === 'dinos')).toHaveLength(8);
   });
 

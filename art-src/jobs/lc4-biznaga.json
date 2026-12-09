@@ -1,0 +1,24 @@
+{
+  "name": "lc4-biznaga",
+  "template": "D:/AI/xochi/sk-bn-biznaga.png",
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific nature plate, precise fine ink linework with delicate watercolor wash, accurate detail, realistic proportions, one single barrel cactus (Ferocactus peninsulae) alone in the center, a fat round rich deep green barrel-shaped cactus with deep vertical ribs, many thick long bright red spines with one hooked spine per cluster, a crown ring of orange-yellow funnel flowers on the very top, a little sandy ground at its base, scientifically accurate, whole subject visible from head to tail, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background scenery, paper texture, aged paper, sepia, low quality, multiple animals, open mouth, bared teeth, blood, fangs, saguaro, tall columnar cactus, arms, pot, flowerpot, prickly pear, round paddles, collection, many cacti, several plants, grid, specimen chart, sheet of studies, seeds, fruits, white body, pale, frosted, washed out, yellow body",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    801,
+    802,
+    803,
+    804,
+    805,
+    806
+  ],
+  "steps": 32,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0.6,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true,
+  "controlEnd": 0.55
+}

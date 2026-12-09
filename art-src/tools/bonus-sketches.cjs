@@ -141,6 +141,27 @@ ${L('M570 345 Q580 349 590 344', ink, 3)}
 ${E(490, 290, 12, 16, '#7a4c26', 3)}
 `, grad('ka', '#c89452', '#8a5a2c'));
 
+// --- Biznaga (Ferocactus peninsulae): ONE fat barrel cactus with deep ribs, spine clusters, a crown ring of flowers,
+// on a low sandy mound (words alone gave whole sheets of different cacti) ---
+S.biznaga = (() => {
+  const ribs = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].map((t) => {
+    const x = 512 + t * 230, top = 330 + Math.abs(t) * 60, bot = 820 - Math.abs(t) * 10;
+    return L(`M${512 + t * 120} ${top - 40} Q${x + t * 40} ${(top + bot) / 2} ${512 + t * 200} ${bot}`, '#2f5a33', 5);
+  }).join('');
+  let spines = '';
+  for (let r = 0; r < 9; r++) for (let k = 0; k < 7; k++) {
+    const t = -1 + r * 0.25, y = 360 + k * 65 + Math.abs(t) * 30, x = 512 + t * (150 + k * 12);
+    spines += L(`M${x} ${y} l-22 -18 M${x} ${y} l22 -18 M${x} ${y} l0 -28 M${x} ${y} q14 24 2 34`, '#a5482c', 3);
+  }
+  const flowers = [-0.8, -0.55, -0.3, 0, 0.3, 0.55, 0.8].map((t) =>
+    E(512 + t * 140, 300 + Math.abs(t) * 30, 30, 22, '#f2a531', 4)).join('');
+  return wrap(`
+${P('M200 840 C260 800 760 800 830 840 C780 880 260 880 200 840 Z', '#d9c39a', 4)}
+${P('M290 820 C230 640 260 420 360 330 C430 280 600 280 670 330 C770 420 800 640 740 820 C620 850 410 850 290 820 Z', 'url(#bz)')}
+${ribs}${spines}${flowers}
+`, grad('bz', '#6c9a5a', '#3d6a3a'));
+})();
+
 (async () => {
   for (const [id, svg] of Object.entries(S)) {
     if (process.argv[2] && process.argv[2] !== id) continue;

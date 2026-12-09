@@ -343,5 +343,45 @@
       "file": "File:Cave fish Ogilbia pearsei (\"Dama blanca\") (7789295530).jpg",
       "shareAlike": true
     }
+  },
+  "steinbock": {
+    "photo": {
+      "file": "File:Bouquetin des Alpes (Capra ibex) 03.JPG"
+    }
+  },
+  "biznaga": {
+    "photo": {
+      "file": "File:Ferocactus peninsulae (9327651971).jpg"
+    }
+  },
+  "blaufusstoelpel": {
+    "photo": {
+      "file": "File:Sula nebouxii -Santa Cruz, Galapagos Islands, Ecuador-8 (1).jpg"
+    },
+    "call": {
+      "xc": 411507,
+      "start": 0.5,
+      "end": 7.5
+    }
+  },
+  "klippenkrabbe": {
+    "photo": {
+      "file": "File:Grapsus grapsus Galapagos Islands.jpg"
+    }
+  },
+  "rennkuckuck": {
+    "photo": {
+      "file": "File:2025-02-02 02 Greater roadrunner (Geococcyx californianus) - AZ USA.jpg"
+    },
+    "call": {
+      "xc": 884929,
+      "start": 0.3,
+      "end": 6.3
+    }
+  },
+  "kaiserfisch": {
+    "photo": {
+      "file": "File:Pomacanthus zonipectus juvenile.jpg"
+    }
   }
 }

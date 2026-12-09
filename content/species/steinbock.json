@@ -1,0 +1,182 @@
+{
+  "id": "steinbock",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": [
+    "mountain"
+  ],
+  "status": "reintroduced",
+  "names": {
+    "de": "Steinbock",
+    "es": "Íbice de los Alpes",
+    "sci": "Capra ibex"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "stomp"
+  },
+  "anim": [
+    "hop",
+    "stomp"
+  ],
+  "attributes": {
+    "size": "big",
+    "colors": [
+      "brown",
+      "gray"
+    ],
+    "diet": "plants",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Steinbock!",
+      "es": "¡Es el íbice!"
+    },
+    "hint": {
+      "de": "Oben auf den Felsen steht jemand mit riesigen gebogenen Hörnern!",
+      "es": "¡Arriba en las rocas hay alguien con cuernos enormes y curvos!"
+    },
+    "where": {
+      "de": "Wo ist der Steinbock?",
+      "es": "¿Dónde está el íbice?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "steinbock.fact.1",
+      "de": "Der Steinbock hat riesige Hörner, fast so lang wie dein Arm und dein Bein zusammen.",
+      "es": "El íbice tiene cuernos enormes, casi tan largos como tu brazo y tu pierna juntos."
+    },
+    {
+      "stage": 1,
+      "key": "steinbock.fact.2",
+      "de": "Er klettert an ganz steilen Felsen, ohne herunterzufallen.",
+      "es": "Trepa por rocas muy empinadas sin caerse."
+    },
+    {
+      "stage": 1,
+      "key": "steinbock.fact.3",
+      "de": "Seine Hufe sind innen weich und halten sich am Stein fest.",
+      "es": "Sus pezuñas son blanditas por dentro y se agarran a la piedra."
+    },
+    {
+      "stage": 1,
+      "key": "steinbock.fact.4",
+      "de": "Er frisst Gras und Kräuter hoch oben in den Bergen.",
+      "es": "Come pasto y hierbas muy arriba en las montañas."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Böcke 67–117 kg mit Hörnern bis rund 1 m; Geißen viel kleiner, 17–32 kg, mit kurzen Hörnern",
+        "es": "los machos pesan 67–117 kg y tienen cuernos de hasta 1 m; las hembras son mucho más chicas, 17–32 kg, con cuernos cortos"
+      },
+      "status": {
+        "de": "Fast ausgerottet, durch Wiederansiedlung zurück; heute im ganzen Alpenraum wieder verbreitet",
+        "es": "Casi se extinguió; volvió gracias a reintroducciones y hoy vive de nuevo en todos los Alpes"
+      }
+    },
+    "facts": [
+      {
+        "key": "steinbock.parent.1",
+        "hook": {
+          "de": "Gerettet aus einem einzigen Tal.",
+          "es": "Salvado desde un solo valle."
+        },
+        "deeper": {
+          "de": "Anfang des 19. Jahrhunderts lebten nur noch weniger als 100 Steinböcke im Gebiet des heutigen Gran Paradiso in Italien. Alle heutigen Alpensteinböcke stammen von diesen Tieren ab; sie wurden ab dem 20. Jahrhundert überall in den Alpen wieder angesiedelt.",
+          "es": "A principios del siglo XIX quedaban menos de 100 íbices en la zona del actual Gran Paradiso en Italia. Todos los íbices alpinos de hoy descienden de ellos; desde el siglo XX se reintrodujeron en todos los Alpes."
+        },
+        "connection": null
+      },
+      {
+        "key": "steinbock.parent.2",
+        "hook": {
+          "de": "Kletterschuhe eingebaut.",
+          "es": "Zapatos de escalada de fábrica."
+        },
+        "deeper": {
+          "de": "Die Hufe haben einen harten Rand und eine weiche, gummiartige Sohle. So finden Steinböcke Halt an fast senkrechten Felsen; manche lecken sogar Salz von steilen Staumauern.",
+          "es": "Las pezuñas tienen un borde duro y una planta blanda como de hule. Así los íbices se sostienen en rocas casi verticales; algunos hasta lamen sal de muros de presas muy empinados."
+        },
+        "connection": null
+      },
+      {
+        "key": "steinbock.parent.3",
+        "hook": {
+          "de": "Die Hörner zeigen das Alter.",
+          "es": "Los cuernos muestran la edad."
+        },
+        "deeper": {
+          "de": "Die Hörner wachsen das ganze Leben. Im Winter wachsen sie kaum, dadurch entstehen Jahresringe; an den Wülsten vorne sieht man sie besonders deutlich. Böcke kämpfen im Winter mit den Hörnern um die Weibchen.",
+          "es": "Los cuernos crecen toda la vida. En invierno casi no crecen y se forman anillos de cada año; en los nudos del frente se notan mucho. En invierno los machos luchan con los cuernos por las hembras."
+        },
+        "connection": {
+          "de": "Wie das Murmeltier lebt er oberhalb der Bäume.",
+          "es": "Igual que la marmota, vive más arriba de los árboles."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Ringe haben seine Hörner?",
+        "Wie würdest du an so einem steilen Felsen klettern?",
+        "Was frisst der Steinbock oben auf dem Berg?"
+      ],
+      "es": [
+        "¿Cuántos anillos tienen sus cuernos?",
+        "¿Cómo treparías tú por una roca tan empinada?",
+        "¿Qué come el íbice arriba en la montaña?"
+      ]
+    },
+    "realWorld": {
+      "de": "In den bayerischen Alpen leben wieder Steinböcke, zum Beispiel an der Benediktenwand und im Nationalpark Berchtesgaden. Im Sommer sieht man sie oft auf Felsen oberhalb der Almen.",
+      "es": "En los Alpes de Baviera vuelve a haber íbices, por ejemplo en el Benediktenwand y en el Parque Nacional de Berchtesgaden. En verano se les ve en rocas arriba de los pastos de montaña."
+    }
+  },
+  "links": [
+    "murmeltier",
+    "steinadler"
+  ],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-09",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Alpine_ibex",
+        "title": "Wikipedia – Alpine ibex (horns up to about 1 m, males 67–117 kg, females 17–32 kg, near extinction around 1800 with about 100 animals in Gran Paradiso, reintroduction, horn growth rings, hooves for climbing, diet of grasses)",
+        "supports": [
+          "steinbock.fact.1",
+          "steinbock.fact.2",
+          "steinbock.fact.3",
+          "steinbock.fact.4",
+          "steinbock.parent.1",
+          "steinbock.parent.2",
+          "steinbock.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://de.wikipedia.org/wiki/Alpensteinbock",
+        "title": "Wikipedia (de) – Alpensteinbock (Hufe mit hartem Rand und weichem Ballen, Jahresringe der Hörner, Vorkommen in Bayern)",
+        "supports": [
+          "steinbock.fact.3",
+          "steinbock.parent.2",
+          "steinbock.parent.3"
+        ]
+      }
+    ]
+  }
+}

@@ -69,6 +69,11 @@
           "x": 880,
           "y": 640,
           "scale": 1
+        },
+        "steinbock": {
+          "x": 640,
+          "y": 640,
+          "scale": 1
         }
       },
       "flyers": [
@@ -235,6 +240,7 @@
     },
     "loscabos": {
       "bg": "art/loscabos.webp",
+      "bg2": "art/loscabos-2.webp",
       "place": {
         "cardon": {
           "x": 330,
@@ -280,6 +286,31 @@
           "x": 1190,
           "y": 700,
           "scale": 0.6
+        },
+        "biznaga": {
+          "x": 300,
+          "y": 760,
+          "scale": 1.2
+        },
+        "rennkuckuck": {
+          "x": 770,
+          "y": 955,
+          "scale": 1.3
+        },
+        "klippenkrabbe": {
+          "x": 1180,
+          "y": 900,
+          "scale": 1.5
+        },
+        "kaiserfisch": {
+          "x": 880,
+          "y": 640,
+          "scale": 1
+        },
+        "blaufusstoelpel": {
+          "x": 1300,
+          "y": 700,
+          "scale": 1.2
         }
       }
     },
@@ -742,6 +773,64 @@
         -146,
         170,
         150
+      ]
+    },
+    "steinbock": {
+      "src": "art/steinbock.webp",
+      "box": [
+        -67,
+        -116,
+        133,
+        120
+      ],
+      "shadow": true
+    },
+    "biznaga": {
+      "src": "art/biznaga.webp",
+      "box": [
+        -55,
+        -84,
+        110,
+        90
+      ]
+    },
+    "blaufusstoelpel": {
+      "src": "art/blaufusstoelpel.webp",
+      "box": [
+        -38,
+        -96,
+        76,
+        100
+      ],
+      "shadow": true
+    },
+    "klippenkrabbe": {
+      "src": "art/klippenkrabbe.webp",
+      "box": [
+        -22,
+        -41,
+        44,
+        45
+      ],
+      "shadow": true
+    },
+    "rennkuckuck": {
+      "src": "art/rennkuckuck.webp",
+      "box": [
+        -43,
+        -81,
+        85,
+        85
+      ],
+      "shadow": true
+    },
+    "kaiserfisch": {
+      "src": "art/kaiserfisch.webp",
+      "box": [
+        -40,
+        -30,
+        79,
+        60
       ]
     }
   }

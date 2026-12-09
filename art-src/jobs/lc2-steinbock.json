@@ -1,0 +1,23 @@
+{
+  "name": "lc2-steinbock",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific nature plate, precise fine ink linework with delicate watercolor wash, accurate detail, realistic proportions, a male Alpine ibex (Capra ibex) standing on a grey rock, side view, full color watercolor, warm brown and tan fur with darker brown legs, stocky goat body, long thick backward-curving brown horns with knobbly ridges on the front, short beard, sturdy legs with hooves, calm face, scientifically accurate, whole subject visible from head to tail, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background scenery, paper texture, aged paper, sepia, low quality, multiple animals, open mouth, bared teeth, blood, fangs, deer, antlers, sheep, ram, curled horns, spiral horns, chamois, two animals, monochrome, grayscale, black and white, engraving, pencil drawing",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606
+  ],
+  "steps": 32,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true
+}

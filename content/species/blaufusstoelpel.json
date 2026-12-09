@@ -1,0 +1,174 @@
+{
+  "id": "blaufusstoelpel",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "coast",
+    "sea"
+  ],
+  "status": "least-concern",
+  "names": {
+    "de": "Blaufußtölpel",
+    "es": "Bobo de patas azules",
+    "sci": "Sula nebouxii"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "honk"
+  },
+  "anim": [
+    "hop",
+    "dive"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "blue",
+      "brown",
+      "white"
+    ],
+    "diet": "fish",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Blaufußtölpel!",
+      "es": "¡Es el bobo de patas azules!"
+    },
+    "hint": {
+      "de": "Auf einem Felsen steht ein Vogel mit knallblauen Füßen!",
+      "es": "¡En una roca hay un pájaro con patas azul brillante!"
+    },
+    "where": {
+      "de": "Wo ist der Blaufußtölpel?",
+      "es": "¿Dónde está el bobo de patas azules?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "blaufusstoelpel.fact.1",
+      "de": "Der Blaufußtölpel hat knallblaue Füße.",
+      "es": "El bobo tiene las patas azul brillante."
+    },
+    {
+      "stage": 1,
+      "key": "blaufusstoelpel.fact.2",
+      "de": "Er tanzt und zeigt seine blauen Füße: erst den einen, dann den anderen.",
+      "es": "Baila y enseña sus patas azules: primero una y luego la otra."
+    },
+    {
+      "stage": 1,
+      "key": "blaufusstoelpel.fact.3",
+      "de": "Er stürzt sich von hoch oben kopfüber ins Meer und fängt Fische.",
+      "es": "Se lanza de cabeza al mar desde muy alto y atrapa peces."
+    },
+    {
+      "stage": 1,
+      "key": "blaufusstoelpel.fact.4",
+      "de": "Je blauer die Füße, desto gesünder ist der Vogel.",
+      "es": "Entre más azules las patas, más sano está el pájaro."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Etwa 80 cm lang, Flügelspannweite rund 1,5 m, etwa 1,5 kg (Weibchen größer)",
+        "es": "mide unos 80 cm, envergadura de 1.5 m, pesa como 1.5 kg (la hembra es más grande)"
+      },
+      "status": {
+        "de": "Nicht gefährdet (IUCN); brütet an der Pazifikküste von Mexiko bis Peru, etwa die Hälfte aller Paare auf den Galápagos, viele Kolonien auf Inseln im Golf von Kalifornien",
+        "es": "Preocupación menor (UICN); anida en la costa del Pacífico de México a Perú, cerca de la mitad de las parejas en Galápagos y muchas colonias en islas del Golfo de California"
+      }
+    },
+    "facts": [
+      {
+        "key": "blaufusstoelpel.parent.1",
+        "hook": {
+          "de": "Blau kommt vom Fisch.",
+          "es": "El azul viene del pescado."
+        },
+        "deeper": {
+          "de": "Das Blau entsteht aus Farbstoffen (Carotinoiden) aus frischem Fisch. Ein gut genährter Vogel hat leuchtend blaue Füße; nach zwei Tagen ohne Futter werden sie schon blasser. Weibchen wählen Männchen mit besonders blauen Füßen.",
+          "es": "El azul viene de pigmentos (carotenoides) del pescado fresco. Un ave bien alimentada tiene patas azul brillante; tras dos días sin comer ya palidecen. Las hembras eligen machos con patas muy azules."
+        },
+        "connection": null
+      },
+      {
+        "key": "blaufusstoelpel.parent.2",
+        "hook": {
+          "de": "Warum „Tölpel“?",
+          "es": "¿Por qué “bobo”?"
+        },
+        "deeper": {
+          "de": "An Land watschelt er unbeholfen und hat kaum Scheu vor Menschen. Deshalb nannten spanische Seeleute ihn „bobo“ (Dummkopf); daraus wurde das englische „booby“. Im Wasser ist er ein Meister: Er taucht aus 10–30 m Höhe pfeilschnell ins Meer.",
+          "es": "En tierra camina torpe y casi no le teme a la gente. Por eso los marineros españoles lo llamaron “bobo”; de ahí viene el inglés “booby”. En el agua es un maestro: se clava en el mar desde 10–30 m de altura."
+        },
+        "connection": null
+      },
+      {
+        "key": "blaufusstoelpel.parent.3",
+        "hook": {
+          "de": "Männchen pfeifen, Weibchen hupen.",
+          "es": "Los machos silban, las hembras graznan."
+        },
+        "deeper": {
+          "de": "Beim Balztanz stolziert das Männchen mit gehobenen Füßen, zeigt dem Weibchen Zweige und streckt Schnabel und Flügel zum Himmel. Männchen pfeifen dabei, Weibchen antworten mit einem rauen Hupen. Das Nest ist nur eine flache Mulde auf dem Boden.",
+          "es": "En el cortejo el macho camina levantando las patas, le enseña ramitas a la hembra y apunta el pico y las alas al cielo. El macho silba y la hembra contesta con un graznido ronco. El nido es solo un hueco en el suelo."
+        },
+        "connection": {
+          "de": "Wie der Seelöwe frisst er Fische aus dem Golf.",
+          "es": "Igual que el lobo marino, come peces del Golfo."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Kannst du den Blaufuß-Tanz machen?",
+        "Wie fängt er seine Fische?",
+        "Warum sind seine Füße so blau?"
+      ],
+      "es": [
+        "¿Puedes bailar como el bobo de patas azules?",
+        "¿Cómo atrapa sus peces?",
+        "¿Por qué sus patas son tan azules?"
+      ]
+    },
+    "realWorld": {
+      "de": "Bei Bootsausflügen ab Cabo San Lucas oder La Paz sieht man Blaufußtölpel oft auf Felsen sitzen oder ins Meer stürzen. Mit Abstand beobachten, die Nester liegen offen am Boden.",
+      "es": "En paseos en lancha desde Cabo San Lucas o La Paz se ven bobos parados en las rocas o clavándose en el mar. Se observan de lejos: sus nidos están en el suelo."
+    }
+  },
+  "links": [
+    "seeloewe"
+  ],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-09",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Blue-footed_booby",
+        "title": "Wikipedia – Blue-footed booby (size, carotenoid foot colour as a sign of health, courtship dance with foot display, plunge diving from 10–30 m, name from Spanish bobo, males whistle and females honk, ground nest, about half of breeding pairs on the Galápagos)",
+        "supports": [
+          "blaufusstoelpel.fact.1",
+          "blaufusstoelpel.fact.2",
+          "blaufusstoelpel.fact.3",
+          "blaufusstoelpel.fact.4",
+          "blaufusstoelpel.parent.1",
+          "blaufusstoelpel.parent.2",
+          "blaufusstoelpel.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

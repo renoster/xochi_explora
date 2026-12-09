@@ -20,7 +20,7 @@
   ],
   "button.island-btn[Dino-Zeit]#1": [
    791,
-   424,
+   423,
    319,
    375
   ],
@@ -91,8 +91,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    707,
-   97,
-   97
+   96,
+   96
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -247,8 +247,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    707,
-   97,
-   97
+   96,
+   96
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -375,6 +375,12 @@
    600,
    307,
    212
+  ],
+  "button.game-btn.pager.paper-btn[Weiter / Más]#1": [
+   1060,
+   362,
+   96,
+   96
   ],
   "button.game-btn.paper-btn.puzzle[Puzzle / Rompe]#1": [
    730,
@@ -552,7 +558,7 @@
   ],
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
-   708,
+   707,
    96,
    96
   ],

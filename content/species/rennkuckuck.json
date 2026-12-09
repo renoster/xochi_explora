@@ -1,0 +1,185 @@
+{
+  "id": "rennkuckuck",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "desert"
+  ],
+  "status": "least-concern",
+  "names": {
+    "de": "Rennkuckuck",
+    "es": "Correcaminos",
+    "sci": "Geococcyx californianus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "toh"
+  },
+  "anim": [
+    "zip",
+    "hop"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "brown",
+      "white",
+      "blue"
+    ],
+    "diet": "lizards",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Rennkuckuck!",
+      "es": "¡Es el correcaminos!"
+    },
+    "hint": {
+      "de": "Durch die Wüste rennt ein Vogel mit langem Schwanz und Haube!",
+      "es": "¡Por el desierto corre un pájaro con cola larga y copete!"
+    },
+    "where": {
+      "de": "Wo ist der Rennkuckuck?",
+      "es": "¿Dónde está el correcaminos?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "rennkuckuck.fact.1",
+      "de": "Der Rennkuckuck kann fliegen, aber am liebsten rennt er.",
+      "es": "El correcaminos sabe volar, pero le gusta más correr."
+    },
+    {
+      "stage": 1,
+      "key": "rennkuckuck.fact.2",
+      "de": "Er rennt so schnell wie ein Fahrrad, das ganz schnell fährt.",
+      "es": "Corre tan rápido como una bicicleta a toda velocidad."
+    },
+    {
+      "stage": 1,
+      "key": "rennkuckuck.fact.3",
+      "de": "Er fängt Eidechsen, Grashüpfer und sogar Schlangen.",
+      "es": "Atrapa lagartijas, chapulines y hasta víboras."
+    },
+    {
+      "stage": 1,
+      "key": "rennkuckuck.fact.4",
+      "de": "Am Morgen wärmt er sich in der Sonne auf.",
+      "es": "En la mañana se calienta al sol."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Etwa 50–60 cm lang, davon fast die Hälfte Schwanz; rund 300 g",
+        "es": "mide unos 50–60 cm, casi la mitad es cola; pesa unos 300 g"
+      },
+      "status": {
+        "de": "Nicht gefährdet (IUCN); Wüsten und Buschland vom Südwesten der USA bis Zentralmexiko, auch in ganz Baja California",
+        "es": "Preocupación menor (UICN); desiertos y matorrales del suroeste de EE. UU. al centro de México, también en toda Baja California"
+      }
+    },
+    "facts": [
+      {
+        "key": "rennkuckuck.parent.1",
+        "hook": {
+          "de": "Bis zu etwa 30 km/h zu Fuß.",
+          "es": "Hasta unos 30 km/h a pie."
+        },
+        "deeper": {
+          "de": "Rennkuckucke laufen schneller als die meisten Menschen sprinten. Den langen Schwanz nutzen sie als Steuer und Bremse, die Flügel zum Gleichgewicht. Fliegen können sie, aber nur kurze Strecken.",
+          "es": "Los correcaminos corren más rápido de lo que la mayoría de la gente esprinta. Usan la cola larga como timón y freno, y las alas para el equilibrio. Vuelan, pero solo distancias cortas."
+        },
+        "connection": null
+      },
+      {
+        "key": "rennkuckuck.parent.2",
+        "hook": {
+          "de": "Ein Solarpanel auf dem Rücken.",
+          "es": "Un panel solar en la espalda."
+        },
+        "deeper": {
+          "de": "Wüstennächte sind kalt. Am Morgen stellt der Rennkuckuck die Rückenfedern auf und dreht eine dunkle Hautstelle zur Sonne. So wärmt er sich auf, ohne Energie aus dem Futter zu verbrauchen.",
+          "es": "Las noches del desierto son frías. En la mañana el correcaminos esponja las plumas de la espalda y pone al sol una mancha de piel oscura. Así se calienta sin gastar energía de su comida."
+        },
+        "connection": null
+      },
+      {
+        "key": "rennkuckuck.parent.3",
+        "hook": {
+          "de": "Ein Kuckuck, der selbst brütet.",
+          "es": "Un cuclillo que cuida sus propios huevos."
+        },
+        "deeper": {
+          "de": "Er gehört zur Familie der Kuckucke, legt seine Eier aber in ein eigenes Nest in einem Busch oder Kaktus. Er frisst fast alles, was er überwältigen kann: Insekten, Skorpione, Eidechsen, Mäuse und kleine Schlangen, selten sogar Klapperschlangen.",
+          "es": "Es de la familia de los cuclillos, pero pone sus huevos en su propio nido en un arbusto o cactus. Come casi todo lo que puede atrapar: insectos, alacranes, lagartijas, ratones y víboras pequeñas, y a veces hasta cascabeles."
+        },
+        "connection": {
+          "de": "Er sucht seine Beute oft zwischen Cardón-Kakteen.",
+          "es": "Muchas veces busca su presa entre los cardones."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wer ist schneller: du oder der Rennkuckuck?",
+        "Wofür braucht er seinen langen Schwanz?",
+        "Warum legt er sich morgens in die Sonne?"
+      ],
+      "es": [
+        "¿Quién es más rápido: tú o el correcaminos?",
+        "¿Para qué le sirve su cola larga?",
+        "¿Por qué se pone al sol en la mañana?"
+      ]
+    },
+    "realWorld": {
+      "de": "Am frühen Morgen sieht man Rennkuckucke in Los Cabos am Straßenrand, auf Mauern oder zwischen Kakteen. Meist hört man erst ein leises Gurren, wie von einer Taube.",
+      "es": "Muy temprano se ven correcaminos en Los Cabos a la orilla del camino, en bardas o entre cactus. Muchas veces primero se oye un arrullo suave, como de paloma."
+    }
+  },
+  "links": [
+    "cardon",
+    "xantuskolibri"
+  ],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-09",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Greater_roadrunner",
+        "title": "Wikipedia – Greater roadrunner (size, runs up to about 32 km/h, flies only short distances, tail as rudder, diet incl. lizards, insects and snakes such as rattlesnakes, sunbathing with dark skin patches on the back, cuckoo family with its own nest, range incl. Baja California, Least Concern, dove-like coo)",
+        "supports": [
+          "rennkuckuck.fact.1",
+          "rennkuckuck.fact.2",
+          "rennkuckuck.fact.3",
+          "rennkuckuck.fact.4",
+          "rennkuckuck.parent.1",
+          "rennkuckuck.parent.2",
+          "rennkuckuck.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.allaboutbirds.org/guide/Greater_Roadrunner/overview",
+        "title": "Cornell Lab, All About Birds – Greater Roadrunner (speed, diet, sunbathing)",
+        "supports": [
+          "rennkuckuck.fact.2",
+          "rennkuckuck.fact.3",
+          "rennkuckuck.fact.4",
+          "rennkuckuck.parent.1",
+          "rennkuckuck.parent.2"
+        ]
+      }
+    ]
+  }
+}

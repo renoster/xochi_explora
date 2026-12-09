@@ -187,5 +187,59 @@
       170,
       150
     ]
+  },
+  "steinbock": {
+    "src": "art/steinbock.webp",
+    "box": [
+      -67,
+      -116,
+      133,
+      120
+    ]
+  },
+  "biznaga": {
+    "src": "art/biznaga.webp",
+    "box": [
+      -55,
+      -84,
+      110,
+      90
+    ]
+  },
+  "blaufusstoelpel": {
+    "src": "art/blaufusstoelpel.webp",
+    "box": [
+      -38,
+      -96,
+      76,
+      100
+    ]
+  },
+  "klippenkrabbe": {
+    "src": "art/klippenkrabbe.webp",
+    "box": [
+      -22,
+      -41,
+      44,
+      45
+    ]
+  },
+  "rennkuckuck": {
+    "src": "art/rennkuckuck.webp",
+    "box": [
+      -43,
+      -81,
+      85,
+      85
+    ]
+  },
+  "kaiserfisch": {
+    "src": "art/kaiserfisch.webp",
+    "box": [
+      -40,
+      -30,
+      79,
+      60
+    ]
   }
 }

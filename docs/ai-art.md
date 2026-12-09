@@ -118,3 +118,11 @@ Iguana, jaguar, manatee, spider monkey, red mangrove, Mexican blind brotula (Can
 3. **Reference photos** the user supplied were only used to write the sketches and prompts; they were never fed to the image AI (they carry a photographer's credit).
 4. **Second screens:** `s2-oberbayern` seed 4 (alpine meadow with a stream) and `s2-cancun` seed 3 (a cenote cave) are the `src2` backgrounds in `art-src/painted.json` (`scene2-jobs.cjs`). Species with `"page": 2` in `content/regions/*.json` appear there; an arrow button switches screens.
 5. Species with `"drawn": true` in `painted.json` are also written to `src/species/art/drawn.json`, so the simple "Zeichnungen" look shows their painting instead of nothing.
+
+## 14 species everywhere (Steinbock and the Los Cabos second screen)
+
+Alpine ibex for Oberbayern; biznaga, blue-footed booby, Sally Lightfoot crab, roadrunner and juvenile Cortez angelfish for Los Cabos. Jobs from `art-src/tools/lc-jobs.cjs`.
+
+1. **From words:** booby 55, crab 55, roadrunner 55 (white belly, closest to the real bird), angelfish 66 (dark with yellow and blue bands like the juvenile).
+2. **Round 2** (`lc2-*`): the ibex came out as grey engravings, so the prompt asks for full colour and bans monochrome: seed 505. The biznaga came out as sheets of many cacti even with "one single" in the prompt; the sketch `sk-bn-biznaga` (`bonus-sketches.cjs biznaga`, control 0.6) gave one barrel, and `lc4-biznaga` (deep green, red spines, no pale body) seed 804 was chosen.
+3. **Second screen:** `s2-loscabos` seed 4 (desert lagoon with rocks and a cardón). `lc-scene-clean.cjs` covers the painted signatures in the bottom corners with soft-edged sand patches; `s2-loscabos-4-clean.png` is the `src2`.

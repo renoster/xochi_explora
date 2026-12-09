@@ -1,0 +1,188 @@
+{
+  "id": "kaiserfisch",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "reef"
+  ],
+  "status": "least-concern",
+  "names": {
+    "de": "Cortez-Kaiserfisch",
+    "es": "Ángel de Cortés",
+    "sci": "Pomacanthus zonipectus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "bubbles"
+  },
+  "anim": [
+    "swim",
+    "wiggle"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "black",
+      "yellow",
+      "blue"
+    ],
+    "diet": "sponges",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Cortez-Kaiserfisch!",
+      "es": "¡Es el pez ángel de Cortés!"
+    },
+    "hint": {
+      "de": "Am Riff schwimmt ein Fisch mit gelben und blauen Streifen!",
+      "es": "¡En el arrecife nada un pez con rayas amarillas y azules!"
+    },
+    "where": {
+      "de": "Wo ist der Kaiserfisch?",
+      "es": "¿Dónde está el pez ángel?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "kaiserfisch.fact.1",
+      "de": "Der junge Kaiserfisch ist schwarz mit gelben und blauen Bogen-Streifen.",
+      "es": "El pez ángel joven es negro con rayas curvas amarillas y azules."
+    },
+    {
+      "stage": 1,
+      "key": "kaiserfisch.fact.2",
+      "de": "Wenn er groß wird, zieht er sich um: Dann ist er graubraun mit einem gelben Streifen.",
+      "es": "Cuando crece se cambia de ropa: queda gris café con una raya amarilla."
+    },
+    {
+      "stage": 1,
+      "key": "kaiserfisch.fact.3",
+      "de": "Er wohnt am Riff zwischen den Felsen.",
+      "es": "Vive en el arrecife entre las rocas."
+    },
+    {
+      "stage": 1,
+      "key": "kaiserfisch.fact.4",
+      "de": "Er knabbert Schwämme und Algen vom Stein.",
+      "es": "Mordisquea esponjas y algas de las rocas."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Bis etwa 46 cm lang; flacher, hoher Körper",
+        "es": "hasta unos 46 cm; cuerpo alto y aplanado"
+      },
+      "status": {
+        "de": "Nicht gefährdet (IUCN); Felsriffe vom Golf von Kalifornien bis Peru. Im Nationalpark Cabo Pulmo streng geschützt",
+        "es": "Preocupación menor (UICN); arrecifes rocosos del Golfo de California a Perú. En el Parque Nacional Cabo Pulmo está muy protegido"
+      }
+    },
+    "facts": [
+      {
+        "key": "kaiserfisch.parent.1",
+        "hook": {
+          "de": "Cabo Pulmo: das Riff, das zurückkam.",
+          "es": "Cabo Pulmo: el arrecife que regresó."
+        },
+        "deeper": {
+          "de": "Bis in die 1990er-Jahre war das Riff von Cabo Pulmo fast leergefischt. Die Fischerfamilien des Dorfes setzten sich für ein Fangverbot ein, 1995 wurde es Nationalpark. In zehn Jahren wuchs die Fischmenge dort um über 400 Prozent – eine der größten Erholungen eines Meeresschutzgebiets weltweit.",
+          "es": "Hasta los años noventa el arrecife de Cabo Pulmo estaba casi vacío por la pesca. Las familias pescadoras del pueblo pidieron prohibir la pesca y en 1995 se volvió parque nacional. En diez años la cantidad de peces creció más de 400 por ciento: una de las mayores recuperaciones de un área marina protegida en el mundo."
+        },
+        "connection": {
+          "de": "Auch Mantas und Mobulas profitieren vom Schutz im Golf.",
+          "es": "Las mantas y las mobulas también ganan con la protección del Golfo."
+        }
+      },
+      {
+        "key": "kaiserfisch.parent.2",
+        "hook": {
+          "de": "Kinderkleid und Erwachsenenkleid.",
+          "es": "Ropa de niño y ropa de adulto."
+        },
+        "deeper": {
+          "de": "Junge und erwachsene Kaiserfische sehen so verschieden aus, dass man sie früher für zwei Arten hielt. Vermutlich schützt das bunte Jugendkleid die Jungen davor, von erwachsenen Artgenossen aus dem Revier vertrieben zu werden.",
+          "es": "Los peces ángel jóvenes y adultos se ven tan distintos que antes se creía que eran dos especies. Probablemente el traje de colores protege a los jóvenes de que los adultos los corran de su territorio."
+        },
+        "connection": null
+      },
+      {
+        "key": "kaiserfisch.parent.3",
+        "hook": {
+          "de": "Ein Fisch, der Schwämme frisst.",
+          "es": "Un pez que come esponjas."
+        },
+        "deeper": {
+          "de": "Kaiserfische fressen vor allem Schwämme, dazu Algen, Manteltiere, Moostierchen und Fischeier. Die Jungen leben allein und verteidigen ein kleines Revier, manchmal auch in Gezeitentümpeln.",
+          "es": "Los peces ángel comen sobre todo esponjas, además de algas, tunicados, briozoos y huevos de peces. Los jóvenes viven solos y defienden un pequeño territorio, a veces hasta en pozas de marea."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Welche Farben hat der junge Kaiserfisch?",
+        "Was hat das Dorf Cabo Pulmo für die Fische getan?",
+        "Wie sahst du als Baby aus – und wie heute?"
+      ],
+      "es": [
+        "¿De qué colores es el pez ángel joven?",
+        "¿Qué hizo el pueblo de Cabo Pulmo por los peces?",
+        "¿Cómo eras tú de bebé y cómo eres hoy?"
+      ]
+    },
+    "realWorld": {
+      "de": "Beim Schnorcheln in Cabo Pulmo oder an der Bucht von Santa María sieht man Kaiserfische oft nah an den Felsen. Im Nationalpark nur mit Guide und ohne Flossen-Tritte aufs Riff.",
+      "es": "Al hacer esnórquel en Cabo Pulmo o en la bahía de Santa María se ven peces ángel cerca de las rocas. En el parque nacional solo con guía y sin pisar el arrecife."
+    }
+  },
+  "links": [
+    "manta",
+    "mobula"
+  ],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-09",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Pomacanthus_zonipectus",
+        "title": "Wikipedia – Cortez angelfish (black juveniles with curved yellow and blue bars, grey-brown adults with a yellow band, rocky reefs from the Gulf of California to Peru, size up to about 46 cm, feeds mainly on sponges, also tunicates, algae, bryozoans and fish eggs, solitary territorial juveniles also in tide pools)",
+        "supports": [
+          "kaiserfisch.fact.1",
+          "kaiserfisch.fact.2",
+          "kaiserfisch.fact.3",
+          "kaiserfisch.fact.4",
+          "kaiserfisch.parent.2",
+          "kaiserfisch.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://doi.org/10.1371/journal.pone.0023601",
+        "title": "Aburto-Oropeza et al. 2011, PLoS ONE – Recovery of fish biomass in Cabo Pulmo by about 460 % in ten years after protection",
+        "supports": [
+          "kaiserfisch.parent.1"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Cabo_Pulmo_National_Park",
+        "title": "Wikipedia – Cabo Pulmo National Park (declared 1995 after the local community asked for protection)",
+        "supports": [
+          "kaiserfisch.parent.1",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

@@ -855,5 +855,119 @@
       "title": "Cave fish Ogilbia pearsei (\"Dama blanca\") (7789295530).jpg",
       "changes": "resized; square crop for small pictures"
     }
+  },
+  "steinbock": {
+    "photo": "photos/steinbock.webp",
+    "photoSize": [
+      1280,
+      960
+    ],
+    "photoThumb": "photos/thumb/steinbock.webp",
+    "photoCredit": {
+      "author": "Onésime",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bouquetin_des_Alpes_(Capra_ibex)_03.JPG",
+      "title": "Bouquetin des Alpes (Capra ibex) 03.JPG",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "biznaga": {
+    "photo": "photos/biznaga.webp",
+    "photoSize": [
+      900,
+      592
+    ],
+    "photoThumb": "photos/thumb/biznaga.webp",
+    "photoCredit": {
+      "author": "Dick Culbert from Gibsons, B.C., Canada",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ferocactus_peninsulae_(9327651971).jpg",
+      "title": "Ferocactus peninsulae (9327651971).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "blaufusstoelpel": {
+    "photo": "photos/blaufusstoelpel.webp",
+    "photoSize": [
+      1280,
+      853
+    ],
+    "photoThumb": "photos/thumb/blaufusstoelpel.webp",
+    "photoCredit": {
+      "author": "Ndecam from London, UK",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sula_nebouxii_-Santa_Cruz,_Galapagos_Islands,_Ecuador-8_(1).jpg",
+      "title": "Sula nebouxii -Santa Cruz, Galapagos Islands, Ecuador-8 (1).jpg",
+      "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/blaufusstoelpel.mp3",
+    "callCredit": {
+      "author": "Bobby Wilcox",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/411507",
+      "title": "XC411507 - Blue-footed Booby - Sula nebouxii - call",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
+    }
+  },
+  "klippenkrabbe": {
+    "photo": "photos/klippenkrabbe.webp",
+    "photoSize": [
+      1280,
+      851
+    ],
+    "photoThumb": "photos/thumb/klippenkrabbe.webp",
+    "photoCredit": {
+      "author": "Lieutenant Elizabeth Crapo, NOAA Corps",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Grapsus_grapsus_Galapagos_Islands.jpg",
+      "title": "Grapsus grapsus Galapagos Islands.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "rennkuckuck": {
+    "photo": "photos/rennkuckuck.webp",
+    "photoSize": [
+      1280,
+      852
+    ],
+    "photoThumb": "photos/thumb/rennkuckuck.webp",
+    "photoCredit": {
+      "author": "Gordon Leggett",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025-02-02_02_Greater_roadrunner_(Geococcyx_californianus)_-_AZ_USA.jpg",
+      "title": "2025-02-02 02 Greater roadrunner (Geococcyx californianus) - AZ USA.jpg",
+      "changes": "resized; square crop for small pictures"
+    },
+    "call": "audio/calls/rennkuckuck.mp3",
+    "callCredit": {
+      "author": "Mark McClelland",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/884929",
+      "title": "XC884929 - Greater Roadrunner - Geococcyx californianus - song",
+      "changes": "excerpt, fade in/out, volume normalized, converted to MP3"
+    }
+  },
+  "kaiserfisch": {
+    "photo": "photos/kaiserfisch.webp",
+    "photoSize": [
+      1280,
+      853
+    ],
+    "photoThumb": "photos/thumb/kaiserfisch.webp",
+    "photoCredit": {
+      "author": "LASZLO ILYES from Cleveland, Ohio, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pomacanthus_zonipectus_juvenile.jpg",
+      "title": "Pomacanthus zonipectus juvenile.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
   }
 }

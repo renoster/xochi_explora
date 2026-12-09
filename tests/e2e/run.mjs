@@ -370,7 +370,7 @@ test('Nach 3 Sekunden Halten öffnet sich der Bereich; alle Reiter und beide Spr
   await page.waitFor("!document.querySelector('[role=dialog]')", 3000, 'panel closes');
   return `${de} / ${es}`;
 });
-test('Die Elternkarte zeigt für jedes Tier Fakten und Quellen (alle 44, in beiden Sprachen)', async () => {
+test(`Die Elternkarte zeigt für jedes Tier Fakten und Quellen (alle ${allIds.length}, in beiden Sprachen)`, async () => {
   await toRegion('oberbayern');
   await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
   await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');

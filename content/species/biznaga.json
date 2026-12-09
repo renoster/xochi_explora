@@ -1,0 +1,182 @@
+{
+  "id": "biznaga",
+  "region": "loscabos",
+  "kind": "plant",
+  "habitats": [
+    "desert"
+  ],
+  "status": "least-concern",
+  "names": {
+    "de": "Biznaga",
+    "es": "Biznaga",
+    "sci": "Ferocactus peninsulae"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sparkle",
+    "sway"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "green",
+      "red",
+      "yellow"
+    ],
+    "diet": null,
+    "active": null
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist die Biznaga, ein Fasskaktus!",
+      "es": "¡Es la biznaga!"
+    },
+    "hint": {
+      "de": "In der Wüste steht ein dicker runder Kaktus mit langen Stacheln!",
+      "es": "¡En el desierto hay un cactus gordito y redondo con espinas largas!"
+    },
+    "where": {
+      "de": "Wo ist die Biznaga?",
+      "es": "¿Dónde está la biznaga?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "biznaga.fact.1",
+      "de": "Die Biznaga ist dick und rund wie ein Fass.",
+      "es": "La biznaga es gordita y redonda como un barril."
+    },
+    {
+      "stage": 1,
+      "key": "biznaga.fact.2",
+      "de": "Sie hat lange rötliche Stacheln, einer ist wie ein Haken gebogen. Nicht anfassen!",
+      "es": "Tiene espinas largas y rojizas; una está doblada como gancho. ¡No se toca!"
+    },
+    {
+      "stage": 1,
+      "key": "biznaga.fact.3",
+      "de": "In ihrem Bauch speichert sie Wasser für die trockene Zeit.",
+      "es": "Guarda agua adentro para cuando no llueve."
+    },
+    {
+      "stage": 1,
+      "key": "biznaga.fact.4",
+      "de": "Oben auf dem Kopf wachsen ihre Blüten, wie eine Krone.",
+      "es": "Sus flores crecen arriba, como una corona."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Meist etwa 70 cm hoch, selten bis 2,5 m; rund 40 cm dick",
+        "es": "casi siempre de unos 70 cm, rara vez hasta 2.5 m; unos 40 cm de ancho"
+      },
+      "status": {
+        "de": "Nur in Baja California Sur; nicht gefährdet, aber wie alle Kakteen geschützt (Ausfuhr nur mit Genehmigung)",
+        "es": "Solo vive en Baja California Sur; no está amenazada, pero como todos los cactus está protegida (no se exporta sin permiso)"
+      }
+    },
+    "facts": [
+      {
+        "key": "biznaga.parent.1",
+        "hook": {
+          "de": "Ein Wasserfass mit Falten.",
+          "es": "Un barril de agua con pliegues."
+        },
+        "deeper": {
+          "de": "Der Körper hat tiefe Rippen wie eine Ziehharmonika. Nach Regen speichert der Kaktus Wasser und wird dicker, in der Trockenzeit schrumpft er wieder. Die Stacheln spenden ein wenig Schatten und schützen vor Tieren, die an das Wasser wollen.",
+          "es": "El cuerpo tiene costillas profundas como un acordeón. Después de la lluvia guarda agua y se hincha; en la sequía se encoge otra vez. Las espinas dan un poco de sombra y lo protegen de animales que buscan su agua."
+        },
+        "connection": {
+          "de": "Wie der Cardón ist sie ein Wüstenkaktus von Baja California.",
+          "es": "Igual que el cardón, es un cactus del desierto de Baja California."
+        }
+      },
+      {
+        "key": "biznaga.parent.2",
+        "hook": {
+          "de": "Haken statt Nadeln.",
+          "es": "Ganchos en lugar de agujas."
+        },
+        "deeper": {
+          "de": "Fasskakteen (Gattung Ferocactus) haben kräftige, oft rote Mitteldornen; bei vielen Arten ist einer an der Spitze hakig gebogen. Der Name Ferocactus heißt so viel wie „wilder Kaktus“.",
+          "es": "Las biznagas del género Ferocactus tienen espinas centrales fuertes, muchas veces rojas; en muchas especies una termina en gancho. Ferocactus quiere decir algo así como “cactus feroz”."
+        },
+        "connection": null
+      },
+      {
+        "key": "biznaga.parent.3",
+        "hook": {
+          "de": "Blüten und Früchte als Krone.",
+          "es": "Flores y frutos como corona."
+        },
+        "deeper": {
+          "de": "Die gelben bis rötlichen Blüten sitzen im Kranz oben auf dem Scheitel. Daraus werden gelbe Früchte, die Vögel und andere Wüstentiere fressen und so die Samen verbreiten.",
+          "es": "Las flores amarillas o rojizas forman un anillo en la punta. De ellas salen frutos amarillos que comen aves y otros animales del desierto, y así reparten las semillas."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Warum hat der Kaktus so viele Stacheln?",
+        "Wo versteckt die Biznaga ihr Wasser?",
+        "Welche Farbe haben ihre Blüten?"
+      ],
+      "es": [
+        "¿Por qué el cactus tiene tantas espinas?",
+        "¿Dónde guarda su agua la biznaga?",
+        "¿De qué color son sus flores?"
+      ]
+    },
+    "realWorld": {
+      "de": "Rund um Los Cabos und an der Straße nach Cabo Pulmo stehen viele Fasskakteen zwischen den Cardones. Gut schauen, nicht anfassen – die Haken bleiben in Kleidung und Haut hängen.",
+      "es": "Alrededor de Los Cabos y en el camino a Cabo Pulmo hay muchas biznagas entre los cardones. Se miran, no se tocan: los ganchos se quedan en la ropa y en la piel."
+    }
+  },
+  "links": [
+    "cardon"
+  ],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-09",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Ferocactus_peninsulae",
+        "title": "Wikipedia – Ferocactus peninsulae (Baja California Sur only, about 70 cm, rarely 2.5 m, 40 cm across, greyish-red spines with the lowest central one hooked, red to yellow flowers, yellow fruits)",
+        "supports": [
+          "biznaga.fact.1",
+          "biznaga.fact.2",
+          "biznaga.fact.4",
+          "biznaga.parent.2",
+          "biznaga.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Ferocactus",
+        "title": "Wikipedia – Ferocactus (barrel cacti: ribbed body that swells with stored water, hooked spines, name means wild cactus, CITES Appendix II like all cacti)",
+        "supports": [
+          "biznaga.fact.1",
+          "biznaga.fact.3",
+          "biznaga.parent.1",
+          "biznaga.parent.2",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

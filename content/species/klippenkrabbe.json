@@ -1,0 +1,180 @@
+{
+  "id": "klippenkrabbe",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "coast"
+  ],
+  "status": "least-concern",
+  "names": {
+    "de": "Rote Klippenkrabbe",
+    "es": "Cangrejo rojo de las rocas",
+    "sci": "Grapsus grapsus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "zip",
+    "wiggle"
+  ],
+  "attributes": {
+    "size": "small",
+    "colors": [
+      "red",
+      "orange",
+      "blue"
+    ],
+    "diet": "algae",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist die Rote Klippenkrabbe!",
+      "es": "¡Es el cangrejo rojo de las rocas!"
+    },
+    "hint": {
+      "de": "Auf den nassen Felsen flitzt jemand Rotes seitwärts!",
+      "es": "¡En las rocas mojadas alguien rojo corre de ladito!"
+    },
+    "where": {
+      "de": "Wo ist die Klippenkrabbe?",
+      "es": "¿Dónde está el cangrejo rojo?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "klippenkrabbe.fact.1",
+      "de": "Die Klippenkrabbe läuft seitwärts, ganz schnell.",
+      "es": "El cangrejo rojo corre de ladito, muy rápido."
+    },
+    {
+      "stage": 1,
+      "key": "klippenkrabbe.fact.2",
+      "de": "Sie hat zehn Beine, zwei davon sind Scheren.",
+      "es": "Tiene diez patas; dos son tenazas."
+    },
+    {
+      "stage": 1,
+      "key": "klippenkrabbe.fact.3",
+      "de": "Kleine Klippenkrabben sind dunkel, große sind rot.",
+      "es": "Los cangrejos chiquitos son oscuros y los grandes son rojos."
+    },
+    {
+      "stage": 1,
+      "key": "klippenkrabbe.fact.4",
+      "de": "Sie kratzt mit den Scheren grüne Algen vom Stein und frisst sie.",
+      "es": "Raspa algas verdes de las rocas con sus tenazas y se las come."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Panzer etwa 7–8 cm breit",
+        "es": "caparazón de unos 7–8 cm de ancho"
+      },
+      "status": {
+        "de": "Häufig an der Pazifikküste Amerikas, von Baja California bis Peru, und auf den Galápagos",
+        "es": "Común en la costa del Pacífico de América, de Baja California a Perú, y en Galápagos"
+      }
+    },
+    "facts": [
+      {
+        "key": "klippenkrabbe.parent.1",
+        "hook": {
+          "de": "Tarnfarbe für die Kleinen.",
+          "es": "Camuflaje para los chiquitos."
+        },
+        "deeper": {
+          "de": "Junge Klippenkrabben sind dunkelbraun bis schwarz und auf dunklem Lavagestein kaum zu sehen. Mit jeder Häutung werden sie bunter, bis sie als Erwachsene rot, orange und blau leuchten.",
+          "es": "Los cangrejos jóvenes son café oscuro o negros y casi no se ven en la roca oscura. Con cada muda se van pintando hasta que de adultos son rojos, naranjas y azules."
+        },
+        "connection": null
+      },
+      {
+        "key": "klippenkrabbe.parent.2",
+        "hook": {
+          "de": "Sie tanzt über die Wellen.",
+          "es": "Baila sobre las olas."
+        },
+        "deeper": {
+          "de": "Auf Englisch heißt sie „Sally Lightfoot“, nach einer leichtfüßigen Tänzerin. Sie springt von Fels zu Fels, klettert an steilen Wänden und weicht der Brandung blitzschnell aus. Kommt man näher, rennt sie seitwärts davon.",
+          "es": "En inglés se llama “Sally Lightfoot”, como una bailarina de pies ligeros. Salta de roca en roca, trepa por paredes empinadas y esquiva las olas en un segundo. Si te acercas, se va corriendo de lado."
+        },
+        "connection": null
+      },
+      {
+        "key": "klippenkrabbe.parent.3",
+        "hook": {
+          "de": "Die Putzkolonne der Felsen.",
+          "es": "El equipo de limpieza de las rocas."
+        },
+        "deeper": {
+          "de": "Sie frisst vor allem Algen, die sie mit den löffelartigen Scheren abschabt, aber auch tote Tiere und kleine Beute. Auf den Galápagos zupft sie sogar Zecken von der Haut der Meerechsen.",
+          "es": "Come sobre todo algas que raspa con sus tenazas en forma de cuchara, pero también animales muertos y presas pequeñas. En Galápagos hasta les quita garrapatas a las iguanas marinas."
+        },
+        "connection": {
+          "de": "Junge Golfina-Schildkröten müssen am selben Strand an Krabben vorbei.",
+          "es": "Las tortuguitas golfinas pasan junto a los cangrejos en la misma costa."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Kannst du seitwärts laufen wie eine Krabbe?",
+        "Wie viele Beine hat die Krabbe?",
+        "Warum sind die kleinen Krabben dunkel?"
+      ],
+      "es": [
+        "¿Puedes caminar de lado como un cangrejo?",
+        "¿Cuántas patas tiene el cangrejo?",
+        "¿Por qué los cangrejos chiquitos son oscuros?"
+      ]
+    },
+    "realWorld": {
+      "de": "An den Felsen von Cabo San Lucas, zum Beispiel beim Bogen El Arco, sitzen oft Klippenkrabben knapp über der Brandung. Ruhig stehen bleiben, dann kommen sie wieder hervor.",
+      "es": "En las rocas de Cabo San Lucas, por ejemplo cerca de El Arco, suele haber cangrejos rojos justo arriba de las olas. Si te quedas quieto, vuelven a salir."
+    }
+  },
+  "links": [
+    "golfina"
+  ],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-09",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Grapsus_grapsus",
+        "title": "Wikipedia – Grapsus grapsus (range along the Pacific coast of the Americas and Galápagos, size, dark juveniles that turn red, agile on rocks, name Sally Lightfoot, eats algae with spoon-tipped claws and carrion, removes ticks from marine iguanas)",
+        "supports": [
+          "klippenkrabbe.fact.1",
+          "klippenkrabbe.fact.3",
+          "klippenkrabbe.fact.4",
+          "klippenkrabbe.parent.1",
+          "klippenkrabbe.parent.2",
+          "klippenkrabbe.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Crab",
+        "title": "Wikipedia – Crab (ten legs, the first pair are claws; walk sideways)",
+        "supports": [
+          "klippenkrabbe.fact.1",
+          "klippenkrabbe.fact.2"
+        ]
+      }
+    ]
+  }
+}
