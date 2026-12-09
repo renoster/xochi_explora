@@ -71,6 +71,8 @@ export interface Placement {
   x: number;
   y: number;
   scale: number;
+  /** 2 = on the region's second screen (reached with the arrow); default 1. */
+  page?: number;
 }
 
 export interface Region {

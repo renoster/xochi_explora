@@ -250,5 +250,71 @@
       "file": "File:Esqueleto de Velafron Coahuilensis.jpg",
       "shareAlike": true
     }
+  },
+  "jaguar": {
+    "photo": {
+      "file": "File:Wild jaguar.jpg"
+    }
+  },
+  "manati": {
+    "photo": {
+      "file": "File:Two west Indian manatee trichechus manatus foraging for food.jpg"
+    }
+  },
+  "iguana": {
+    "photo": {
+      "file": "File:Iguana Iguana from Margarita Island.jpg"
+    }
+  },
+  "klammeraffe": {
+    "photo": {
+      "file": "File:Ateles geoffroyi 210986563.jpg"
+    }
+  },
+  "mangrove": {
+    "photo": {
+      "file": "File:Rhizophora mangle (red mangrove) (San Salvador Island, Bahamas) 1 (15784499775).jpg"
+    }
+  },
+  "biber": {
+    "photo": {
+      "file": "File:Beaver - Eurasian beaver - Castor fiber.jpg"
+    }
+  },
+  "hirschkaefer": {
+    "photo": {
+      "file": "File:Lucanus cervus male 2017 G1.jpg"
+    }
+  },
+  "edelweiss": {
+    "photo": {
+      "file": "File:Leontopodium nivale subsp alpinum RF.jpg"
+    }
+  },
+  "apollofalter": {
+    "photo": {
+      "file": "File:Rote Apollo Parnassius apollo.jpg"
+    }
+  },
+  "steinadler": {
+    "photo": {
+      "file": "File:Aquila chrysaetos (Linnaeus 1758).jpg"
+    }
+  },
+  "murmeltier": {
+    "photo": {
+      "file": "File:Marmota marmota sp. 03.jpg"
+    }
+  },
+  "grauwal": {
+    "photo": {
+      "file": "File:Gray Whale Spyhopping courtesy of Marc Webber USFWS.jpg"
+    }
+  },
+  "hoehlenfisch": {
+    "photo": {
+      "file": "File:Cave fish Ogilbia pearsei (\"Dama blanca\") (7789295530).jpg",
+      "shareAlike": true
+    }
   }
 }

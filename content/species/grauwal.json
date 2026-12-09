@@ -1,0 +1,194 @@
+{
+  "id": "grauwal",
+  "region": "loscabos",
+  "kind": "animal",
+  "habitats": [
+    "sea"
+  ],
+  "status": "protected",
+  "names": {
+    "de": "Grauwal",
+    "es": "Ballena gris",
+    "sci": "Eschrichtius robustus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "splash"
+  },
+  "anim": [
+    "swim",
+    "dive"
+  ],
+  "attributes": {
+    "size": "huge",
+    "colors": [
+      "gray",
+      "white"
+    ],
+    "diet": "plankton",
+    "active": null
+  },
+  "seasons": [
+    "winter",
+    "spring"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Grauwal!",
+      "es": "¡Es la ballena gris!"
+    },
+    "hint": {
+      "de": "Im Meer taucht ein riesiger grauer Wal auf, mit weißen Flecken!",
+      "es": "¡En el mar sale una ballena gris enorme con manchas blancas!"
+    },
+    "where": {
+      "de": "Wo ist der Grauwal?",
+      "es": "¿Dónde está la ballena gris?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "grauwal.fact.1",
+      "de": "Der Grauwal ist riesig, so lang wie ein Bus.",
+      "es": "La ballena gris es gigante, tan larga como un autobús."
+    },
+    {
+      "stage": 1,
+      "key": "grauwal.fact.2",
+      "de": "Seine Haut hat helle Flecken von kleinen Krebsen.",
+      "es": "Su piel tiene manchas claras de crustáceos pequeños."
+    },
+    {
+      "stage": 1,
+      "key": "grauwal.fact.3",
+      "de": "Er schwimmt jedes Jahr ganz weit, bis nach Mexiko.",
+      "es": "Cada año nada muy lejos, hasta México."
+    },
+    {
+      "stage": 1,
+      "key": "grauwal.fact.4",
+      "de": "Seine Babys kommen in den warmen Lagunen von Baja California zur Welt.",
+      "es": "Sus crías nacen en las lagunas tibias de Baja California."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "etwa 12,8–15 m lang, 15–40 Tonnen schwer",
+        "es": "aprox. 12.8–15 m de largo, 15–40 toneladas"
+      },
+      "status": {
+        "de": "Die Population im Ostpazifik erholt sich (rund 19.000 Tiere); die westpazifische ist stark gefährdet",
+        "es": "La población del Pacífico oriental se recupera (unas 19,000); la del Pacífico occidental está en peligro"
+      }
+    },
+    "facts": [
+      {
+        "key": "grauwal.parent.1",
+        "hook": {
+          "de": "Eine der längsten Wanderungen aller Säugetiere.",
+          "es": "Una de las migraciones más largas de los mamíferos."
+        },
+        "deeper": {
+          "de": "Grauwale legen hin und zurück rund 16.000 km (10.000 Meilen) zurück, zwischen den Futtergebieten im Norden und den Lagunen in Baja California. Sie kommen von Anfang Dezember bis Ende Januar an; Mütter mit Kälbern bleiben bis April oder Mai.",
+          "es": "Las ballenas grises recorren ida y vuelta unos 16,000 km (10,000 millas) entre las zonas de alimentación del norte y las lagunas de Baja California. Llegan de principios de diciembre a fines de enero; las madres con crías se quedan hasta abril o mayo."
+        },
+        "connection": null
+      },
+      {
+        "key": "grauwal.parent.2",
+        "hook": {
+          "de": "Drei Kinderstuben in Baja California.",
+          "es": "Tres “guarderías” en Baja California."
+        },
+        "deeper": {
+          "de": "Die wichtigsten Geburtslagunen sind Ojo de Liebre (Scammon-Lagune), San Ignacio und Bahía Magdalena. Rund 70 % der Mütter mit Kälbern sind in Ojo de Liebre. In San Ignacio nähern sich Wale oft Booten.",
+          "es": "Las lagunas de cría más importantes son Ojo de Liebre (laguna Scammon), San Ignacio y Bahía Magdalena. Cerca del 70 % de las madres con crías está en Ojo de Liebre. En San Ignacio las ballenas suelen acercarse a las lanchas."
+        },
+        "connection": {
+          "de": "Wie die Buckelwale kommen sie im Winter nach Baja California.",
+          "es": "Igual que las ballenas jorobadas, llegan a Baja California en invierno."
+        }
+      },
+      {
+        "key": "grauwal.parent.3",
+        "hook": {
+          "de": "Zwei Populationen, zwei Schicksale.",
+          "es": "Dos poblaciones, dos destinos."
+        },
+        "deeper": {
+          "de": "Die Population des Nordost-Pazifiks hat sich auf etwa 19.000 Tiere (Zählungen 2023/24) erholt. Die westpazifische Population ist stark gefährdet. Größe: 39–46 Fuß (etwa 12–14 m), bis 14,1 m; Gewicht 15–40 Tonnen.",
+          "es": "La población del Pacífico nororiental se recuperó a unas 19,000 (conteos 2023/24). La del Pacífico occidental está en peligro. Tamaño: 39–46 pies (12–14 m), hasta 14.1 m; peso 15–40 toneladas."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Kinder passen in einen Bus? So lang ist der Wal!",
+        "Warum schwimmt er so weit nach Mexiko?",
+        "Was glaubst du: Mögen die Babys warmes Wasser?"
+      ],
+      "es": [
+        "¿Cuántos niños caben en un autobús? ¡Así de larga es la ballena!",
+        "¿Por qué nada tan lejos hasta México?",
+        "¿Crees que a las crías les gusta el agua tibia?"
+      ]
+    },
+    "realWorld": {
+      "de": "Von Dezember bis April kann man bei Touren in Bahía Magdalena oder Laguna San Ignacio Grauwale mit ihren Kälbern sehen. Anbieter mit Genehmigung wählen.",
+      "es": "De diciembre a abril se pueden ver ballenas grises con sus crías en tours por Bahía Magdalena o Laguna San Ignacio. Elijan operadores con permiso."
+    }
+  },
+  "links": [
+    "buckelwal",
+    "orca"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.nps.gov/places/gray-whale.htm",
+        "title": "National Park Service – Gray whale (10,000-mile round trip, one of the longest migrations)",
+        "supports": [
+          "grauwal.fact.3",
+          "grauwal.parent.1"
+        ]
+      },
+      {
+        "url": "https://journal.iwc.int/index.php/jcrm/article/download/808/529",
+        "title": "IWC Journal – Gray whale calving lagoons of Baja California (Ojo de Liebre, San Ignacio, Magdalena Bay; arrival December–January)",
+        "supports": [
+          "grauwal.fact.4",
+          "grauwal.parent.1",
+          "grauwal.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.fisheries.noaa.gov/species/gray-whale",
+        "title": "NOAA Fisheries – Gray whale (length, weight, populations)",
+        "supports": [
+          "grauwal.fact.1",
+          "grauwal.fact.2",
+          "grauwal.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Gray_whale",
+        "title": "Wikipedia – Gray whale (12.8–15 m, barnacles and scars, eastern and western populations)",
+        "supports": [
+          "grauwal.fact.2",
+          "grauwal.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

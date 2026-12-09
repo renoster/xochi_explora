@@ -1,0 +1,185 @@
+{
+  "id": "iguana",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": [
+    "jungle",
+    "beach"
+  ],
+  "status": "least-concern",
+  "names": {
+    "de": "Grüner Leguan",
+    "es": "Iguana verde",
+    "sci": "Iguana iguana"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "sway",
+    "hop"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "green"
+    ],
+    "diet": "plants",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Leguan!",
+      "es": "¡Es la iguana!"
+    },
+    "hint": {
+      "de": "Auf einem Ast sonnt sich ein grüner Drache ohne Flügel!",
+      "es": "¡En una rama toma el sol un dragón verde sin alas!"
+    },
+    "where": {
+      "de": "Wo ist der Leguan?",
+      "es": "¿Dónde está la iguana?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "iguana.fact.1",
+      "de": "Der Leguan frisst Blätter und Blüten.",
+      "es": "La iguana come hojas y flores."
+    },
+    {
+      "stage": 1,
+      "key": "iguana.fact.2",
+      "de": "Er klettert gern auf Bäume.",
+      "es": "Le gusta trepar a los árboles."
+    },
+    {
+      "stage": 1,
+      "key": "iguana.fact.3",
+      "de": "Er kann lange unter Wasser bleiben.",
+      "es": "Puede quedarse mucho tiempo bajo el agua."
+    },
+    {
+      "stage": 1,
+      "key": "iguana.fact.4",
+      "de": "Mit Schwanz wird er bis zu zwei Meter lang!",
+      "es": "¡Con todo y cola llega a medir dos metros!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "mit Schwanz bis ca. 2 m lang und etwa 5 kg schwer",
+        "es": "con cola hasta aprox. 2 m y unos 5 kg"
+      },
+      "status": {
+        "de": "Nach den Quellen nicht gefährdet (Einstufungen schwanken); lebt von Nordmexiko bis Südamerika",
+        "es": "Según las fuentes no está amenazada (las clasificaciones varían); vive del norte de México a Sudamérica"
+      }
+    },
+    "facts": [
+      {
+        "key": "iguana.parent.1",
+        "hook": {
+          "de": "Ein Baumbewohner, der Blätter frisst.",
+          "es": "Vive en los árboles y come hojas."
+        },
+        "deeper": {
+          "de": "Der Grüne Leguan lebt meist auf Bäumen und frisst Blätter, Blüten und andere Pflanzen. Er wird typischerweise etwa 2 m lang, wiegt rund 5 kg und wird in freier Wildbahn etwa 20 Jahre alt.",
+          "es": "La iguana verde vive sobre todo en los árboles y come hojas, flores y otras plantas. Suele medir cerca de 2 m, pesa unos 5 kg y en la naturaleza vive unos 20 años."
+        },
+        "connection": null
+      },
+      {
+        "key": "iguana.parent.2",
+        "hook": {
+          "de": "Von Nordmexiko bis Paraguay.",
+          "es": "Del norte de México hasta Paraguay."
+        },
+        "deeper": {
+          "de": "Sein Verbreitungsgebiet reicht von Nordmexiko (z. B. Sinaloa und Veracruz) über Mittelamerika und die Karibik bis nach Paraguay und ins südöstliche Brasilien.",
+          "es": "Su área va del norte de México (por ejemplo Sinaloa y Veracruz) por Centroamérica y el Caribe hasta Paraguay y el sureste de Brasil."
+        },
+        "connection": null
+      },
+      {
+        "key": "iguana.parent.3",
+        "hook": {
+          "de": "Tauchen kann er auch.",
+          "es": "También sabe bucear."
+        },
+        "deeper": {
+          "de": "Eine Quelle nennt etwa 30 Minuten Luftanhalten unter Wasser. Junge Tiere können über Wasser rennen. Zur Einstufung der Gefährdung gehen die Quellen auseinander.",
+          "es": "Una fuente habla de unos 30 minutos conteniendo la respiración bajo el agua. Las crías pueden correr sobre el agua. Sobre su grado de amenaza las fuentes no coinciden."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wo sitzt der Leguan: auf dem Boden oder auf dem Ast?",
+        "Was frisst er? Fleisch oder Blätter?",
+        "Kannst du dich so ruhig in die Sonne legen wie er?"
+      ],
+      "es": [
+        "¿Dónde está la iguana: en el suelo o en la rama?",
+        "¿Qué come? ¿Carne u hojas?",
+        "¿Puedes echarte al sol tan tranquila como ella?"
+      ]
+    },
+    "realWorld": {
+      "de": "In Cancún sieht man Leguane oft auf Mauern, Steinen und Bäumen in der Sonne sitzen.",
+      "es": "En Cancún se ven iguanas tomando el sol en bardas, piedras y árboles."
+    }
+  },
+  "links": [
+    "pfauentruthuhn",
+    "kolibri"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/animals/reptiles/facts/green-iguana",
+        "title": "National Geographic – Green iguana (about 6.6 ft, 11 lb, about 20 years in the wild)",
+        "supports": [
+          "iguana.fact.4",
+          "iguana.parent.1",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://animaldiversity.org/accounts/Iguana_iguana",
+        "title": "Animal Diversity Web – Iguana iguana (range from northern Mexico to Paraguay and southeastern Brazil, diet)",
+        "supports": [
+          "iguana.fact.1",
+          "iguana.fact.2",
+          "iguana.parent.1",
+          "iguana.parent.2",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Green_iguana",
+        "title": "Wikipedia – Green iguana (range, swimming and diving, status)",
+        "supports": [
+          "iguana.fact.3",
+          "iguana.parent.2",
+          "iguana.parent.3",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

@@ -108,3 +108,13 @@ The jobs are written by `art-src/tools/dino-jobs.cjs` (`sketch` mode) and `dino-
    - **Small birds:** `st-dawn` seed 44. The empty valley for the finale is `st-dawn` seed 66, with Archaeopteryx, Eisvogel and Kolibri placed by the app.
    - **Button:** the stone `ui-comet` seed 5. SDXL painted no tail.
    - The pictures are exported as `bg` entries in `art-src/ui.json`. The story uses them in both art styles; only the animals follow the 🎨 setting.
+
+## The 13 bonus species (second screens)
+
+Iguana, jaguar, manatee, spider monkey, red mangrove, Mexican blind brotula (Cancún); beaver, stag beetle, edelweiss, Apollo butterfly, golden eagle, Alpine marmot (Oberbayern); gray whale (Los Cabos).
+
+1. **Jobs:** `art-src/tools/bonus-jobs.cjs` (6 seeds each, from words), then `bonus-jobs2.cjs` for the ones SDXL got wrong. Chosen: jaguar 22, iguana 66, mangrove 22, Apollo 22 (stray caterpillar removed with `keep-largest.cjs`), golden eagle 55, marmot 11.
+2. **Sketches** (`bonus-sketches.cjs`, ControlNet 0.55–0.7) were needed for the manatee (SDXL gave legs), beaver (gave a marmot: flat tail), blind brotula (short, plump, translucent, no eyes; the eye SDXL still paints is absent in seed 66), gray whale (fish tail and spots; flukes drawn flat), stag beetle (seen from above, thick legs) and edelweiss (about 11 thick bracts; SDXL paints them green, so `whiten.cjs` turns the star white). The spider monkey hangs from a branch by one arm and its tail (`sk-bn-klammeraffe2`, `bn6-klammeraffe` seed 304, control 0.75; the crouching `bn4` seed 103 looked like an owl monkey). The loops in the sketch came out as a metal ring: `klammeraffe-ring.cjs` paints it out with branch strips, the spot is repainted at 0.5 (`bn6-klammeraffe-ring` seed 3, the tail coils round the branch), and `klammeraffe-ring.cjs alpha` takes the cut-out edge from seed 304 because a crop repaint writes no real cut-out.
+3. **Reference photos** the user supplied were only used to write the sketches and prompts; they were never fed to the image AI (they carry a photographer's credit).
+4. **Second screens:** `s2-oberbayern` seed 4 (alpine meadow with a stream) and `s2-cancun` seed 3 (a cenote cave) are the `src2` backgrounds in `art-src/painted.json` (`scene2-jobs.cjs`). Species with `"page": 2` in `content/regions/*.json` appear there; an arrow button switches screens.
+5. Species with `"drawn": true` in `painted.json` are also written to `src/species/art/drawn.json`, so the simple "Zeichnungen" look shows their painting instead of nothing.

@@ -3,6 +3,7 @@
   "regions": {
     "oberbayern": {
       "bg": "art/oberbayern.webp",
+      "bg2": "art/oberbayern-2.webp",
       "place": {
         "bartgeier": {
           "x": 640,
@@ -38,6 +39,36 @@
           "x": 1335,
           "y": 860,
           "scale": 1.15
+        },
+        "murmeltier": {
+          "x": 720,
+          "y": 800,
+          "scale": 1.25
+        },
+        "edelweiss": {
+          "x": 800,
+          "y": 890,
+          "scale": 1.7
+        },
+        "hirschkaefer": {
+          "x": 600,
+          "y": 880,
+          "scale": 1.8
+        },
+        "biber": {
+          "x": 1030,
+          "y": 910,
+          "scale": 1.2
+        },
+        "steinadler": {
+          "x": 1250,
+          "y": 840,
+          "scale": 1.1
+        },
+        "apollofalter": {
+          "x": 880,
+          "y": 640,
+          "scale": 1
         }
       },
       "flyers": [
@@ -128,6 +159,7 @@
     },
     "cancun": {
       "bg": "art/cancun.webp",
+      "bg2": "art/cancun-2.webp",
       "place": {
         "ceiba": {
           "x": 330,
@@ -168,6 +200,36 @@
           "x": 930,
           "y": 260,
           "scale": 1
+        },
+        "hoehlenfisch": {
+          "x": 620,
+          "y": 850,
+          "scale": 1.2
+        },
+        "mangrove": {
+          "x": 1250,
+          "y": 880,
+          "scale": 1
+        },
+        "jaguar": {
+          "x": 800,
+          "y": 965,
+          "scale": 1.1
+        },
+        "iguana": {
+          "x": 1110,
+          "y": 960,
+          "scale": 1
+        },
+        "klammeraffe": {
+          "x": 1150,
+          "y": 480,
+          "scale": 1.25
+        },
+        "manati": {
+          "x": 1010,
+          "y": 600,
+          "scale": 0.75
         }
       }
     },
@@ -213,6 +275,11 @@
           "x": 1250,
           "y": 770,
           "scale": 1
+        },
+        "grauwal": {
+          "x": 1190,
+          "y": 700,
+          "scale": 0.6
         }
       }
     },
@@ -553,6 +620,129 @@
         175
       ],
       "shadow": true
+    },
+    "jaguar": {
+      "src": "art/jaguar.webp",
+      "box": [
+        -102,
+        -146,
+        203,
+        150
+      ],
+      "shadow": true
+    },
+    "manati": {
+      "src": "art/manati.webp",
+      "box": [
+        -172,
+        -120,
+        343,
+        120
+      ]
+    },
+    "iguana": {
+      "src": "art/iguana.webp",
+      "box": [
+        -35,
+        -66,
+        70,
+        70
+      ],
+      "shadow": true
+    },
+    "mangrove": {
+      "src": "art/mangrove.webp",
+      "box": [
+        -127,
+        -252,
+        253,
+        260
+      ]
+    },
+    "hoehlenfisch": {
+      "src": "art/hoehlenfisch.webp",
+      "box": [
+        -72,
+        -50,
+        144,
+        50
+      ]
+    },
+    "biber": {
+      "src": "art/biber.webp",
+      "box": [
+        -103,
+        -96,
+        205,
+        100
+      ],
+      "shadow": true
+    },
+    "hirschkaefer": {
+      "src": "art/hirschkaefer.webp",
+      "box": [
+        -18,
+        -41,
+        35,
+        45
+      ],
+      "shadow": true
+    },
+    "edelweiss": {
+      "src": "art/edelweiss.webp",
+      "box": [
+        -26,
+        -84,
+        52,
+        90
+      ]
+    },
+    "apollofalter": {
+      "src": "art/apollofalter.webp",
+      "box": [
+        -39,
+        -60,
+        78,
+        60
+      ]
+    },
+    "steinadler": {
+      "src": "art/steinadler.webp",
+      "box": [
+        -65,
+        -146,
+        130,
+        150
+      ],
+      "shadow": true
+    },
+    "murmeltier": {
+      "src": "art/murmeltier.webp",
+      "box": [
+        -32,
+        -86,
+        63,
+        90
+      ],
+      "shadow": true
+    },
+    "grauwal": {
+      "src": "art/grauwal.webp",
+      "box": [
+        -245,
+        -190,
+        489,
+        190
+      ]
+    },
+    "klammeraffe": {
+      "src": "art/klammeraffe.webp",
+      "box": [
+        -85,
+        -146,
+        170,
+        150
+      ]
     }
   }
 }

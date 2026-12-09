@@ -1,0 +1,189 @@
+{
+  "id": "manati",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": [
+    "lagoon"
+  ],
+  "status": "endangered",
+  "names": {
+    "de": "Karibik-Manati",
+    "es": "Manatí del Caribe",
+    "sci": "Trichechus manatus manatus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "splash"
+  },
+  "anim": [
+    "swim",
+    "sway"
+  ],
+  "attributes": {
+    "size": "huge",
+    "colors": [
+      "gray",
+      "brown"
+    ],
+    "diet": "plants",
+    "active": null
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Manati!",
+      "es": "¡Es el manatí!"
+    },
+    "hint": {
+      "de": "Im warmen Wasser schwimmt ein sanfter, dicker Riese!",
+      "es": "¡En el agua tibia nada un gigante suave y gordito!"
+    },
+    "where": {
+      "de": "Wo ist der Manati?",
+      "es": "¿Dónde está el manatí?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "manati.fact.1",
+      "de": "Der Manati frisst Seegras, viele Stunden am Tag.",
+      "es": "El manatí come pasto marino muchas horas al día."
+    },
+    {
+      "stage": 1,
+      "key": "manati.fact.2",
+      "de": "Er frisst nur Pflanzen und ist ganz sanft.",
+      "es": "Solo come plantas y es muy tranquilo."
+    },
+    {
+      "stage": 1,
+      "key": "manati.fact.3",
+      "de": "Ein Manati-Baby ist schon über einen Meter lang!",
+      "es": "¡Una cría de manatí ya mide más de un metro!"
+    },
+    {
+      "stage": 1,
+      "key": "manati.fact.4",
+      "de": "Er lebt im Meer und dort, wo Flüsse ins Meer münden.",
+      "es": "Vive en el mar y donde los ríos llegan al mar."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "meist 2,7–3 m lang, manche über 4 m; Gewicht je nach Quelle 540–900 kg bis über 1.500 kg",
+        "es": "casi siempre 2.7–3 m, algunos más de 4 m; pesa de 540–900 kg hasta más de 1,500 kg según la fuente"
+      },
+      "status": {
+        "de": "Gefährdet (Quellen nennen „bedroht“ bis „gefährdet“); weniger als 7.000 Tiere der karibischen Unterart",
+        "es": "Amenazado (las fuentes dicen “en peligro” o “vulnerable”); menos de 7,000 manatíes del Caribe"
+      }
+    },
+    "facts": [
+      {
+        "key": "manati.parent.1",
+        "hook": {
+          "de": "Ein sanfter Pflanzenfresser, der den halben Tag frisst.",
+          "es": "Un herbívoro tranquilo que se pasa medio día comiendo."
+        },
+        "deeper": {
+          "de": "Manatis fressen bis zu 8 Stunden am Tag Seegras und andere Wasserpflanzen und dabei bis zu etwa 10 % ihres Körpergewichts pro Tag.",
+          "es": "Los manatíes comen pasto marino y otras plantas acuáticas hasta 8 horas al día, y hasta cerca del 10 % de su peso corporal diariamente."
+        },
+        "connection": null
+      },
+      {
+        "key": "manati.parent.2",
+        "hook": {
+          "de": "Von Mexiko bis Brasilien.",
+          "es": "De México hasta Brasil."
+        },
+        "deeper": {
+          "de": "Die Karibik-Unterart lebt an der mexikanischen Küste, in Mittelamerika bis zum Nordosten Brasiliens und auf den Großen Antillen. Sie kann lange in Salz- und Brackwasser bleiben, braucht aber Zugang zu Süßwasser.",
+          "es": "El manatí antillano vive en la costa mexicana, en Centroamérica hasta el noreste de Brasil y en las Antillas Mayores. Puede pasar mucho tiempo en agua salada o salobre, pero necesita agua dulce."
+        },
+        "connection": null
+      },
+      {
+        "key": "manati.parent.3",
+        "hook": {
+          "de": "Bedroht – und die Zahlen sind klein.",
+          "es": "En peligro, y son pocos."
+        },
+        "deeper": {
+          "de": "Es leben vermutlich weniger als 7.000 Karibik-Manatis. Die Einstufung schwankt je nach Quelle (National Geographic: „Endangered“, Britannica: „vulnerable“). Neugeborene sind etwa 1,2–1,4 m lang.",
+          "es": "Probablemente quedan menos de 7,000 manatíes antillanos. La clasificación varía según la fuente (National Geographic: “en peligro”; Britannica: “vulnerable”). Los recién nacidos miden unos 1.2–1.4 m."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Was frisst der Manati? Und was frisst du?",
+        "Wie viele Flossen siehst du?",
+        "Wo schwimmt er: im Meer oder im Fluss?"
+      ],
+      "es": [
+        "¿Qué come el manatí? ¿Y tú?",
+        "¿Cuántas aletas ves?",
+        "¿Dónde nada: en el mar o en el río?"
+      ]
+    },
+    "realWorld": {
+      "de": "Bei der Küste von Quintana Roo und in Lagunen Mittelamerikas leben Manatis. Wer Seegras beim Schnorcheln sieht, sieht ihr Futter.",
+      "es": "Hay manatíes en la costa de Quintana Roo y en lagunas de Centroamérica. El pasto marino que se ve al hacer snorkel es su comida."
+    }
+  },
+  "links": [
+    "walhai",
+    "karettschildkroete"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/antillean-manatee",
+        "title": "National Geographic – Antillean manatee (up to 3,500 lb, Endangered)",
+        "supports": [
+          "manati.fact.1",
+          "manati.fact.2",
+          "manati.parent.1",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.fws.gov/species/antillean-manatee-trichechus-manatus-manatus",
+        "title": "U.S. Fish and Wildlife Service – Antillean manatee (9–10 ft, newborns 4–4.5 ft, 8 h feeding, fewer than 7,000, range Mexico to Brazil)",
+        "supports": [
+          "manati.fact.1",
+          "manati.fact.3",
+          "manati.fact.4",
+          "manati.parent.1",
+          "manati.parent.2",
+          "manati.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.britannica.com/animal/manatee",
+        "title": "Britannica – Manatee (vulnerable on the IUCN list since the 1980s, herbivores)",
+        "supports": [
+          "manati.fact.2",
+          "manati.parent.3",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

@@ -148,18 +148,31 @@ group('Regionen und Tiere entdecken');
 for (const r of regions) {
   test(`${r.names.de}: alle ${r.species.length} Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch`, async () => {
     await toRegion(r.id);
-    const n = await page.count('.actor');
-    if (n !== r.species.length) throw new Error(`${n} animals in the scene, expected ${r.species.length}`);
-    for (let i = 0; i < n; i++) {
-      await page.eval(`document.querySelectorAll('.actor')[${i}].dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
-      await sleep(350);
+    // Regions with many animals have a second screen (page: 2) behind the arrow.
+    const onFirst = r.species.filter((p) => (p.page ?? 1) === 1).length;
+    const onSecond = r.species.length - onFirst;
+    const n = r.species.length;
+    for (const [screen, expected] of [[1, onFirst], [2, onSecond]]) {
+      if (!expected) continue;
+      if (screen === 2) {
+        await press('.pager');
+        await sleep(400);
+      }
+      const here = await page.count('.actor');
+      if (here !== expected) throw new Error(`${here} animals on screen ${screen}, expected ${expected}`);
+      for (let i = 0; i < here; i++) {
+        await page.eval(`document.querySelectorAll('.actor')[${i}].dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
+        await sleep(350);
+      }
     }
+    if (!!onSecond !== (await page.has('.pager'))) throw new Error(`arrow button: ${await page.has('.pager')}, second screen has ${onSecond} animals`);
     const found = await page.eval("Object.keys(JSON.parse(localStorage.getItem('xochi.progress.v1')).found).length");
     if (found !== n) throw new Error(`${found} animals saved, expected ${n}`);
     await shot(`region-${r.id}`);
     await press('.nav-btn.journal');
     await page.waitFor("document.querySelectorAll('.journal .cell').length >= " + n, 6000, 'journal stickers');
     if (r.id === 'oberbayern') await snap('journal');
+    await shot(`journal-${r.id}`);
   }, { timeout: 120000 });
 }
 test('Gefundene Tiere bleiben nach dem Neuladen erhalten', async () => {
@@ -357,7 +370,7 @@ test('Nach 3 Sekunden Halten öffnet sich der Bereich; alle Reiter und beide Spr
   await page.waitFor("!document.querySelector('[role=dialog]')", 3000, 'panel closes');
   return `${de} / ${es}`;
 });
-test('Die Elternkarte zeigt für jedes Tier Fakten und Quellen (alle 31, in beiden Sprachen)', async () => {
+test('Die Elternkarte zeigt für jedes Tier Fakten und Quellen (alle 44, in beiden Sprachen)', async () => {
   await toRegion('oberbayern');
   await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
   await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
@@ -388,9 +401,9 @@ for (const style of ['painted', 'drawn']) {
   test(`${style === 'painted' ? 'Gemalter' : 'Gezeichneter'} Stil: jede Region, jedes Spiel öffnet sich ohne Fehler`, async () => {
     for (const r of regions) {
       await toRegion(r.id, { found: all(r.id), settings: { artStyle: style } });
-      const btns = await page.eval("[...document.querySelectorAll('.game-btn')].map(b=>b.className.replace(/game-btn|paper-btn|ready/g,'').trim()||'find')");
+      const btns = await page.eval("[...document.querySelectorAll('.game-btn:not(.pager)')].map(b=>b.className.replace(/game-btn|paper-btn|ready/g,'').trim()||'find')");
       for (let i = 0; i < btns.length; i++) {
-        await page.eval(`document.querySelectorAll('.game-btn')[${i}].click()`);
+        await page.eval(`document.querySelectorAll('.game-btn:not(.pager)')[${i}].click()`);
         await sleep(1800);
         const bad = await page.eval("document.querySelectorAll('.nav-btn').length === 0 ? 'no nav' : ''");
         if (bad) throw new Error(`${r.id}/${btns[i]}: ${bad}`);
@@ -420,9 +433,9 @@ for (const [w, h, name] of SIZES) {
       await page.waitFor("document.querySelectorAll('.actor').length > 0", 8000);
       await sleep(900); // the game buttons pop in
       await look(r.names.de);
-      const kinds = await page.eval("[...document.querySelectorAll('.game-btn')].length");
+      const kinds = await page.eval("[...document.querySelectorAll('.game-btn:not(.pager)')].length");
       for (let i = 0; i < kinds; i++) {
-        await page.eval(`document.querySelectorAll('.game-btn')[${i}].click()`);
+        await page.eval(`document.querySelectorAll('.game-btn:not(.pager)')[${i}].click()`);
         await sleep(i === 0 ? 2500 : 2500);
         const cls = (await page.eval(`document.querySelector('.game, .puzzle, .story') ? (document.querySelector('.puzzle')?'puzzle':document.querySelector('.story')?'geschichte':'spiel') : 'szene'`));
         await look(`${r.names.de}/${cls}${i}`);

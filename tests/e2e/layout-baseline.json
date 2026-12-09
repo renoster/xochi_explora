@@ -64,6 +64,12 @@
    307,
    212
   ],
+  "button.game-btn.pager.paper-btn[Weiter / Más]#1": [
+   1060,
+   362,
+   96,
+   96
+  ],
   "button.game-btn.paper-btn.puzzle[Puzzle / Rompe]#1": [
    730,
    708,
@@ -85,8 +91,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    707,
-   96,
-   96
+   97,
+   97
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -214,6 +220,12 @@
    307,
    212
   ],
+  "button.game-btn.pager.paper-btn[Weiter / Más]#1": [
+   1060,
+   362,
+   96,
+   96
+  ],
   "button.game-btn.paper-btn.puzzle[Puzzle / Rompe]#1": [
    730,
    708,
@@ -234,9 +246,9 @@
   ],
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
-   708,
-   96,
-   96
+   707,
+   97,
+   97
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -384,7 +396,7 @@
   ],
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
-   708,
+   707,
    96,
    96
   ],
@@ -1067,13 +1079,19 @@
   "button.home.water[Wasser / Agua]#1": [
    24,
    443,
-   555,
+   362,
    361
   ],
   "button.home.jungle[Dschungel / Se]#1": [
-   602,
+   409,
    443,
-   555,
+   362,
+   361
+  ],
+  "button.beach.home[Strand / Playa]#1": [
+   795,
+   443,
+   362,
    361
   ],
   "button.xochi-btn[Xochi]#1": [
@@ -1129,13 +1147,19 @@
   "button.home.water[Wasser / Agua]#1": [
    24,
    443,
-   555,
+   362,
    361
   ],
   "button.home.jungle[Dschungel / Se]#1": [
-   602,
+   409,
    443,
-   555,
+   362,
+   361
+  ],
+  "button.beach.home[Strand / Playa]#1": [
+   795,
+   443,
+   362,
    361
   ],
   "button.xochi-btn[Xochi]#1": [

@@ -45,6 +45,13 @@
   const Bg = $derived(backgrounds[region.id]);
   const painted = $derived(paintedRegion(region.id));
 
+  // Regions with many species have a second screen (species with page: 2), reached with the arrow.
+  let page = $state(1);
+  const hasPage2 = $derived(region.species.some((p) => p.page === 2));
+  const onPage = (p: { page?: number }) => (p.page ?? 1) === page;
+  const bgPainted = $derived(painted && page === 2 && painted.bg2 ? { ...painted, bg: painted.bg2, flyers: [] } : painted);
+  const hiddenOnOther = $derived(region.species.some((p) => !onPage(p) && !(p.id in progress.found)));
+
   let glowId = $state<string | null>(null);
   let photo = $state<{ id: string | null; seq: number; delay: number }>({ id: null, seq: 0, delay: 700 });
   let mood = $state<'idle' | 'talk' | 'happy'>('idle');
@@ -84,6 +91,7 @@
     if (!p || paused) return;
     const sp = species[p.id];
     glowId = p.id;
+    page = p.page ?? 1;
     void speak(lines(`${sp.id}.hint`, sp.kid.hint)).then((done) => done && scheduleHint(20000));
   }
 
@@ -165,8 +173,8 @@
         <stop offset="1" stop-color="#fff3a0" stop-opacity="0" />
       </radialGradient>
     </defs>
-    {#if painted}<PaintedBg {painted} />{:else if Bg}<Bg />{/if}
-    {#each region.species as p (p.id)}
+    {#if bgPainted}<PaintedBg painted={bgPainted} />{:else if Bg}<Bg />{/if}
+    {#each region.species.filter(onPage) as p (p.id)}
       {#if species[p.id]}
         <SpeciesActor
           sp={species[p.id]}
@@ -182,6 +190,16 @@
   <PhotoPop sp={photo.id && !paused ? species[photo.id] : null} seq={photo.seq} delay={photo.delay} />
 
   <XochiButton {mood} onclick={tapXochi} width="min(26vw, 40vh)" />
+
+  {#if hasPage2}
+    <button
+      class="game-btn paper-btn pager"
+      class:ready={hiddenOnOther}
+      class:back={page === 2}
+      onclick={() => { void playSfx('pop'); page = page === 1 ? 2 : 1; glowId = null; }}
+      aria-label={page === 1 ? 'Weiter / Más' : 'Zurück / Atrás'}
+    >{page === 1 ? '➡️' : '⬅️'}</button>
+  {/if}
 
   <div class="games">
     <button class="game-btn paper-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
@@ -245,6 +263,17 @@
   }
   .game-btn.dig {
     background: #e9cf98;
+  }
+  .pager {
+    position: fixed;
+    right: max(2vw, env(safe-area-inset-right));
+    top: 50%;
+    margin-top: -48px;
+    background: #fff2c9;
+  }
+  .pager.back {
+    right: auto;
+    left: max(2vw, env(safe-area-inset-left));
   }
   .game-btn.ready {
     animation: pulse 1.6s ease-in-out infinite;

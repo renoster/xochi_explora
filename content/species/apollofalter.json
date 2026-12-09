@@ -1,0 +1,185 @@
+{
+  "id": "apollofalter",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": [
+    "mountain"
+  ],
+  "status": "protected",
+  "names": {
+    "de": "Apollofalter",
+    "es": "Mariposa Apolo",
+    "sci": "Parnassius apollo"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "swoop",
+    "zip"
+  ],
+  "attributes": {
+    "size": "tiny",
+    "colors": [
+      "white",
+      "red",
+      "black"
+    ],
+    "diet": "nectar",
+    "active": "day"
+  },
+  "seasons": [
+    "summer"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Apollofalter!",
+      "es": "¡Es la mariposa Apolo!"
+    },
+    "hint": {
+      "de": "Ein weißer Schmetterling mit roten Augen auf den Flügeln!",
+      "es": "¡Una mariposa blanca con ojos rojos en las alas!"
+    },
+    "where": {
+      "de": "Wo ist der Apollofalter?",
+      "es": "¿Dónde está la mariposa Apolo?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "apollofalter.fact.1",
+      "de": "Der Apollofalter hat rote Punkte wie Augen auf den Flügeln.",
+      "es": "La mariposa Apolo tiene puntos rojos como ojos en las alas."
+    },
+    {
+      "stage": 1,
+      "key": "apollofalter.fact.2",
+      "de": "Seine Flügel sind weiß und fast durchsichtig.",
+      "es": "Sus alas son blancas y casi transparentes."
+    },
+    {
+      "stage": 1,
+      "key": "apollofalter.fact.3",
+      "de": "Seine Raupe frisst die Fetthenne.",
+      "es": "Su oruga come la planta llamada hierba callera."
+    },
+    {
+      "stage": 1,
+      "key": "apollofalter.fact.4",
+      "de": "Er ist ganz selten und streng geschützt.",
+      "es": "Es muy raro y está estrictamente protegido."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Flügelspannweite 65–75 mm",
+        "es": "envergadura de 65–75 mm"
+      },
+      "status": {
+        "de": "Streng geschützt (EU-FFH-Richtlinie, Anhang IV); in Bayern gibt es ein Artenhilfsprogramm seit 1989/90",
+        "es": "Estrictamente protegida (directiva europea de hábitats, anexo IV); en Baviera hay un programa de ayuda desde 1989/90"
+      }
+    },
+    "facts": [
+      {
+        "key": "apollofalter.parent.1",
+        "hook": {
+          "de": "Die roten Augen sind Warnzeichen.",
+          "es": "Los ojos rojos son una señal de aviso."
+        },
+        "deeper": {
+          "de": "Auf jedem Hinterflügel sitzen zwei rote Augenflecken mit schwarzem Rand und weißem Kern. Die Spannweite beträgt etwa 65–75 mm. Die Flügel sind weißlich und durchscheinend, mit schwarzen Flecken auf den Vorderflügeln.",
+          "es": "En cada ala trasera hay dos manchas rojas con borde negro y centro blanco. La envergadura es de unos 65–75 mm. Las alas son blanquecinas y translúcidas, con manchas negras en las delanteras."
+        },
+        "connection": null
+      },
+      {
+        "key": "apollofalter.parent.2",
+        "hook": {
+          "de": "Ohne Fetthenne keine Raupe.",
+          "es": "Sin hierba callera no hay orugas."
+        },
+        "deeper": {
+          "de": "Die Raupen fressen in Deutschland vor allem die Weiße Fetthenne und leben im Frühling auf besonnten Felsen, an denen sie wächst. Der Falter hat nur eine Generation pro Jahr.",
+          "es": "Las orugas comen en Alemania sobre todo la hierba callera blanca y viven en primavera en rocas soleadas donde esta crece. La mariposa tiene una sola generación al año."
+        },
+        "connection": null
+      },
+      {
+        "key": "apollofalter.parent.3",
+        "hook": {
+          "de": "In Bayern gezielt geschützt.",
+          "es": "Protegida con un programa especial en Baviera."
+        },
+        "deeper": {
+          "de": "Der Apollofalter steht in den FFH-Anhängen II und IV, für die Bayern besondere Verantwortung trägt; er ist streng geschützt. Ein bayerisches Artenhilfsprogramm läuft seit 1989/90.",
+          "es": "La mariposa Apolo figura en los anexos II y IV de la directiva europea de hábitats, para los que Baviera tiene especial responsabilidad; está estrictamente protegida. Un programa bávaro de ayuda a la especie corre desde 1989/90."
+        },
+        "connection": {
+          "de": "Auch die Fetthenne wächst, wie das Edelweiß, auf felsigem Boden.",
+          "es": "La hierba callera, como la flor de las nieves, crece sobre roca."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele rote Punkte zählst du?",
+        "Was frisst die Raupe?",
+        "Wie bewegt sich ein Schmetterling?"
+      ],
+      "es": [
+        "¿Cuántos puntos rojos cuentas?",
+        "¿Qué come la oruga?",
+        "¿Cómo se mueve una mariposa?"
+      ]
+    },
+    "realWorld": {
+      "de": "In den bayerischen Alpen und im Fränkischen Jura leben noch kleine Bestände. Man darf Tiere und Raupen nicht fangen oder mitnehmen.",
+      "es": "En los Alpes bávaros y el Jura de Franconia quedan pequeñas poblaciones. No se deben capturar ni llevarse mariposas ni orugas."
+    }
+  },
+  "links": [
+    "edelweiss",
+    "steinadler"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.anl.bayern.de/publikationen/anliegen/doc/an41107geyer_2019_apollofalter.pdf",
+        "title": "ANL Bayern – Apollofalter (Spannweite, Augenflecken, Raupenfutter Weiße Fetthenne, Artenhilfsprogramm)",
+        "supports": [
+          "apollofalter.fact.1",
+          "apollofalter.fact.3",
+          "apollofalter.parent.1",
+          "apollofalter.parent.2",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.lfu.bayern.de/natur/artenhilfsprogramme/merkblaetter_zoologie/doc/25.pdf",
+        "title": "LfU Bayern – Merkblatt Artenhilfsprogramm Apollofalter",
+        "supports": [
+          "apollofalter.fact.4",
+          "apollofalter.parent.3",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.naturadb.de/tiere/parnassius-apollo/",
+        "title": "NaturaDB – Apollofalter (Flügelspannweite 65–75 mm, durchscheinend)",
+        "supports": [
+          "apollofalter.fact.2",
+          "apollofalter.parent.1",
+          "profile.size"
+        ]
+      }
+    ]
+  }
+}

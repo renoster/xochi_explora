@@ -1,0 +1,198 @@
+{
+  "id": "biber",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": [
+    "river",
+    "forest"
+  ],
+  "status": "reintroduced",
+  "names": {
+    "de": "Biber",
+    "es": "Castor europeo",
+    "sci": "Castor fiber"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "splash"
+  },
+  "anim": [
+    "swim",
+    "wiggle"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "brown",
+      "orange"
+    ],
+    "diet": "plants",
+    "active": "night"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Biber!",
+      "es": "¡Es el castor!"
+    },
+    "hint": {
+      "de": "Am Bach nagt jemand mit orangen Zähnen am Baum!",
+      "es": "¡En el arroyo alguien con dientes naranjas roe un árbol!"
+    },
+    "where": {
+      "de": "Wo ist der Biber?",
+      "es": "¿Dónde está el castor?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "biber.fact.1",
+      "de": "Der Biber hat orange Zähne.",
+      "es": "El castor tiene dientes naranjas."
+    },
+    {
+      "stage": 1,
+      "key": "biber.fact.2",
+      "de": "Mit seinen Zähnen nagt er Holz.",
+      "es": "Con sus dientes roe madera."
+    },
+    {
+      "stage": 1,
+      "key": "biber.fact.3",
+      "de": "Er baut Dämme aus Ästen und Schlamm.",
+      "es": "Construye diques con ramas y lodo."
+    },
+    {
+      "stage": 1,
+      "key": "biber.fact.4",
+      "de": "Er kann lange unter Wasser bleiben, bis zu 15 Minuten.",
+      "es": "Puede quedarse bajo el agua hasta 15 minutos."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Körper etwa 75–100 cm, meist 15–30 kg; Schwanz zusätzlich 25–50 cm",
+        "es": "cuerpo de unos 75–100 cm, casi siempre 15–30 kg; la cola mide 25–50 cm más"
+      },
+      "status": {
+        "de": "In Bayern wieder angesiedelt (seit 1966); heute rund 12.000 Tiere in etwa 3.000 Revieren",
+        "es": "Reintroducido en Baviera (desde 1966); hoy hay unos 12,000 animales en unos 3,000 territorios"
+      }
+    },
+    "facts": [
+      {
+        "key": "biber.parent.1",
+        "hook": {
+          "de": "Zurück in Bayern.",
+          "es": "De vuelta en Baviera."
+        },
+        "deeper": {
+          "de": "Der Biber war in Bayern ausgerottet. Ab 1966 wurde er wieder angesiedelt. Nach Angaben des Bayerischen Landesamts leben heute rund 12.000 Tiere in etwa 3.000 Revieren; andere Quellen nennen höhere Zahlen. Die Population gehört zu den größten Europas.",
+          "es": "El castor había desaparecido de Baviera. Desde 1966 se le reintrodujo. Según la oficina ambiental bávara hoy viven unos 12,000 animales en unos 3,000 territorios; otras fuentes dan cifras más altas. Es una de las poblaciones más grandes de Europa."
+        },
+        "connection": null
+      },
+      {
+        "key": "biber.parent.2",
+        "hook": {
+          "de": "Die Zähne sind durch Eisen orange.",
+          "es": "Sus dientes son naranjas por el hierro."
+        },
+        "deeper": {
+          "de": "Der orange Schmelz der Schneidezähne enthält Eisen anstelle von Kalzium und ist deshalb härter als bei den meisten Nagetieren. Die Zähne wachsen ständig nach; das weichere Innere nutzt sich schneller ab, so bleibt die Kante scharf wie ein Meißel.",
+          "es": "El esmalte naranja de los incisivos lleva hierro en lugar de calcio y por eso es más duro que en la mayoría de los roedores. Los dientes crecen siempre; la parte blanda se desgasta más rápido y deja un filo como cincel."
+        },
+        "connection": null
+      },
+      {
+        "key": "biber.parent.3",
+        "hook": {
+          "de": "Burg oder Bau im Ufer.",
+          "es": "Madriguera o refugio en la orilla."
+        },
+        "deeper": {
+          "de": "Die meisten bayerischen Biber leben in Erdbauen, die als Gänge ins Ufer gegraben sind. Ein Damm ist meist ein Gerüst aus Ästen, mit Schlamm abgedichtet. Biber können bis zu etwa 15 Minuten tauchen.",
+          "es": "La mayoría de los castores bávaros vive en madrigueras excavadas en la orilla. Un dique suele ser un armazón de ramas sellado con lodo. Los castores pueden bucear hasta unos 15 minutos."
+        },
+        "connection": {
+          "de": "Wie das Murmeltier gräbt er sich einen Bau in die Erde.",
+          "es": "Igual que la marmota, cava su madriguera en la tierra."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Warum sind seine Zähne orange?",
+        "Was baut der Biber aus Ästen?",
+        "Wo wohnt er: am Bach oder auf dem Berg?"
+      ],
+      "es": [
+        "¿Por qué sus dientes son naranjas?",
+        "¿Qué construye el castor con ramas?",
+        "¿Dónde vive: en el arroyo o en el cerro?"
+      ]
+    },
+    "realWorld": {
+      "de": "An vielen Bächen und Flüssen in Bayern sieht man abgenagte Bäume mit spitzen Spuren. Den Biber selbst trifft man meist nur abends.",
+      "es": "En muchos arroyos y ríos de Baviera se ven árboles roídos con marcas puntiagudas. Al castor casi solo se le ve de noche."
+    }
+  },
+  "links": [
+    "eisvogel",
+    "murmeltier"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.anl.bayern.de/english/doc/02_beaver.pdf",
+        "title": "Bavarian Academy for Nature Conservation (ANL) – The beaver (reintroduction from 1966, about 12,000 animals in about 3,000 territories, bank lodges, dams of sticks and mud)",
+        "supports": [
+          "biber.fact.3",
+          "biber.parent.1",
+          "biber.parent.3",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.britannica.com/animal/beaver",
+        "title": "Britannica – Beaver (orange enamel from iron, dams, 16–30 kg)",
+        "supports": [
+          "biber.fact.1",
+          "biber.fact.2",
+          "biber.fact.3",
+          "biber.parent.2",
+          "biber.parent.3",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Castor_fiber",
+        "title": "Wikipedia – Eurasian beaver (80–100 cm head-body, tail 25–50 cm, diving up to about 15 minutes)",
+        "supports": [
+          "biber.fact.4",
+          "biber.parent.3",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://kids.britannica.com/students/article/beaver/273139",
+        "title": "Britannica Kids – Beaver (front teeth keep a chisel edge)",
+        "supports": [
+          "biber.fact.2",
+          "biber.parent.2"
+        ]
+      }
+    ]
+  }
+}

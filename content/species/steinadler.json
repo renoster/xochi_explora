@@ -1,0 +1,196 @@
+{
+  "id": "steinadler",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": [
+    "mountain",
+    "sky"
+  ],
+  "status": "protected",
+  "names": {
+    "de": "Steinadler",
+    "es": "Águila real",
+    "sci": "Aquila chrysaetos"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "whoosh"
+  },
+  "anim": [
+    "swoop",
+    "sway"
+  ],
+  "attributes": {
+    "size": "big",
+    "colors": [
+      "brown",
+      "yellow"
+    ],
+    "diet": "animals",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Steinadler!",
+      "es": "¡Es el águila real!"
+    },
+    "hint": {
+      "de": "Hoch über den Felsen kreist ein riesiger Vogel!",
+      "es": "¡Muy alto sobre las rocas da vueltas un pájaro enorme!"
+    },
+    "where": {
+      "de": "Wo ist der Steinadler?",
+      "es": "¿Dónde está el águila real?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "steinadler.fact.1",
+      "de": "Der Steinadler hat riesige Flügel, über zwei Meter breit.",
+      "es": "El águila real tiene alas enormes, de más de dos metros."
+    },
+    {
+      "stage": 1,
+      "key": "steinadler.fact.2",
+      "de": "Er wohnt in einem großen Nest hoch auf einem Felsen.",
+      "es": "Vive en un nido grande muy arriba en una roca."
+    },
+    {
+      "stage": 1,
+      "key": "steinadler.fact.3",
+      "de": "Er hat sehr scharfe Augen.",
+      "es": "Tiene ojos muy agudos."
+    },
+    {
+      "stage": 1,
+      "key": "steinadler.fact.4",
+      "de": "In Deutschland gibt es nur wenige, in den Alpen.",
+      "es": "En Alemania hay muy pocas, en los Alpes."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Flügelspannweite etwa 1,9–2,2 m, Gewicht 3–6,7 kg (Weibchen schwerer)",
+        "es": "envergadura de 1.9–2.2 m, peso 3–6.7 kg (la hembra es más pesada)"
+      },
+      "status": {
+        "de": "Streng geschützt; in Deutschland brüten nur etwa 50 Paare in den Alpen",
+        "es": "Estrictamente protegida; en Alemania anidan unas 50 parejas, solo en los Alpes"
+      }
+    },
+    "facts": [
+      {
+        "key": "steinadler.parent.1",
+        "hook": {
+          "de": "Nur etwa 50 Brutpaare in Deutschland.",
+          "es": "Solo unas 50 parejas en Alemania."
+        },
+        "deeper": {
+          "de": "Steinadler brüten in Deutschland nur in den Alpen. NABU nennt rund 50 Brutpaare; eine neuere Bestandserfassung nennt 44–46. Seit 1998 beobachtet ein Monitoring in Bayern Zahl und Bruterfolg.",
+          "es": "Las águilas reales anidan en Alemania solo en los Alpes. NABU habla de unas 50 parejas; un conteo más reciente indica 44–46. Desde 1998 un monitoreo en Baviera sigue su número y su éxito reproductivo."
+        },
+        "connection": null
+      },
+      {
+        "key": "steinadler.parent.2",
+        "hook": {
+          "de": "Bayerns Adler haben wenig Nachwuchs.",
+          "es": "Las águilas de Baviera crían poco."
+        },
+        "deeper": {
+          "de": "Im Schnitt kommen etwa 0,3 Junge pro Paar und Jahr durch, mit steigender Tendenz seit Beginn des Schutzprogramms: der niedrigste Bruterfolg der Alpenpopulationen. Störungen durch Hubschrauber und Gleitschirme, Bleivergiftung und Konkurrenz durch nicht brütende Adler spielen eine Rolle.",
+          "es": "En promedio sobreviven unas 0.3 crías por pareja al año, con tendencia al alza desde el programa de protección: el éxito más bajo de las poblaciones alpinas. Influyen las molestias de helicópteros y parapentes, el envenenamiento por plomo y la competencia de águilas sin territorio."
+        },
+        "connection": null
+      },
+      {
+        "key": "steinadler.parent.3",
+        "hook": {
+          "de": "Was frisst ein bayerischer Adler?",
+          "es": "¿Qué come un águila de Baviera?"
+        },
+        "deeper": {
+          "de": "In Bayern fressen Steinadler vor allem junge Gämsen, dann Birkhühner, Schneehasen und Füchse. In den Zentralalpen sind Murmeltiere die Hauptbeute.",
+          "es": "En Baviera las águilas comen sobre todo crías de gamuza, luego gallos lira, liebres de las nieves y zorros. En los Alpes centrales su presa principal son las marmotas."
+        },
+        "connection": {
+          "de": "Das Murmeltier pfeift, wenn ein Adler kommt.",
+          "es": "La marmota silba cuando llega un águila."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie breit sind deine Arme? Wie breit sind seine Flügel?",
+        "Wo baut der Adler sein Nest?",
+        "Wer pfeift, wenn der Adler kommt?"
+      ],
+      "es": [
+        "¿Qué tan anchos son tus brazos? ¿Y sus alas?",
+        "¿Dónde hace su nido el águila?",
+        "¿Quién silba cuando llega el águila?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Nationalpark Berchtesgaden oder am Wendelstein könnt ihr mit Glück einen Steinadler kreisen sehen. Ein Fernglas hilft; Abstand halten.",
+      "es": "En el Parque Nacional de Berchtesgaden o en el Wendelstein, con suerte se ve un águila real planeando. Unos binoculares ayudan; mantengan distancia."
+    }
+  },
+  "links": [
+    "bartgeier",
+    "murmeltier"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/steinadler",
+        "title": "NABU – Steinadler (rund 50 Brutpaare in Deutschland, nur in den Alpen)",
+        "supports": [
+          "steinadler.fact.4",
+          "steinadler.parent.1",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.lfu.bayern.de/natur/artenhilfsprogramme_voegel/steinadler/ergebnisse/index.htm",
+        "title": "LfU Bayern – Steinadler: Bruterfolg in Bayern (monitoring since 1998, about 0.3 young per pair)",
+        "supports": [
+          "steinadler.fact.2",
+          "steinadler.parent.1",
+          "steinadler.parent.2",
+          "steinadler.parent.3"
+        ]
+      },
+      {
+        "url": "https://animaldiversity.org/accounts/Aquila_chrysaetos",
+        "title": "Animal Diversity Web – Aquila chrysaetos (wingspan 185–220 cm, weight 3.0–6.1 kg)",
+        "supports": [
+          "steinadler.fact.1",
+          "steinadler.parent.1",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://ielc.libguides.com/sdzg/factsheets/goldeneagle/characteristics",
+        "title": "San Diego Zoo – Golden eagle characteristics (wingspan 190–227 cm, 2.8–6.7 kg, keen eyesight)",
+        "supports": [
+          "steinadler.fact.1",
+          "steinadler.fact.3",
+          "profile.size"
+        ]
+      }
+    ]
+  }
+}

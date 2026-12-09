@@ -602,5 +602,213 @@
       "title": "Esqueleto de Velafron Coahuilensis.jpg",
       "changes": "resized; square crop for small pictures"
     }
+  },
+  "jaguar": {
+    "photo": "photos/jaguar.webp",
+    "photoSize": [
+      1280,
+      853
+    ],
+    "photoThumb": "photos/thumb/jaguar.webp",
+    "photoCredit": {
+      "author": "Petr Kratochvil",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Wild_jaguar.jpg",
+      "title": "Wild jaguar.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "manati": {
+    "photo": "photos/manati.webp",
+    "photoSize": [
+      1280,
+      852
+    ],
+    "photoThumb": "photos/thumb/manati.webp",
+    "photoCredit": {
+      "author": "Reid, Jim P, U.S. Fish and Wildlife Service",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Two_west_Indian_manatee_trichechus_manatus_foraging_for_food.jpg",
+      "title": "Two west Indian manatee trichechus manatus foraging for food.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "iguana": {
+    "photo": "photos/iguana.webp",
+    "photoSize": [
+      1280,
+      899
+    ],
+    "photoThumb": "photos/thumb/iguana.webp",
+    "photoCredit": {
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Iguana_Iguana_from_Margarita_Island.jpg",
+      "title": "Iguana Iguana from Margarita Island.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "klammeraffe": {
+    "photo": "photos/klammeraffe.webp",
+    "photoSize": [
+      1280,
+      853
+    ],
+    "photoThumb": "photos/thumb/klammeraffe.webp",
+    "photoCredit": {
+      "author": "Thomas Hirsch",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Ateles_geoffroyi_210986563.jpg",
+      "title": "Ateles geoffroyi 210986563.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "mangrove": {
+    "photo": "photos/mangrove.webp",
+    "photoSize": [
+      1280,
+      851
+    ],
+    "photoThumb": "photos/thumb/mangrove.webp",
+    "photoCredit": {
+      "author": "James St. John",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhizophora_mangle_(red_mangrove)_(San_Salvador_Island,_Bahamas)_1_(15784499775).jpg",
+      "title": "Rhizophora mangle (red mangrove) (San Salvador Island, Bahamas) 1 (15784499775).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "biber": {
+    "photo": "photos/biber.webp",
+    "photoSize": [
+      1280,
+      869
+    ],
+    "photoThumb": "photos/thumb/biber.webp",
+    "photoCredit": {
+      "author": "Bouke ten Cate",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beaver_-_Eurasian_beaver_-_Castor_fiber.jpg",
+      "title": "Beaver - Eurasian beaver - Castor fiber.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "hirschkaefer": {
+    "photo": "photos/hirschkaefer.webp",
+    "photoSize": [
+      973,
+      1280
+    ],
+    "photoThumb": "photos/thumb/hirschkaefer.webp",
+    "photoCredit": {
+      "author": "George Chernilevsky",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Lucanus_cervus_male_2017_G1.jpg",
+      "title": "Lucanus cervus male 2017 G1.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "edelweiss": {
+    "photo": "photos/edelweiss.webp",
+    "photoSize": [
+      1010,
+      1280
+    ],
+    "photoThumb": "photos/thumb/edelweiss.webp",
+    "photoCredit": {
+      "author": "Robert Flogaus-Faust",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leontopodium_nivale_subsp_alpinum_RF.jpg",
+      "title": "Leontopodium nivale subsp alpinum RF.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "apollofalter": {
+    "photo": "photos/apollofalter.webp",
+    "photoSize": [
+      1280,
+      853
+    ],
+    "photoThumb": "photos/thumb/apollofalter.webp",
+    "photoCredit": {
+      "author": "Holger Krisp",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rote_Apollo_Parnassius_apollo.jpg",
+      "title": "Rote Apollo Parnassius apollo.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "steinadler": {
+    "photo": "photos/steinadler.webp",
+    "photoSize": [
+      1280,
+      903
+    ],
+    "photoThumb": "photos/thumb/steinadler.webp",
+    "photoCredit": {
+      "author": "Michael Gäbler",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aquila_chrysaetos_(Linnaeus_1758).jpg",
+      "title": "Aquila chrysaetos (Linnaeus 1758).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "murmeltier": {
+    "photo": "photos/murmeltier.webp",
+    "photoSize": [
+      1280,
+      857
+    ],
+    "photoThumb": "photos/thumb/murmeltier.webp",
+    "photoCredit": {
+      "author": "Bernie",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Marmota_marmota_sp._03.jpg",
+      "title": "Marmota marmota sp. 03.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "grauwal": {
+    "photo": "photos/grauwal.webp",
+    "photoSize": [
+      1280,
+      853
+    ],
+    "photoThumb": "photos/thumb/grauwal.webp",
+    "photoCredit": {
+      "author": "Marc Webber/USFWS.",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Gray_Whale_Spyhopping_courtesy_of_Marc_Webber_USFWS.jpg",
+      "title": "Gray Whale Spyhopping courtesy of Marc Webber USFWS.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "hoehlenfisch": {
+    "photo": "photos/hoehlenfisch.webp",
+    "photoSize": [
+      1280,
+      851
+    ],
+    "photoThumb": "photos/thumb/hoehlenfisch.webp",
+    "photoCredit": {
+      "author": "Pavel Kirillov from St.Petersburg, Russia",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cave_fish_Ogilbia_pearsei_(%22Dama_blanca%22)_(7789295530).jpg",
+      "title": "Cave fish Ogilbia pearsei (\"Dama blanca\") (7789295530).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
   }
 }

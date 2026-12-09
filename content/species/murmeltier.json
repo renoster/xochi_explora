@@ -1,0 +1,193 @@
+{
+  "id": "murmeltier",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": [
+    "mountain"
+  ],
+  "status": "protected",
+  "names": {
+    "de": "Murmeltier",
+    "es": "Marmota alpina",
+    "sci": "Marmota marmota"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "whoosh"
+  },
+  "anim": [
+    "hop",
+    "wiggle"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "brown",
+      "gray"
+    ],
+    "diet": "plants",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist das Murmeltier!",
+      "es": "¡Es la marmota!"
+    },
+    "hint": {
+      "de": "Auf der Bergwiese pfeift jemand und rennt in sein Loch!",
+      "es": "¡En el prado de montaña alguien silba y corre a su madriguera!"
+    },
+    "where": {
+      "de": "Wo ist das Murmeltier?",
+      "es": "¿Dónde está la marmota?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "murmeltier.fact.1",
+      "de": "Das Murmeltier pfeift, wenn Gefahr kommt.",
+      "es": "La marmota silba cuando hay peligro."
+    },
+    {
+      "stage": 1,
+      "key": "murmeltier.fact.2",
+      "de": "Dann rennt es schnell in seinen Bau.",
+      "es": "Entonces corre rápido a su madriguera."
+    },
+    {
+      "stage": 1,
+      "key": "murmeltier.fact.3",
+      "de": "Im Winter schläft es viele Monate.",
+      "es": "En invierno duerme muchos meses."
+    },
+    {
+      "stage": 1,
+      "key": "murmeltier.fact.4",
+      "de": "Es wohnt mit seiner ganzen Familie zusammen.",
+      "es": "Vive con toda su familia."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "etwa 4–8 kg schwer; vor dem Winter am dicksten",
+        "es": "pesa aprox. 4–8 kg; está más gorda antes del invierno"
+      },
+      "status": {
+        "de": "In den Alpen verbreitet; in Bayern selten und nur in den Alpen",
+        "es": "Extendida en los Alpes; en Baviera es rara y solo vive en los Alpes"
+      }
+    },
+    "facts": [
+      {
+        "key": "murmeltier.parent.1",
+        "hook": {
+          "de": "Pfiff gleich Alarm.",
+          "es": "Un silbido es una alarma."
+        },
+        "deeper": {
+          "de": "Bei Gefahr aus der Luft, etwa durch einen Steinadler, warnen Murmeltiere mit einem langen Pfiff und verschwinden im Bau. Für einen sich langsam nähernden Fuchs gibt es eine Reihe kurzer Pfiffe.",
+          "es": "Ante un peligro del aire, como un águila real, las marmotas dan un silbido largo y se meten a la madriguera. Para un zorro que se acerca despacio dan una serie de silbidos cortos."
+        },
+        "connection": null
+      },
+      {
+        "key": "murmeltier.parent.2",
+        "hook": {
+          "de": "Monatelang im Winterschlaf.",
+          "es": "Meses de hibernación."
+        },
+        "deeper": {
+          "de": "Der Winterschlaf dauert je nach Quelle etwa fünf bis sieben Monate. Die Körpertemperatur sinkt dabei von 36 °C auf bis zu 3 °C (Nationalpark Berchtesgaden). Vorher legen sich die Tiere eine dicke Fettschicht an und verlieren im Winter etwa die Hälfte ihres Gewichts.",
+          "es": "La hibernación dura, según la fuente, de cinco a siete meses. La temperatura del cuerpo baja de 36 °C hasta 3 °C (Parque Nacional de Berchtesgaden). Antes acumulan una gruesa capa de grasa y en invierno pierden cerca de la mitad de su peso."
+        },
+        "connection": null
+      },
+      {
+        "key": "murmeltier.parent.3",
+        "hook": {
+          "de": "Ein Bau mit Familie und Heu.",
+          "es": "Una madriguera con familia y heno."
+        },
+        "deeper": {
+          "de": "Die Baue liegen mehrere Meter tief unter der Erde (Angaben: 3–7 m). Murmeltiere leben in Familienverbänden mit bis zu etwa 20 Tieren, die im Winter dicht zusammen schlafen. Das Heu im Bau dient der Wohnlichkeit und nicht als Futter.",
+          "es": "Las madrigueras están a varios metros bajo tierra (datos: 3–7 m). Las marmotas viven en familias de hasta unos 20 animales que duermen muy juntos en invierno. El heno en la madriguera es para el confort, no es comida."
+        },
+        "connection": {
+          "de": "Der Steinadler ist ihr größter Feind.",
+          "es": "El águila real es su mayor enemigo."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Kannst du pfeifen wie ein Murmeltier?",
+        "Was machst du, wenn es kalt ist? Und das Murmeltier?",
+        "Wo schläft es im Winter?"
+      ],
+      "es": [
+        "¿Puedes silbar como una marmota?",
+        "¿Qué haces tú cuando hace frío? ¿Y la marmota?",
+        "¿Dónde duerme en invierno?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Berchtesgadener Land und in der Schweiz kann man Murmeltiere im Sommer oft auf Bergwiesen sehen. Nicht füttern, es schadet ihnen.",
+      "es": "En Berchtesgadener Land y en Suiza se ven marmotas en verano sobre las praderas. No darles de comer: les hace daño."
+    }
+  },
+  "links": [
+    "steinadler",
+    "biber"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.alpenverein.de/artikel/das-murmeltier_f9a8c3e1-564a-4ef5-b3f7-f1e515cfe005",
+        "title": "Deutscher Alpenverein – Das Murmeltier (Warnpfiff, Bau, Familienverband)",
+        "supports": [
+          "murmeltier.fact.1",
+          "murmeltier.fact.2",
+          "murmeltier.fact.4",
+          "murmeltier.parent.1",
+          "murmeltier.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.berchtesgaden.de/nationalpark/tiere/mankei-das-alpenmurmeltier",
+        "title": "Nationalpark Berchtesgaden – Mankei, das Alpenmurmeltier (Winterschlaf, Körpertemperatur 36 auf 3 °C)",
+        "supports": [
+          "murmeltier.fact.3",
+          "murmeltier.parent.2",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.vetmeduni.ac.at/fileadmin/v/fiwi/Fotos_f%C3%BCr_FIWI_Newsberichte/20190703_Newsmeldung_Murmeltiere_MitPfiff_LL0419-Murmeltier-Hofmann.pdf",
+        "title": "Veterinärmedizinische Universität Wien – Murmeltiere mit Pfiff (Pfiffe warnen vor Adler und Fuchs)",
+        "supports": [
+          "murmeltier.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.hoehenrausch.de/alpentiere/murmeltier/",
+        "title": "Höhenrausch – Murmeltier (Gewicht 4–8 kg, Bau, Heu)",
+        "supports": [
+          "murmeltier.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

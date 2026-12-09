@@ -1,0 +1,187 @@
+{
+  "id": "edelweiss",
+  "region": "oberbayern",
+  "kind": "plant",
+  "habitats": [
+    "mountain"
+  ],
+  "status": "protected",
+  "names": {
+    "de": "Edelweiß",
+    "es": "Edelweiss",
+    "sci": "Leontopodium nivale"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway",
+    "sparkle"
+  ],
+  "attributes": {
+    "size": "tiny",
+    "colors": [
+      "white",
+      "yellow"
+    ],
+    "diet": null,
+    "active": null
+  },
+  "seasons": [
+    "summer"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist das Edelweiß!",
+      "es": "¡Es la flor de las nieves!"
+    },
+    "hint": {
+      "de": "Zwischen den Felsen wächst ein weißer Stern wie aus Filz!",
+      "es": "¡Entre las rocas crece una estrella blanca como de fieltro!"
+    },
+    "where": {
+      "de": "Wo ist das Edelweiß?",
+      "es": "¿Dónde está la flor de las nieves?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "edelweiss.fact.1",
+      "de": "Das Edelweiß sieht aus wie ein weicher weißer Stern.",
+      "es": "La flor de las nieves parece una estrella blanca y suave."
+    },
+    {
+      "stage": 1,
+      "key": "edelweiss.fact.2",
+      "de": "Es ist ganz fein behaart, wie ein kleiner Filz.",
+      "es": "Tiene pelitos finos, como un fieltro."
+    },
+    {
+      "stage": 1,
+      "key": "edelweiss.fact.3",
+      "de": "Es wächst hoch oben auf den Bergen.",
+      "es": "Crece muy arriba en las montañas."
+    },
+    {
+      "stage": 1,
+      "key": "edelweiss.fact.4",
+      "de": "Man darf es nicht pflücken.",
+      "es": "No se debe cortar."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "5–20 cm hoch (je nach Quelle bis 30 cm)",
+        "es": "5–20 cm de alto (según la fuente hasta 30 cm)"
+      },
+      "status": {
+        "de": "Geschützt: nicht pflücken; Rote Liste, in Deutschland besonders geschützt",
+        "es": "Protegida: no cortar; Lista Roja, en Alemania especialmente protegida"
+      }
+    },
+    "facts": [
+      {
+        "key": "edelweiss.parent.1",
+        "hook": {
+          "de": "Die weißen „Blütenblätter“ sind Hochblätter.",
+          "es": "Los “pétalos” blancos son brácteas."
+        },
+        "deeper": {
+          "de": "Der weiße Stern besteht aus filzig behaarten Hochblättern (Brakteen), die kleine gelbe Blütenköpfchen umgeben. Die silbrigen Haare reflektieren Sonnenlicht und schützen vor dem Austrocknen.",
+          "es": "La estrella blanca está hecha de brácteas cubiertas de pelitos que rodean pequeñas cabezuelas amarillas. Los pelos plateados reflejan el sol y protegen contra la sequedad."
+        },
+        "connection": null
+      },
+      {
+        "key": "edelweiss.parent.2",
+        "hook": {
+          "de": "Hoch oben, auf Kalkfelsen.",
+          "es": "Muy arriba, sobre roca caliza."
+        },
+        "deeper": {
+          "de": "Das Edelweiß wächst auf Kalkfelsen in den Alpen, den Pyrenäen und dem Apennin, meist auf etwa 1.800–3.400 m Höhe. Die Pflanze wird 5–20 cm hoch (nach manchen Quellen 8–30 cm).",
+          "es": "La flor de las nieves crece en roca caliza de los Alpes, los Pirineos y los Apeninos, casi siempre entre unos 1,800 y 3,400 m. La planta mide 5–20 cm (según algunas fuentes 8–30 cm)."
+        },
+        "connection": null
+      },
+      {
+        "key": "edelweiss.parent.3",
+        "hook": {
+          "de": "Seit über hundert Jahren geschützt.",
+          "es": "Protegida desde hace más de cien años."
+        },
+        "deeper": {
+          "de": "In Bayern gibt es seit 1900 gesetzliche Regeln zum Schutz von Alpenpflanzen. Das Edelweiß steht auf der Roten Liste und gilt in Deutschland als besonders geschützt; das Pflücken ist verboten (Rechtsstand bitte selbst prüfen).",
+          "es": "En Baviera hay normas de protección para plantas alpinas desde 1900. La flor de las nieves está en la Lista Roja y en Alemania es especialmente protegida; cortarla está prohibido (verifiquen la norma vigente)."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie fühlt sich Filz an?",
+        "Warum wächst das Edelweiß hoch oben auf dem Berg?",
+        "Warum lassen wir die Blume stehen?"
+      ],
+      "es": [
+        "¿Cómo se siente el fieltro?",
+        "¿Por qué crece la flor de las nieves muy arriba en la montaña?",
+        "¿Por qué dejamos la flor donde está?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Nationalpark Berchtesgaden und auf anderen Bergwiesen steht das Edelweiß unter Schutz: anschauen und fotografieren, nicht pflücken.",
+      "es": "En el Parque Nacional de Berchtesgaden y en otras praderas de montaña está protegida: se mira y se fotografía, no se corta."
+    }
+  },
+  "links": [
+    "frauenschuh",
+    "apollofalter"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.alpenverein.de/artikel/das-alpen-edelweiss_249617f9-e31c-4f8c-98bd-f9f4b81c9dcf",
+        "title": "Deutscher Alpenverein – Typisch … Edelweiß (Hochblätter, Filzhaare, Höhe)",
+        "supports": [
+          "edelweiss.fact.1",
+          "edelweiss.fact.2",
+          "edelweiss.parent.1",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Edelweiss",
+        "title": "Wikipedia – Edelweiss (rocky limestone, Alps, Pyrenees, Apennines, 1,800–3,400 m)",
+        "supports": [
+          "edelweiss.fact.3",
+          "edelweiss.parent.2",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.berchtesgaden.de/nationalpark/pflanzen/das-edelweiss",
+        "title": "Nationalpark Berchtesgaden – Das Edelweiß (Alpenblume, Schutz)",
+        "supports": [
+          "edelweiss.fact.4",
+          "edelweiss.parent.3",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.zobodat.at/pdf/Berichte-Bayerischen-Bot-Ges-Erforschung-Flora_89_0059-0082.pdf",
+        "title": "Berichte der Bayerischen Botanischen Gesellschaft 89 (seit 1900 gesetzliche Bestimmungen zum Schutz von Alpenpflanzen in Bayern)",
+        "supports": [
+          "edelweiss.parent.3"
+        ]
+      }
+    ]
+  }
+}

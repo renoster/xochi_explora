@@ -1,0 +1,191 @@
+{
+  "id": "klammeraffe",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": [
+    "jungle"
+  ],
+  "status": "endangered",
+  "names": {
+    "de": "Geoffroy-Klammeraffe",
+    "es": "Mono araña de manos negras",
+    "sci": "Ateles geoffroyi"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "swoop",
+    "hop"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "brown",
+      "black"
+    ],
+    "diet": "plants",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Klammeraffe!",
+      "es": "¡Es el mono araña!"
+    },
+    "hint": {
+      "de": "Oben im Baum hängt ein Affe an seinem langen Schwanz!",
+      "es": "¡Arriba en el árbol cuelga un mono de su cola larga!"
+    },
+    "where": {
+      "de": "Wo ist der Klammeraffe?",
+      "es": "¿Dónde está el mono araña?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "klammeraffe.fact.1",
+      "de": "Er hält sich mit seinem langen Schwanz fest.",
+      "es": "Se agarra con su cola larga."
+    },
+    {
+      "stage": 1,
+      "key": "klammeraffe.fact.2",
+      "de": "Er frisst am liebsten Früchte.",
+      "es": "Lo que más le gusta son las frutas."
+    },
+    {
+      "stage": 1,
+      "key": "klammeraffe.fact.3",
+      "de": "Er hat fast keinen Daumen.",
+      "es": "Casi no tiene pulgar."
+    },
+    {
+      "stage": 1,
+      "key": "klammeraffe.fact.4",
+      "de": "Er lebt mit vielen anderen Affen zusammen.",
+      "es": "Vive con muchos otros monos."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Körper bis ca. 9 kg, Schwanz oft länger als der Körper",
+        "es": "hasta aprox. 9 kg; la cola a veces es más larga que el cuerpo"
+      },
+      "status": {
+        "de": "Stark gefährdet (IUCN: Endangered); die Unterart Ateles geoffroyi yucatanensis lebt auf der Halbinsel Yucatán",
+        "es": "En peligro (UICN: EN); la subespecie Ateles geoffroyi yucatanensis vive en la península de Yucatán"
+      }
+    },
+    "facts": [
+      {
+        "key": "klammeraffe.parent.1",
+        "hook": {
+          "de": "Der Name heißt „unvollständig“.",
+          "es": "El nombre quiere decir “imperfecto”."
+        },
+        "deeper": {
+          "de": "Die Gattung Ateles trägt ihren Namen wegen des verkümmerten Daumens. Dafür sind die Arme lang und der Schwanz kräftig: Er dient zum Greifen und Halten, wenn das Tier sich irgendwo festhält oder aufrecht Ausschau hält.",
+          "es": "El género Ateles se llama así por su pulgar atrofiado. A cambio tiene brazos largos y una cola fuerte que sirve para agarrarse y sostenerse, incluso cuando se para a vigilar."
+        },
+        "connection": null
+      },
+      {
+        "key": "klammeraffe.parent.2",
+        "hook": {
+          "de": "Eine große, wechselnde Gemeinschaft.",
+          "es": "Una comunidad grande y cambiante."
+        },
+        "deeper": {
+          "de": "Die Tiere leben in Gruppen mit etwa 20–42 Mitgliedern, die sich je nach Futterangebot immer wieder in kleinere Trupps aufteilen (fission-fusion). Sie fressen vor allem nahrhafte, große Früchte mit Samen.",
+          "es": "Viven en grupos de unos 20 a 42 individuos que se dividen y se juntan según la comida (fisión-fusión). Comen sobre todo frutas grandes, nutritivas y con semillas."
+        },
+        "connection": null
+      },
+      {
+        "key": "klammeraffe.parent.3",
+        "hook": {
+          "de": "Bedroht durch Abholzung und Jagd.",
+          "es": "Amenazado por la deforestación y la caza."
+        },
+        "deeper": {
+          "de": "Die IUCN führt die Art als stark gefährdet. Hauptgründe sind der Verlust des Lebensraums, die Jagd und der Handel mit jungen Tieren als Haustiere. Nach El-Niño-Jahren gehen die Bestände zurück, weil weniger Früchte wachsen.",
+          "es": "La UICN la clasifica en peligro. Las causas principales son la pérdida de hábitat, la caza y el comercio de crías como mascotas. Tras años de El Niño las poblaciones bajan porque hay menos fruta."
+        },
+        "connection": {
+          "de": "Wie der Jaguar braucht er große, zusammenhängende Wälder.",
+          "es": "Igual que el jaguar, necesita bosques grandes y continuos."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Arme und Beine siehst du? Und wie viele Schwänze?",
+        "Was frisst der Klammeraffe?",
+        "Kannst du dich auch mal ganz kopfüber hängen? Aber nur mit Mama oder Papa!"
+      ],
+      "es": [
+        "¿Cuántos brazos y piernas ves? ¿Y cuántas colas?",
+        "¿Qué come el mono araña?",
+        "¿Te puedes colgar de cabeza? ¡Pero solo con mamá o papá!"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Süden von Quintana Roo und in Yucatán gibt es Wälder mit Klammeraffen. Im Zoo könnt ihr sie beim Klettern beobachten.",
+      "es": "En el sur de Quintana Roo y en Yucatán hay selvas con monos araña. En el zoológico se les puede ver trepar."
+    }
+  },
+  "links": [
+    "jaguar",
+    "motmot"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Geoffroy%27s_spider_monkey",
+        "title": "Wikipedia – Geoffroy’s spider monkey (Ateles = imperfect, vestigial thumb, tail grips, groups of 20–42, Endangered, Yucatán subspecies)",
+        "supports": [
+          "klammeraffe.fact.1",
+          "klammeraffe.fact.3",
+          "klammeraffe.fact.4",
+          "klammeraffe.parent.1",
+          "klammeraffe.parent.2",
+          "klammeraffe.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://animaldiversity.org/accounts/Ateles_geoffroyi",
+        "title": "Animal Diversity Web – Ateles geoffroyi (frugivore, tail, fission–fusion groups)",
+        "supports": [
+          "klammeraffe.fact.1",
+          "klammeraffe.fact.2",
+          "klammeraffe.parent.1",
+          "klammeraffe.parent.2",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.biologicaldiversity.org/programs/climate_law_institute/350_reasons/species/GeoffreysSpiderMonkey.html",
+        "title": "Center for Biological Diversity – Geoffroy’s spider monkey (habitat loss, hunting and pet trade; endangered)",
+        "supports": [
+          "klammeraffe.parent.3",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

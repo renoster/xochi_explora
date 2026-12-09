@@ -38,6 +38,36 @@
           "x": 1335,
           "y": 860,
           "scale": 1.15
+        },
+        "murmeltier": {
+          "x": 720,
+          "y": 800,
+          "scale": 1.25
+        },
+        "edelweiss": {
+          "x": 800,
+          "y": 890,
+          "scale": 1.7
+        },
+        "hirschkaefer": {
+          "x": 600,
+          "y": 880,
+          "scale": 1.8
+        },
+        "biber": {
+          "x": 1030,
+          "y": 910,
+          "scale": 1.2
+        },
+        "steinadler": {
+          "x": 1250,
+          "y": 840,
+          "scale": 1.1
+        },
+        "apollofalter": {
+          "x": 880,
+          "y": 640,
+          "scale": 1.0
         }
       },
       "flyers": [
@@ -124,7 +154,8 @@
           "dur": 13,
           "delay": 2
         }
-      ]
+      ],
+      "src2": "D:/AI/xochi/out/s2-oberbayern-4.png"
     },
     "cancun": {
       "src": "D:/AI/xochi/out/cc606-hires-1.png",
@@ -168,8 +199,39 @@
           "x": 930,
           "y": 260,
           "scale": 1
+        },
+        "hoehlenfisch": {
+          "x": 620,
+          "y": 850,
+          "scale": 1.2
+        },
+        "mangrove": {
+          "x": 1250,
+          "y": 880,
+          "scale": 1.0
+        },
+        "jaguar": {
+          "x": 800,
+          "y": 965,
+          "scale": 1.1
+        },
+        "iguana": {
+          "x": 1110,
+          "y": 960,
+          "scale": 1.0
+        },
+        "klammeraffe": {
+          "x": 1150,
+          "y": 480,
+          "scale": 1.25
+        },
+        "manati": {
+          "x": 1010,
+          "y": 600,
+          "scale": 0.75
         }
-      }
+      },
+      "src2": "D:/AI/xochi/out/s2-cancun-3.png"
     },
     "loscabos": {
       "src": "D:/AI/xochi/out/lc505-hires-1.png",
@@ -213,6 +275,11 @@
           "x": 1250,
           "y": 770,
           "scale": 1
+        },
+        "grauwal": {
+          "x": 1190,
+          "y": 700,
+          "scale": 0.6
         }
       }
     },
@@ -429,6 +496,87 @@
       "height": 175,
       "sink": 6,
       "shadow": true
+    },
+    "jaguar": {
+      "src": "D:/AI/xochi/out/bn-jaguar-22-cutout.png",
+      "height": 150,
+      "sink": 4,
+      "shadow": true,
+      "drawn": true
+    },
+    "manati": {
+      "src": "D:/AI/xochi/out/bn2-manati-11-cutout.png",
+      "height": 120,
+      "drawn": true
+    },
+    "iguana": {
+      "src": "D:/AI/xochi/out/bn-iguana-66-cutout.png",
+      "height": 70,
+      "sink": 4,
+      "shadow": true,
+      "drawn": true
+    },
+    "mangrove": {
+      "src": "D:/AI/xochi/out/bn-mangrove-22-cutout.png",
+      "height": 260,
+      "sink": 8,
+      "drawn": true
+    },
+    "hoehlenfisch": {
+      "src": "D:/AI/xochi/out/bn3-hoehlenfisch-66-cutout.png",
+      "height": 50,
+      "drawn": true
+    },
+    "biber": {
+      "src": "D:/AI/xochi/out/bn2-biber-11-cutout.png",
+      "height": 100,
+      "sink": 4,
+      "shadow": true,
+      "drawn": true
+    },
+    "hirschkaefer": {
+      "src": "D:/AI/xochi/out/bn3-hirschkaefer-44-cutout.png",
+      "height": 45,
+      "sink": 4,
+      "shadow": true,
+      "drawn": true
+    },
+    "edelweiss": {
+      "src": "D:/AI/xochi/out/bn3-edelweiss-33-white.png",
+      "height": 90,
+      "sink": 6,
+      "drawn": true
+    },
+    "apollofalter": {
+      "src": "D:/AI/xochi/out/bn-apollofalter-22-clean.png",
+      "height": 60,
+      "drawn": true
+    },
+    "steinadler": {
+      "src": "D:/AI/xochi/out/bn-steinadler-55-cutout.png",
+      "height": 150,
+      "sink": 4,
+      "shadow": true,
+      "drawn": true
+    },
+    "murmeltier": {
+      "src": "D:/AI/xochi/out/bn-murmeltier-11-cutout.png",
+      "height": 90,
+      "sink": 4,
+      "shadow": true,
+      "drawn": true
+    },
+    "grauwal": {
+      "src": "D:/AI/xochi/out/bn3-grauwal-66-cutout.png",
+      "height": 190,
+      "drawn": true
+    },
+    "klammeraffe": {
+      "src": "D:/AI/xochi/out/km304-final-cutout.png",
+      "height": 150,
+      "sink": 4,
+      "shadow": false,
+      "drawn": true
     }
   }
 }

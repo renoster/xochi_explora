@@ -1,6 +1,6 @@
 # Testbericht · Xochi Explora
 
-**Stand:** 7. Dezember 2026 um 20:42 · **Version:** 246e6af (mit noch nicht gespeicherten Änderungen)
+**Stand:** 8. Dezember 2026 um 23:22 · **Version:** 0df4e23 (mit noch nicht gespeicherten Änderungen)
 
 **Gesamtergebnis: ✅ alles bestanden**
 
@@ -8,8 +8,8 @@
 
 | Bereich | Tests | Bestanden | Fehlgeschlagen | Dauer |
 |---|---:|---:|---:|---:|
-| Inhalte, Stimmen, Bilder, Logik (automatisch, ohne Browser) | 610 | 610 | 0 | 449 ms |
-| Echter Browser, iPad-Größen, ohne Internet | 49 | 49 | 0 | 842.0 s |
+| Inhalte, Stimmen, Bilder, Logik (automatisch, ohne Browser) | 740 | 740 | 0 | 493 ms |
+| Echter Browser, iPad-Größen, ohne Internet | 49 | 49 | 0 | 853.1 s |
 | Absichtlich eingebaute Fehler, die die Tests finden müssen | 18 | 18 | 0 | – |
 
 Zwei Dinge werden in jedem Browser-Test geprüft: Es passiert, was ein Kind sieht, **und** die Fehlerkonsole des Browsers bleibt leer.
@@ -20,8 +20,8 @@ Laufen in unter einer Sekunde, ohne Browser, und bei jedem Hochladen (siehe unte
 
 | Bereich | Was geprüft wird | Tests | Ergebnis |
 |---|---|---:|:---:|
-| **Bilder und Töne** | Alle Fotos, Aufnahmen, Geräusche, Gemälde, gezeichneten Bilder und Symbole, auf die die Inhalte zeigen, sind wirklich vorhanden. | 44 | ✅ |
-| **Inhalte** | Jede Tier- und Pflanzendatei ist vollständig: Namen, Texte und Fakten auf Deutsch und Spanisch, Quellen für jeden Fakt, Elternkarte, richtige Region, Platz in der Szene; die Spiele haben genug Tiere. | 289 | ✅ |
+| **Bilder und Töne** | Alle Fotos, Aufnahmen, Geräusche, Gemälde, gezeichneten Bilder und Symbole, auf die die Inhalte zeigen, sind wirklich vorhanden. | 57 | ✅ |
+| **Inhalte** | Jede Tier- und Pflanzendatei ist vollständig: Namen, Texte und Fakten auf Deutsch und Spanisch, Quellen für jeden Fakt, Elternkarte, richtige Region, Platz in der Szene; die Spiele haben genug Tiere. | 406 | ✅ |
 | **Ausgraben: Brett und Sand** | Das Brett fasst jeden Dino samt der vier verstreuten Knochen, nichts überdeckt sich; der Sand wird gemalt, weggewischt und gemessen (fertig bei gut der Hälfte). | 153 | ✅ |
 | **Ausgraben** | Alle 8 Skelette: genau 4 Teile, passen auf den Dino, stehen auf dem Boden, verdecken sich nicht, keine fehlerhaften Zahlen. | 63 | ✅ |
 | **Puzzle** | Die Puzzleteile passen an allen Kanten zusammen (je 40 zufällige Bretter pro Größe), alle 6 Größen, saubere Umrisse. | 23 | ✅ |
@@ -68,20 +68,20 @@ Die fertig gebaute App läuft in einem echten Chrome (Chrome/158.0.8127.108), im
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
-| ✅ | Oberbayern: alle 7 Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch | 7.1 s |  |
-| ✅ | Cancún: alle 8 Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch | 5.7 s |  |
-| ✅ | Los Cabos: alle 8 Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch | 5.7 s |  |
-| ✅ | Dino-Zeit: alle 8 Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch | 5.7 s |  |
+| ✅ | Oberbayern: alle 13 Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch | 9.8 s |  |
+| ✅ | Cancún: alle 14 Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch | 8.5 s |  |
+| ✅ | Los Cabos: alle 9 Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch | 6.2 s |  |
+| ✅ | Dino-Zeit: alle 8 Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch | 5.8 s |  |
 | ✅ | Gefundene Tiere bleiben nach dem Neuladen erhalten | 3.6 s |  |
 
 ### Suchspiel
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
-| ✅ | Oberbayern: fünf Runden bis zum Ende, dann „Zurück“ | 16.2 s | 12 clicks |
-| ✅ | Cancún: fünf Runden bis zum Ende, dann „Zurück“ | 15.7 s | 11 clicks |
-| ✅ | Los Cabos: fünf Runden bis zum Ende, dann „Zurück“ | 17.1 s | 14 clicks |
-| ✅ | Dino-Zeit: fünf Runden bis zum Ende, dann „Zurück“ | 16.2 s | 12 clicks |
+| ✅ | Oberbayern: fünf Runden bis zum Ende, dann „Zurück“ | 17.6 s | 15 clicks |
+| ✅ | Cancún: fünf Runden bis zum Ende, dann „Zurück“ | 16.1 s | 12 clicks |
+| ✅ | Los Cabos: fünf Runden bis zum Ende, dann „Zurück“ | 16.6 s | 13 clicks |
+| ✅ | Dino-Zeit: fünf Runden bis zum Ende, dann „Zurück“ | 18.5 s | 17 clicks |
 
 ### Geräusch-Spiel
 
@@ -89,31 +89,31 @@ Die fertig gebaute App läuft in einem echten Chrome (Chrome/158.0.8127.108), im
 |:-:|---|---:|---|
 | ✅ | Oberbayern: fünf Runden bis zum Ende | 12.4 s | 8 clicks |
 | ✅ | Cancún: fünf Runden bis zum Ende | 12.4 s | 8 clicks |
-| ✅ | Los Cabos: fünf Runden bis zum Ende | 13.7 s | 11 clicks |
-| ✅ | Dino-Zeit hat (noch) kein Geräusch-Spiel, denn kein Dino hat eine echte Aufnahme | 2.4 s |  |
+| ✅ | Los Cabos: fünf Runden bis zum Ende | 13.3 s | 10 clicks |
+| ✅ | Dino-Zeit hat (noch) kein Geräusch-Spiel, denn kein Dino hat eine echte Aufnahme | 2.5 s |  |
 
 ### „Wer wohnt wo?“
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
-| ✅ | Oberbayern: fünf Runden, falsche Antworten kosten nichts | 17.9 s | 3 Zuhause, 17 clicks |
-| ✅ | Cancún: fünf Runden, falsche Antworten kosten nichts | 17.1 s | 2 Zuhause, 16 clicks |
-| ✅ | Los Cabos: fünf Runden, falsche Antworten kosten nichts | 18.8 s | 3 Zuhause, 19 clicks |
-| ✅ | Dino-Zeit: fünf Runden, falsche Antworten kosten nichts | 18.8 s | 2 Zuhause, 18 clicks |
+| ✅ | Oberbayern: fünf Runden, falsche Antworten kosten nichts | 17.4 s | 3 Zuhause, 16 clicks |
+| ✅ | Cancún: fünf Runden, falsche Antworten kosten nichts | 18.4 s | 3 Zuhause, 18 clicks |
+| ✅ | Los Cabos: fünf Runden, falsche Antworten kosten nichts | 17.8 s | 3 Zuhause, 17 clicks |
+| ✅ | Dino-Zeit: fünf Runden, falsche Antworten kosten nichts | 19.3 s | 2 Zuhause, 19 clicks |
 
 ### Puzzle
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
 | ✅ | 6 Teile: ziehen, einrasten, Bild fertig, Xochi lobt | 6.9 s |  |
-| ✅ | 25 Teile: das größte Puzzle lässt sich ebenfalls lösen | 5.7 s |  |
+| ✅ | 25 Teile: das größte Puzzle lässt sich ebenfalls lösen | 5.8 s |  |
 | ✅ | Ein Puzzleteil, das zu weit weg losgelassen wird, rastet nicht ein | 2.8 s |  |
 
 ### Fossilien ausgraben
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
-| ✅ | Alle 8 Dinos: Sand wegwischen, Knochen zusammensetzen, der Dino erwacht | 73.2 s | 8 verschiedene Dinos |
+| ✅ | Alle 8 Dinos: Sand wegwischen, Knochen zusammensetzen, der Dino erwacht | 72.9 s | 8 verschiedene Dinos |
 | ✅ | Ein Knochen, der falsch losgelassen wird, geht an seinen Platz zurück (nichts geht kaputt) | 6.2 s |  |
 | ✅ | Das Sand-Wischen funktioniert nur im Sand-Feld und endet bei ungefähr der Hälfte | 3.3 s |  |
 
@@ -130,16 +130,16 @@ Die fertig gebaute App läuft in einem echten Chrome (Chrome/158.0.8127.108), im
 |:-:|---|---:|---|
 | ✅ | Der Zugang braucht 3 Sekunden Halten: ein kurzes Tippen öffnet nichts | 5.0 s |  |
 | ✅ | Nach 3 Sekunden Halten öffnet sich der Bereich; alle Reiter und beide Sprachen funktionieren | 7.5 s | Elternbereich / Área de papás |
-| ✅ | Die Elternkarte zeigt für jedes Tier Fakten und Quellen (alle 31, in beiden Sprachen) | 5.6 s |  |
-| ✅ | Die Spracheinstellung (Spanisch) wird gespeichert und überlebt das Neuladen | 5.6 s |  |
+| ✅ | Die Elternkarte zeigt für jedes Tier Fakten und Quellen (alle 44, in beiden Sprachen) | 5.6 s |  |
+| ✅ | Die Spracheinstellung (Spanisch) wird gespeichert und überlebt das Neuladen | 5.7 s |  |
 
 ### Gemalt und Gezeichnet
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
-| ✅ | Gemalter Stil: jede Region, jedes Spiel öffnet sich ohne Fehler | 40.8 s |  |
-| ✅ | Gezeichneter Stil: jede Region, jedes Spiel öffnet sich ohne Fehler | 40.7 s |  |
-| ✅ | Gezeichnet: das Ausgraben funktioniert auch hier (der Stegosaurus schaut richtig herum) | 10.8 s |  |
+| ✅ | Gemalter Stil: jede Region, jedes Spiel öffnet sich ohne Fehler | 40.6 s |  |
+| ✅ | Gezeichneter Stil: jede Region, jedes Spiel öffnet sich ohne Fehler | 40.8 s |  |
+| ✅ | Gezeichnet: das Ausgraben funktioniert auch hier (der Stegosaurus schaut richtig herum) | 11.1 s |  |
 
 ### Bildschirmgrößen (iPad)
 
@@ -148,46 +148,46 @@ Die fertig gebaute App läuft in einem echten Chrome (Chrome/158.0.8127.108), im
 | ✅ | iPad 9 (1024×768): nichts ragt heraus, keine zu kleinen Knöpfe, auf Karte, Szenen und allen Spielen | 52.9 s |  |
 | ✅ | iPad 10 / Air (1180×820): nichts ragt heraus, keine zu kleinen Knöpfe, auf Karte, Szenen und allen Spielen | 52.9 s |  |
 | ✅ | iPad Pro 11 (1194×834): nichts ragt heraus, keine zu kleinen Knöpfe, auf Karte, Szenen und allen Spielen | 52.9 s |  |
-| ✅ | iPad Pro 12,9 (1366×1024): nichts ragt heraus, keine zu kleinen Knöpfe, auf Karte, Szenen und allen Spielen | 53.0 s |  |
+| ✅ | iPad Pro 12,9 (1366×1024): nichts ragt heraus, keine zu kleinen Knöpfe, auf Karte, Szenen und allen Spielen | 52.9 s |  |
 | ✅ | Hochformat (iPad gedreht): die App stürzt nicht ab und bleibt bedienbar | 2.5 s |  |
 
 ### Ohne Internet (Flugzeugmodus)
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
-| ✅ | Nach dem ersten Laden steckt alles im Zwischenspeicher: Seite, Bilder, Stimmen, Geräusche | 1.6 s | 767 Dateien vorgehalten |
-| ✅ | Server aus, Internet weg: die App startet trotzdem und alle Spiele laufen mit Bild und Ton | 10.2 s | 767 Dateien offline verfügbar |
+| ✅ | Nach dem ersten Laden steckt alles im Zwischenspeicher: Seite, Bilder, Stimmen, Geräusche | 1.6 s | 990 Dateien vorgehalten |
+| ✅ | Server aus, Internet weg: die App startet trotzdem und alle Spiele laufen mit Bild und Ton | 11.8 s | 990 Dateien offline verfügbar |
 
 ### Robustheit
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
 | ✅ | Kaputter Speicher (ungültige Daten) lässt die App nicht abstürzen | 1.5 s |  |
-| ✅ | Wildes Drauftippen: 60 schnelle Tipps auf Tiere, Knöpfe und Xochi | 6.0 s |  |
+| ✅ | Wildes Drauftippen: 60 schnelle Tipps auf Tiere, Knöpfe und Xochi | 6.1 s |  |
 | ✅ | Mitten im Spiel zurück und gleich wieder hinein: keine hängenden Stimmen, keine Fehler | 5.7 s |  |
 | ✅ | Der Elternbereich lässt sich mitten in einer Geschichte öffnen und schließen | 7.5 s |  |
-| ✅ | Die Sitzungszeit: nach Ablauf kommt Xochis Abschied, nur Eltern können weiterspielen | 66.6 s |  |
+| ✅ | Die Sitzungszeit: nach Ablauf kommt Xochis Abschied, nur Eltern können weiterspielen | 66.7 s |  |
 
 ### Layout-Vergleich
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
-| ✅ | Alle Knöpfe, Sterne und Bretter sitzen wie im Referenzstand (±3 Pixel) | 5 ms | 255 Elemente auf 35 Bildschirmen |
+| ✅ | Alle Knöpfe, Sterne und Bretter sitzen wie im Referenzstand (±3 Pixel) | 2 ms | 259 Elemente auf 35 Bildschirmen |
 
 ### Kennzahlen
 
 | | Test | Dauer | Anmerkung |
 |:-:|---|---:|---|
-| ✅ | Größe und Ladezeit sind im Rahmen | 2.2 s | App 27.4 MB (Offline-Paket), Programm 180 kB gepackt, Start nach 709 ms |
+| ✅ | Größe und Ladezeit sind im Rahmen | 2.3 s | App 35.9 MB (Offline-Paket), Programm 204 kB gepackt, Start nach 722 ms |
 
 ## 3. Kennzahlen
 
 | Was | Wert | Grenze im Test |
 |---|---:|---:|
-| Offline-Paket (alles, was aufs iPad geladen wird) | 27.4 MB | 60 MB |
-| Programmcode, gepackt | 180 kB | 400 kB |
-| Start bis zum Startbildschirm | 709 ms | 4000 ms |
-| Dateien im Paket | 784 | – |
+| Offline-Paket (alles, was aufs iPad geladen wird) | 35.9 MB | 60 MB |
+| Programmcode, gepackt | 204 kB | 400 kB |
+| Start bis zum Startbildschirm | 722 ms | 4000 ms |
+| Dateien im Paket | 1007 | – |
 
 ## 4. Haben die Tests Zähne?
 

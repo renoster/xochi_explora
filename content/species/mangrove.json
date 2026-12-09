@@ -1,0 +1,189 @@
+{
+  "id": "mangrove",
+  "region": "cancun",
+  "kind": "plant",
+  "habitats": [
+    "coast",
+    "lagoon"
+  ],
+  "status": "protected",
+  "names": {
+    "de": "Rote Mangrove",
+    "es": "Mangle rojo",
+    "sci": "Rhizophora mangle"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "size": "big",
+    "colors": [
+      "green",
+      "brown"
+    ],
+    "diet": null,
+    "active": null
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist die Mangrove!",
+      "es": "¡Es el mangle!"
+    },
+    "hint": {
+      "de": "Am Ufer stehen Bäume auf Stelzen im Wasser!",
+      "es": "¡En la orilla hay árboles con zancos dentro del agua!"
+    },
+    "where": {
+      "de": "Wo ist die Mangrove?",
+      "es": "¿Dónde está el mangle?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "mangrove.fact.1",
+      "de": "Die Mangrove steht auf langen Wurzeln im Wasser.",
+      "es": "El mangle está sobre raíces largas dentro del agua."
+    },
+    {
+      "stage": 1,
+      "key": "mangrove.fact.2",
+      "de": "Ihre Wurzeln schützen die Küste vor Wellen.",
+      "es": "Sus raíces protegen la costa de las olas."
+    },
+    {
+      "stage": 1,
+      "key": "mangrove.fact.3",
+      "de": "Kleine Bäumchen wachsen schon am Baum und fallen dann ins Wasser.",
+      "es": "Arbolitos crecen ya en el árbol y luego caen al agua."
+    },
+    {
+      "stage": 1,
+      "key": "mangrove.fact.4",
+      "de": "Sie hält das Salz fast ganz draußen.",
+      "es": "Casi no deja pasar la sal."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Baum oder Strauch mit auffälligen Stelzwurzeln",
+        "es": "árbol o arbusto con raíces zancudas muy llamativas"
+      },
+      "status": {
+        "de": "Wächst an tropischen und subtropischen Küsten",
+        "es": "Crece en costas tropicales y subtropicales"
+      }
+    },
+    "facts": [
+      {
+        "key": "mangrove.parent.1",
+        "hook": {
+          "de": "Die Stelzwurzeln sind das Erkennungszeichen.",
+          "es": "Las raíces zancudas son su marca."
+        },
+        "deeper": {
+          "de": "Die Rote Mangrove erkennt man an ihren Stelzwurzeln (Rhizophoren). Sie stabilisieren das Ufer, bremsen die Kraft der Wellen und mindern so Schäden bei Erosion und Stürmen. Zwischen den Wurzeln sammelt sich organisches Material.",
+          "es": "El mangle rojo se reconoce por sus raíces zancudas (rizóforos). Estabilizan la orilla, frenan la fuerza de las olas y reducen daños por erosión y tormentas. Entre las raíces se acumula materia orgánica."
+        },
+        "connection": null
+      },
+      {
+        "key": "mangrove.parent.2",
+        "hook": {
+          "de": "Salzwasser trinken – ohne das Salz.",
+          "es": "Tomar agua salada sin la sal."
+        },
+        "deeper": {
+          "de": "Die Wurzeln halten mehr als 95 % des Salzes aus dem Meerwasser zurück. Quellen nennen leicht abweichende Werte; ein kleiner Rest wird über die Blätter ausgeschieden.",
+          "es": "Las raíces filtran más del 95 % de la sal del agua de mar. Las fuentes dan valores algo distintos; un poco de sal se elimina por las hojas."
+        },
+        "connection": null
+      },
+      {
+        "key": "mangrove.parent.3",
+        "hook": {
+          "de": "Die Samen keimen schon am Baum.",
+          "es": "Las semillas germinan ya en el árbol."
+        },
+        "deeper": {
+          "de": "Die Früchte keimen noch an der Mutterpflanze (Viviparie). Die stiftförmigen Keimlinge fallen ins Wasser und können bis zu einem Jahr treiben, bis sie einen geeigneten Platz zum Anwachsen finden.",
+          "es": "Los frutos germinan aún en la planta madre (viviparidad). Las plántulas en forma de lápiz caen al agua y pueden flotar hasta un año hasta encontrar un lugar donde enraizar."
+        },
+        "connection": {
+          "de": "Lagunen und Küsten bei Cancún haben solche Mangrovenwälder.",
+          "es": "Las lagunas y costas de Cancún tienen manglares así."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Wurzeln kannst du zählen?",
+        "Wohin fallen die kleinen Bäumchen?",
+        "Wer könnte sich zwischen den Wurzeln verstecken?"
+      ],
+      "es": [
+        "¿Cuántas raíces puedes contar?",
+        "¿A dónde caen los arbolitos?",
+        "¿Quién podría esconderse entre las raíces?"
+      ]
+    },
+    "realWorld": {
+      "de": "In den Lagunen bei Cancún und Isla Mujeres könnt ihr Mangroven vom Boot oder Steg aus anschauen, ohne die Wurzeln zu berühren.",
+      "es": "En las lagunas de Cancún e Isla Mujeres se pueden ver manglares desde una lancha o un muelle, sin tocar las raíces."
+    }
+  },
+  "links": [
+    "sacnicte",
+    "flamingo"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Rhizophora_mangle",
+        "title": "Wikipedia – Rhizophora mangle (prop roots, viviparous propagules, salt exclusion)",
+        "supports": [
+          "mangrove.fact.1",
+          "mangrove.fact.3",
+          "mangrove.fact.4",
+          "mangrove.parent.1",
+          "mangrove.parent.2",
+          "mangrove.parent.3"
+        ]
+      },
+      {
+        "url": "https://ask.ifas.ufl.edu/publication/FP502",
+        "title": "University of Florida IFAS – Rhizophora mangle: Red Mangrove (prop roots protect shorelines, seedlings)",
+        "supports": [
+          "mangrove.fact.2",
+          "mangrove.parent.1",
+          "mangrove.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.mcgill.ca/bioengineering-hyperbook/node/40",
+        "title": "McGill – PhysicsTrees: red mangrove roots dissipate wave forces",
+        "supports": [
+          "mangrove.fact.2",
+          "mangrove.parent.1"
+        ]
+      }
+    ]
+  }
+}

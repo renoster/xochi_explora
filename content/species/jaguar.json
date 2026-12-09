@@ -1,0 +1,193 @@
+{
+  "id": "jaguar",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": [
+    "jungle"
+  ],
+  "status": "near-threatened",
+  "names": {
+    "de": "Jaguar",
+    "es": "Jaguar",
+    "sci": "Panthera onca"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "sway",
+    "hop"
+  ],
+  "attributes": {
+    "size": "huge",
+    "colors": [
+      "yellow",
+      "black"
+    ],
+    "diet": "animals",
+    "active": null
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Jaguar!",
+      "es": "¡Es el jaguar!"
+    },
+    "hint": {
+      "de": "Im Dschungel schleicht eine große Katze mit Flecken!",
+      "es": "¡En la selva anda un gato grande con manchas!"
+    },
+    "where": {
+      "de": "Wo ist der Jaguar?",
+      "es": "¿Dónde está el jaguar?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "jaguar.fact.1",
+      "de": "Der Jaguar ist die größte Katze in Amerika!",
+      "es": "¡El jaguar es el gato más grande de América!"
+    },
+    {
+      "stage": 1,
+      "key": "jaguar.fact.2",
+      "de": "Sein Fell ist gelb mit schwarzen Flecken.",
+      "es": "Su pelaje es amarillo con manchas negras."
+    },
+    {
+      "stage": 1,
+      "key": "jaguar.fact.3",
+      "de": "Sein Biss ist ganz stark.",
+      "es": "Su mordida es muy fuerte."
+    },
+    {
+      "stage": 1,
+      "key": "jaguar.fact.4",
+      "de": "Er lebt im Dschungel, auch in Mexiko.",
+      "es": "Vive en la selva, también en México."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "etwa 45–113 kg (im Süden schwerer als im Norden)",
+        "es": "aprox. 45–113 kg (en el sur pesa más que en el norte)"
+      },
+      "status": {
+        "de": "Potenziell gefährdet (IUCN: Near Threatened), Bestand nimmt ab",
+        "es": "Casi amenazado (UICN: NT); su población disminuye"
+      }
+    },
+    "facts": [
+      {
+        "key": "jaguar.parent.1",
+        "hook": {
+          "de": "Die größte Katze Amerikas – und Nummer drei der Welt.",
+          "es": "El gato más grande de América, y el tercero del mundo."
+        },
+        "deeper": {
+          "de": "Nur Tiger und Löwe sind größer. Je weiter im Süden, desto größer die Tiere: Mittelamerikanische Jaguare sind im Schnitt kleiner als die in Südamerika.",
+          "es": "Solo el tigre y el león son más grandes. Mientras más al sur, más grandes: los jaguares de Centroamérica suelen ser más chicos que los de Sudamérica."
+        },
+        "connection": null
+      },
+      {
+        "key": "jaguar.parent.2",
+        "hook": {
+          "de": "Sein Biss ist im Verhältnis zur Größe der stärkste aller Großkatzen.",
+          "es": "Su mordida es, para su tamaño, la más fuerte de los felinos grandes."
+        },
+        "deeper": {
+          "de": "Das ist nach Angaben mehrerer Quellen so: Bezogen auf die Körpergröße beißt der Jaguar kräftiger zu als jede andere Großkatze.",
+          "es": "Según varias fuentes: en proporción a su tamaño, el jaguar muerde con más fuerza que cualquier otro felino grande."
+        },
+        "connection": null
+      },
+      {
+        "key": "jaguar.parent.3",
+        "hook": {
+          "de": "Nur noch eine Art, aber weniger Tiere als früher.",
+          "es": "Hoy una sola especie, pero con menos animales que antes."
+        },
+        "deeper": {
+          "de": "Seit 2017 führt die IUCN den Jaguar ohne Unterarten; früher gab es auch eine Unterart aus Yucatán. Er gilt als potenziell gefährdet, und der WWF schätzt, dass die Bestände seit 1990 um mindestens 20–25 % geschrumpft sind.",
+          "es": "Desde 2017 la UICN lo trata sin subespecies; antes se distinguía una de Yucatán. Se considera casi amenazado, y el WWF calcula que desde 1990 las poblaciones bajaron al menos 20–25 %."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Flecken siehst du?",
+        "Welche Katze kennst du noch? Ist sie kleiner oder größer?",
+        "Wo wohnt der Jaguar: im Dschungel oder im Meer?"
+      ],
+      "es": [
+        "¿Cuántas manchas ves?",
+        "¿Qué otro gato conoces? ¿Es más chico o más grande?",
+        "¿Dónde vive el jaguar: en la selva o en el mar?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Zoo oder auf Fotos aus Mexiko könnt ihr nach den Flecken schauen: Beim Jaguar sind es Rosetten mit Punkten in der Mitte.",
+      "es": "En el zoológico o en fotos de México pueden fijarse en las manchas: en el jaguar son rosetas con puntitos en el centro."
+    }
+  },
+  "links": [
+    "pfauentruthuhn",
+    "klammeraffe"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/jaguar",
+        "title": "National Geographic – Jaguar facts (weight 100–250 lb, spotted coat, largest cat of the Americas)",
+        "supports": [
+          "jaguar.fact.1",
+          "jaguar.fact.2",
+          "jaguar.parent.1",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.livescience.com/27301-jaguars.html",
+        "title": "Live Science – Jaguar facts: biggest cat in the Americas (bite force relative to size, third-largest cat)",
+        "supports": [
+          "jaguar.fact.1",
+          "jaguar.fact.3",
+          "jaguar.parent.1",
+          "jaguar.parent.2"
+        ]
+      },
+      {
+        "url": "https://fws.gov/species/jaguar-panthera-onca",
+        "title": "U.S. Fish and Wildlife Service – Jaguar (weight range, range from Mexico southwards)",
+        "supports": [
+          "jaguar.fact.4",
+          "jaguar.parent.1",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Jaguar",
+        "title": "Wikipedia – Jaguar (IUCN Near Threatened since 2002, monotypic since 2017, size grows north to south, WWF decline 20–25 % since 1990)",
+        "supports": [
+          "jaguar.parent.1",
+          "jaguar.parent.3",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

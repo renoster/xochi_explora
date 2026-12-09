@@ -1,0 +1,186 @@
+{
+  "id": "hirschkaefer",
+  "region": "oberbayern",
+  "kind": "animal",
+  "habitats": [
+    "forest"
+  ],
+  "status": "endangered",
+  "names": {
+    "de": "Hirschkäfer",
+    "es": "Ciervo volante",
+    "sci": "Lucanus cervus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "hop",
+    "wiggle"
+  ],
+  "attributes": {
+    "size": "tiny",
+    "colors": [
+      "brown",
+      "black"
+    ],
+    "diet": "nectar",
+    "active": "night"
+  },
+  "seasons": [
+    "summer"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Hirschkäfer!",
+      "es": "¡Es el ciervo volante!"
+    },
+    "hint": {
+      "de": "Am alten Eichenstamm sitzt ein Käfer mit einem Geweih!",
+      "es": "¡En el viejo tronco de roble hay un escarabajo con cuernos de venado!"
+    },
+    "where": {
+      "de": "Wo ist der Hirschkäfer?",
+      "es": "¿Dónde está el ciervo volante?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "hirschkaefer.fact.1",
+      "de": "Der Hirschkäfer hat ein Geweih wie ein Hirsch.",
+      "es": "El ciervo volante tiene cuernos como un venado."
+    },
+    {
+      "stage": 1,
+      "key": "hirschkaefer.fact.2",
+      "de": "Das Geweih sind eigentlich seine großen Kiefer.",
+      "es": "Sus “cuernos” son en realidad sus mandíbulas grandes."
+    },
+    {
+      "stage": 1,
+      "key": "hirschkaefer.fact.3",
+      "de": "Als Baby lebt er viele Jahre im alten Holz.",
+      "es": "De bebé vive muchos años dentro de madera vieja."
+    },
+    {
+      "stage": 1,
+      "key": "hirschkaefer.fact.4",
+      "de": "Er braucht alte Bäume, am liebsten Eichen.",
+      "es": "Necesita árboles viejos, sobre todo robles."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Käfer etwa 2,5–7,5 cm; Larve zuletzt 10–12 cm",
+        "es": "escarabajo de aprox. 2.5–7.5 cm; la larva llega a 10–12 cm"
+      },
+      "status": {
+        "de": "In Deutschland stark gefährdet (Rote Liste Kategorie 2); weniger Alt- und Totholz im Wald",
+        "es": "En Alemania muy amenazado (Lista Roja, categoría 2); hay menos madera vieja y muerta en los bosques"
+      }
+    },
+    "facts": [
+      {
+        "key": "hirschkaefer.parent.1",
+        "hook": {
+          "de": "Viele Jahre als Larve, wenige Wochen als Käfer.",
+          "es": "Muchos años de larva, pocas semanas de escarabajo."
+        },
+        "deeper": {
+          "de": "Die Larve lebt meist 5–8 Jahre (mindestens drei, je nach Futter bis sechs) in morschem, feuchtem, verpilztem Holz, vor allem von Eichen. Je besser das Futter, desto größer der spätere Käfer. Die Verpuppung findet im Herbst des letzten Larvenjahres statt, der fertige Käfer überwintert im Boden.",
+          "es": "La larva vive casi siempre 5–8 años (como mínimo tres y según la comida hasta seis) en madera podrida, húmeda y con hongos, sobre todo de roble. Mientras mejor la comida, más grande será el escarabajo. Se vuelve pupa en otoño de su último año y el adulto pasa el invierno bajo tierra."
+        },
+        "connection": null
+      },
+      {
+        "key": "hirschkaefer.parent.2",
+        "hook": {
+          "de": "Das „Geweih“ sind Kiefer.",
+          "es": "El “cuerno” es la mandíbula."
+        },
+        "deeper": {
+          "de": "Bei den Männchen sind die Oberkiefer (Mandibeln) zu geweihartigen Zangen verlängert. Sie dienen vor allem Rivalenkämpfen. Weibchen haben deutlich kleinere Mundwerkzeuge.",
+          "es": "En los machos las mandíbulas superiores se alargaron como cuernos de venado. Sirven sobre todo para pelear con rivales. Las hembras tienen piezas bucales mucho más chicas."
+        },
+        "connection": null
+      },
+      {
+        "key": "hirschkaefer.parent.3",
+        "hook": {
+          "de": "Stark gefährdet – wegen fehlender alter Bäume.",
+          "es": "Muy amenazado por la falta de árboles viejos."
+        },
+        "deeper": {
+          "de": "In Deutschland steht der Hirschkäfer auf der Roten Liste (Kategorie 2, „stark gefährdet“). Das Bundesamt für Naturschutz nennt als Hauptgrund weniger Alt- und Totholz in den Wäldern.",
+          "es": "En Alemania el ciervo volante está en la Lista Roja (categoría 2, “muy amenazado”). La oficina federal de conservación señala como causa principal que hay menos madera vieja y muerta en los bosques."
+        },
+        "connection": {
+          "de": "Alte, morsche Baumstümpfe sind auch für andere Waldtiere wichtig.",
+          "es": "Los tocones viejos y podridos también importan para otros animales del bosque."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wofür braucht ein Hirsch sein Geweih? Und der Käfer?",
+        "Wie viele Beine hat er?",
+        "Warum sind alte Baumstümpfe im Wald wichtig?"
+      ],
+      "es": [
+        "¿Para qué usa un venado sus cuernos? ¿Y el escarabajo?",
+        "¿Cuántas patas tiene?",
+        "¿Por qué son importantes los tocones viejos en el bosque?"
+      ]
+    },
+    "realWorld": {
+      "de": "Ein alter Baumstumpf im Wald kann Zuhause für Hirschkäfer-Larven sein. Lasst ihn dort liegen; Totholz ist wertvoll.",
+      "es": "Un tocón viejo en el bosque puede ser el hogar de larvas de ciervo volante. Déjenlo ahí: la madera muerta es valiosa."
+    }
+  },
+  "links": [
+    "auerhuhn",
+    "biber"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://www.nabu.de/natur-und-artenwissen/insekten/insektenportraets/brummender-geweihtraeger-mit-vorliebe-fuer-eichensaft",
+        "title": "NABU – Der Hirschkäfer im Porträt (Larve in altem Eichenholz, Käfergröße)",
+        "supports": [
+          "hirschkaefer.fact.1",
+          "hirschkaefer.fact.3",
+          "hirschkaefer.fact.4",
+          "hirschkaefer.parent.1",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://www.lubw.baden-wuerttemberg.de/documents/10184/396032/luc_cer.pdf/4e2fe2fc-8962-482d-bb0e-20d292e7d78e",
+        "title": "LUBW Baden-Württemberg – Lucanus cervus (Larvenstadium mindestens drei bis sechs Jahre, Geweih = Mandibeln)",
+        "supports": [
+          "hirschkaefer.fact.2",
+          "hirschkaefer.parent.1",
+          "hirschkaefer.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.planet-wissen.de/natur/tierwelt/tiere_im_wald/pwiederhirschkaefer100.html",
+        "title": "Planet Wissen – Der Hirschkäfer (5–8 Jahre Entwicklung, Larven 100–120 mm, Rote Liste Kategorie 2)",
+        "supports": [
+          "hirschkaefer.fact.3",
+          "hirschkaefer.parent.1",
+          "hirschkaefer.parent.3",
+          "profile.size",
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

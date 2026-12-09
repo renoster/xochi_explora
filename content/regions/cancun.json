@@ -64,6 +64,47 @@
       "x": 1380,
       "y": 810,
       "scale": 0.9
+    },
+    {
+      "id": "hoehlenfisch",
+      "x": 700,
+      "y": 850,
+      "scale": 2.0,
+      "page": 2
+    },
+    {
+      "id": "mangrove",
+      "x": 1250,
+      "y": 880,
+      "scale": 1.0,
+      "page": 2
+    },
+    {
+      "id": "jaguar",
+      "x": 330,
+      "y": 905,
+      "scale": 1.2,
+      "page": 2
+    },
+    {
+      "id": "iguana",
+      "x": 900,
+      "y": 925,
+      "scale": 1.0,
+      "page": 2
+    },
+    {
+      "id": "klammeraffe",
+      "x": 1000,
+      "y": 740,
+      "scale": 0.9,
+      "page": 2
+    },
+    {
+      "id": "manati",
+      "x": 1000,
+      "y": 650,
+      "scale": 0.9
     }
   ]
 }

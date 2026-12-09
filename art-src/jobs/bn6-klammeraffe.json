@@ -1,0 +1,26 @@
+{
+  "name": "bn6-klammeraffe",
+  "template": "D:/AI/xochi/sk-bn-klammeraffe2.png",
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific mammal plate, precise fine ink linework with delicate watercolor wash, a Geoffroy's spider monkey Ateles geoffroyi hanging below a thin horizontal branch, holding on with one long raised arm and its one single long thin prehensile tail wrapped around the branch, very slim body, extremely long thin arms and legs dangling, small round head, dark grey-black bare face with pale rings around the eyes and a pale muzzle, golden reddish-brown fur on the body, darker brown limbs, black hands and feet, calm gentle face, exactly two arms and two legs, whole animal and the bare branch visible, nothing else in the picture, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, watermark, frame, border, cropped, background scenery, leaves, tree trunk, paper texture, sepia, low quality, multiple animals, open mouth, bared teeth, chimpanzee, gorilla, gibbon, owl monkey, big round eyes, fat body, round belly, pink belly, cut off tail, tail leaving the picture, white face, stiff pose, plants, leaves, twigs, flowers, ferns, moss, second tail, bushy tail, fluffy tail, extra limbs, extra arms, extra legs, red eyes, glowing eyes, snake, signature, caption, handwriting",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308
+  ],
+  "steps": 32,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0.75,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "cutout": true,
+  "controlEnd": 0.65
+}

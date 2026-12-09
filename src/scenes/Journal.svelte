@@ -48,7 +48,7 @@
         {/each}
       </nav>
     {/if}
-    <div class="grid" style="--cols:{list.length > 6 ? 4 : 3}">
+    <div class="grid" style="--cols:{list.length > 12 ? 5 : list.length > 6 ? 4 : 3}; --cell:{list.length > 12 ? 21 : 30}vh">
       {#each list as sp (sp.id)}
         <button class="cell" class:pop={popId === sp.id} onclick={() => tap(sp)} aria-label={sp.names.de}>
           <Sticker {sp} hidden={!(sp.id in progress.found)} photo={!!flipped[sp.id]} />
@@ -107,9 +107,11 @@
     gap: 2.5vh 2.5vw;
     align-content: center;
     justify-items: center;
+    overflow-y: auto; /* safety net: never lose a sticker below the page edge */
+    min-height: 0;
   }
   .cell {
-    width: min(100%, 30vh);
+    width: min(100%, var(--cell, 30vh));
     border: none;
     background: none;
     padding: 0;

@@ -13,6 +13,8 @@ export interface PaintedSpecies {
 }
 export interface PaintedRegion {
   bg: string;
+  /** Background of the second screen (regions with many species). */
+  bg2?: string;
   /** Species positions in the painted scene (they differ from the drawn one). */
   place: Record<string, Omit<Placement, 'id'>>;
   /** Little painted creatures that only fly about (butterflies), with their flight paths. */

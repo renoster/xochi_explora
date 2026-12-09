@@ -41,15 +41,26 @@ for (const [id, s] of Object.entries(recipe.species ?? {})) {
 for (const [id, r] of Object.entries(recipe.regions ?? {})) {
   const file = `art/${id}.webp`;
   await sharp(r.src).resize(2400, 1500, { fit: 'cover' }).webp({ quality: 80 }).toFile(P('public', file));
+  let bg2;
+  if (r.src2) {
+    bg2 = `art/${id}-2.webp`;
+    await sharp(r.src2).resize(2400, 1500, { fit: 'cover' }).webp({ quality: 80 }).toFile(P('public', bg2));
+  }
   const flyers = [];
   for (const [n, f] of (r.flyers ?? []).entries()) {
     const src = `art/${id}-fly-${n}.webp`;
     await sharp(await clean(f.src)).resize(160, 160, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 84 }).toFile(P('public', src));
     flyers.push({ ...f, src });
   }
-  out.regions[id] = { bg: file, place: r.place, ...(flyers.length ? { flyers } : {}) };
+  out.regions[id] = { bg: file, ...(bg2 ? { bg2 } : {}), place: r.place, ...(flyers.length ? { flyers } : {}) };
   console.log(`🏞  ${id}: ${Object.keys(r.place).length} places, ${flyers.length} flyers`);
 }
+
+// Species with "drawn": true have no hand-drawn SVG: the simple "Zeichnungen" look shows their painting too (src/species/art/drawn.json).
+const drawnFile = P('src/species/art/drawn.json');
+const drawnJson = JSON.parse(await readFile(drawnFile, 'utf8'));
+for (const [id, s] of Object.entries(recipe.species ?? {})) if (s.drawn) drawnJson[id] = { src: out.species[id].src, box: out.species[id].box };
+await writeFile(drawnFile, JSON.stringify(drawnJson, null, 2) + '\n');
 
 await writeFile(P('content/painted.json'), JSON.stringify(out, null, 2) + '\n');
 console.log('-> content/painted.json');

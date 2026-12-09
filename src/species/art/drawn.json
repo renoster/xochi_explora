@@ -70,5 +70,122 @@
       320,
       175
     ]
+  },
+  "jaguar": {
+    "src": "art/jaguar.webp",
+    "box": [
+      -102,
+      -146,
+      203,
+      150
+    ]
+  },
+  "manati": {
+    "src": "art/manati.webp",
+    "box": [
+      -172,
+      -120,
+      343,
+      120
+    ]
+  },
+  "iguana": {
+    "src": "art/iguana.webp",
+    "box": [
+      -35,
+      -66,
+      70,
+      70
+    ]
+  },
+  "mangrove": {
+    "src": "art/mangrove.webp",
+    "box": [
+      -127,
+      -252,
+      253,
+      260
+    ]
+  },
+  "hoehlenfisch": {
+    "src": "art/hoehlenfisch.webp",
+    "box": [
+      -72,
+      -50,
+      144,
+      50
+    ]
+  },
+  "biber": {
+    "src": "art/biber.webp",
+    "box": [
+      -103,
+      -96,
+      205,
+      100
+    ]
+  },
+  "hirschkaefer": {
+    "src": "art/hirschkaefer.webp",
+    "box": [
+      -18,
+      -41,
+      35,
+      45
+    ]
+  },
+  "edelweiss": {
+    "src": "art/edelweiss.webp",
+    "box": [
+      -26,
+      -84,
+      52,
+      90
+    ]
+  },
+  "apollofalter": {
+    "src": "art/apollofalter.webp",
+    "box": [
+      -39,
+      -60,
+      78,
+      60
+    ]
+  },
+  "steinadler": {
+    "src": "art/steinadler.webp",
+    "box": [
+      -65,
+      -146,
+      130,
+      150
+    ]
+  },
+  "murmeltier": {
+    "src": "art/murmeltier.webp",
+    "box": [
+      -32,
+      -86,
+      63,
+      90
+    ]
+  },
+  "grauwal": {
+    "src": "art/grauwal.webp",
+    "box": [
+      -245,
+      -190,
+      489,
+      190
+    ]
+  },
+  "klammeraffe": {
+    "src": "art/klammeraffe.webp",
+    "box": [
+      -85,
+      -146,
+      170,
+      150
+    ]
   }
 }

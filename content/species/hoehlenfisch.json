@@ -1,0 +1,191 @@
+{
+  "id": "hoehlenfisch",
+  "region": "cancun",
+  "kind": "animal",
+  "habitats": [
+    "cenote"
+  ],
+  "sortHomes": [
+    "water"
+  ],
+  "status": "near-threatened",
+  "names": {
+    "de": "Mexikanischer Blindfisch",
+    "es": "Brótula ciega mexicana",
+    "sci": "Typhliasina pearsei"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "bubbles"
+  },
+  "anim": [
+    "swim",
+    "wiggle"
+  ],
+  "attributes": {
+    "size": "tiny",
+    "colors": [
+      "white",
+      "pink"
+    ],
+    "diet": "shrimp",
+    "active": null
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Blindfisch!",
+      "es": "¡Es el pez ciego!"
+    },
+    "hint": {
+      "de": "Tief unten in der Cenote schwimmt ein kleiner Fisch ohne Augen!",
+      "es": "¡Muy abajo en el cenote nada un pececito sin ojos!"
+    },
+    "where": {
+      "de": "Wo ist der Blindfisch?",
+      "es": "¿Dónde está el pez ciego?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "hoehlenfisch.fact.1",
+      "de": "Er hat keine Augen.",
+      "es": "No tiene ojos."
+    },
+    {
+      "stage": 1,
+      "key": "hoehlenfisch.fact.2",
+      "de": "Er lebt im Dunkeln, tief in der Cenote.",
+      "es": "Vive en la oscuridad, muy hondo en el cenote."
+    },
+    {
+      "stage": 1,
+      "key": "hoehlenfisch.fact.3",
+      "de": "Er ist kleiner als ein Bleistift.",
+      "es": "Es más chico que un lápiz."
+    },
+    {
+      "stage": 1,
+      "key": "hoehlenfisch.fact.4",
+      "de": "Er jagt kleine Krebse im Dunkeln.",
+      "es": "Caza camaroncitos en la oscuridad."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "höchstens knapp 10 cm lang",
+        "es": "mide menos de 10 cm como máximo"
+      },
+      "status": {
+        "de": "Potenziell gefährdet (IUCN: Near Threatened); nur in Höhlen und Cenoten auf Yucatán, selten beobachtet",
+        "es": "Casi amenazado (UICN: NT); solo en cuevas y cenotes de Yucatán, rara vez visto"
+      }
+    },
+    "facts": [
+      {
+        "key": "hoehlenfisch.parent.1",
+        "hook": {
+          "de": "Ein Fisch ohne Augen in den Cenoten.",
+          "es": "Un pez sin ojos en los cenotes."
+        },
+        "deeper": {
+          "de": "Der Mexikanische Blindfisch hat keine sichtbaren Augen; am Kopf sitzen stattdessen Papillen und Hohlräume mit Sinnesorganen. Er lebt in den Cenoten und im Grundwasser der Halbinsel Yucatán bei 23–27 °C. Der Artname ehrt den Ökologen Arthur Sperry Pearse, der das erste Tier sammelte.",
+          "es": "El pez ciego mexicano no tiene ojos visibles; en la cabeza tiene papilas y cavidades con órganos sensoriales. Vive en los cenotes y en el agua subterránea de la península de Yucatán, a 23–27 °C. El nombre honra al ecólogo Arthur Sperry Pearse, que recolectó el primer ejemplar."
+        },
+        "connection": null
+      },
+      {
+        "key": "hoehlenfisch.parent.2",
+        "hook": {
+          "de": "Der Jäger des Grundwassers.",
+          "es": "El cazador del agua subterránea."
+        },
+        "deeper": {
+          "de": "Er gilt als Spitzenräuber seines Lebensraums und frisst Krebstiere wie Garnelen und Mysiden. Er bekommt lebende Junge: Neugeborene sind hellgelb und etwa 20 mm lang. Man sieht höchstens zwei Tiere gleichzeitig, und nur an wenigen Orten.",
+          "es": "Es el depredador principal de su hábitat y come crustáceos como camarones y misidáceos. Es vivíparo: las crías nacen amarillo claro y miden unos 20 mm. Rara vez se ven más de dos a la vez y solo en pocos lugares."
+        },
+        "connection": {
+          "de": "Das Cenoten-Wasser gehört zum selben Grundwasser, in dem auch der Blinde Schlangenaal lebt.",
+          "es": "El agua de los cenotes es la misma agua subterránea donde vive la anguila ciega."
+        }
+      },
+      {
+        "key": "hoehlenfisch.parent.3",
+        "hook": {
+          "de": "Vorsicht beim Namen.",
+          "es": "Ojo con el nombre."
+        },
+        "deeper": {
+          "de": "Quellen führen die Art unter Typhliasina pearsei, Ogilbia pearsei oder Typhlias pearsei. Nicht verwechseln mit dem Blinden Höhlensalmler (Astyanax mexicanus), der in Höhlen im Nordosten Mexikos lebt, nicht in den Cenoten von Yucatán.",
+          "es": "Las fuentes la llaman Typhliasina pearsei, Ogilbia pearsei o Typhlias pearsei. No confundir con el pez ciego Astyanax mexicanus, que vive en cuevas del noreste de México, no en los cenotes de Yucatán."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie kann ein Fisch ohne Augen finden, was er fressen will?",
+        "Wie dunkel ist es tief in einer Höhle?",
+        "Was bräuchtest du, um dort zu sehen?"
+      ],
+      "es": [
+        "¿Cómo encuentra comida un pez sin ojos?",
+        "¿Qué tan oscuro está en el fondo de una cueva?",
+        "¿Qué necesitarías para ver ahí?"
+      ]
+    },
+    "realWorld": {
+      "de": "Cenoten wie Gran Cenote oder Dos Ojos bei Tulum sind Teil des Grundwassersystems, in dem der Blindfisch lebt. Er ist aber so selten, dass man ihm kaum begegnet.",
+      "es": "Cenotes como el Gran Cenote o Dos Ojos, cerca de Tulum, forman parte del sistema de agua subterránea donde vive el pez ciego. Pero es tan raro que casi nunca se le ve."
+    }
+  },
+  "links": [
+    "sacnicte",
+    "manati"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Mexican_blind_brotula",
+        "title": "Wikipedia – Mexican blind brotula (no eyes, cenotes and aquifers of Yucatán, 23–27 °C, apex predator, viviparous, named for Arthur S. Pearse)",
+        "supports": [
+          "hoehlenfisch.fact.1",
+          "hoehlenfisch.fact.2",
+          "hoehlenfisch.fact.4",
+          "hoehlenfisch.parent.1",
+          "hoehlenfisch.parent.2",
+          "hoehlenfisch.parent.3",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.fishbase.se/summary/6213",
+        "title": "FishBase – Typhliasina pearsei, Mexican blind brotula (max. 9.7 cm SL, IUCN Near Threatened)",
+        "supports": [
+          "hoehlenfisch.fact.3",
+          "hoehlenfisch.parent.2",
+          "profile.size",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11036076/",
+        "title": "PubMed Central – Sensing in the dark: lateral line of blind Astyanax mexicanus (cave populations of A. mexicanus are in northeastern Mexico)",
+        "supports": [
+          "hoehlenfisch.parent.3"
+        ]
+      }
+    ]
+  }
+}
