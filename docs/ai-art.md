@@ -135,3 +135,13 @@ Alpine ibex for Oberbayern; biznaga, blue-footed booby, Sally Lightfoot crab, ro
 - Full reef `pm-full` 22 (and 11 for the finale "today", with kaiserfisch, golfina and mobula rising in), quiet reef `pm-empty` 55 (shown dimmed), boats resting on the village beach `pm-rest` 55, young fish `pm-small` 11.
 - The big fish: the first round painted only sea turtles; `pm-big2` (groupers, jacks, a ray) seed 444. The spoken line names only groupers and rays, to match the picture.
 - Button icon: `ui-fish` seed 2.
+
+## Bartgeier story (Oberbayern)
+
+"Der Bartgeier kommt zurück" (story `geier`). Jobs from `art-src/tools/geier-jobs.cjs`, exported as `bg` entries `geier-*`:
+
+- SDXL cannot paint a bearded vulture: asked for one, it painted orange songbirds (`gy-past`) and crows (`gy-niche`). So the pictures have no vultures, and the story flies the species painting `bartgeier` over them as actors (several per page; the actor list is keyed by index, so one animal may appear twice).
+- Mountains without birds `gy-empty`: 22 (long ago, three vultures), 44 (the empty sky, dimmed), 33 (learning to fly), 55 (today, with murmeltier, steinbock and bartgeier).
+- Chick in a nest `gy-chick` 11; the rock niche with an empty nest `gy-niche2` 55, two vultures fly towards it.
+- Button icon: `ui-feather` seed 1 (the model always paints several feathers).
+- The facts follow the Bartgeier parent card: wrongly blamed for stealing lambs and hunted out of the Alps; bred in zoos; released since 2021 by LBV and Nationalpark Berchtesgaden from a niche in the Klausbachtal, Wally and Bavaria first, fed unseen so they stay wild. The story leaves out the children myth and shows no hunters.

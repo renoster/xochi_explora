@@ -5,7 +5,10 @@
   // sie nicht mehr". The pictures turn by themselves; at the end: again or back.
   // "Das Meer ruht sich aus" (Los Cabos): Cabo Pulmo. The reef was fished almost empty, the village stopped
   // fishing (national park since 1995), the small and then the big fish came back: today there is more than five
-  // times as much fish (Aburto-Oropeza et al. 2011). Calm too: no nets full of fish. Which region tells which: stories.ts.
+  // times as much fish (Aburto-Oropeza et al. 2011). Calm too: no nets full of fish.
+  // "Der Bartgeier kommt zurück" (Oberbayern): people wrongly blamed it for stealing lambs and hunted it until it was
+  // gone from the Alps (early 20th century); bred in zoos, released since 2021 by LBV and Nationalpark Berchtesgaden
+  // from a rock niche in the Klausbachtal (Wally and Bavaria first), fed unseen. No hunters shown. Which region tells which: stories.ts.
   // The scene paintings are used in both art styles; the animals follow the parent setting (artOf).
   import { onDestroy, onMount } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
@@ -75,8 +78,50 @@
     }
   ];
 
+  // The picture model cannot paint a bearded vulture (it paints songbirds and crows), so the vultures in the sky
+  // are the species painting itself, flying over empty mountain pictures.
+  const geier: Page[] = [
+    { bg: painted.regions.oberbayern.bg, line: 'geierPlace', sfx: 'whoosh' },
+    {
+      bg: bg['geier-past'],
+      line: 'geierPast',
+      sfx: 'whoosh',
+      actors: [
+        { id: 'bartgeier', x: 560, y: 380, h: 220, delay: 0 },
+        { id: 'bartgeier', x: 1120, y: 260, h: 150, delay: 1.2 },
+        { id: 'bartgeier', x: 1380, y: 420, h: 110, delay: 2.2 }
+      ]
+    },
+    { bg: bg['geier-empty'], line: 'geierEmpty', dim: true },
+    { bg: bg['geier-chick'], line: 'geierChick', sfx: 'chirp' },
+    {
+      bg: bg['geier-niche'],
+      line: 'geierNiche',
+      actors: [
+        { id: 'bartgeier', x: 520, y: 360, h: 170, delay: 0.6 },
+        { id: 'bartgeier', x: 860, y: 250, h: 140, delay: 2.4 }
+      ]
+    },
+    {
+      bg: bg['geier-fly'],
+      line: 'geierFly',
+      sfx: 'whoosh',
+      actors: [{ id: 'bartgeier', x: 800, y: 420, h: 300, delay: 0 }]
+    },
+    {
+      bg: bg['geier-today'],
+      line: 'geierToday',
+      sfx: 'sparkle',
+      actors: [
+        { id: 'murmeltier', x: 520, y: 900, h: 150, delay: 0 },
+        { id: 'steinbock', x: 900, y: 900, h: 260, delay: 2.2 },
+        { id: 'bartgeier', x: 1250, y: 420, h: 230, delay: 3.6 }
+      ]
+    }
+  ];
+
   // svelte-ignore state_referenced_locally (a story never changes while it is open)
-  const pages: Page[] = story === 'pulmo' ? pulmo : asteroid;
+  const pages: Page[] = { asteroid, pulmo, geier }[story];
 
   let page = $state(0);
   let done = $state(false);
@@ -137,7 +182,7 @@
       <img src={base + pages[page].bg} alt="" draggable="false" />
       {#if pages[page].actors}
         <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          {#each pages[page].actors ?? [] as a (a.id)}
+          {#each pages[page].actors ?? [] as a, i (i)}
             {@const Art = artOf(a.id)}
             <g transform="translate({a.x} {a.y}) scale({sizeOf(a)})">
               <g class="actor" style="animation-delay: {a.delay}s">

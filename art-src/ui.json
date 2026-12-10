@@ -16,7 +16,8 @@
     "lens": "D:/AI/xochi/out/ui-lens-2-cutout.png",
     "star": "D:/AI/xochi/out/ui-star-2-cutout.png",
     "comet": "D:/AI/xochi/out/ui-comet-5-cutout.png",
-    "fish": "D:/AI/xochi/out/ui-fish-2-cutout.png"
+    "fish": "D:/AI/xochi/out/ui-fish-2-cutout.png",
+    "feather": "D:/AI/xochi/out/ui-feather-1-cutout.png"
   },
   "homes": {
     "water": "D:/AI/xochi/out/ui-home-water3-22-cutout.png",
@@ -61,6 +62,12 @@
     "pulmo-rest": "D:/AI/xochi/out/pm-rest-55.png",
     "pulmo-small": "D:/AI/xochi/out/pm-small-11.png",
     "pulmo-big": "D:/AI/xochi/out/pm-big2-444.png",
-    "pulmo-today": "D:/AI/xochi/out/pm-full-11.png"
+    "pulmo-today": "D:/AI/xochi/out/pm-full-11.png",
+    "geier-past": "D:/AI/xochi/out/gy-empty-22.png",
+    "geier-empty": "D:/AI/xochi/out/gy-empty-44.png",
+    "geier-chick": "D:/AI/xochi/out/gy-chick-11.png",
+    "geier-niche": "D:/AI/xochi/out/gy-niche2-55.png",
+    "geier-fly": "D:/AI/xochi/out/gy-empty-33.png",
+    "geier-today": "D:/AI/xochi/out/gy-empty-55.png"
   }
 }

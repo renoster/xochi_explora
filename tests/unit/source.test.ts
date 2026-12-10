@@ -21,18 +21,20 @@ describe('spoken lines used in the code', () => {
     for (const m of t.matchAll(/line: '(\w+)'/g)) expect(storyLines[m[1]], m[1]).toBeTruthy();
     expect(t).toContain('story.json');
   });
-  it('the stories tell all of their lines, in order: the asteroid ends on the birds, Cabo Pulmo on the full reef', () => {
+  it('the stories tell all of their lines, in order: the asteroid ends on the birds, Cabo Pulmo on the full reef, the Bartgeier at home again', () => {
     const t = readText('src/games/Story.svelte');
     const used = [...t.matchAll(/line: '(\w+)'/g)].map((m) => m[1]);
     const asteroid = ['dinos', 'stone', 'fell', 'dark', 'gone', 'birds', 'today'];
     const pulmo = ['pulmoPlace', 'pulmoReef', 'pulmoEmpty', 'pulmoRest', 'pulmoSmall', 'pulmoBig', 'pulmoToday'];
-    expect(used).toEqual([...asteroid, ...pulmo]);
+    const geier = ['geierPlace', 'geierPast', 'geierEmpty', 'geierChick', 'geierNiche', 'geierFly', 'geierToday'];
+    expect(used).toEqual([...asteroid, ...pulmo, ...geier]);
     expect(Object.keys(storyLines)).toEqual(['intro', ...used]);
   });
   it('every region with a story has a button picture for it', () => {
     const t = readText('src/games/stories.ts');
     expect(t).toContain("dinos: 'asteroid'");
     expect(t).toContain("loscabos: 'pulmo'");
+    expect(t).toContain("oberbayern: 'geier'");
   });
 });
 

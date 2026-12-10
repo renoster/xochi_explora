@@ -336,8 +336,8 @@ test('Die Geschichte läuft durch alle 7 Bilder und bietet „Nochmal“ und „
   if (told < 30 || told > 150) throw new Error(`the story takes ${told} s at the real pace (wanted 30 to 150 s)`);
   return `dauert in Echtzeit ${told} Sekunden`;
 }, { timeout: 250000 });
-test('Eine Geschichte gibt es nur in der Dino-Zeit und in Los Cabos', async () => {
-  for (const id of ['oberbayern', 'cancun']) {
+test('Eine Geschichte gibt es in der Dino-Zeit, in Los Cabos und in Oberbayern, aber nicht in Cancún', async () => {
+  for (const id of ['cancun']) {
     await toRegion(id, { found: all(id) });
     if (await page.has('.game-btn.story')) throw new Error(`story button in ${id}`);
   }
@@ -356,6 +356,23 @@ test('Die Cabo-Pulmo-Geschichte läuft durch alle 7 Bilder und endet mit 3 Tiere
   if (animals !== 3) throw new Error(`${animals} animals in the finale, expected 3`);
   await sleep(5000); // the last animal rises 3.6 s after the page starts; the test voice is faster than that
   await shot('pulmo-end');
+  await press('.nav-btn[aria-label^="Zur"]');
+  await page.waitFor("document.querySelectorAll('.actor').length > 0", 6000, 'back in the scene');
+}, { timeout: 200000 });
+
+group('Der Bartgeier kommt zurück (Oberbayern)');
+test('Die Bartgeier-Geschichte läuft durch alle 7 Bilder und endet mit 3 Tieren in den Bergen', async () => {
+  await toRegion('oberbayern');
+  await press('.game-btn.story');
+  await page.waitFor("document.querySelectorAll('.dots span').length === 7", 20000, '7 pages');
+  await page.waitFor("document.querySelectorAll('.dots span.on').length === 7", 120000, 'all 7 pages told');
+  await page.waitFor("!!document.querySelector('.actions')", 30000, 'final buttons');
+  const broken = await page.eval("[...document.querySelectorAll('.pic img')].filter(i=>!i.naturalWidth).length");
+  if (broken) throw new Error(`${broken} picture(s) did not load`);
+  const animals = await page.count('.pic svg .actor');
+  if (animals !== 3) throw new Error(`${animals} animals in the finale, expected 3`);
+  await sleep(5000); // the last animal rises 3.6 s after the page starts; the test voice is faster than that
+  await shot('geier-end');
   await press('.nav-btn[aria-label^="Zur"]');
   await page.waitFor("document.querySelectorAll('.actor').length > 0", 6000, 'back in the scene');
 }, { timeout: 200000 });

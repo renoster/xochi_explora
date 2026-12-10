@@ -58,5 +58,33 @@
   "pulmoToday": {
     "de": "Heute gibt es dort mehr als fünfmal so viel Fisch wie vorher. Wenn man dem Meer Ruhe gibt, kommt das Leben zurück!",
     "es": "Hoy ahí hay más de cinco veces más peces que antes. ¡Si dejamos descansar al mar, la vida regresa!"
+  },
+  "geierPlace": {
+    "de": "Kennst du den Bartgeier? Er ist einer der größten Vögel der Alpen. Aber lange Zeit gab es ihn hier gar nicht.",
+    "es": "¿Conoces al quebrantahuesos? Es una de las aves más grandes de los Alpes. Pero durante mucho tiempo no hubo ni uno aquí."
+  },
+  "geierPast": {
+    "de": "Früher segelten viele Bartgeier über die Berge. Sie fressen fast nur Knochen.",
+    "es": "Antes muchos quebrantahuesos planeaban sobre las montañas. Comen casi puros huesos."
+  },
+  "geierEmpty": {
+    "de": "Aber die Menschen dachten, der Bartgeier würde Lämmer rauben. Das stimmte gar nicht! Trotzdem jagten sie ihn, bis keiner mehr da war. Fast hundert Jahre lang blieb der Himmel leer.",
+    "es": "Pero la gente creía que el quebrantahuesos se robaba a los corderitos. ¡Y eso no era cierto! Aun así lo cazaron hasta que no quedó ninguno. Casi cien años el cielo se quedó vacío."
+  },
+  "geierChick": {
+    "de": "Da wollten Tierfreunde helfen. In Zoos zogen sie junge Bartgeier groß, ganz flauschig und klein.",
+    "es": "Entonces unos amigos de los animales quisieron ayudar. En zoológicos criaron quebrantahuesos bebés, chiquitos y esponjosos."
+  },
+  "geierNiche": {
+    "de": "Dann brachten sie zwei junge Bartgeier in eine Felsnische bei Berchtesgaden. Sie hießen Wally und Bavaria. Ihr Futter bekamen sie heimlich, damit sie wild bleiben.",
+    "es": "Luego llevaron a dos quebrantahuesos jóvenes a un nicho de roca cerca de Berchtesgaden. Se llamaban Wally y Bavaria. Les daban de comer a escondidas, para que siguieran siendo salvajes."
+  },
+  "geierFly": {
+    "de": "Jeden Tag übten sie fliegen. Und sie lernten einen Trick: Sie lassen Knochen auf Felsen fallen, bis sie zerbrechen.",
+    "es": "Todos los días practicaban volar. Y aprendieron un truco: dejan caer huesos sobre las rocas hasta que se rompen."
+  },
+  "geierToday": {
+    "de": "Jetzt kommen jedes Jahr neue junge Bartgeier dazu. Der große Vogel ist wieder zu Hause in den Bergen!",
+    "es": "Ahora cada año llegan nuevos quebrantahuesos jóvenes. ¡El ave grande está otra vez en casa en las montañas!"
   }
 }

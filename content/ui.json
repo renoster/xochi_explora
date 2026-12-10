@@ -8,7 +8,8 @@
     "lens": "art/ui/icons-lens.webp",
     "star": "art/ui/icons-star.webp",
     "comet": "art/ui/icons-comet.webp",
-    "fish": "art/ui/icons-fish.webp"
+    "fish": "art/ui/icons-fish.webp",
+    "feather": "art/ui/icons-feather.webp"
   },
   "homes": {
     "water": "art/ui/homes-water.webp",
@@ -41,6 +42,12 @@
     "pulmo-rest": "art/ui/bg-pulmo-rest.webp",
     "pulmo-small": "art/ui/bg-pulmo-small.webp",
     "pulmo-big": "art/ui/bg-pulmo-big.webp",
-    "pulmo-today": "art/ui/bg-pulmo-today.webp"
+    "pulmo-today": "art/ui/bg-pulmo-today.webp",
+    "geier-past": "art/ui/bg-geier-past.webp",
+    "geier-empty": "art/ui/bg-geier-empty.webp",
+    "geier-chick": "art/ui/bg-geier-chick.webp",
+    "geier-niche": "art/ui/bg-geier-niche.webp",
+    "geier-fly": "art/ui/bg-geier-fly.webp",
+    "geier-today": "art/ui/bg-geier-today.webp"
   }
 }
