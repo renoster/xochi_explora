@@ -1,0 +1,22 @@
+{
+  "name": "pm-big2",
+  "template": null,
+  "out": "D:/AI/xochi/out",
+  "prompt": "classic natural history illustration, 19th century scientific nature plate, precise fine ink linework with delicate watercolor wash, accurate detail, wide panoramic underwater view of a shallow coral reef in the Sea of Cortez, golden brown and ochre hard corals on dark rocks, sandy patches, clear turquoise water, soft sunbeams from the surface, big fish returning, three very large brown spotted groupers with big heads in front, a big round silver school of jacks swirling above, a large spotted eagle ray gliding over the sand, a sea turtle far away, majestic and calm, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cgi, vector art, cartoon, anime, blurry, sepia, aged paper stains, text, letters, labels, caption, title, plate number, margin, watermark, signature, frame, border, low quality, neon, dead fish, bones, skull, blood, fishing net, hooks, scary, horror, divers, people, sharks with open mouth, teeth, whales, dolphins",
+  "width": 1344,
+  "height": 832,
+  "seeds": [
+    111,
+    222,
+    333,
+    444,
+    555,
+    666
+  ],
+  "steps": 32,
+  "cfg": 6.5,
+  "denoise": 1,
+  "control": 0,
+  "vae": "sdxl-vae-fp16-fix.safetensors"
+}

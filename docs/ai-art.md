@@ -126,3 +126,12 @@ Alpine ibex for Oberbayern; biznaga, blue-footed booby, Sally Lightfoot crab, ro
 1. **From words:** booby 55, crab 55, roadrunner 55 (white belly, closest to the real bird), angelfish 66 (dark with yellow and blue bands like the juvenile).
 2. **Round 2** (`lc2-*`): the ibex came out as grey engravings, so the prompt asks for full colour and bans monochrome: seed 505. The biznaga came out as sheets of many cacti even with "one single" in the prompt; the sketch `sk-bn-biznaga` (`bonus-sketches.cjs biznaga`, control 0.6) gave one barrel, and `lc4-biznaga` (deep green, red spines, no pale body) seed 804 was chosen.
 3. **Second screen:** `s2-loscabos` seed 4 (desert lagoon with rocks and a cardón). `lc-scene-clean.cjs` covers the painted signatures in the bottom corners with soft-edged sand patches; `s2-loscabos-4-clean.png` is the `src2`.
+
+## Cabo Pulmo story (Los Cabos)
+
+"Das Meer ruht sich aus" (`src/games/Story.svelte`, story `pulmo`; which region tells which story: `src/games/stories.ts`). Jobs from `art-src/tools/pulmo-jobs.cjs`, all from words, exported as `bg` entries `pulmo-*` in `art-src/ui.json`:
+
+- The first picture is the Los Cabos scene itself.
+- Full reef `pm-full` 22 (and 11 for the finale "today", with kaiserfisch, golfina and mobula rising in), quiet reef `pm-empty` 55 (shown dimmed), boats resting on the village beach `pm-rest` 55, young fish `pm-small` 11.
+- The big fish: the first round painted only sea turtles; `pm-big2` (groupers, jacks, a ray) seed 444. The spoken line names only groupers and rays, to match the picture.
+- Button icon: `ui-fish` seed 2.

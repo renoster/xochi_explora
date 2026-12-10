@@ -9,6 +9,7 @@
   import SortGame from './games/SortGame.svelte';
   import Dig from './games/Dig.svelte';
   import Story from './games/Story.svelte';
+  import { storyOfRegion } from './games/stories';
   import storyLines from '../content/lines/story.json';
   import Goodbye from './scenes/Goodbye.svelte';
   import TogetherCard from './ui/TogetherCard.svelte';
@@ -180,7 +181,7 @@
     {:else if screen.name === 'sort' && region}
       <SortGame {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'story' && region}
-      <Story paused={parentOpen} {intro} onback={back} />
+      <Story story={storyOfRegion[region.id]} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'dig' && region}
       <Dig {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'goodbye'}

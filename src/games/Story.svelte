@@ -3,6 +3,9 @@
   // by Yucatán (Chicxulub), dust hid the sun, the big dinosaurs died out, and small feathered dinosaurs survived:
   // the birds she knows (Eisvogel, Kolibri). Calm on purpose: no fire, nobody in danger, "und irgendwann gab es
   // sie nicht mehr". The pictures turn by themselves; at the end: again or back.
+  // "Das Meer ruht sich aus" (Los Cabos): Cabo Pulmo. The reef was fished almost empty, the village stopped
+  // fishing (national park since 1995), the small and then the big fish came back: today there is more than five
+  // times as much fish (Aburto-Oropeza et al. 2011). Calm too: no nets full of fish. Which region tells which: stories.ts.
   // The scene paintings are used in both art styles; the animals follow the parent setting (artOf).
   import { onDestroy, onMount } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
@@ -13,8 +16,9 @@
   import storyLines from '../../content/lines/story.json';
   import painted from '../../content/painted.json';
   import ui from '../../content/ui.json';
+  import type { StoryId } from './stories';
 
-  let { paused = false, intro, onback }: { paused?: boolean; intro: Promise<boolean>; onback: () => void } = $props();
+  let { story = 'asteroid', paused = false, intro, onback }: { story?: StoryId; paused?: boolean; intro: Promise<boolean>; onback: () => void } = $props();
 
   type Key = keyof typeof storyLines;
   /** An animal in the picture: where its feet are (scene units 1600 x 1000) and how tall it is. */
@@ -25,7 +29,7 @@
   const bg = ui.bg as Record<string, string>;
   const dinoPlace = painted.regions.dinos.place;
 
-  const pages: Page[] = [
+  const asteroid: Page[] = [
     {
       bg: painted.regions.dinos.bg,
       line: 'dinos',
@@ -51,6 +55,28 @@
       ]
     }
   ];
+
+  const pulmo: Page[] = [
+    { bg: painted.regions.loscabos.bg, line: 'pulmoPlace', sfx: 'splash' },
+    { bg: bg['pulmo-full'], line: 'pulmoReef', sfx: 'bubbles' },
+    { bg: bg['pulmo-empty'], line: 'pulmoEmpty', dim: true },
+    { bg: bg['pulmo-rest'], line: 'pulmoRest', sfx: 'splash' },
+    { bg: bg['pulmo-small'], line: 'pulmoSmall', sfx: 'bubbles' },
+    { bg: bg['pulmo-big'], line: 'pulmoBig', sfx: 'bubbles' },
+    {
+      bg: bg['pulmo-today'],
+      line: 'pulmoToday',
+      sfx: 'sparkle',
+      actors: [
+        { id: 'kaiserfisch', x: 560, y: 640, h: 170, delay: 0 },
+        { id: 'golfina', x: 960, y: 820, h: 190, delay: 2.2 },
+        { id: 'mobula', x: 1240, y: 480, h: 170, delay: 3.6 }
+      ]
+    }
+  ];
+
+  // svelte-ignore state_referenced_locally (a story never changes while it is open)
+  const pages: Page[] = story === 'pulmo' ? pulmo : asteroid;
 
   let page = $state(0);
   let done = $state(false);

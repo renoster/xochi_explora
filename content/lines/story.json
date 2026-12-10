@@ -30,5 +30,33 @@
   "today": {
     "de": "Und weißt du was? Ihre Enkel sind die Vögel! Der Eisvogel und der Kolibri sind kleine Dinos von heute!",
     "es": "¿Y sabes qué? ¡Sus nietos son los pájaros! ¡El martín pescador y el colibrí son dinos chiquitos de hoy!"
+  },
+  "pulmoPlace": {
+    "de": "Hier in Los Cabos gibt es ein kleines Dorf am Meer. Es heißt Cabo Pulmo.",
+    "es": "Aquí en Los Cabos hay un pueblito junto al mar. Se llama Cabo Pulmo."
+  },
+  "pulmoReef": {
+    "de": "Vor dem Dorf liegt ein Riff. Früher wimmelte es dort von bunten Fischen.",
+    "es": "Frente al pueblo hay un arrecife. Antes estaba lleno de peces de colores."
+  },
+  "pulmoEmpty": {
+    "de": "Aber die Menschen fingen so viele Fische, dass es immer weniger wurden. Das Riff wurde ganz still.",
+    "es": "Pero la gente pescó tantos peces que cada vez había menos. El arrecife se quedó muy callado."
+  },
+  "pulmoRest": {
+    "de": "Da hatten die Leute aus dem Dorf eine Idee: Wir lassen das Meer in Ruhe! Sie hörten auf zu fischen, und die Boote blieben am Strand.",
+    "es": "Entonces la gente del pueblo tuvo una idea: ¡Vamos a dejar descansar al mar! Dejaron de pescar y las lanchas se quedaron en la playa."
+  },
+  "pulmoSmall": {
+    "de": "Ganz langsam kamen die kleinen Fische zurück. Auch der junge Kaiserfisch mit seinen Streifen!",
+    "es": "Poco a poco regresaron los peces chiquitos. ¡También el pez ángel bebé con sus rayas!"
+  },
+  "pulmoBig": {
+    "de": "Und dann kamen auch die Großen zurück: dicke Zackenbarsche und Rochen.",
+    "es": "Y luego regresaron también los grandes: meros gordos y mantarrayas."
+  },
+  "pulmoToday": {
+    "de": "Heute gibt es dort mehr als fünfmal so viel Fisch wie vorher. Wenn man dem Meer Ruhe gibt, kommt das Leben zurück!",
+    "es": "Hoy ahí hay más de cinco veces más peces que antes. ¡Si dejamos descansar al mar, la vida regresa!"
   }
 }

@@ -7,7 +7,8 @@
     "house": "art/ui/icons-house.webp",
     "lens": "art/ui/icons-lens.webp",
     "star": "art/ui/icons-star.webp",
-    "comet": "art/ui/icons-comet.webp"
+    "comet": "art/ui/icons-comet.webp",
+    "fish": "art/ui/icons-fish.webp"
   },
   "homes": {
     "water": "art/ui/homes-water.webp",
@@ -34,6 +35,12 @@
     "story-impact": "art/ui/bg-story-impact.webp",
     "story-dark": "art/ui/bg-story-dark.webp",
     "story-dawn": "art/ui/bg-story-dawn.webp",
-    "story-today": "art/ui/bg-story-today.webp"
+    "story-today": "art/ui/bg-story-today.webp",
+    "pulmo-full": "art/ui/bg-pulmo-full.webp",
+    "pulmo-empty": "art/ui/bg-pulmo-empty.webp",
+    "pulmo-rest": "art/ui/bg-pulmo-rest.webp",
+    "pulmo-small": "art/ui/bg-pulmo-small.webp",
+    "pulmo-big": "art/ui/bg-pulmo-big.webp",
+    "pulmo-today": "art/ui/bg-pulmo-today.webp"
   }
 }

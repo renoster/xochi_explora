@@ -15,7 +15,8 @@
     "house": "D:/AI/xochi/out/ui-house-3-cutout.png",
     "lens": "D:/AI/xochi/out/ui-lens-2-cutout.png",
     "star": "D:/AI/xochi/out/ui-star-2-cutout.png",
-    "comet": "D:/AI/xochi/out/ui-comet-5-cutout.png"
+    "comet": "D:/AI/xochi/out/ui-comet-5-cutout.png",
+    "fish": "D:/AI/xochi/out/ui-fish-2-cutout.png"
   },
   "homes": {
     "water": "D:/AI/xochi/out/ui-home-water3-22-cutout.png",
@@ -54,6 +55,12 @@
     "story-impact": "D:/AI/xochi/out/st-impact2-3.png",
     "story-dark": "D:/AI/xochi/out/st-dark-55-dim.png",
     "story-dawn": "D:/AI/xochi/out/st-dawn-44.png",
-    "story-today": "D:/AI/xochi/out/st-dawn-66.png"
+    "story-today": "D:/AI/xochi/out/st-dawn-66.png",
+    "pulmo-full": "D:/AI/xochi/out/pm-full-22.png",
+    "pulmo-empty": "D:/AI/xochi/out/pm-empty-55.png",
+    "pulmo-rest": "D:/AI/xochi/out/pm-rest-55.png",
+    "pulmo-small": "D:/AI/xochi/out/pm-small-11.png",
+    "pulmo-big": "D:/AI/xochi/out/pm-big2-444.png",
+    "pulmo-today": "D:/AI/xochi/out/pm-full-11.png"
   }
 }

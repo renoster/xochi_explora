@@ -18,6 +18,7 @@
   import { praise } from '../core/praise';
   import { showPeek } from '../core/together.svelte';
   import { fossilById } from '../games/fossils';
+  import { storyIcon, storyOfRegion } from '../games/stories';
 
   let {
     region,
@@ -64,6 +65,7 @@
   // The sound game needs two animals with a call of their own that she has already met.
   // Dino-Zeit: dig up fossils (games/Dig.svelte) when the region has skeletons.
   const canDig = $derived(region.species.some((p) => fossilById(p.id)));
+  const story = $derived(storyOfRegion[region.id]);
   const voicedFound = $derived(voicedOf(region.id).filter((s) => s.id in progress.found).length);
 
   async function speak(ls: Line[], opts: { delay?: number; happyFirst?: boolean } = {}) {
@@ -210,8 +212,10 @@
 
   <div class="games">
     <button class="game-btn paper-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
+    {#if story}
+      <button class="game-btn paper-btn story" onclick={onstory} aria-label="Geschichte / Historia"><Icon name={storyIcon[story].name} emoji={storyIcon[story].emoji} /></button>
+    {/if}
     {#if canDig}
-      <button class="game-btn paper-btn story" onclick={onstory} aria-label="Geschichte / Historia"><Icon name="comet" emoji="☄️" /></button>
       <button class="game-btn paper-btn dig" onclick={ondig} aria-label="Ausgraben / Excavar"><Icon name="brush" emoji="🖌️" /></button>
     {/if}
     {#if voicedFound >= 2}
