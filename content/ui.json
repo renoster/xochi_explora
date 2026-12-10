@@ -9,7 +9,8 @@
     "star": "art/ui/icons-star.webp",
     "comet": "art/ui/icons-comet.webp",
     "fish": "art/ui/icons-fish.webp",
-    "feather": "art/ui/icons-feather.webp"
+    "feather": "art/ui/icons-feather.webp",
+    "coral": "art/ui/icons-coral.webp"
   },
   "homes": {
     "water": "art/ui/homes-water.webp",
@@ -48,6 +49,12 @@
     "geier-chick": "art/ui/bg-geier-chick.webp",
     "geier-niche": "art/ui/bg-geier-niche.webp",
     "geier-fly": "art/ui/bg-geier-fly.webp",
-    "geier-today": "art/ui/bg-geier-today.webp"
+    "geier-today": "art/ui/bg-geier-today.webp",
+    "musa-crowd": "art/ui/bg-musa-crowd.webp",
+    "musa-workshop": "art/ui/bg-musa-workshop.webp",
+    "musa-bare": "art/ui/bg-musa-bare.webp",
+    "musa-grow": "art/ui/bg-musa-grow.webp",
+    "musa-reef": "art/ui/bg-musa-reef.webp",
+    "musa-today": "art/ui/bg-musa-today.webp"
   }
 }

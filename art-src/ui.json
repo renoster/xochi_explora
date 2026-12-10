@@ -17,7 +17,8 @@
     "star": "D:/AI/xochi/out/ui-star-2-cutout.png",
     "comet": "D:/AI/xochi/out/ui-comet-5-cutout.png",
     "fish": "D:/AI/xochi/out/ui-fish-2-cutout.png",
-    "feather": "D:/AI/xochi/out/ui-feather-1-cutout.png"
+    "feather": "D:/AI/xochi/out/ui-feather-1-cutout.png",
+    "coral": "D:/AI/xochi/out/ui-coral-2-cutout.png"
   },
   "homes": {
     "water": "D:/AI/xochi/out/ui-home-water3-22-cutout.png",
@@ -68,6 +69,12 @@
     "geier-chick": "D:/AI/xochi/out/gy-chick-11.png",
     "geier-niche": "D:/AI/xochi/out/gy-niche2-55.png",
     "geier-fly": "D:/AI/xochi/out/gy-empty-33.png",
-    "geier-today": "D:/AI/xochi/out/gy-empty-55.png"
+    "geier-today": "D:/AI/xochi/out/gy-empty-55.png",
+    "musa-crowd": "D:/AI/xochi/out/mu-crowd-11.png",
+    "musa-workshop": "D:/AI/xochi/out/mu2-workshop-303.png",
+    "musa-bare": "D:/AI/xochi/out/mu2-bare-606.png",
+    "musa-grow": "D:/AI/xochi/out/mu2-grow-303.png",
+    "musa-reef": "D:/AI/xochi/out/mu2-reef-606.png",
+    "musa-today": "D:/AI/xochi/out/mu2-reef-404.png"
   }
 }

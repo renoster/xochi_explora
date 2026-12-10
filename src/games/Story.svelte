@@ -8,7 +8,11 @@
   // times as much fish (Aburto-Oropeza et al. 2011). Calm too: no nets full of fish.
   // "Der Bartgeier kommt zurück" (Oberbayern): people wrongly blamed it for stealing lambs and hunted it until it was
   // gone from the Alps (early 20th century); bred in zoos, released since 2021 by LBV and Nationalpark Berchtesgaden
-  // from a rock niche in the Klausbachtal (Wally and Bavaria first), fed unseen. No hunters shown. Which region tells which: stories.ts.
+  // from a rock niche in the Klausbachtal (Wally and Bavaria first), fed unseen. No hunters shown.
+  // "Das Museum unter Wasser" (Cancún): MUSA. Snorkelers and divers wore the natural reef down, so from 2009 on more
+  // than 500 statues of pH-neutral cement went onto the sea floor as a new reef to draw visitors away; corals and
+  // fish moved in. The finale names only what is true of the sea off Cancún (hawksbills at reefs, whale sharks in
+  // summer near Isla Mujeres), not that they visit the statues. Which region tells which: stories.ts.
   // The scene paintings are used in both art styles; the animals follow the parent setting (artOf).
   import { onDestroy, onMount } from 'svelte';
   import Xochi from '../ui/Xochi.svelte';
@@ -120,8 +124,26 @@
     }
   ];
 
+  const musa: Page[] = [
+    { bg: painted.regions.cancun.bg, line: 'musaPlace', sfx: 'splash' },
+    { bg: bg['musa-crowd'], line: 'musaCrowd', sfx: 'splash' },
+    { bg: bg['musa-workshop'], line: 'musaWorkshop', sfx: 'brush' },
+    { bg: bg['musa-bare'], line: 'musaBare', sfx: 'bubbles' },
+    { bg: bg['musa-grow'], line: 'musaGrow', sfx: 'bubbles' },
+    { bg: bg['musa-reef'], line: 'musaReef', sfx: 'bubbles' },
+    {
+      bg: bg['musa-today'],
+      line: 'musaToday',
+      sfx: 'sparkle',
+      actors: [
+        { id: 'karettschildkroete', x: 520, y: 600, h: 220, delay: 0 },
+        { id: 'walhai', x: 1230, y: 400, h: 280, delay: 2.4 }
+      ]
+    }
+  ];
+
   // svelte-ignore state_referenced_locally (a story never changes while it is open)
-  const pages: Page[] = { asteroid, pulmo, geier }[story];
+  const pages: Page[] = { asteroid, pulmo, geier, musa }[story];
 
   let page = $state(0);
   let done = $state(false);

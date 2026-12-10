@@ -145,3 +145,12 @@ Alpine ibex for Oberbayern; biznaga, blue-footed booby, Sally Lightfoot crab, ro
 - Chick in a nest `gy-chick` 11; the rock niche with an empty nest `gy-niche2` 55, two vultures fly towards it.
 - Button icon: `ui-feather` seed 1 (the model always paints several feathers).
 - The facts follow the Bartgeier parent card: wrongly blamed for stealing lambs and hunted out of the Alps; bred in zoos; released since 2021 by LBV and Nationalpark Berchtesgaden from a niche in the Klausbachtal, Wally and Bavaria first, fed unseen so they stay wild. The story leaves out the children myth and shows no hunters.
+
+## MUSA story (Cancún)
+
+"Das Museum unter Wasser" (story `musa`). Jobs from `art-src/tools/musa-jobs.cjs`, exported as `bg` entries `musa-*`:
+
+- Words alone never gave statues: SDXL painted beaches and courtyards full of people. `art-src/tools/musa-sketch.cjs` draws plain standing figures in three rows (sea floor `sk-musa-sea.png`, workshop yard `sk-musa-yard.png`); the `mu2-*` jobs follow it (control 0.65 until 0.6). No copy of a real MUSA artwork.
+- Natural reef `mu-crowd` 11 (the snorkelers did not come out, the line tells them); workshop `mu2-workshop` 303; bare statues `mu2-bare` 606; first corals `mu2-grow` 303; the new reef `mu2-reef` 606, and 404 for the finale with karettschildkroete and walhai.
+- Button icon: `ui-coral` seed 2 (the diving mask came out as gas masks).
+- Facts: first statues 2009, more than 500 today, pH-neutral marine cement, meant to draw visitors away from the natural reefs (Wikipedia "Cancún Underwater Museum", underwatersculpture.com). The finale says only what is true of the sea off Cancún: hawksbills at reefs, whale sharks in summer (as on their parent cards), not that they visit the statues.
