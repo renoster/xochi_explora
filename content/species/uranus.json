@@ -1,0 +1,159 @@
+{
+  "id": "uranus",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "planet",
+  "names": {
+    "de": "Uranus",
+    "es": "Urano",
+    "sci": "Uranus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "radiusKm": 25362
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Uranus!",
+      "es": "¡Es Urano!"
+    },
+    "hint": {
+      "de": "Ein blaugrüner Planet, der auf der Seite liegt!",
+      "es": "¡Un planeta azul verdoso que está acostado!"
+    },
+    "where": {
+      "de": "Wo ist der Uranus?",
+      "es": "¿Dónde está Urano?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "uranus.fact.1",
+      "de": "Uranus rollt auf der Seite um die Sonne – wie eine Kugel!",
+      "es": "Urano da vueltas acostado, ¡como una pelota que rueda!"
+    },
+    {
+      "stage": 1,
+      "key": "uranus.fact.2",
+      "de": "Er ist eiskalt!",
+      "es": "¡Es helado!"
+    },
+    {
+      "stage": 1,
+      "key": "uranus.fact.3",
+      "de": "Er hat auch Ringe, aber ganz dünne.",
+      "es": "También tiene anillos, pero muy delgaditos."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser rund 51.000 km – 4-mal so breit wie die Erde",
+        "es": "unos 51,000 km de diámetro, 4 veces más ancho que la Tierra"
+      },
+      "status": {
+        "de": "Eisriese, der siebte Planet; seine Achse ist um 98° gekippt",
+        "es": "Gigante de hielo, séptimo planeta; su eje está inclinado 98°"
+      }
+    },
+    "facts": [
+      {
+        "key": "uranus.parent.1",
+        "hook": {
+          "de": "Uranus liegt auf der Seite.",
+          "es": "Urano está acostado."
+        },
+        "deeper": {
+          "de": "Seine Drehachse ist um rund 98° gekippt – vermutlich nach einem großen Zusammenstoß vor sehr langer Zeit. An seinen Polen ist deshalb jeweils 42 Jahre lang Tag und dann 42 Jahre Nacht.",
+          "es": "Su eje está inclinado unos 98°, probablemente por un gran choque hace muchísimo tiempo. Por eso en sus polos hay 42 años de día y luego 42 años de noche."
+        },
+        "connection": null
+      },
+      {
+        "key": "uranus.parent.2",
+        "hook": {
+          "de": "Der erste Planet, der mit einem Fernrohr entdeckt wurde.",
+          "es": "El primer planeta descubierto con telescopio."
+        },
+        "deeper": {
+          "de": "Wilhelm Herschel, ein Musiker aus Hannover, entdeckte ihn 1781 in England mit einem selbst gebauten Teleskop. Alle Planeten bis Saturn kannte man schon seit dem Altertum.",
+          "es": "Wilhelm Herschel, un músico de Hannover, lo descubrió en 1781 en Inglaterra con un telescopio hecho por él mismo. Los planetas hasta Saturno se conocían desde la Antigüedad."
+        },
+        "connection": {
+          "de": "Herschel stammte aus Deutschland.",
+          "es": "Herschel nació en Alemania."
+        }
+      },
+      {
+        "key": "uranus.parent.3",
+        "hook": {
+          "de": "Uranus ist blaugrün wegen Methan.",
+          "es": "Urano es azul verdoso por el metano."
+        },
+        "deeper": {
+          "de": "Methangas in seiner Lufthülle schluckt das rote Licht, übrig bleibt Blaugrün. Bisher hat nur eine Raumsonde Uranus besucht: Voyager 2 im Jahr 1986.",
+          "es": "El metano de su atmósfera absorbe la luz roja y queda el azul verdoso. Solo una nave lo ha visitado: la Voyager 2, en 1986."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Kannst du dich auf die Seite legen und rollen?",
+        "Was ist bei uns eiskalt?",
+        "Welche Farbe hat der Uranus?"
+      ],
+      "es": [
+        "¿Puedes acostarte de lado y rodar?",
+        "¿Qué cosa de la casa está helada?",
+        "¿De qué color es Urano?"
+      ]
+    },
+    "realWorld": {
+      "de": "Uranus ist so weit weg, dass man ihn nur unter sehr dunklem Himmel mit einem Fernglas als blassen Punkt findet.",
+      "es": "Urano está tan lejos que solo se encuentra con binoculares, bajo un cielo muy oscuro, como un puntito pálido."
+    }
+  },
+  "links": [
+    "saturn",
+    "neptun"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/uranus/facts/",
+        "title": "NASA Science – Uranus facts (ice giant, tilted about 98°, rolls on its side, coldest atmosphere, thin rings, methane, Voyager 2 in 1986, discovered by Herschel 1781)",
+        "supports": [
+          "uranus.fact.1",
+          "uranus.fact.2",
+          "uranus.fact.3",
+          "profile.size",
+          "profile.status",
+          "uranus.parent.1",
+          "uranus.parent.3"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/William_Herschel",
+        "title": "Wikipedia – William Herschel (born in Hanover, musician, discovered Uranus in 1781)",
+        "supports": [
+          "uranus.parent.2"
+        ]
+      }
+    ]
+  }
+}

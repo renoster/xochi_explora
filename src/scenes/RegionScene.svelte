@@ -9,6 +9,7 @@
   import CancunBg from './bg/CancunBg.svelte';
   import LosCabosBg from './bg/LosCabosBg.svelte';
   import DinoBg from './bg/DinoBg.svelte';
+  import SpaceBg from './bg/SpaceBg.svelte';
   import PaintedBg from './bg/PaintedBg.svelte';
   import { paintedRegion } from '../species/painted';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
@@ -32,7 +33,9 @@
     onsound,
     onsort,
     ondig,
-    onstory
+    onstory,
+    onsize = () => {},
+    ondaynight = () => {}
   }: {
     region: Region;
     paused?: boolean;
@@ -43,9 +46,13 @@
     onsort: () => void;
     ondig: () => void;
     onstory: () => void;
+    /** Weltall: "Wer ist größer?" and the day-and-night globe. */
+    onsize?: () => void;
+    ondaynight?: () => void;
   } = $props();
 
-  const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg, dinos: DinoBg };
+  const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg, dinos: DinoBg, weltall: SpaceBg };
+  const space = $derived(region.id === 'weltall');
   const Bg = $derived(backgrounds[region.id]);
   const painted = $derived(paintedRegion(region.id));
 
@@ -247,8 +254,16 @@
     {#if voicedFound >= 2}
       <button class="game-btn paper-btn sound" onclick={onsound} aria-label="Hörspiel / Juego de sonidos"><Icon name="ear" emoji="👂" /></button>
     {/if}
-    {#if foundCount >= 3}
+    {#if space}
+      <button class="game-btn paper-btn daynight" onclick={ondaynight} aria-label="Tag und Nacht / Día y noche"><Icon name="globe" emoji="🌍" /></button>
+    {/if}
+    {#if space && foundCount >= 3}
+      <button class="game-btn paper-btn size" onclick={onsize} aria-label="Wer ist größer? / ¿Quién es más grande?"><Icon name="scale" emoji="⚖️" /></button>
+    {/if}
+    {#if foundCount >= 3 && region.sort !== 'none'}
       <button class="game-btn paper-btn sort" onclick={onsort} aria-label="Wer wohnt wo? / ¿Quién vive dónde?"><Icon name="house" emoji="🏡" /></button>
+    {/if}
+    {#if foundCount >= 3}
       <button class="game-btn paper-btn" class:ready={allFound} onclick={onfind} aria-label="Suchspiel / Juego de buscar"><Icon name="lens" emoji="🔍" /></button>
     {/if}
   </div>
@@ -310,6 +325,12 @@
   }
   .game-btn.dig {
     background: #e9cf98;
+  }
+  .game-btn.daynight {
+    background: #8fb9f0;
+  }
+  .game-btn.size {
+    background: #f2c48a;
   }
   .pager {
     position: fixed;

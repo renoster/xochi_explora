@@ -18,7 +18,10 @@
     "comet": "D:/AI/xochi/out/ui-comet-5-cutout.png",
     "fish": "D:/AI/xochi/out/ui-fish-2-cutout.png",
     "feather": "D:/AI/xochi/out/ui-feather-1-cutout.png",
-    "coral": "D:/AI/xochi/out/ui-coral-2-cutout.png"
+    "coral": "D:/AI/xochi/out/ui-coral-2-cutout.png",
+    "scale": "D:/AI/xochi/out/sp-ui-scale-11-cutout.png",
+    "venus": "D:/AI/xochi/out/sp-ui-star-11-cutout.png",
+    "globe": "D:/AI/xochi/out/sp-erde-22-cutout.png"
   },
   "homes": {
     "water": "D:/AI/xochi/out/ui-home-water3-22-cutout.png",
@@ -46,7 +49,8 @@
     "dinos": {
       "src": "D:/AI/xochi/out/isle-dinos-scene.png",
       "keep": true
-    }
+    },
+    "weltall": "D:/AI/xochi/out/sp-isle-44-cutout.png"
   },
   "bg": {
     "paper": "D:/AI/xochi/out/ui-paper-3.png",
@@ -75,6 +79,11 @@
     "musa-bare": "D:/AI/xochi/out/mu2-bare-606.png",
     "musa-grow": "D:/AI/xochi/out/mu2-grow-303.png",
     "musa-reef": "D:/AI/xochi/out/mu2-reef-606.png",
-    "musa-today": "D:/AI/xochi/out/mu2-reef-404.png"
+    "musa-today": "D:/AI/xochi/out/mu2-reef-404.png",
+    "venus-sky": "D:/AI/xochi/out/vn-count-22.png",
+    "venus-count": "D:/AI/xochi/out/vn-sky-55-crop.png",
+    "venus-book": "D:/AI/xochi/out/vn-book-22.png",
+    "venus-dresden": "D:/AI/xochi/out/vn-dresden-11.png",
+    "venus-today": "D:/AI/xochi/out/vn-today-44.png"
   }
 }

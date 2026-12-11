@@ -383,5 +383,55 @@
     "photo": {
       "file": "File:Pomacanthus zonipectus juvenile.jpg"
     }
+  },
+  "sonne": {
+    "photo": {
+      "file": "File:The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg"
+    }
+  },
+  "merkur": {
+    "photo": {
+      "file": "File:Mercury in true color.jpg"
+    }
+  },
+  "venus": {
+    "photo": {
+      "file": "File:Venus-real color.jpg"
+    }
+  },
+  "erde": {
+    "photo": {
+      "file": "File:The Earth seen from Apollo 17.jpg"
+    }
+  },
+  "mond": {
+    "photo": {
+      "file": "File:Moon nearside LRO.jpg"
+    }
+  },
+  "mars": {
+    "photo": {
+      "file": "File:Mars Valles Marineris.jpeg"
+    }
+  },
+  "jupiter": {
+    "photo": {
+      "file": "File:Jupiter and its shrunken Great Red Spot.jpg"
+    }
+  },
+  "saturn": {
+    "photo": {
+      "file": "File:Saturn during Equinox.jpg"
+    }
+  },
+  "uranus": {
+    "photo": {
+      "file": "File:Uranus as seen by NASA's Voyager 2 (remastered) - JPEG converted.jpg"
+    }
+  },
+  "neptun": {
+    "photo": {
+      "file": "File:Neptune - Voyager 2 (29347980845) flatten crop.jpg"
+    }
   }
 }

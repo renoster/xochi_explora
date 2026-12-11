@@ -1,0 +1,164 @@
+{
+  "id": "mars",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "planet",
+  "names": {
+    "de": "Mars",
+    "es": "Marte",
+    "sci": "Mars"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "radiusKm": 3390
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Mars!",
+      "es": "¡Es Marte!"
+    },
+    "hint": {
+      "de": "Der rote Planet!",
+      "es": "¡El planeta rojo!"
+    },
+    "where": {
+      "de": "Wo ist der Mars?",
+      "es": "¿Dónde está Marte?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "mars.fact.1",
+      "de": "Der Mars ist rot, weil sein Staub rostig ist!",
+      "es": "¡Marte es rojo porque su polvo está oxidado!"
+    },
+    {
+      "stage": 1,
+      "key": "mars.fact.2",
+      "de": "Auf dem Mars steht der höchste Vulkan, den wir kennen!",
+      "es": "¡En Marte está el volcán más alto que conocemos!"
+    },
+    {
+      "stage": 1,
+      "key": "mars.fact.3",
+      "de": "Dort fahren kleine Roboter-Autos herum und erforschen alles!",
+      "es": "¡Allí andan coches robot que lo exploran todo!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser 6.779 km – etwa halb so groß wie die Erde",
+        "es": "6,779 km de diámetro, más o menos la mitad de la Tierra"
+      },
+      "status": {
+        "de": "Der vierte Planet; zwei kleine Monde, Phobos und Deimos",
+        "es": "Cuarto planeta; dos lunas pequeñas, Fobos y Deimos"
+      }
+    },
+    "facts": [
+      {
+        "key": "mars.parent.1",
+        "hook": {
+          "de": "Olympus Mons ist rund 22 km hoch.",
+          "es": "El Monte Olimpo mide unos 22 km de alto."
+        },
+        "deeper": {
+          "de": "Der riesige Schildvulkan ist etwa zweieinhalbmal so hoch wie der Mount Everest und rund 600 km breit – größer als Bayern.",
+          "es": "Este volcán gigante es unas dos veces y media más alto que el Everest y mide unos 600 km de ancho."
+        },
+        "connection": null
+      },
+      {
+        "key": "mars.parent.2",
+        "hook": {
+          "de": "Auf dem Mars flog ein Hubschrauber.",
+          "es": "En Marte voló un helicóptero."
+        },
+        "deeper": {
+          "de": "Seit 2021 erkundet der Rover Perseverance den Krater Jezero. Er hatte den kleinen Hubschrauber Ingenuity dabei, der 72-mal flog – die ersten Motorflüge auf einem anderen Planeten.",
+          "es": "Desde 2021 el róver Perseverance explora el cráter Jezero. Llevaba el pequeño helicóptero Ingenuity, que voló 72 veces: los primeros vuelos con motor en otro planeta."
+        },
+        "connection": null
+      },
+      {
+        "key": "mars.parent.3",
+        "hook": {
+          "de": "Ein Marstag ist fast so lang wie unserer.",
+          "es": "Un día en Marte dura casi lo mismo que uno aquí."
+        },
+        "deeper": {
+          "de": "Ein Marstag dauert 24 Stunden und 37 Minuten. Ein Marsjahr dagegen dauert 687 Erdtage – fast zwei unserer Jahre.",
+          "es": "Un día en Marte dura 24 horas y 37 minutos. Pero un año marciano dura 687 días terrestres: casi dos de nuestros años."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Was ist bei uns rot?",
+        "Wie würde ein Roboter-Auto auf dem Mars fahren?",
+        "Was ist höher: unser Haus oder ein Berg?"
+      ],
+      "es": [
+        "¿Qué cosas rojas hay en la casa?",
+        "¿Cómo manejaría un coche robot en Marte?",
+        "¿Qué es más alto: nuestra casa o una montaña?"
+      ]
+    },
+    "realWorld": {
+      "de": "Der Mars ist oft als rötlicher Punkt am Nachthimmel zu sehen. Planeten funkeln weniger als Sterne.",
+      "es": "Marte se ve a menudo como un puntito rojizo en el cielo de noche. Los planetas titilan menos que las estrellas."
+    }
+  },
+  "links": [
+    "erde",
+    "jupiter"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/mars/facts/",
+        "title": "NASA Science – Mars facts (red because of iron oxide dust, Olympus Mons, rovers, two moons, 24 h 37 min day, 687-day year)",
+        "supports": [
+          "mars.fact.1",
+          "mars.fact.2",
+          "mars.fact.3",
+          "profile.size",
+          "profile.status",
+          "mars.parent.3"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+        "title": "Wikipedia – Olympus Mons (about 22 km high, about 600 km wide)",
+        "supports": [
+          "mars.fact.2",
+          "mars.parent.1"
+        ]
+      },
+      {
+        "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/",
+        "title": "NASA – Ingenuity Mars Helicopter (72 flights, 2021–2024)",
+        "supports": [
+          "mars.fact.3",
+          "mars.parent.2"
+        ]
+      }
+    ]
+  }
+}

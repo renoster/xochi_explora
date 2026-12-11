@@ -1,0 +1,170 @@
+{
+  "id": "saturn",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "planet",
+  "names": {
+    "de": "Saturn",
+    "es": "Saturno",
+    "sci": "Saturn"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "radiusKm": 58232
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Saturn!",
+      "es": "¡Es Saturno!"
+    },
+    "hint": {
+      "de": "Der Planet mit den schönen Ringen!",
+      "es": "¡El planeta con anillos bonitos!"
+    },
+    "where": {
+      "de": "Wo ist der Saturn?",
+      "es": "¿Dónde está Saturno?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "saturn.fact.1",
+      "de": "Saturns Ringe sind aus Eis und Steinen!",
+      "es": "¡Los anillos de Saturno son de hielo y piedras!"
+    },
+    {
+      "stage": 1,
+      "key": "saturn.fact.2",
+      "de": "Saturn ist so leicht, er würde in einer riesigen Badewanne schwimmen!",
+      "es": "¡Saturno es tan ligero que flotaría en una tina gigante!"
+    },
+    {
+      "stage": 1,
+      "key": "saturn.fact.3",
+      "de": "Er ist der zweitgrößte Planet.",
+      "es": "Es el segundo planeta más grande."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser rund 116.000 km (ohne Ringe) – 9-mal so breit wie die Erde",
+        "es": "unos 116,000 km de diámetro (sin anillos), 9 veces más ancho que la Tierra"
+      },
+      "status": {
+        "de": "Gasriese, der sechste Planet; Ringe vor allem aus Wassereis",
+        "es": "Gigante gaseoso, sexto planeta; anillos hechos sobre todo de hielo de agua"
+      }
+    },
+    "facts": [
+      {
+        "key": "saturn.parent.1",
+        "hook": {
+          "de": "Saturn ist leichter als Wasser.",
+          "es": "Saturno es menos denso que el agua."
+        },
+        "deeper": {
+          "de": "Seine mittlere Dichte (0,69 g/cm³) ist kleiner als die von Wasser. In einer – unmöglich großen – Badewanne würde er also schwimmen.",
+          "es": "Su densidad promedio (0.69 g/cm³) es menor que la del agua. En una tina imposible de grande, flotaría."
+        },
+        "connection": null
+      },
+      {
+        "key": "saturn.parent.2",
+        "hook": {
+          "de": "Die Ringe sind riesig, aber hauchdünn.",
+          "es": "Los anillos son enormes pero delgadísimos."
+        },
+        "deeper": {
+          "de": "Die Hauptringe sind rund 270.000 km breit, aber meist nur zehn Meter bis etwa einen Kilometer dick. Sie bestehen aus unzähligen Eisbrocken, vom Staubkorn bis zur Größe eines Hauses.",
+          "es": "Los anillos principales miden unos 270,000 km de ancho, pero casi siempre solo de diez metros a un kilómetro de grosor. Están hechos de incontables trozos de hielo, desde granitos de polvo hasta del tamaño de una casa."
+        },
+        "connection": null
+      },
+      {
+        "key": "saturn.parent.3",
+        "hook": {
+          "de": "Saturn hat einen Mond mit Seen.",
+          "es": "Saturno tiene una luna con lagos."
+        },
+        "deeper": {
+          "de": "Sein größter Mond Titan hat eine dichte Lufthülle und Seen – allerdings aus flüssigem Methan, nicht aus Wasser. Die NASA-Drohne Dragonfly soll ihn erforschen.",
+          "es": "Su luna más grande, Titán, tiene una atmósfera densa y lagos, pero de metano líquido, no de agua. El dron Dragonfly de la NASA la va a explorar."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Was schwimmt in der Badewanne, was geht unter?",
+        "Wo hast du schon mal Ringe gesehen?",
+        "Kannst du dich drehen wie ein Saturnring?"
+      ],
+      "es": [
+        "¿Qué flota en la tina y qué se hunde?",
+        "¿Dónde has visto anillos?",
+        "¿Puedes girar como un anillo de Saturno?"
+      ]
+    },
+    "realWorld": {
+      "de": "Schon in einem kleinen Teleskop sieht man Saturns Ringe. Viele Volkssternwarten laden zu öffentlichen Beobachtungsabenden ein.",
+      "es": "Con un telescopio pequeño ya se ven los anillos de Saturno. Muchos observatorios y planetarios organizan noches de observación abiertas."
+    }
+  },
+  "links": [
+    "jupiter",
+    "uranus"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/saturn/facts/",
+        "title": "NASA Science – Saturn facts (second largest planet, rings of ice and rock, low density, Titan)",
+        "supports": [
+          "saturn.fact.1",
+          "saturn.fact.3",
+          "profile.size",
+          "profile.status",
+          "saturn.parent.3"
+        ]
+      },
+      {
+        "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/saturn.html",
+        "title": "NASA StarChild – Saturn (lowest density of all planets, would float in water; rings of water ice and dust)",
+        "supports": [
+          "saturn.fact.1",
+          "saturn.fact.2",
+          "saturn.parent.1"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+        "title": "Wikipedia – Rings of Saturn (main rings about 270,000 km across, typically 10 m to 1 km thick, water ice)",
+        "supports": [
+          "saturn.parent.2"
+        ]
+      },
+      {
+        "url": "https://science.nasa.gov/mission/dragonfly/",
+        "title": "NASA – Dragonfly (rotorcraft mission to Titan)",
+        "supports": [
+          "saturn.parent.3"
+        ]
+      }
+    ]
+  }
+}

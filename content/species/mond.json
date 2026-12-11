@@ -1,0 +1,166 @@
+{
+  "id": "mond",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "moon",
+  "names": {
+    "de": "Mond",
+    "es": "Luna",
+    "sci": "Luna"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "radiusKm": 1737
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Mond!",
+      "es": "¡Es la Luna!"
+    },
+    "hint": {
+      "de": "Er leuchtet nachts am Himmel und kreist um die Erde!",
+      "es": "¡Brilla en la noche y da vueltas alrededor de la Tierra!"
+    },
+    "where": {
+      "de": "Wo ist der Mond?",
+      "es": "¿Dónde está la Luna?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "mond.fact.1",
+      "de": "Der Mond kreist um die Erde herum.",
+      "es": "La Luna da vueltas alrededor de la Tierra."
+    },
+    {
+      "stage": 1,
+      "key": "mond.fact.2",
+      "de": "Menschen sind schon auf dem Mond spazieren gegangen!",
+      "es": "¡Algunas personas ya caminaron en la Luna!"
+    },
+    {
+      "stage": 1,
+      "key": "mond.fact.3",
+      "de": "Der Mond leuchtet nicht selbst – die Sonne macht ihn hell.",
+      "es": "La Luna no brilla sola: el Sol la ilumina."
+    },
+    {
+      "stage": 1,
+      "key": "mond.fact.4",
+      "de": "Mal ist er rund, mal eine schmale Sichel!",
+      "es": "¡A veces está redonda y a veces es una rayita!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser 3.475 km – etwa ein Viertel der Erde",
+        "es": "3,475 km de diámetro, más o menos un cuarto de la Tierra"
+      },
+      "status": {
+        "de": "Der einzige natürliche Mond der Erde, im Schnitt 384.400 km entfernt",
+        "es": "El único satélite natural de la Tierra, a unos 384,400 km en promedio"
+      }
+    },
+    "facts": [
+      {
+        "key": "mond.parent.1",
+        "hook": {
+          "de": "Zwölf Menschen waren auf dem Mond.",
+          "es": "Doce personas caminaron en la Luna."
+        },
+        "deeper": {
+          "de": "Zwischen 1969 und 1972 landeten sechs Apollo-Missionen. Zwölf Astronauten liefen auf dem Mond, als Erster Neil Armstrong im Juli 1969. Weil es dort keinen Wind gibt, sind ihre Fußspuren wohl noch heute da.",
+          "es": "Entre 1969 y 1972 alunizaron seis misiones Apolo. Doce astronautas caminaron en la Luna; el primero fue Neil Armstrong en julio de 1969. Como allí no hay viento, sus huellas probablemente siguen ahí."
+        },
+        "connection": null
+      },
+      {
+        "key": "mond.parent.2",
+        "hook": {
+          "de": "Warum der Mond seine Form ändert.",
+          "es": "Por qué la Luna cambia de forma."
+        },
+        "deeper": {
+          "de": "Die Sonne beleuchtet immer eine Hälfte des Mondes. Während er in etwa 29,5 Tagen um die Erde läuft, sehen wir mal mehr, mal weniger von dieser hellen Hälfte: Neumond, Sichel, Halbmond, Vollmond.",
+          "es": "El Sol siempre ilumina una mitad de la Luna. Mientras da la vuelta a la Tierra, en unos 29.5 días, vemos más o menos de esa mitad iluminada: luna nueva, creciente, cuarto y luna llena."
+        },
+        "connection": null
+      },
+      {
+        "key": "mond.parent.3",
+        "hook": {
+          "de": "Der Mond macht Ebbe und Flut.",
+          "es": "La Luna hace las mareas."
+        },
+        "deeper": {
+          "de": "Seine Anziehungskraft hebt das Meerwasser auf der ihm zugewandten und der abgewandten Seite der Erde ein wenig an. Weil sich die Erde darunter dreht, steigt und fällt das Wasser an vielen Küsten etwa zweimal am Tag.",
+          "es": "Su gravedad levanta un poco el agua del mar en el lado de la Tierra que mira hacia ella y en el lado opuesto. Como la Tierra gira debajo, en muchas costas el agua sube y baja unas dos veces al día."
+        },
+        "connection": {
+          "de": "Am Strand von Cancún und Los Cabos kann man das beobachten.",
+          "es": "En las playas de Cancún y Los Cabos se puede observar."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie sieht der Mond heute aus: rund oder wie eine Banane?",
+        "Wie würdest du auf dem Mond hüpfen?",
+        "Wer schläft, wenn der Mond scheint?"
+      ],
+      "es": [
+        "¿Cómo se ve hoy la Luna: redonda o como un plátano?",
+        "¿Cómo brincarías en la Luna?",
+        "¿Quién duerme cuando sale la Luna?"
+      ]
+    },
+    "realWorld": {
+      "de": "Eine Woche lang jeden Abend den Mond anschauen und malen: Er wird jeden Tag ein Stück runder oder schmaler.",
+      "es": "Miren la Luna cada noche durante una semana y dibújenla: ¡cada día está un poco más llena o más delgadita!"
+    }
+  },
+  "links": [
+    "erde",
+    "sonne"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/moon/facts/",
+        "title": "NASA Science – Moon facts (Earth's only natural satellite, 3,475 km, 384,400 km away, lit by the Sun, phases, tides)",
+        "supports": [
+          "mond.fact.1",
+          "mond.fact.3",
+          "mond.fact.4",
+          "profile.size",
+          "profile.status",
+          "mond.parent.2",
+          "mond.parent.3"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Apollo_program",
+        "title": "Wikipedia – Apollo program (six landings 1969–1972, twelve astronauts walked on the Moon)",
+        "supports": [
+          "mond.fact.2",
+          "mond.parent.1"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "jupiter",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "planet",
+  "names": {
+    "de": "Jupiter",
+    "es": "Júpiter",
+    "sci": "Jupiter"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "radiusKm": 69911
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Jupiter!",
+      "es": "¡Es Júpiter!"
+    },
+    "hint": {
+      "de": "Der größte Planet – mit einem roten Fleck!",
+      "es": "¡El planeta más grande, con una mancha roja!"
+    },
+    "where": {
+      "de": "Wo ist der Jupiter?",
+      "es": "¿Dónde está Júpiter?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "jupiter.fact.1",
+      "de": "Jupiter ist der allergrößte Planet!",
+      "es": "¡Júpiter es el planeta más grande de todos!"
+    },
+    {
+      "stage": 1,
+      "key": "jupiter.fact.2",
+      "de": "Der rote Fleck ist ein riesiger Sturm – größer als die Erde!",
+      "es": "La mancha roja es una tormenta gigante, ¡más grande que la Tierra!"
+    },
+    {
+      "stage": 1,
+      "key": "jupiter.fact.3",
+      "de": "Jupiter hat ganz, ganz viele Monde!",
+      "es": "¡Júpiter tiene muchísimas lunas!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser rund 140.000 km – 11-mal so breit wie die Erde",
+        "es": "unos 140,000 km de diámetro, 11 veces más ancho que la Tierra"
+      },
+      "status": {
+        "de": "Gasriese, der fünfte Planet; 95 offiziell anerkannte Monde (Stand NASA)",
+        "es": "Gigante gaseoso, quinto planeta; 95 lunas reconocidas oficialmente (según la NASA)"
+      }
+    },
+    "facts": [
+      {
+        "key": "jupiter.parent.1",
+        "hook": {
+          "de": "Der Große Rote Fleck ist ein uralter Sturm.",
+          "es": "La Gran Mancha Roja es una tormenta antiquísima."
+        },
+        "deeper": {
+          "de": "Der Wirbelsturm ist breiter als die Erde und wird seit über 150 Jahren beobachtet. In den letzten Jahrzehnten ist er langsam kleiner geworden.",
+          "es": "Esta tormenta es más ancha que la Tierra y se observa desde hace más de 150 años. En las últimas décadas se ha ido haciendo más pequeña."
+        },
+        "connection": null
+      },
+      {
+        "key": "jupiter.parent.2",
+        "hook": {
+          "de": "Galileo entdeckte vier Jupitermonde.",
+          "es": "Galileo descubrió cuatro lunas de Júpiter."
+        },
+        "deeper": {
+          "de": "1610 sah Galileo Galilei mit einem einfachen Fernrohr vier Monde um den Jupiter: Io, Europa, Ganymed und Kallisto. Ganymed ist der größte Mond im ganzen Sonnensystem.",
+          "es": "En 1610, Galileo Galilei vio con un telescopio sencillo cuatro lunas alrededor de Júpiter: Ío, Europa, Ganímedes y Calisto. Ganímedes es la luna más grande de todo el sistema solar."
+        },
+        "connection": null
+      },
+      {
+        "key": "jupiter.parent.3",
+        "hook": {
+          "de": "Rund 1.000 Erden würden in Jupiter passen.",
+          "es": "En Júpiter cabrían unas 1,000 Tierras."
+        },
+        "deeper": {
+          "de": "Jupiter ist mehr als doppelt so schwer wie alle anderen Planeten zusammen. Er besteht vor allem aus Wasserstoff und Helium – wie die Sonne – und hat keine feste Oberfläche.",
+          "es": "Júpiter pesa más del doble que todos los demás planetas juntos. Está hecho sobre todo de hidrógeno y helio, como el Sol, y no tiene superficie sólida."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Was ist das Größte, das du kennst?",
+        "Wie klingt ein Sturm?",
+        "Wie viele Monde kannst du zählen?"
+      ],
+      "es": [
+        "¿Qué es lo más grande que conoces?",
+        "¿Cómo suena una tormenta?",
+        "¿Cuántas lunas puedes contar?"
+      ]
+    },
+    "realWorld": {
+      "de": "Mit einem Fernglas sieht man neben Jupiter oft seine vier großen Monde als winzige Punkte in einer Reihe.",
+      "es": "Con unos binoculares, junto a Júpiter se ven a menudo sus cuatro lunas grandes como puntitos en fila."
+    }
+  },
+  "links": [
+    "saturn",
+    "erde"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/jupiter/facts/",
+        "title": "NASA Science – Jupiter facts (largest planet, Great Red Spot bigger than Earth, 95 moons, 1,000 Earths would fit, hydrogen and helium)",
+        "supports": [
+          "jupiter.fact.1",
+          "jupiter.fact.2",
+          "jupiter.fact.3",
+          "profile.size",
+          "profile.status",
+          "jupiter.parent.1",
+          "jupiter.parent.3"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Galilean_moons",
+        "title": "Wikipedia – Galilean moons (discovered by Galileo in 1610; Ganymede is the largest moon)",
+        "supports": [
+          "jupiter.parent.2"
+        ]
+      }
+    ]
+  }
+}

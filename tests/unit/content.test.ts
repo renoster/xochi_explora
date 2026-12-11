@@ -1,6 +1,7 @@
 // Content: every species and region file is complete, bilingual, sourced, and fits the scene.
 import { describe, expect, it } from 'vitest';
 import { regions, species, speciesOf, sortingOf, homesOf, voicedOf, credited, isPlayable } from '../../src/core/content';
+import { sizePairs } from '../../src/games/size';
 import { artBox } from '../../src/species/art';
 import { listFiles, readJson } from './helpers';
 
@@ -9,9 +10,12 @@ const hasText = (t: unknown) => typeof t === 'string' && t.trim().length > 1;
 const bi = (b: any) => hasText(b?.de) && hasText(b?.es);
 
 describe('species files', () => {
-  it('has the 50 species: 42 nature (14 per region) and 8 dinosaurs', () => {
-    expect(all).toHaveLength(50);
+  it('has the 60 species: 42 nature (14 per region), 8 dinosaurs, and the Sun, 8 planets and the Moon', () => {
+    expect(all).toHaveLength(60);
     expect(all.filter((s) => s.region === 'dinos')).toHaveLength(8);
+    expect(all.filter((s) => s.region === 'weltall').map((s) => s.id).sort()).toEqual(
+      ['erde', 'jupiter', 'mars', 'merkur', 'mond', 'neptun', 'saturn', 'sonne', 'uranus', 'venus']
+    );
   });
 
   it('every file name matches its id', () => {
@@ -90,9 +94,9 @@ describe('credits', () => {
 });
 
 describe('regions', () => {
-  it('there are four, in order, all playable and with their lines', () => {
-    expect(regions.map((r) => r.id)).toEqual(['oberbayern', 'cancun', 'loscabos', 'dinos']);
-    expect(regions.map((r) => r.order)).toEqual([1, 2, 3, 4]);
+  it('there are five, in order, all playable and with their lines', () => {
+    expect(regions.map((r) => r.id)).toEqual(['oberbayern', 'cancun', 'loscabos', 'dinos', 'weltall']);
+    expect(regions.map((r) => r.order)).toEqual([1, 2, 3, 4, 5]);
     for (const r of regions) {
       expect(isPlayable(r), r.id).toBe(true);
       expect(bi(r.names) && bi(r.lines.arrive) && bi(r.lines.allFound), r.id).toBe(true);
@@ -114,8 +118,9 @@ describe('regions', () => {
 });
 
 describe('games built from the content', () => {
-  it('"Wer wohnt wo?" has at least 2 homes and 5 animals in every region', () => {
-    for (const r of regions) {
+  it('"Wer wohnt wo?" has at least 2 homes and 5 animals in every region that plays it (not the Weltall)', () => {
+    expect(regions.filter((r) => r.sort === 'none').map((r) => r.id)).toEqual(['weltall']);
+    for (const r of regions.filter((x) => x.sort !== 'none')) {
       const { pool, homes } = sortingOf(r.id);
       expect(homes.length, r.id).toBeGreaterThanOrEqual(2);
       expect(pool.length, r.id).toBeGreaterThanOrEqual(5);
@@ -131,6 +136,16 @@ describe('games built from the content', () => {
     expect(voicedOf('oberbayern').length).toBeGreaterThanOrEqual(2);
     expect(voicedOf('cancun').length).toBeGreaterThanOrEqual(2);
     expect(voicedOf('loscabos').length).toBeGreaterThanOrEqual(2);
+  });
+  it('"Wer ist größer?": every body has its real radius, and every body meets at least two others', () => {
+    const bodies = speciesOf('weltall');
+    for (const s of bodies) expect(s.attributes?.radiusKm, s.id).toBeGreaterThan(0);
+    const pairs = sizePairs(bodies);
+    for (const s of bodies) expect(pairs.filter((p) => p.includes(s)).length, s.id).toBeGreaterThanOrEqual(2);
+    const has = (a: string, b: string) => pairs.some((p) => p.some((x) => x.id === a) && p.some((x) => x.id === b));
+    expect(has('venus', 'erde')).toBe(false); // 5 % apart: too close to see
+    expect(has('uranus', 'neptun')).toBe(false);
+    expect(has('sonne', 'erde')).toBe(true);
   });
   it('speciesOf follows the scene order', () => {
     for (const r of regions) expect(speciesOf(r.id).map((s) => s.id)).toEqual(r.species.map((p) => p.id));

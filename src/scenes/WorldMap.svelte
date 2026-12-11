@@ -24,7 +24,8 @@
     loscabos: { left: 5, top: 9 },
     cancun: { left: 33, top: 44 },
     oberbayern: { left: 66, top: 5 },
-    dinos: { left: 67, top: 52 }
+    dinos: { left: 67, top: 52 },
+    weltall: { left: 36, top: 1 }
   };
 
   const talk = createTalker();

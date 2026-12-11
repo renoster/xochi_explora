@@ -1,0 +1,82 @@
+{
+  "id": "weltall",
+  "order": 5,
+  "flag": "🪐",
+  "sort": "none",
+  "names": {
+    "de": "Weltall",
+    "es": "El espacio"
+  },
+  "lines": {
+    "arrive": {
+      "de": "Mit meiner Blase fliegen wir hoch hinauf, bis ins Weltall! Schau mal: die Sonne und ihre Planeten. Und da ist unsere Erde!",
+      "es": "¡Con mi burbuja volamos muy alto, hasta el espacio! Mira: el Sol y sus planetas. ¡Y ahí está nuestra Tierra!"
+    },
+    "allFound": {
+      "de": "Juhu! Du hast die Sonne, den Mond und alle acht Planeten gefunden!",
+      "es": "¡Yupi! ¡Encontraste el Sol, la Luna y los ocho planetas!"
+    }
+  },
+  "species": [
+    {
+      "id": "sonne",
+      "x": 250,
+      "y": 560,
+      "scale": 1
+    },
+    {
+      "id": "merkur",
+      "x": 500,
+      "y": 470,
+      "scale": 1
+    },
+    {
+      "id": "venus",
+      "x": 600,
+      "y": 610,
+      "scale": 1
+    },
+    {
+      "id": "erde",
+      "x": 760,
+      "y": 520,
+      "scale": 1
+    },
+    {
+      "id": "mond",
+      "x": 860,
+      "y": 410,
+      "scale": 1
+    },
+    {
+      "id": "mars",
+      "x": 900,
+      "y": 690,
+      "scale": 1
+    },
+    {
+      "id": "jupiter",
+      "x": 1080,
+      "y": 520,
+      "scale": 1
+    },
+    {
+      "id": "saturn",
+      "x": 1300,
+      "y": 760,
+      "scale": 1
+    },
+    {
+      "id": "uranus",
+      "x": 1400,
+      "y": 400,
+      "scale": 1
+    },
+    {
+      "id": "neptun",
+      "x": 1480,
+      "y": 640,
+      "scale": 1
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "venus",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "planet",
+  "names": {
+    "de": "Venus",
+    "es": "Venus",
+    "sci": "Venus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sparkle"
+  ],
+  "attributes": {
+    "radiusKm": 6052
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist die Venus!",
+      "es": "¡Es Venus!"
+    },
+    "hint": {
+      "de": "Der heißeste Planet. Abends leuchtet sie hell am Himmel!",
+      "es": "¡El planeta más caliente! En la tarde brilla mucho en el cielo."
+    },
+    "where": {
+      "de": "Wo ist die Venus?",
+      "es": "¿Dónde está Venus?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "venus.fact.1",
+      "de": "Die Venus ist der heißeste Planet – noch heißer als ein Backofen!",
+      "es": "¡Venus es el planeta más caliente, más que un horno!"
+    },
+    {
+      "stage": 1,
+      "key": "venus.fact.2",
+      "de": "Sie dreht sich andersherum als die Erde.",
+      "es": "Gira al revés que la Tierra."
+    },
+    {
+      "stage": 1,
+      "key": "venus.fact.3",
+      "de": "Abends oder morgens sieht man sie als hellen Stern – den Abendstern!",
+      "es": "En la tarde o en la mañana se ve como una estrella muy brillante: ¡el lucero!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser 12.104 km – fast so groß wie die Erde",
+        "es": "12,104 km de diámetro, casi del tamaño de la Tierra"
+      },
+      "status": {
+        "de": "Der zweite Planet von der Sonne; dichte Wolken aus Schwefelsäure, rund 465 °C am Boden",
+        "es": "Segundo planeta desde el Sol; nubes densas de ácido sulfúrico y unos 465 °C en la superficie"
+      }
+    },
+    "facts": [
+      {
+        "key": "venus.parent.1",
+        "hook": {
+          "de": "Die Maya kannten die Venus ganz genau.",
+          "es": "Los mayas conocían muy bien a Venus."
+        },
+        "deeper": {
+          "de": "Im Dresdner Codex, einem Maya-Buch aus der Zeit vor den Spaniern, stehen die Venus-Tafeln: Die Maya wussten, dass die Venus nach rund 584 Tagen wieder als Morgenstern erscheint – fast auf den Tag genau (heute gemessen: 583,92 Tage).",
+          "es": "En el Códice de Dresde, un libro maya de antes de la llegada de los españoles, están las tablas de Venus: los mayas sabían que Venus vuelve a salir como lucero de la mañana cada unos 584 días, casi exacto (hoy medido: 583.92 días)."
+        },
+        "connection": {
+          "de": "Das Buch liegt heute in Dresden – in Deutschland! Davon erzählt Xochi in der Weltall-Geschichte.",
+          "es": "¡El libro está hoy en Dresde, en Alemania! Xochi lo cuenta en la historia del espacio."
+        }
+      },
+      {
+        "key": "venus.parent.2",
+        "hook": {
+          "de": "Ein Venustag ist länger als ein Venusjahr.",
+          "es": "Un día en Venus dura más que su año."
+        },
+        "deeper": {
+          "de": "Die Venus dreht sich sehr langsam und rückwärts: Eine Drehung dauert 243 Erdtage, eine Runde um die Sonne nur 225. Die Sonne geht dort im Westen auf.",
+          "es": "Venus gira muy despacio y al revés: una vuelta sobre sí misma dura 243 días terrestres y una vuelta al Sol solo 225. Allí el Sol sale por el oeste."
+        },
+        "connection": null
+      },
+      {
+        "key": "venus.parent.3",
+        "hook": {
+          "de": "Morgenstern und Abendstern sind derselbe Planet.",
+          "es": "El lucero de la mañana y el de la tarde son el mismo planeta."
+        },
+        "deeper": {
+          "de": "Weil die Venus näher an der Sonne kreist als die Erde, sieht man sie nie mitten in der Nacht, sondern nur abends nach Sonnenuntergang oder morgens vor Sonnenaufgang. Nach Sonne und Mond ist sie das hellste Licht am Himmel.",
+          "es": "Como Venus gira más cerca del Sol que la Tierra, nunca se ve a medianoche, solo al atardecer o antes del amanecer. Después del Sol y la Luna, es lo más brillante del cielo."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Hast du abends schon mal einen ganz hellen Stern gesehen?",
+        "Was ist heißer: der Backofen oder die Badewanne?",
+        "Kannst du dich andersherum drehen?"
+      ],
+      "es": [
+        "¿Has visto en la tarde una estrella muy brillante?",
+        "¿Qué está más caliente: el horno o la tina?",
+        "¿Puedes girar al revés?"
+      ]
+    },
+    "realWorld": {
+      "de": "Schaut nach Sonnenuntergang im Westen oder vor Sonnenaufgang im Osten nach einem besonders hellen, ruhigen Licht: Das ist meistens die Venus.",
+      "es": "Busquen al atardecer en el oeste, o antes del amanecer en el este, una luz muy brillante que no titila: casi siempre es Venus."
+    }
+  },
+  "links": [
+    "erde",
+    "merkur"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/venus/facts/",
+        "title": "NASA Science – Venus facts (hottest planet, spins backwards, 243-day rotation, 225-day year, sulfuric acid clouds, about 465 °C)",
+        "supports": [
+          "venus.fact.1",
+          "venus.fact.2",
+          "profile.size",
+          "profile.status",
+          "venus.parent.2"
+        ]
+      },
+      {
+        "url": "https://spaceplace.nasa.gov/all-about-venus/",
+        "title": "NASA Space Place – All about Venus (brightest planet, seen in the morning or evening)",
+        "supports": [
+          "venus.fact.3",
+          "venus.parent.3"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Dresden_Codex",
+        "title": "Wikipedia – Dresden Codex (Maya book, Venus table, 583.92-day cycle, Saxon State Library Dresden)",
+        "supports": [
+          "venus.parent.1"
+        ]
+      },
+      {
+        "url": "https://news.ucsb.edu/2016/017062/ancient-mayan-copernicus",
+        "title": "UC Santa Barbara (2016) – An Ancient Mayan Copernicus (Venus table of the Dresden Codex)",
+        "supports": [
+          "venus.parent.1"
+        ]
+      }
+    ]
+  }
+}

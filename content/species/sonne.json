@@ -1,0 +1,172 @@
+{
+  "id": "sonne",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "star",
+  "names": {
+    "de": "Sonne",
+    "es": "Sol",
+    "sci": "Sol"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sparkle"
+  ],
+  "attributes": {
+    "radiusKm": 696000
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist die Sonne!",
+      "es": "¡Es el Sol!"
+    },
+    "hint": {
+      "de": "Sie ist ein Stern und schenkt uns Licht und Wärme!",
+      "es": "¡Es una estrella y nos da luz y calor!"
+    },
+    "where": {
+      "de": "Wo ist die Sonne?",
+      "es": "¿Dónde está el Sol?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "sonne.fact.1",
+      "de": "Die Sonne ist ein Stern – der Stern, der uns am nächsten ist!",
+      "es": "¡El Sol es una estrella, la que está más cerca de nosotros!"
+    },
+    {
+      "stage": 1,
+      "key": "sonne.fact.2",
+      "de": "In die Sonne passen über eine Million Erden hinein!",
+      "es": "¡En el Sol caben más de un millón de Tierras!"
+    },
+    {
+      "stage": 1,
+      "key": "sonne.fact.3",
+      "de": "Ihr Licht braucht acht Minuten bis zu uns.",
+      "es": "Su luz tarda ocho minutos en llegar hasta nosotros."
+    },
+    {
+      "stage": 1,
+      "key": "sonne.fact.4",
+      "de": "Schau nie direkt in die Sonne – das tut den Augen weh!",
+      "es": "¡Nunca mires directo al Sol, te lastima los ojos!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser rund 1,39 Millionen km – 109-mal so breit wie die Erde",
+        "es": "unos 1.39 millones de km de diámetro, 109 veces más ancho que la Tierra"
+      },
+      "status": {
+        "de": "Ein Stern (Gelber Zwerg), etwa 4,6 Milliarden Jahre alt, rund 150 Millionen km von der Erde entfernt",
+        "es": "Una estrella (enana amarilla) de unos 4,600 millones de años, a unos 150 millones de km de la Tierra"
+      }
+    },
+    "facts": [
+      {
+        "key": "sonne.parent.1",
+        "hook": {
+          "de": "Die Sonne hält alle Planeten fest.",
+          "es": "El Sol sostiene a todos los planetas."
+        },
+        "deeper": {
+          "de": "Sie enthält 99,8 % der Masse des Sonnensystems. Ihre Schwerkraft hält die Planeten auf ihren Bahnen. In ihrem Inneren verschmelzen Wasserstoffkerne zu Helium – dabei entstehen Licht und Wärme.",
+          "es": "Tiene el 99.8 % de la masa del sistema solar. Su gravedad mantiene a los planetas en sus órbitas. En su interior, núcleos de hidrógeno se fusionan en helio y así se producen la luz y el calor."
+        },
+        "connection": null
+      },
+      {
+        "key": "sonne.parent.2",
+        "hook": {
+          "de": "Sonnenlicht ist gut 8 Minuten alt.",
+          "es": "La luz del Sol tiene poco más de 8 minutos."
+        },
+        "deeper": {
+          "de": "Licht legt rund 300.000 km pro Sekunde zurück und braucht für die 150 Millionen km etwa 8 Minuten und 20 Sekunden. Wir sehen die Sonne also immer so, wie sie vor gut 8 Minuten war.",
+          "es": "La luz recorre unos 300,000 km por segundo y tarda unos 8 minutos y 20 segundos en cruzar los 150 millones de km. Siempre vemos el Sol como era hace poco más de 8 minutos."
+        },
+        "connection": null
+      },
+      {
+        "key": "sonne.parent.3",
+        "hook": {
+          "de": "Polarlichter kommen von der Sonne.",
+          "es": "Las auroras vienen del Sol."
+        },
+        "deeper": {
+          "de": "Die Sonne schleudert ständig geladene Teilchen ins All, den Sonnenwind. Treffen sie auf das Magnetfeld der Erde, leuchtet hoch oben die Luft. Bei starken Sonnenstürmen sieht man Polarlichter sogar in Bayern, zum Beispiel im Mai 2024.",
+          "es": "El Sol lanza todo el tiempo partículas con carga al espacio: el viento solar. Cuando chocan con el campo magnético de la Tierra, el aire brilla muy arriba. Con tormentas solares fuertes se ven auroras hasta en Baviera, por ejemplo en mayo de 2024."
+        },
+        "connection": {
+          "de": "Im Mai 2024 waren Polarlichter sogar bis nach Mexiko zu sehen.",
+          "es": "En mayo de 2024 las auroras se vieron incluso en México."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wo geht bei uns morgens die Sonne auf?",
+        "Was machen wir gern, wenn die Sonne scheint?",
+        "Warum setzen wir im Sommer eine Mütze auf?"
+      ],
+      "es": [
+        "¿Por dónde sale el Sol en la mañana?",
+        "¿Qué nos gusta hacer cuando hace sol?",
+        "¿Por qué usamos gorra en el verano?"
+      ]
+    },
+    "realWorld": {
+      "de": "Zuhause: den eigenen Schatten morgens und nachmittags mit Kreide nachmalen – er wandert mit der Sonne. Nie ohne Sonnenfinsternis-Brille in die Sonne schauen.",
+      "es": "En casa: dibujen con gis su sombra en la mañana y en la tarde: ¡se mueve con el Sol! Nunca miren al Sol sin lentes especiales para eclipses."
+    }
+  },
+  "links": [
+    "erde",
+    "mond"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/sun/facts/",
+        "title": "NASA Science – Sun facts (a star, 4.6 billion years, about 109 Earths wide, light takes about 8 minutes, 99.8 % of the mass)",
+        "supports": [
+          "sonne.fact.1",
+          "sonne.fact.2",
+          "sonne.fact.3",
+          "profile.size",
+          "profile.status",
+          "sonne.parent.1",
+          "sonne.parent.2"
+        ]
+      },
+      {
+        "url": "https://science.nasa.gov/sun/what-is-the-sun/",
+        "title": "NASA – What is the Sun? (never look directly at the Sun)",
+        "supports": [
+          "sonne.fact.4"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/May_2024_solar_storms",
+        "title": "Wikipedia – May 2024 solar storms (auroras seen across Germany and as far south as Mexico)",
+        "supports": [
+          "sonne.parent.3"
+        ]
+      }
+    ]
+  }
+}

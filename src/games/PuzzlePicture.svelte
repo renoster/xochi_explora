@@ -23,7 +23,8 @@
     lagoon: { sky: '#cdeefa', far: '#3f7f4a', ground: '#e9b9b0', water: '#e6a9b4' },
     desert: { sky: '#bfe3f5', far: '#c9a58a', ground: '#e6c48e' },
     beach: { sky: '#bfe3f5', far: '#2f8fc4', ground: '#f3dfb0' },
-    coast: { sky: '#bfe3f5', far: '#c49b74', ground: '#9c7656', water: '#2f8fc4' }
+    coast: { sky: '#bfe3f5', far: '#c49b74', ground: '#9c7656', water: '#2f8fc4' },
+    space: { sky: '#1b2a5e', far: '#1b2a5e', ground: '#1b2a5e' }
   };
   const look = $derived(looks[sp.habitats[0]] ?? looks.forest);
   const Art = $derived(artOf(sp.id));
@@ -54,7 +55,12 @@
 {:else}
 
 <rect width={PIC_W} height={PIC_H} fill={look.sky} />
-{#if look.under}
+{#if sp.habitats[0] === 'space'}
+  <!-- space: a dark sky with a few stars -->
+  {#each [[30, 40], [80, 250], [150, 30], [260, 270], [330, 60], [370, 200], [60, 150], [300, 140], [200, 280], [120, 110]] as [x, y] (x * 1000 + y)}
+    <circle cx={x} cy={y} r="2.2" fill="#fff" opacity="0.85" />
+  {/each}
+{:else if look.under}
   <!-- underwater: light rays, bubbles, sandy floor with coral -->
   <path d="M60 0 L110 0 L40 300 L0 300 Z M200 0 L240 0 L190 300 L140 300 Z" fill="#fff" opacity="0.12" />
   <circle cx="330" cy="80" r="6" fill="none" stroke="#fff" stroke-width="2" opacity="0.6" />

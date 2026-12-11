@@ -10,7 +10,10 @@
     "comet": "art/ui/icons-comet.webp",
     "fish": "art/ui/icons-fish.webp",
     "feather": "art/ui/icons-feather.webp",
-    "coral": "art/ui/icons-coral.webp"
+    "coral": "art/ui/icons-coral.webp",
+    "scale": "art/ui/icons-scale.webp",
+    "venus": "art/ui/icons-venus.webp",
+    "globe": "art/ui/icons-globe.webp"
   },
   "homes": {
     "water": "art/ui/homes-water.webp",
@@ -26,7 +29,8 @@
     "oberbayern": "art/ui/isles-oberbayern.webp",
     "cancun": "art/ui/isles-cancun.webp",
     "loscabos": "art/ui/isles-loscabos.webp",
-    "dinos": "art/ui/isles-dinos.webp"
+    "dinos": "art/ui/isles-dinos.webp",
+    "weltall": "art/ui/isles-weltall.webp"
   },
   "bg": {
     "paper": "art/ui/bg-paper.webp",
@@ -55,6 +59,11 @@
     "musa-bare": "art/ui/bg-musa-bare.webp",
     "musa-grow": "art/ui/bg-musa-grow.webp",
     "musa-reef": "art/ui/bg-musa-reef.webp",
-    "musa-today": "art/ui/bg-musa-today.webp"
+    "musa-today": "art/ui/bg-musa-today.webp",
+    "venus-sky": "art/ui/bg-venus-sky.webp",
+    "venus-count": "art/ui/bg-venus-count.webp",
+    "venus-book": "art/ui/bg-venus-book.webp",
+    "venus-dresden": "art/ui/bg-venus-dresden.webp",
+    "venus-today": "art/ui/bg-venus-today.webp"
   }
 }

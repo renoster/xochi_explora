@@ -30,7 +30,8 @@ export interface ParentFact {
 export interface Species {
   id: string;
   region: string;
-  kind: 'animal' | 'plant';
+  /** 'body': the Sun, a planet or the Moon (Weltall). */
+  kind: 'animal' | 'plant' | 'body';
   habitats: string[];
   /** Homes for the sorting game, when the habitat mapping alone would be wrong or missing. */
   sortHomes?: Home[];
@@ -52,6 +53,8 @@ export interface Species {
     callCredit?: Credit | null;
   };
   anim: Anim[];
+  /** Weltall: the real radius, for "Wer ist größer?". */
+  attributes?: { radiusKm?: number };
   /** `eats` (dinosaurs): what it eats, said when it lands in the wrong group of the diet sorting game. */
   kid: { intro: Bi; hint: Bi; where: Bi; eats?: Bi; fossil?: Bi };
   facts: Fact[];
@@ -82,8 +85,8 @@ export interface Region {
   names: Bi;
   lines: Partial<Record<'arrive' | 'allFound', Bi>>;
   species: Placement[];
-  /** "diet": the sorting game asks "plants or hunter?" instead of "who lives where?" (dinosaurs). */
-  sort?: 'diet';
+  /** "diet": the sorting game asks "plants or hunter?" instead of "who lives where?" (dinosaurs); "none": no sorting game (Weltall). */
+  sort?: 'diet' | 'none';
 }
 
 const speciesFiles = import.meta.glob<Species>('../../content/species/*.json', { eager: true, import: 'default' });

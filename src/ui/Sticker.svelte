@@ -11,6 +11,7 @@
   const flipped = $derived(photo && !hidden && !!sp.media.photo);
   const Art = $derived(artOf(sp.id));
   const bg: Record<string, string> = {
+    space: '#25336a',
     mountain: '#dcebf7',
     sky: '#dcebf7',
     forest: '#e3f1d6',

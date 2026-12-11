@@ -360,6 +360,61 @@
           "scale": 0.5
         }
       }
+    },
+    "weltall": {
+      "src": "D:/AI/xochi/out/sp-bg-22.png",
+      "place": {
+        "sonne": {
+          "x": 250,
+          "y": 560,
+          "scale": 1
+        },
+        "merkur": {
+          "x": 500,
+          "y": 470,
+          "scale": 1
+        },
+        "venus": {
+          "x": 600,
+          "y": 610,
+          "scale": 1
+        },
+        "erde": {
+          "x": 760,
+          "y": 520,
+          "scale": 1
+        },
+        "mond": {
+          "x": 860,
+          "y": 410,
+          "scale": 1
+        },
+        "mars": {
+          "x": 900,
+          "y": 690,
+          "scale": 1
+        },
+        "jupiter": {
+          "x": 1080,
+          "y": 520,
+          "scale": 1
+        },
+        "saturn": {
+          "x": 1300,
+          "y": 760,
+          "scale": 1
+        },
+        "uranus": {
+          "x": 1400,
+          "y": 400,
+          "scale": 1
+        },
+        "neptun": {
+          "x": 1480,
+          "y": 640,
+          "scale": 1
+        }
+      }
     }
   },
   "species": {
@@ -665,6 +720,56 @@
       "height": 62,
       "sink": 4,
       "shadow": true
+    },
+    "sonne": {
+      "src": "D:/AI/xochi/out/sp2-sonne-8-cutout.png",
+      "height": 340,
+      "center": true
+    },
+    "merkur": {
+      "src": "D:/AI/xochi/out/sp-merkur-11-cutout.png",
+      "height": 68,
+      "center": true
+    },
+    "venus": {
+      "src": "D:/AI/xochi/out/sp-venus-44-cutout.png",
+      "height": 92,
+      "center": true
+    },
+    "erde": {
+      "src": "D:/AI/xochi/out/sp-erde-22-cutout.png",
+      "height": 104,
+      "center": true
+    },
+    "mond": {
+      "src": "D:/AI/xochi/out/sp-mond-11-cutout.png",
+      "height": 64,
+      "center": true
+    },
+    "mars": {
+      "src": "D:/AI/xochi/out/sp-mars-11-cutout.png",
+      "height": 80,
+      "center": true
+    },
+    "jupiter": {
+      "src": "D:/AI/xochi/out/sp-jupiter-22-cutout.png",
+      "height": 184,
+      "center": true
+    },
+    "saturn": {
+      "src": "D:/AI/xochi/out/sp-saturn-33-cutout.png",
+      "height": 140,
+      "center": true
+    },
+    "uranus": {
+      "src": "D:/AI/xochi/out/sp-uranus-11-cutout.png",
+      "height": 96,
+      "center": true
+    },
+    "neptun": {
+      "src": "D:/AI/xochi/out/sp-neptun-33-cutout.png",
+      "height": 92,
+      "center": true
     }
   }
 }

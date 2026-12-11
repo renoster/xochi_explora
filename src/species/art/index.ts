@@ -25,6 +25,7 @@ import Xantuskolibri from './Xantuskolibri.svelte';
 import Manta from './Manta.svelte';
 import Orca from './Orca.svelte';
 import Drawn from './Drawn.svelte';
+import Planet, { planetBox, planetR } from './Planet.svelte';
 import drawn from './drawn.json';
 
 const drawnPics = drawn as unknown as Record<string, { src: string; box: [number, number, number, number] }>;
@@ -54,7 +55,8 @@ export const art: Record<string, Component> = {
   xantuskolibri: Xantuskolibri,
   manta: Manta,
   orca: Orca,
-  ...Object.fromEntries(Object.keys(drawnPics).map((id) => [id, Drawn]))
+  ...Object.fromEntries(Object.keys(drawnPics).map((id) => [id, Drawn])),
+  ...Object.fromEntries(Object.keys(planetR).map((id) => [id, Planet]))
 };
 
 /** Bounding box of each artwork [x, y, width, height] in its own units (for stickers, cards, hit areas). */
@@ -82,7 +84,8 @@ export const artBox: Record<string, [number, number, number, number]> = {
   xantuskolibri: [-46, -34, 98, 60],
   manta: [-122, -78, 222, 156],
   orca: [-154, -102, 290, 168],
-  ...Object.fromEntries(Object.entries(drawnPics).map(([id, d]) => [id, d.box]))
+  ...Object.fromEntries(Object.entries(drawnPics).map(([id, d]) => [id, d.box])),
+  ...Object.fromEntries(Object.keys(planetR).map((id) => [id, planetBox(id)]))
 };
 
 /**

@@ -358,6 +358,61 @@
           "scale": 0.5
         }
       }
+    },
+    "weltall": {
+      "bg": "art/weltall.webp",
+      "place": {
+        "sonne": {
+          "x": 250,
+          "y": 560,
+          "scale": 1
+        },
+        "merkur": {
+          "x": 500,
+          "y": 470,
+          "scale": 1
+        },
+        "venus": {
+          "x": 600,
+          "y": 610,
+          "scale": 1
+        },
+        "erde": {
+          "x": 760,
+          "y": 520,
+          "scale": 1
+        },
+        "mond": {
+          "x": 860,
+          "y": 410,
+          "scale": 1
+        },
+        "mars": {
+          "x": 900,
+          "y": 690,
+          "scale": 1
+        },
+        "jupiter": {
+          "x": 1080,
+          "y": 520,
+          "scale": 1
+        },
+        "saturn": {
+          "x": 1300,
+          "y": 760,
+          "scale": 1
+        },
+        "uranus": {
+          "x": 1400,
+          "y": 400,
+          "scale": 1
+        },
+        "neptun": {
+          "x": 1480,
+          "y": 640,
+          "scale": 1
+        }
+      }
     }
   },
   "species": {
@@ -860,6 +915,96 @@
         62
       ],
       "shadow": true
+    },
+    "sonne": {
+      "src": "art/sonne.webp",
+      "box": [
+        -171,
+        -170,
+        342,
+        340
+      ]
+    },
+    "merkur": {
+      "src": "art/merkur.webp",
+      "box": [
+        -34,
+        -34,
+        68,
+        68
+      ]
+    },
+    "venus": {
+      "src": "art/venus.webp",
+      "box": [
+        -46,
+        -46,
+        92,
+        92
+      ]
+    },
+    "erde": {
+      "src": "art/erde.webp",
+      "box": [
+        -51,
+        -52,
+        102,
+        104
+      ]
+    },
+    "mond": {
+      "src": "art/mond.webp",
+      "box": [
+        -32,
+        -32,
+        64,
+        64
+      ]
+    },
+    "mars": {
+      "src": "art/mars.webp",
+      "box": [
+        -40,
+        -40,
+        79,
+        80
+      ]
+    },
+    "jupiter": {
+      "src": "art/jupiter.webp",
+      "box": [
+        -94,
+        -92,
+        187,
+        184
+      ]
+    },
+    "saturn": {
+      "src": "art/saturn.webp",
+      "box": [
+        -185,
+        -70,
+        370,
+        140
+      ]
+    },
+    "uranus": {
+      "src": "art/uranus.webp",
+      "box": [
+        -48,
+        -48,
+        95,
+        96
+      ]
+    },
+    "neptun": {
+      "src": "art/neptun.webp",
+      "box": [
+        -46,
+        -46,
+        91,
+        92
+      ]
     }
   }
 }

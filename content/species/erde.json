@@ -1,0 +1,176 @@
+{
+  "id": "erde",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "planet",
+  "names": {
+    "de": "Erde",
+    "es": "Tierra",
+    "sci": "Earth"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "radiusKm": 6371
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist die Erde – unser Zuhause!",
+      "es": "¡Es la Tierra, nuestra casa!"
+    },
+    "hint": {
+      "de": "Der blaue Planet mit Meeren, Wolken und ganz vielen Tieren!",
+      "es": "¡El planeta azul, con mares, nubes y muchísimos animales!"
+    },
+    "where": {
+      "de": "Wo ist die Erde?",
+      "es": "¿Dónde está la Tierra?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "erde.fact.1",
+      "de": "Auf der Erde leben wir – und alle Tiere, die du kennst!",
+      "es": "¡En la Tierra vivimos nosotros y todos los animales que conoces!"
+    },
+    {
+      "stage": 1,
+      "key": "erde.fact.2",
+      "de": "Das meiste von der Erde ist Meer. Darum sieht sie blau aus!",
+      "es": "Casi toda la Tierra está cubierta de mar. ¡Por eso se ve azul!"
+    },
+    {
+      "stage": 1,
+      "key": "erde.fact.3",
+      "de": "Die Erde dreht sich. So wird es Tag und Nacht!",
+      "es": "La Tierra gira. ¡Así hay día y noche!"
+    },
+    {
+      "stage": 1,
+      "key": "erde.fact.4",
+      "de": "Einmal um die Sonne dauert ein Jahr – von Geburtstag zu Geburtstag!",
+      "es": "Una vuelta al Sol dura un año: ¡de cumpleaños a cumpleaños!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser 12.742 km; einmal rundherum rund 40.000 km",
+        "es": "12,742 km de diámetro; unos 40,000 km de vuelta completa"
+      },
+      "status": {
+        "de": "Der dritte Planet von der Sonne und der einzige, auf dem wir Leben kennen; 71 % der Oberfläche ist Wasser",
+        "es": "Tercer planeta desde el Sol y el único donde conocemos vida; el 71 % de su superficie es agua"
+      }
+    },
+    "facts": [
+      {
+        "key": "erde.parent.1",
+        "hook": {
+          "de": "Darum ist es in Mexiko früher am Tag.",
+          "es": "Por eso en México es más temprano."
+        },
+        "deeper": {
+          "de": "Die Erde dreht sich in 24 Stunden einmal um sich selbst. Wo die Sonne hinscheint, ist Tag. Zwischen Oberbayern und Cancún liegen im Winter 6 Stunden, während der deutschen Sommerzeit 7 (Cancún stellt die Uhr nicht um). Nach Los Cabos sind es 8 beziehungsweise 9 Stunden.",
+          "es": "La Tierra da una vuelta sobre sí misma en 24 horas. Donde llega la luz del Sol es de día. Entre Alta Baviera y Cancún hay 6 horas de diferencia en invierno y 7 durante el horario de verano alemán (Cancún no cambia la hora). Con Los Cabos son 8 o 9 horas."
+        },
+        "connection": {
+          "de": "Im Tag-und-Nacht-Spiel zeigt die Erde, wo gerade Tag ist – mit der echten Uhrzeit.",
+          "es": "En el juego del día y la noche, la Tierra muestra dónde es de día, con la hora real."
+        }
+      },
+      {
+        "key": "erde.parent.2",
+        "hook": {
+          "de": "Die Jahreszeiten kommen von der Schräglage.",
+          "es": "Las estaciones vienen de la inclinación."
+        },
+        "deeper": {
+          "de": "Die Erdachse ist um etwa 23,4° geneigt. Im Sommer ist Oberbayern der Sonne zugeneigt: Sie steht höher, die Tage sind länger. Mit dem Abstand zur Sonne hat das nichts zu tun – Anfang Januar ist die Erde der Sonne sogar am nächsten.",
+          "es": "El eje de la Tierra está inclinado unos 23.4°. En verano, Alta Baviera mira hacia el Sol: está más alto y los días son más largos. No tiene que ver con la distancia: a principios de enero la Tierra está incluso más cerca del Sol."
+        },
+        "connection": {
+          "de": "Darum gibt es in der App Jahreszeiten: Schnee in Oberbayern, Walbabys in Los Cabos.",
+          "es": "Por eso en la app hay estaciones: nieve en Baviera y ballenitas en Los Cabos."
+        }
+      },
+      {
+        "key": "erde.parent.3",
+        "hook": {
+          "de": "Der einzige Planet, auf dem wir Leben kennen.",
+          "es": "El único planeta donde conocemos vida."
+        },
+        "deeper": {
+          "de": "Die Erde hat flüssiges Wasser an der Oberfläche, eine schützende Lufthülle und genau den richtigen Abstand zur Sonne. Rund 71 % ihrer Oberfläche sind Meer.",
+          "es": "La Tierra tiene agua líquida en la superficie, una atmósfera que la protege y la distancia justa al Sol. Cerca del 71 % de su superficie es mar."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wo wohnen Oma und Opa auf der Erde?",
+        "Ist bei uns gerade Tag oder Nacht?",
+        "Welche Tiere leben im Meer?"
+      ],
+      "es": [
+        "¿Dónde viven los abuelos en la Tierra?",
+        "¿Ahorita aquí es de día o de noche?",
+        "¿Qué animales viven en el mar?"
+      ]
+    },
+    "realWorld": {
+      "de": "Globus und Taschenlampe im dunklen Zimmer: Die Lampe ist die Sonne. Dreht den Globus langsam – wo Licht hinfällt, ist Tag. Erst wird es in Deutschland hell, später in Mexiko.",
+      "es": "Un globo terráqueo y una linterna en un cuarto oscuro: la linterna es el Sol. Giren el globo despacio: donde llega la luz es de día. Primero amanece en Alemania y después en México."
+    }
+  },
+  "links": [
+    "mond",
+    "sonne"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/earth/facts/",
+        "title": "NASA Science – Earth facts (third planet, only world known to have life, 71 % water, rotation 24 hours, 365 days, axis tilted 23.4°)",
+        "supports": [
+          "erde.fact.1",
+          "erde.fact.2",
+          "erde.fact.3",
+          "erde.fact.4",
+          "profile.size",
+          "profile.status",
+          "erde.parent.2",
+          "erde.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.timeanddate.com/time/zone/mexico/cancun",
+        "title": "timeanddate – Cancún time zone (EST, UTC−5 all year, no daylight saving time)",
+        "supports": [
+          "erde.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.timeanddate.com/time/zone/mexico/cabo-san-lucas",
+        "title": "timeanddate – Cabo San Lucas time zone (MST, UTC−7, no daylight saving time since 2022)",
+        "supports": [
+          "erde.parent.1"
+        ]
+      }
+    ]
+  }
+}

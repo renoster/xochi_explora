@@ -969,5 +969,165 @@
       "title": "Pomacanthus zonipectus juvenile.jpg",
       "changes": "resized; square crop for small pictures"
     }
+  },
+  "sonne": {
+    "photo": "photos/sonne.webp",
+    "photoSize": [
+      1280,
+      1222
+    ],
+    "photoThumb": "photos/thumb/sonne.webp",
+    "photoCredit": {
+      "author": "NASA/SDO (AIA)",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg",
+      "title": "The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "merkur": {
+    "photo": "photos/merkur.webp",
+    "photoSize": [
+      1040,
+      1040
+    ],
+    "photoThumb": "photos/thumb/merkur.webp",
+    "photoCredit": {
+      "author": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg",
+      "title": "Mercury in true color.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "venus": {
+    "photo": "photos/venus.webp",
+    "photoSize": [
+      480,
+      480
+    ],
+    "photoThumb": "photos/thumb/venus.webp",
+    "photoCredit": {
+      "author": "NASA or Ricardo Nunes",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg",
+      "title": "Venus-real color.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "erde": {
+    "photo": "photos/erde.webp",
+    "photoSize": [
+      1279,
+      1280
+    ],
+    "photoThumb": "photos/thumb/erde.webp",
+    "photoCredit": {
+      "author": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+      "title": "The Earth seen from Apollo 17.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "mond": {
+    "photo": "photos/mond.webp",
+    "photoSize": [
+      1280,
+      1280
+    ],
+    "photoThumb": "photos/thumb/mond.webp",
+    "photoCredit": {
+      "author": "NASA/GSFC/Arizona State University",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Moon_nearside_LRO.jpg",
+      "title": "Moon nearside LRO.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "mars": {
+    "photo": "photos/mars.webp",
+    "photoSize": [
+      1280,
+      1280
+    ],
+    "photoThumb": "photos/thumb/mars.webp",
+    "photoCredit": {
+      "author": "NASA / USGS (see PIA04304 catalog page)",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Mars_Valles_Marineris.jpeg",
+      "title": "Mars Valles Marineris.jpeg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "jupiter": {
+    "photo": "photos/jupiter.webp",
+    "photoSize": [
+      940,
+      940
+    ],
+    "photoThumb": "photos/thumb/jupiter.webp",
+    "photoCredit": {
+      "author": "NASA, ESA, and A. Simon (Goddard Space Flight Center)",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg",
+      "title": "Jupiter and its shrunken Great Red Spot.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "saturn": {
+    "photo": "photos/saturn.webp",
+    "photoSize": [
+      1280,
+      620
+    ],
+    "photoThumb": "photos/thumb/saturn.webp",
+    "photoCredit": {
+      "author": "NASA / JPL / Space Science Institute",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg",
+      "title": "Saturn during Equinox.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "uranus": {
+    "photo": "photos/uranus.webp",
+    "photoSize": [
+      1280,
+      1280
+    ],
+    "photoThumb": "photos/thumb/uranus.webp",
+    "photoCredit": {
+      "author": "NASA",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Uranus_as_seen_by_NASA%27s_Voyager_2_(remastered)_-_JPEG_converted.jpg",
+      "title": "Uranus as seen by NASA's Voyager 2 (remastered) - JPEG converted.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "neptun": {
+    "photo": "photos/neptun.webp",
+    "photoSize": [
+      1000,
+      1000
+    ],
+    "photoThumb": "photos/thumb/neptun.webp",
+    "photoCredit": {
+      "author": "NASA / JPL / Voyager-ISS / Aster Cowart",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg",
+      "title": "Neptune - Voyager 2 (29347980845) flatten crop.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
   }
 }

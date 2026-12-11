@@ -1,0 +1,157 @@
+{
+  "id": "merkur",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "planet",
+  "names": {
+    "de": "Merkur",
+    "es": "Mercurio",
+    "sci": "Mercury"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "swoop"
+  ],
+  "attributes": {
+    "radiusKm": 2440
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Merkur!",
+      "es": "¡Es Mercurio!"
+    },
+    "hint": {
+      "de": "Der kleinste Planet – ganz nah an der Sonne!",
+      "es": "¡El planeta más pequeño, muy cerca del Sol!"
+    },
+    "where": {
+      "de": "Wo ist der Merkur?",
+      "es": "¿Dónde está Mercurio?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "merkur.fact.1",
+      "de": "Merkur ist der kleinste Planet!",
+      "es": "¡Mercurio es el planeta más pequeño!"
+    },
+    {
+      "stage": 1,
+      "key": "merkur.fact.2",
+      "de": "Er saust am schnellsten um die Sonne herum!",
+      "es": "¡Es el que le da la vuelta al Sol más rápido!"
+    },
+    {
+      "stage": 1,
+      "key": "merkur.fact.3",
+      "de": "Er hat ganz viele Krater, wie unser Mond.",
+      "es": "Tiene muchísimos cráteres, como nuestra Luna."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser 4.879 km – etwas größer als unser Mond",
+        "es": "4,879 km de diámetro, un poco más grande que nuestra Luna"
+      },
+      "status": {
+        "de": "Planet, der Sonne am nächsten (im Schnitt 58 Millionen km); ein Jahr dauert 88 Tage",
+        "es": "El planeta más cercano al Sol (58 millones de km en promedio); su año dura 88 días"
+      }
+    },
+    "facts": [
+      {
+        "key": "merkur.parent.1",
+        "hook": {
+          "de": "Ein Merkurjahr dauert nur 88 Tage.",
+          "es": "Un año en Mercurio dura solo 88 días."
+        },
+        "deeper": {
+          "de": "Merkur umrundet die Sonne in 88 Erdtagen, schneller als jeder andere Planet. Weil er sich selbst sehr langsam dreht, dauert dort ein Tag von Sonnenaufgang zu Sonnenaufgang 176 Erdtage – länger als sein Jahr.",
+          "es": "Mercurio le da la vuelta al Sol en 88 días terrestres, más rápido que cualquier otro planeta. Como gira muy despacio sobre sí mismo, allí un día de amanecer a amanecer dura 176 días terrestres: más que su año."
+        },
+        "connection": null
+      },
+      {
+        "key": "merkur.parent.2",
+        "hook": {
+          "de": "Glühend heiß und eiskalt zugleich.",
+          "es": "Ardiente y helado a la vez."
+        },
+        "deeper": {
+          "de": "Ohne dicke Lufthülle hält Merkur keine Wärme: Auf der Tagseite wird es rund 430 °C heiß, nachts fällt es auf etwa −180 °C.",
+          "es": "Sin una atmósfera gruesa, Mercurio no guarda el calor: en el lado de día llega a unos 430 °C y en la noche baja a unos −180 °C."
+        },
+        "connection": null
+      },
+      {
+        "key": "merkur.parent.3",
+        "hook": {
+          "de": "Zwei Monde sind größer als Merkur.",
+          "es": "Dos lunas son más grandes que Mercurio."
+        },
+        "deeper": {
+          "de": "Der Jupitermond Ganymed und der Saturnmond Titan sind breiter als Merkur. Merkur ist aber viel schwerer, weil er einen großen Kern aus Eisen hat.",
+          "es": "Ganímedes, luna de Júpiter, y Titán, luna de Saturno, son más anchas que Mercurio. Pero Mercurio pesa mucho más porque tiene un gran núcleo de hierro."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wer ist bei uns der Kleinste in der Familie?",
+        "Wie schnell kannst du um den Tisch rennen?",
+        "Kennst du noch etwas mit Kratern?"
+      ],
+      "es": [
+        "¿Quién es el más pequeño de la familia?",
+        "¿Qué tan rápido puedes correr alrededor de la mesa?",
+        "¿Conoces otra cosa con cráteres?"
+      ]
+    },
+    "realWorld": {
+      "de": "Merkur ist schwer zu finden: Er steht immer nah an der Sonne. Manchmal sieht man ihn kurz nach Sonnenuntergang tief im Westen.",
+      "es": "Mercurio es difícil de ver porque siempre está cerca del Sol. A veces se ve justo después del atardecer, bajito en el oeste."
+    }
+  },
+  "links": [
+    "sonne",
+    "venus"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/mercury/facts/",
+        "title": "NASA Science – Mercury facts (smallest planet, fastest, 88-day year, 176-day solar day, craters, 430 °C / −180 °C)",
+        "supports": [
+          "merkur.fact.1",
+          "merkur.fact.2",
+          "merkur.fact.3",
+          "profile.size",
+          "profile.status",
+          "merkur.parent.1",
+          "merkur.parent.2"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "title": "Wikipedia – Mercury (diameter 4,879 km; Ganymede and Titan are larger but less massive; large iron core)",
+        "supports": [
+          "merkur.parent.3",
+          "profile.size"
+        ]
+      }
+    ]
+  }
+}

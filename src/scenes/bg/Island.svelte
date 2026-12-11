@@ -81,6 +81,20 @@
       <path d="M-40 -18 Q-10 -40 20 -34 Q34 -60 40 -96 Q44 -104 52 -100 Q54 -92 48 -86 Q44 -50 40 -24 Q36 -8 20 -4 Q-10 -2 -50 -6 Z" />
       <rect x="-30" y="-14" width="10" height="14" /><rect x="16" y="-14" width="10" height="14" />
     </g>
+  {:else if id === 'weltall'}
+    <!-- a round window into space: stars, a ringed planet and the Earth -->
+    <circle cx="150" cy="104" r="96" fill="#16204e" />
+    {#each [[90, 50], [212, 64], [120, 150], [228, 140], [170, 30], [70, 110], [190, 176], [150, 92]] as [x, y] (x * 1000 + y)}
+      <circle cx={x} cy={y} r="2.4" fill="#fff" />
+    {/each}
+    <g transform="translate(118 112)">
+      <path d="M-62 0 A62 14 0 0 1 62 0" fill="none" stroke="#d8c08a" stroke-width="8" transform="rotate(-14)" />
+      <circle r="36" fill="#e8cf96" />
+      <rect x="-36" y="-8" width="72" height="9" fill="#d6b475" />
+      <path d="M-62 0 A62 14 0 0 0 62 0" fill="none" stroke="#e9d6a6" stroke-width="8" transform="rotate(-14)" />
+    </g>
+    <circle cx="200" cy="70" r="18" fill="#3d8fd1" />
+    <path d="M190 62 q8 -4 12 4 q-4 8 -10 6 Z M204 74 q6 -2 8 4 q-4 6 -8 2 Z" fill="#6fbf5a" />
   {/if}
   {#if sleeping}
     <g class="clouds" fill="#fff">

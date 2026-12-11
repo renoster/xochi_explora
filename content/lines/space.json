@@ -1,0 +1,62 @@
+{
+  "sizeIntro": {
+    "de": "Wir spielen: Wer ist größer? Tipp auf den Größeren!",
+    "es": "Vamos a jugar: ¿quién es más grande? ¡Toca al más grande!"
+  },
+  "sizeAsk": {
+    "de": "Wer ist größer?",
+    "es": "¿Quién es más grande?"
+  },
+  "sizeSmaller": {
+    "de": "Der ist kleiner. Wer ist größer?",
+    "es": "Ese es más pequeño. ¿Quién es más grande?"
+  },
+  "sizeShow": {
+    "de": "Schau mal, so viel größer!",
+    "es": "¡Mira, así de grande!"
+  },
+  "sizeDone": {
+    "de": "Super! Du weißt jetzt, wer im Weltall groß ist und wer klein!",
+    "es": "¡Súper! ¡Ya sabes quién es grande y quién es pequeño en el espacio!"
+  },
+  "dnIntro": {
+    "de": "Das ist unsere Erde. Die Sonne scheint nur auf eine Seite. Da ist Tag. Auf der anderen Seite ist Nacht.",
+    "es": "Esta es nuestra Tierra. El Sol alumbra solo un lado: ahí es de día. Del otro lado es de noche."
+  },
+  "dnHint": {
+    "de": "Tipp auf einen Ort! Dann sag ich dir, ob dort Tag oder Nacht ist.",
+    "es": "¡Toca un lugar! Te digo si allí es de día o de noche."
+  },
+  "dnSpin": {
+    "de": "Die Erde dreht sich, einmal am Tag. So wandern Tag und Nacht um die Erde!",
+    "es": "La Tierra gira, una vez al día. ¡Así el día y la noche le dan la vuelta a la Tierra!"
+  },
+  "dnDayOberbayern": {
+    "de": "In Oberbayern ist jetzt Tag. Die Sonne scheint!",
+    "es": "En Alta Baviera ahora es de día. ¡Brilla el Sol!"
+  },
+  "dnNightOberbayern": {
+    "de": "In Oberbayern ist jetzt Nacht. Da schlafen alle.",
+    "es": "En Alta Baviera ahora es de noche. Todos están dormidos."
+  },
+  "dnDayCancun": {
+    "de": "In Cancún ist jetzt Tag. Die Sonne scheint!",
+    "es": "En Cancún ahora es de día. ¡Brilla el Sol!"
+  },
+  "dnNightCancun": {
+    "de": "In Cancún ist jetzt Nacht. Da schlafen alle.",
+    "es": "En Cancún ahora es de noche. Todos están dormidos."
+  },
+  "dnDayLoscabos": {
+    "de": "In Los Cabos ist jetzt Tag. Die Sonne scheint!",
+    "es": "En Los Cabos ahora es de día. ¡Brilla el Sol!"
+  },
+  "dnNightLoscabos": {
+    "de": "In Los Cabos ist jetzt Nacht. Da schlafen alle.",
+    "es": "En Los Cabos ahora es de noche. Todos están dormidos."
+  },
+  "dnDifferent": {
+    "de": "Siehst du? Wenn in Oberbayern Nacht ist, ist in Mexiko noch Tag!",
+    "es": "¿Ves? ¡Cuando en Alta Baviera es de noche, en México todavía es de día!"
+  }
+}

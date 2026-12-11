@@ -163,3 +163,13 @@ What each season changes is listed in `src/core/season.ts`; the pictures are exp
 - **Sleeping marmot:** from words SDXL painted bears and open eyes. `se2-murmeltier-schlaf` repaints the curled-up ball of round 1 (seed 33) at 0.6; seed 2 was chosen. The eye is still open in every seed: `art-src/tools/marmot-sleep-eye.cjs` covers it with cheek fur and draws a closed lid.
 - **Monarch butterfly** `se-monarch` 11 (for the autumn map), **cempasúchil** `se-cempasuchil` 44 (Día de Muertos in Cancún).
 - **Hatchlings and calves:** SDXL painted adult turtles and eggs for "hatchlings", so the young are smaller copies of the species' own pictures (`kind: 'young'` in `season.ts`): hawksbill hatchlings, humpback and gray whale calves, a second whale shark. The capercaillie already displays with a fanned tail, so spring only adds music notes.
+
+## Weltall (space island, M4 part 1)
+
+Jobs from `art-src/tools/space-jobs.cjs` (`sp-*` for the scene, the bodies and buttons; `vn-*` for the Venus story).
+
+- **No "astronomy book plate":** with those words SDXL painted star charts, armillary spheres and paper borders. The bodies are asked for like the animals ("classic natural history illustration of …, a single round ball on white") with chart, diagram and instrument words in the negative.
+- **Saturn:** the ball template lost the rings in every seed, so Saturn has its own wide (1344×768) prompt; seed 33 chosen.
+- **Chosen:** Sonne `sp2-sonne` 8 (trial run, with rays), Merkur 11, Venus 44, Erde 22, Mond 11, Mars 11, Jupiter 22, Saturn 33, Uranus 11, Neptun 33. Scene `sp-bg` 22 (other seeds had horizons, galaxies or a moon). Island `sp-isle` 44.
+- **Buttons:** "Wer ist größer?" `sp-ui-scale` 11, Venus story `sp-ui-star` 11, day/night the Earth cut-out `sp-erde` 22.
+- **Venus story:** the night picture of the round observatory `vn-count` 22 shows the bright star (page "venus-sky"); the Kukulcán pyramid `vn-sky` 55 with its printed caption cut off (`-crop`, page "venus-count"); codex `vn-book` 22; library `vn-dresden` 11 (no copy of the real Dresden Codex); Alpine lake at night `vn-today` 44.

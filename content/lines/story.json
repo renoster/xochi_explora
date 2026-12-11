@@ -114,5 +114,29 @@
   "musaToday": {
     "de": "Die Karettschildkröte schwimmt gern an Riffen vorbei. Im Sommer kommt sogar der riesige Walhai ins Meer vor Cancún! Wenn du schnorchelst, fass die Korallen nicht an. Dann bleiben sie gesund.",
     "es": "A la tortuga carey le gusta nadar por los arrecifes. ¡Y en verano hasta el enorme tiburón ballena llega al mar de Cancún! Cuando hagas esnórquel, no toques los corales. Así se quedan sanos."
+  },
+  "venusPlace": {
+    "de": "Vor langer Zeit lebten in Mexiko die Maya. Sie bauten große Pyramiden, ganz nah bei Cancún.",
+    "es": "Hace mucho tiempo, en México vivían los mayas. Construyeron grandes pirámides, muy cerca de Cancún."
+  },
+  "venusSky": {
+    "de": "Abends schauten die Maya in den Himmel. Ein Stern leuchtete heller als alle anderen: die Venus!",
+    "es": "En las tardes, los mayas miraban el cielo. Una estrella brillaba más que todas: ¡Venus!"
+  },
+  "venusCount": {
+    "de": "Die Maya zählten ganz genau: Wann kommt die Venus wieder? Tag für Tag, ganz lange.",
+    "es": "Los mayas contaban con mucho cuidado: ¿cuándo vuelve Venus? Día tras día, mucho tiempo."
+  },
+  "venusBook": {
+    "de": "Alles schrieben und malten sie in ein Buch aus Baumrinde.",
+    "es": "Todo lo escribieron y pintaron en un libro de corteza de árbol."
+  },
+  "venusDresden": {
+    "de": "Und weißt du was? Das Buch gibt es heute noch. Es liegt in Deutschland, in Dresden!",
+    "es": "¿Y sabes qué? Ese libro todavía existe. ¡Está en Alemania, en Dresde!"
+  },
+  "venusToday": {
+    "de": "Wenn du abends einen ganz hellen Stern siehst, ist es vielleicht die Venus. Wink ihr zu!",
+    "es": "Si en la tarde ves una estrella muy brillante, a lo mejor es Venus. ¡Salúdala!"
   }
 }

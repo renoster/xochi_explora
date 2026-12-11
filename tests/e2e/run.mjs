@@ -44,7 +44,7 @@ async function fresh({ found = [], yesterday = [], adapt, settings = {}, size = 
 async function toMap(opts) {
   await fresh(opts);
   await page.click('.start');
-  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'four islands');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'all islands');
 }
 async function toRegion(id, opts) {
   await toMap(opts);
@@ -130,7 +130,7 @@ async function layoutProblems(name) {
 
 // =====================================================================================================
 group('Start und Karte');
-test('Der Startbildschirm erscheint und führt zur Karte mit 4 Inseln', async () => {
+test('Der Startbildschirm erscheint und führt zur Karte mit 5 Inseln', async () => {
   await toMap();
   await snap('map');
   const labels = await page.eval("[...document.querySelectorAll('.island-btn')].map(b=>b.getAttribute('aria-label'))");
@@ -207,7 +207,7 @@ for (const r of regions) {
 }
 
 group('Geräusch-Spiel');
-for (const r of regions.filter((x) => x.id !== 'dinos')) {
+for (const r of regions.filter((x) => x.id !== 'dinos' && x.id !== 'weltall')) {
   test(`${r.names.de}: fünf Runden bis zum Ende`, async () => {
     await toRegion(r.id, { found: all(r.id) });
     await press('.game-btn.sound');
@@ -225,7 +225,7 @@ test('Dino-Zeit hat (noch) kein Geräusch-Spiel, denn kein Dino hat eine echte A
 });
 
 group('„Wer wohnt wo?“');
-for (const r of regions) {
+for (const r of regions.filter((x) => x.sort !== 'none')) {
   test(`${r.names.de}: fünf Runden, falsche Antworten kosten nichts`, async () => {
     await toRegion(r.id, { found: all(r.id) });
     await press('.game-btn.sort');
@@ -391,6 +391,60 @@ test('Die Bartgeier-Geschichte läuft durch alle 7 Bilder und endet mit 3 Tieren
   await page.waitFor("document.querySelectorAll('.actor').length > 0", 6000, 'back in the scene');
 }, { timeout: 200000 });
 
+group('Weltall');
+test('„Wer ist größer?“: fünf Runden, der kleinere schrumpft auf seine echte Größe', async () => {
+  await toRegion('weltall', { found: all('weltall') });
+  if (await page.has('.game-btn.sort')) throw new Error('the Weltall offers "Wer wohnt wo?"');
+  if (await page.has('.game-btn.sound')) throw new Error('the Weltall offers the sound game');
+  await press('.game-btn.size');
+  await page.waitFor("document.querySelectorAll('.card').length === 2", 10000, 'two cards');
+  await snap('size-ask');
+  // tap the first card; if it is the smaller one, the game says so and asks again
+  await page.eval("document.querySelectorAll('.card')[0].click()");
+  await sleep(500);
+  if (!(await page.has('.card.right'))) {
+    await page.eval("document.querySelectorAll('.card')[1].click()");
+    await page.waitFor("!!document.querySelector('.card.right')", 5000, 'the bigger one');
+  }
+  await sleep(1500);
+  const k = await page.eval("[...document.querySelectorAll('.card')].map(c=>+getComputedStyle(c).getPropertyValue('--k'))");
+  if (!(Math.min(...k) < 1 && Math.max(...k) === 1)) throw new Error(`card sizes after the answer: ${k}`);
+  await shot('size-show');
+  const note = await playRounds('.card', 'size');
+  await shot('size-done');
+  return note;
+}, { timeout: 150000 });
+test('Tag und Nacht: die Erde mit drei Orten, ein Tipp sagt Tag oder Nacht, die Erde dreht sich einmal', async () => {
+  await toRegion('weltall');
+  await press('.game-btn.daynight');
+  await page.waitFor("document.querySelectorAll('.pin').length === 3", 10000, 'three places');
+  await sleep(1500);
+  const filled = await page.eval("(()=>{const c=document.querySelector('canvas.globe');const g=c.getContext('2d');const d=g.getImageData(c.width/2,c.height/2,1,1).data;return d[3]})()");
+  if (filled !== 255) throw new Error('the globe is not drawn');
+  await snap('daynight');
+  await shot('daynight');
+  await page.click('.pin[aria-label="Oberbayern"]');
+  await sleep(600);
+  const log = await spoken();
+  if (!/space\.dn(Day|Night)Oberbayern/.test(log)) throw new Error('no day/night line for Oberbayern');
+  const before = await page.eval("[...document.querySelectorAll('.pin')].map(p=>p.style.transform).join()");
+  await page.click('.spin .round-btn');
+  await sleep(3000);
+  const during = await page.eval("[...document.querySelectorAll('.pin')].map(p=>p.style.transform).join()");
+  if (during === before) throw new Error('the Earth does not turn');
+  await page.waitFor(`[...document.querySelectorAll('.pin')].map(p=>p.style.transform).join() === ${JSON.stringify(before)}`, 15000, 'back to now after one turn');
+}, { timeout: 60000 });
+test('Die Venus-Geschichte läuft durch alle 6 Bilder', async () => {
+  await toRegion('weltall');
+  await press('.game-btn.story');
+  await page.waitFor("document.querySelectorAll('.dots span').length === 6", 20000, '6 pages');
+  await page.waitFor("document.querySelectorAll('.dots span.on').length === 6", 120000, 'all 6 pages told');
+  await page.waitFor("!!document.querySelector('.actions')", 30000, 'final buttons');
+  const broken = await page.eval("[...document.querySelectorAll('.pic img')].filter(i=>!i.naturalWidth).length");
+  if (broken) throw new Error(`${broken} picture(s) did not load`);
+  await shot('venus-end');
+}, { timeout: 200000 });
+
 group('Elternbereich');
 test('Der Zugang braucht 3 Sekunden Halten: ein kurzes Tippen öffnet nichts', async () => {
   await toMap();
@@ -546,7 +600,7 @@ test('Winter: Schnee in Oberbayern, das Murmeltier schläft (Zzz) und sagt es, X
   for (const k of ['season.winterOberbayern', 'season.winterMurmeltier']) if (!log.includes(k)) throw new Error(`${k} not said`);
   // a second visit in the same season: no news again
   await back();
-  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'map');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'map');
   await page.click(`.island-btn[aria-label="${region('oberbayern').names.de}"]`);
   await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'scene');
   await sleep(1500);
@@ -611,7 +665,7 @@ test('Gezeichneter Stil im Winter: Schnee und Walbabys gibt es auch dort, ohne F
   await toRegion('loscabos', { settings: { season: 'winter', artStyle: 'drawn' } });
   if ((await page.count('.extra.young')) !== 2) throw new Error('no calves in the drawn look');
   await back();
-  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'map');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'map');
   await page.click(`.island-btn[aria-label="${region('oberbayern').names.de}"]`);
   await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'scene');
   if (!(await page.has('.snow'))) throw new Error('no snow in the drawn look');
@@ -739,7 +793,7 @@ for (const [w, h, name] of SIZES) {
         await page.waitFor("document.querySelectorAll('.actor').length > 0", 8000);
       }
       await back();
-      await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 8000);
+      await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 8000);
     }
     await page.click('.nav-btn.journal');
     await sleep(800);
@@ -781,7 +835,7 @@ test('Server aus, Internet weg: die App startet trotzdem und alle Spiele laufen 
     bg.errors.length = 0;
     await bg.waitFor("!!document.querySelector('.start')", 15000, 'offline splash');
     await bg.click('.start');
-    await bg.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'offline map');
+    await bg.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'offline map');
     for (const r of regions) {
       await bg.click(`.island-btn[aria-label="${r.names.de}"]`);
       await bg.waitFor("document.querySelectorAll('.actor').length > 0", 10000, `offline ${r.id}`);
@@ -793,7 +847,7 @@ test('Server aus, Internet weg: die App startet trotzdem und alle Spiele laufen 
       const voice = await bg.eval(`fetch('./audio/voice/de/${all(r.id)[0]}.intro.mp3').then(x=>x.ok&&x.headers.get('content-type'))`);
       if (!voice) throw new Error(`${r.id}: voice file not available offline`);
       await bg.click('.nav-btn[aria-label^="Zur"]');
-      await bg.waitFor("document.querySelectorAll('.island-btn').length === 4", 8000);
+      await bg.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 8000);
     }
     const bad = bg.errors.filter((e) => !/Failed to load resource.*(ERR_INTERNET|net::)/.test(e));
     if (bad.length) throw new Error('errors offline: ' + bad.slice(0, 3).join(' | '));
@@ -808,7 +862,7 @@ group('Robustheit');
 test('Kaputter Speicher (ungültige Daten) lässt die App nicht abstürzen', async () => {
   await fresh({ raw: { progress: '{kaputt', settings: '[1,2' } });
   await page.click('.start');
-  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'map after corrupt storage');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'map after corrupt storage');
 });
 test('Wildes Drauftippen: 60 schnelle Tipps auf Tiere, Knöpfe und Xochi', async () => {
   await toRegion('oberbayern', { found: all('oberbayern') });
@@ -842,7 +896,7 @@ test('Der Elternbereich lässt sich mitten in einer Geschichte öffnen und schli
 test('Die Sitzungszeit: nach Ablauf kommt Xochis Abschied, nur Eltern können weiterspielen', async () => {
   await fresh({ settings: { sessionMinutes: 1 } });
   await page.click('.start');
-  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000);
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000);
   await page.waitFor("!!document.querySelector('.night')", 120000, 'goodbye screen after 1 minute');
   const kidButtons = await page.eval("[...document.querySelectorAll('button')].filter(b=>!b.classList.contains('gate')).length");
   if (kidButtons) throw new Error(`${kidButtons} button(s) on the goodbye screen: the child could skip it`);
@@ -851,7 +905,7 @@ test('Die Sitzungszeit: nach Ablauf kommt Xochis Abschied, nur Eltern können we
   await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
   await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
   await page.click('.btn.update');
-  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 8000, 'back on the map after the parent continues');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 8000, 'back on the map after the parent continues');
 }, { timeout: 200000 });
 
 group('Layout-Vergleich');

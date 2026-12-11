@@ -21,14 +21,15 @@ describe('spoken lines used in the code', () => {
     for (const m of t.matchAll(/line: '(\w+)'/g)) expect(storyLines[m[1]], m[1]).toBeTruthy();
     expect(t).toContain('story.json');
   });
-  it('the stories tell all of their lines, in order: the asteroid ends on the birds, Cabo Pulmo on the full reef, the Bartgeier at home again, MUSA with turtle and whale shark', () => {
+  it('the stories tell all of their lines, in order: the asteroid ends on the birds, Cabo Pulmo on the full reef, the Bartgeier at home again, MUSA with turtle and whale shark, the Venus story with the evening star', () => {
     const t = readText('src/games/Story.svelte');
     const used = [...t.matchAll(/line: '(\w+)'/g)].map((m) => m[1]);
     const asteroid = ['dinos', 'stone', 'fell', 'dark', 'gone', 'birds', 'today'];
     const pulmo = ['pulmoPlace', 'pulmoReef', 'pulmoEmpty', 'pulmoRest', 'pulmoSmall', 'pulmoBig', 'pulmoToday'];
     const geier = ['geierPlace', 'geierPast', 'geierEmpty', 'geierChick', 'geierNiche', 'geierFly', 'geierToday'];
     const musa = ['musaPlace', 'musaCrowd', 'musaWorkshop', 'musaBare', 'musaGrow', 'musaReef', 'musaToday'];
-    expect(used).toEqual([...asteroid, ...pulmo, ...geier, ...musa]);
+    const venus = ['venusPlace', 'venusSky', 'venusCount', 'venusBook', 'venusDresden', 'venusToday'];
+    expect(used).toEqual([...asteroid, ...pulmo, ...geier, ...musa, ...venus]);
     expect(Object.keys(storyLines)).toEqual(['intro', ...used]);
   });
   it('every region with a story has a button picture for it', () => {
@@ -37,12 +38,13 @@ describe('spoken lines used in the code', () => {
     expect(t).toContain("loscabos: 'pulmo'");
     expect(t).toContain("oberbayern: 'geier'");
     expect(t).toContain("cancun: 'musa'");
+    expect(t).toContain("weltall: 'venus'");
   });
 });
 
 describe('the app is wired up', () => {
   const app = readText('src/App.svelte');
-  const games = ['find', 'puzzle', 'sound', 'sort', 'dig', 'story'];
+  const games = ['find', 'puzzle', 'sound', 'sort', 'dig', 'story', 'size', 'daynight'];
   it('every game screen can be opened and left again', () => {
     for (const g of games) {
       expect(app, `open ${g}`).toContain(`go({ name: '${g}'`);
@@ -51,7 +53,7 @@ describe('the app is wired up', () => {
   });
   it('the region scene has a button for each game it offers', () => {
     const scene = readText('src/scenes/RegionScene.svelte');
-    for (const g of ['onpuzzle', 'ondig', 'onstory', 'onsound', 'onsort', 'onfind']) expect(scene).toContain(g);
+    for (const g of ['onpuzzle', 'ondig', 'onstory', 'onsound', 'onsort', 'onfind', 'onsize', 'ondaynight']) expect(scene).toContain(g);
   });
   it('the parent area is reachable only through the hold gate', () => {
     expect(app).toContain('HoldGate');

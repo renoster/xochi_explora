@@ -142,8 +142,19 @@
     }
   ];
 
+  // "Die Maya und die Venus" (Weltall): the Maya watched Venus and counted its return (about 584 days); they wrote
+  // it in a bark-paper book, the Dresden Codex, which is kept in Dresden today. Ends with Venus as the evening star.
+  const venus: Page[] = [
+    { bg: painted.regions.cancun.bg, line: 'venusPlace', sfx: 'chirp' },
+    { bg: bg['venus-sky'], line: 'venusSky', sfx: 'sparkle' },
+    { bg: bg['venus-count'], line: 'venusCount' },
+    { bg: bg['venus-book'], line: 'venusBook', sfx: 'brush' },
+    { bg: bg['venus-dresden'], line: 'venusDresden' },
+    { bg: bg['venus-today'], line: 'venusToday', sfx: 'sparkle' }
+  ];
+
   // svelte-ignore state_referenced_locally (a story never changes while it is open)
-  const pages: Page[] = { asteroid, pulmo, geier, musa }[story];
+  const pages: Page[] = { asteroid, pulmo, geier, musa, venus }[story];
 
   let page = $state(0);
   let done = $state(false);

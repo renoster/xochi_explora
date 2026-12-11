@@ -20,13 +20,19 @@
   ],
   "button.island-btn[Dino-Zeit]#1": [
    791,
-   423,
+   424,
+   319,
+   375
+  ],
+  "button.island-btn[Weltall]#1": [
+   425,
+   0,
    319,
    375
   ],
   "button.bubble[Xochi]#1": [
    35,
-   567,
+   566,
    224,
    224
   ],
@@ -97,8 +103,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   97,
-   97
+   96,
+   96
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -577,8 +583,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   97,
-   97
+   96,
+   96
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -650,6 +656,162 @@
   ]
  },
  "find-dinos-done": {
+  "div.dots#1": [
+   495,
+   25,
+   190,
+   50
+  ],
+  "div.big-stars#1": [
+   319,
+   223,
+   541,
+   221
+  ],
+  "div.#1": [
+   440,
+   477,
+   299,
+   120
+  ],
+  "button.paper-btn.round-btn[Nochmal / Otra]#1": [
+   440,
+   477,
+   120,
+   120
+  ],
+  "button.paper-btn.round-btn[Zurück / Regre]#1": [
+   619,
+   477,
+   120,
+   120
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   649,
+   236,
+   163
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "scene-weltall": {
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   600,
+   307,
+   212
+  ],
+  "button.game-btn.paper-btn.puzzle[Puzzle / Rompe]#1": [
+   620,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.story[Geschichte / H]#1": [
+   730,
+   16,
+   96,
+   96
+  ],
+  "button.daynight.game-btn.paper-btn[Tag und Nacht ]#1": [
+   840,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.size[Wer ist größer]#1": [
+   950,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
+   1060,
+   16,
+   97,
+   97
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.journal.nav-btn.paper-btn[Forschertagebu]#1": [
+   128,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "find-weltall-ask": {
+  "div.dots#1": [
+   495,
+   25,
+   190,
+   50
+  ],
+  "div.cards#1": [
+   83,
+   273,
+   1015,
+   307
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   649,
+   236,
+   163
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ],
+  "button.card#1": [
+   83,
+   273,
+   307,
+   307
+  ],
+  "button.card#2": [
+   437,
+   273,
+   307,
+   307
+  ],
+  "button.card#3": [
+   791,
+   273,
+   307,
+   307
+  ]
+ },
+ "find-weltall-done": {
   "div.dots#1": [
    495,
    25,
@@ -1613,6 +1775,76 @@
    25,
    110,
    110
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "size-ask": {
+  "div.dots#1": [
+   495,
+   25,
+   190,
+   50
+  ],
+  "div.cards#1": [
+   201,
+   249,
+   779,
+   354
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   649,
+   236,
+   163
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ],
+  "button.card#1": [
+   201,
+   249,
+   354,
+   354
+  ],
+  "button.card#2": [
+   625,
+   249,
+   354,
+   354
+  ]
+ },
+ "daynight": {
+  "button.paper-btn.round-btn[Drehen / Girar]#1": [
+   953,
+   677,
+   110,
+   110
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   944,
+   8,
+   212,
+   147
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,

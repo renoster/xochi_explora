@@ -1,0 +1,167 @@
+{
+  "id": "neptun",
+  "region": "weltall",
+  "kind": "body",
+  "habitats": [
+    "space"
+  ],
+  "status": "planet",
+  "names": {
+    "de": "Neptun",
+    "es": "Neptuno",
+    "sci": "Neptune"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "radiusKm": 24622
+  },
+  "kid": {
+    "intro": {
+      "de": "Das ist der Neptun!",
+      "es": "¡Es Neptuno!"
+    },
+    "hint": {
+      "de": "Der blaue Planet ganz weit draußen!",
+      "es": "¡El planeta azul que está más lejos!"
+    },
+    "where": {
+      "de": "Wo ist der Neptun?",
+      "es": "¿Dónde está Neptuno?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "neptun.fact.1",
+      "de": "Neptun ist der Planet, der am weitesten von der Sonne weg ist!",
+      "es": "¡Neptuno es el planeta más lejano del Sol!"
+    },
+    {
+      "stage": 1,
+      "key": "neptun.fact.2",
+      "de": "Dort weht der stärkste Wind von allen Planeten!",
+      "es": "¡Allí sopla el viento más fuerte de todos los planetas!"
+    },
+    {
+      "stage": 1,
+      "key": "neptun.fact.3",
+      "de": "Einmal um die Sonne dauert für ihn 165 Jahre!",
+      "es": "¡Tarda 165 años en darle una vuelta al Sol!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Durchmesser rund 49.500 km – fast 4-mal so breit wie die Erde",
+        "es": "unos 49,500 km de diámetro, casi 4 veces más ancho que la Tierra"
+      },
+      "status": {
+        "de": "Eisriese, der achte und äußerste Planet, rund 4,5 Milliarden km von der Sonne",
+        "es": "Gigante de hielo, octavo y último planeta, a unos 4,500 millones de km del Sol"
+      }
+    },
+    "facts": [
+      {
+        "key": "neptun.parent.1",
+        "hook": {
+          "de": "Neptun wurde zuerst berechnet, dann gefunden.",
+          "es": "Neptuno primero se calculó y luego se encontró."
+        },
+        "deeper": {
+          "de": "Uranus lief nicht ganz so, wie er sollte. Urbain Le Verrier berechnete daraus, wo ein unbekannter Planet stehen müsste – und Johann Gottfried Galle fand ihn 1846 an der Berliner Sternwarte fast genau dort.",
+          "es": "Urano no se movía exactamente como debía. Urbain Le Verrier calculó dónde tendría que estar un planeta desconocido, y Johann Gottfried Galle lo encontró en 1846 en el Observatorio de Berlín casi justo ahí."
+        },
+        "connection": {
+          "de": "Entdeckt in Berlin!",
+          "es": "¡Lo descubrieron en Berlín!"
+        }
+      },
+      {
+        "key": "neptun.parent.2",
+        "hook": {
+          "de": "Die schnellsten Winde im Sonnensystem.",
+          "es": "Los vientos más rápidos del sistema solar."
+        },
+        "deeper": {
+          "de": "Auf Neptun wehen Winde mit über 2.000 km/h – rund fünfmal so schnell wie die stärksten Böen, die je auf der Erde gemessen wurden. Woher die Kraft dafür kommt, ist noch ein Rätsel.",
+          "es": "En Neptuno soplan vientos de más de 2,000 km/h, unas cinco veces más rápidos que las rachas más fuertes medidas en la Tierra. De dónde sacan tanta fuerza sigue siendo un misterio."
+        },
+        "connection": null
+      },
+      {
+        "key": "neptun.parent.3",
+        "hook": {
+          "de": "Nur eine Raumsonde war je dort.",
+          "es": "Solo una nave ha llegado hasta allá."
+        },
+        "deeper": {
+          "de": "Voyager 2 flog 1989 an Neptun vorbei und fotografierte einen großen dunklen Sturmfleck. Seitdem kennen wir Neptun nur aus Teleskopen wie Hubble und James Webb.",
+          "es": "La Voyager 2 pasó junto a Neptuno en 1989 y fotografió una gran mancha oscura de tormenta. Desde entonces solo lo vemos con telescopios como el Hubble y el James Webb."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Was ist für dich ganz weit weg?",
+        "Kannst du pusten wie ein Sturm?",
+        "Wie alt wärst du nach einem Neptunjahr?"
+      ],
+      "es": [
+        "¿Qué es lo más lejos que conoces?",
+        "¿Puedes soplar como una tormenta?",
+        "¿Cuántos años tendrías después de un año de Neptuno?"
+      ]
+    },
+    "realWorld": {
+      "de": "Neptun sieht man nur mit einem Teleskop. Auf einem Planetenweg, den es in vielen Städten gibt, spürt man beim Spazieren, wie weit draußen er ist.",
+      "es": "Neptuno solo se ve con telescopio. En algunos parques y museos hay modelos del sistema solar a escala para recorrerlos a pie y sentir lo lejos que está."
+    }
+  },
+  "links": [
+    "uranus",
+    "erde"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/neptune/facts/",
+        "title": "NASA Science – Neptune facts (most distant planet, fastest winds over 2,000 km/h, 165-year orbit, Voyager 2 in 1989, found by Galle 1846 from Le Verrier's prediction)",
+        "supports": [
+          "neptun.fact.1",
+          "neptun.fact.2",
+          "neptun.fact.3",
+          "profile.size",
+          "profile.status",
+          "neptun.parent.1",
+          "neptun.parent.2",
+          "neptun.parent.3"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Discovery_of_Neptune",
+        "title": "Wikipedia – Discovery of Neptune (Le Verrier's calculation, Galle at the Berlin Observatory, 1846)",
+        "supports": [
+          "neptun.parent.1"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Wind_speed",
+        "title": "Wikipedia – Wind speed (strongest gust measured on Earth: 408 km/h, Barrow Island 1996)",
+        "supports": [
+          "neptun.parent.2"
+        ]
+      }
+    ]
+  }
+}
