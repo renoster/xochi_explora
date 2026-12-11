@@ -13,7 +13,8 @@
     "coral": "art/ui/icons-coral.webp",
     "scale": "art/ui/icons-scale.webp",
     "venus": "art/ui/icons-venus.webp",
-    "globe": "art/ui/icons-globe.webp"
+    "globe": "art/ui/icons-globe.webp",
+    "continents": "art/ui/icons-continents.webp"
   },
   "homes": {
     "water": "art/ui/homes-water.webp",

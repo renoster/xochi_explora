@@ -1,0 +1,180 @@
+{
+  "id": "faultier",
+  "region": "welt",
+  "kind": "animal",
+  "habitats": [
+    "jungle"
+  ],
+  "status": "least-concern",
+  "names": {
+    "de": "Faultier",
+    "es": "Perezoso",
+    "sci": "Bradypus variegatus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "brown",
+      "green"
+    ],
+    "diet": "plants",
+    "active": "night"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist das Faultier!",
+      "es": "¡Es el perezoso!"
+    },
+    "hint": {
+      "de": "Es hängt ganz langsam kopfüber im Baum!",
+      "es": "¡Cuelga de cabeza en el árbol, muy despacito!"
+    },
+    "where": {
+      "de": "Wo wohnt das Faultier?",
+      "es": "¿Dónde vive el perezoso?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "faultier.fact.1",
+      "de": "Das Faultier hängt kopfüber im Baum – sogar wenn es schläft!",
+      "es": "¡El perezoso cuelga de cabeza en el árbol, hasta cuando duerme!"
+    },
+    {
+      "stage": 1,
+      "key": "faultier.fact.2",
+      "de": "Es ist ganz, ganz langsam.",
+      "es": "Es muy, muy lento."
+    },
+    {
+      "stage": 1,
+      "key": "faultier.fact.3",
+      "de": "In seinem Fell wachsen winzige grüne Pflanzen. So sieht es ein bisschen grün aus!",
+      "es": "En su pelo crecen plantitas verdes diminutas. ¡Por eso se ve un poco verde!"
+    },
+    {
+      "stage": 1,
+      "key": "faultier.fact.4",
+      "de": "Nur etwa einmal in der Woche klettert es herunter – zum Kacken!",
+      "es": "Solo baja del árbol más o menos una vez a la semana… ¡para hacer popó!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Kopf-Rumpf-Länge 42–80 cm, 2–6 kg",
+        "es": "de 42 a 80 cm de largo, de 2 a 6 kg"
+      },
+      "status": {
+        "de": "Nicht gefährdet (IUCN), lebt in den Regenwäldern Mittel- und Südamerikas",
+        "es": "No amenazado (UICN); vive en las selvas de Centroamérica y Sudamérica"
+      }
+    },
+    "facts": [
+      {
+        "key": "faultier.parent.1",
+        "hook": {
+          "de": "Langsam spart Energie.",
+          "es": "Lento ahorra energía."
+        },
+        "deeper": {
+          "de": "Faultiere fressen fast nur Blätter, die wenig Energie liefern. Ihr Stoffwechsel ist sehr langsam, die Verdauung einer Mahlzeit kann Tage bis Wochen dauern. Langsame Bewegungen sparen Energie und machen sie für Greifvögel und Katzen schwer zu entdecken.",
+          "es": "Los perezosos comen casi solo hojas, que dan poca energía. Su metabolismo es muy lento y digerir una comida puede tardar días o semanas. Moverse despacio ahorra energía y hace que águilas y felinos casi no los noten."
+        },
+        "connection": null
+      },
+      {
+        "key": "faultier.parent.2",
+        "hook": {
+          "de": "Ein grüner Pelz als Tarnung.",
+          "es": "Un abrigo verde de camuflaje."
+        },
+        "deeper": {
+          "de": "Im Fell der Dreifingerfaultiere leben Grünalgen, dazu Motten und Käfer. Die Algen geben dem Fell einen grünlichen Ton, der im Laub tarnt.",
+          "es": "En el pelo de los perezosos de tres dedos viven algas verdes, además de polillas y escarabajos. Las algas le dan un tono verdoso que lo esconde entre las hojas."
+        },
+        "connection": null
+      },
+      {
+        "key": "faultier.parent.3",
+        "hook": {
+          "de": "Gute Schwimmer.",
+          "es": "Buenos nadadores."
+        },
+        "deeper": {
+          "de": "An Land sind Faultiere unbeholfen, im Wasser aber erstaunlich gute Schwimmer. Dreifingerfaultiere haben außerdem mehr Halswirbel als fast alle anderen Säugetiere und können den Kopf sehr weit drehen.",
+          "es": "En el suelo son torpes, pero en el agua nadan sorprendentemente bien. Los perezosos de tres dedos además tienen más vértebras en el cuello que casi todos los mamíferos y pueden girar mucho la cabeza."
+        },
+        "connection": {
+          "de": "Wie der Klammeraffe in Cancún lebt es oben in den Bäumen.",
+          "es": "Como el mono araña de Cancún, vive arriba en los árboles."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Kannst du dich so langsam bewegen wie ein Faultier?",
+        "Wie lange kannst du dich an einer Stange festhalten?",
+        "Was wächst im Fell des Faultiers?"
+      ],
+      "es": [
+        "¿Puedes moverte tan despacio como un perezoso?",
+        "¿Cuánto tiempo aguantas colgado de un tubo?",
+        "¿Qué crece en el pelo del perezoso?"
+      ]
+    },
+    "realWorld": {
+      "de": "Faultiere leben in Mittel- und Südamerika; in Costa Rica oder Panama sieht man sie oft in den Bäumen. In vielen Zoos in Deutschland gibt es Zweifingerfaultiere.",
+      "es": "Los perezosos viven en Centroamérica y Sudamérica; en Costa Rica o Panamá se ven seguido en los árboles. En muchos zoológicos hay perezosos de dos dedos."
+    }
+  },
+  "links": [
+    "klammeraffe"
+  ],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Brown-throated_sloth",
+        "title": "Wikipedia – Brown-throated sloth (size 42–80 cm, 2.2–6.3 kg, algae in the fur, descends about once a week to defecate, least concern, swims well)",
+        "supports": [
+          "faultier.fact.1",
+          "faultier.fact.2",
+          "faultier.fact.3",
+          "faultier.fact.4",
+          "profile.size",
+          "profile.status",
+          "faultier.parent.2",
+          "faultier.parent.3"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Sloth",
+        "title": "Wikipedia – Sloth (leaf diet, slow metabolism, digestion takes days, hang upside down even while sleeping, extra neck vertebrae)",
+        "supports": [
+          "faultier.fact.1",
+          "faultier.fact.2",
+          "faultier.parent.1",
+          "faultier.parent.3"
+        ]
+      }
+    ]
+  }
+}

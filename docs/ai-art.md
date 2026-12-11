@@ -173,3 +173,11 @@ Jobs from `art-src/tools/space-jobs.cjs` (`sp-*` for the scene, the bodies and b
 - **Chosen:** Sonne `sp2-sonne` 8 (trial run, with rays), Merkur 11, Venus 44, Erde 22, Mond 11, Mars 11, Jupiter 22, Saturn 33, Uranus 11, Neptun 33. Scene `sp-bg` 22 (other seeds had horizons, galaxies or a moon). Island `sp-isle` 44.
 - **Buttons:** "Wer ist größer?" `sp-ui-scale` 11, Venus story `sp-ui-star` 11, day/night the Earth cut-out `sp-erde` 22.
 - **Venus story:** the night picture of the round observatory `vn-count` 22 shows the bright star (page "venus-sky"); the Kukulcán pyramid `vn-sky` 55 with its printed caption cut off (`-crop`, page "venus-count"); codex `vn-book` 22; library `vn-dresden` 11 (no copy of the real Dresden Codex); Alpine lake at night `vn-today` 44.
+
+## Erdteile (Weltall part 2)
+
+Jobs from `art-src/tools/world-jobs.cjs` (`wd-*`), cut-outs like the other species. The five animals have no scene; `"drawn": true` gives the "Zeichnungen" look the same painting.
+
+- **Chosen:** Faultier `wd-faultier` 33 (hanging, face to the viewer), Giraffe `wd-giraffe` 22, Panda `wd-panda` 11 (with bamboo), Kaiserpinguin `wd-kaiserpinguin` 44 (11 and 22 looked like king penguins), Erdteile button `wd-ui-globe` 33 (a school globe).
+- **Kangaroo:** with a joey in the pouch SDXL painted deer and hares. `wd-kaenguru2` asks for the classic pose (sitting up on long hind feet, leaning on the tail, no joey); seed 303 chosen.
+- **Globe outlines:** `content/world/continents.json` from Natural Earth 1:110m countries (public domain), grouped by continent; Russia is split at 60° E (the Urals), French Guiana counts as South America.

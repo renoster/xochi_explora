@@ -52,3 +52,17 @@ export function project(lat: number, lon: number, lat0: number, lon0: number): {
   const front = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(dl) > 0;
   return { x, y: -y, front };
 }
+
+/** The point of the globe under a screen position (units of the radius, x right, y down), or null off the ball. */
+export function unproject(x: number, y: number, lat0: number, lon0: number): { lat: number; lon: number } | null {
+  const rr = x * x + y * y;
+  if (rr > 1) return null;
+  const z = Math.sqrt(1 - rr);
+  const yv = -y;
+  const sp0 = Math.sin(lat0 * RAD);
+  const cp0 = Math.cos(lat0 * RAD);
+  const lat = Math.asin(z * sp0 + yv * cp0) / RAD;
+  let lon = lon0 + Math.atan2(x, z * cp0 - yv * sp0) / RAD;
+  lon = ((((lon + 180) % 360) + 360) % 360) - 180;
+  return { lat, lon };
+}

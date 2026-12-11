@@ -1129,5 +1129,85 @@
       "title": "Neptune - Voyager 2 (29347980845) flatten crop.jpg",
       "changes": "resized; square crop for small pictures"
     }
+  },
+  "faultier": {
+    "photo": "photos/faultier.webp",
+    "photoSize": [
+      960,
+      1280
+    ],
+    "photoThumb": "photos/thumb/faultier.webp",
+    "photoCredit": {
+      "author": "Stefan Laube (Tauchgurke)",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Bradypus.jpg",
+      "title": "Bradypus.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "giraffe": {
+    "photo": "photos/giraffe.webp",
+    "photoSize": [
+      1280,
+      853
+    ],
+    "photoThumb": "photos/thumb/giraffe.webp",
+    "photoCredit": {
+      "author": "shankar s. from Dubai, united arab emirates",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Masai_Giraffe_(7513264182).jpg",
+      "title": "Masai Giraffe (7513264182).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "panda": {
+    "photo": "photos/panda.webp",
+    "photoSize": [
+      1280,
+      852
+    ],
+    "photoThumb": "photos/thumb/panda.webp",
+    "photoCredit": {
+      "author": "Jeff Kubina",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Giant_Panda_2004-03-2.jpg",
+      "title": "Giant Panda 2004-03-2.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "kaenguru": {
+    "photo": "photos/kaenguru.webp",
+    "photoSize": [
+      1051,
+      717
+    ],
+    "photoThumb": "photos/thumb/kaenguru.webp",
+    "photoCredit": {
+      "author": "Rileypie",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:RedRoo.JPG",
+      "title": "RedRoo.JPG",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "kaiserpinguin": {
+    "photo": "photos/kaiserpinguin.webp",
+    "photoSize": [
+      797,
+      1280
+    ],
+    "photoThumb": "photos/thumb/kaiserpinguin.webp",
+    "photoCredit": {
+      "author": "Ian Duffy from UK",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg",
+      "title": "Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
   }
 }

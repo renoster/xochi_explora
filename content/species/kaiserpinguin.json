@@ -1,0 +1,175 @@
+{
+  "id": "kaiserpinguin",
+  "region": "welt",
+  "kind": "animal",
+  "habitats": [
+    "sea"
+  ],
+  "status": "near-threatened",
+  "names": {
+    "de": "Kaiserpinguin",
+    "es": "Pingüino emperador",
+    "sci": "Aptenodytes forsteri"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "honk"
+  },
+  "anim": [
+    "wiggle",
+    "dive"
+  ],
+  "attributes": {
+    "size": "medium",
+    "colors": [
+      "black",
+      "white",
+      "yellow"
+    ],
+    "diet": "fish",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Kaiserpinguin!",
+      "es": "¡Es el pingüino emperador!"
+    },
+    "hint": {
+      "de": "Der größte Pinguin wohnt im ewigen Eis!",
+      "es": "¡El pingüino más grande vive en el hielo!"
+    },
+    "where": {
+      "de": "Wo wohnt der Kaiserpinguin?",
+      "es": "¿Dónde vive el pingüino emperador?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "kaiserpinguin.fact.1",
+      "de": "Der Kaiserpinguin ist der größte Pinguin – fast so groß wie ein Schulkind!",
+      "es": "¡El pingüino emperador es el pingüino más grande, casi tan alto como un niño de primaria!"
+    },
+    {
+      "stage": 1,
+      "key": "kaiserpinguin.fact.2",
+      "de": "Der Papa wärmt das Ei auf seinen Füßen – zwei Monate lang!",
+      "es": "¡El papá calienta el huevo sobre sus patas durante dos meses!"
+    },
+    {
+      "stage": 1,
+      "key": "kaiserpinguin.fact.3",
+      "de": "Wenn es eiskalt ist, kuscheln sich alle ganz eng zusammen.",
+      "es": "Cuando hace muchísimo frío, todos se acurrucan muy juntitos."
+    },
+    {
+      "stage": 1,
+      "key": "kaiserpinguin.fact.4",
+      "de": "Fliegen kann er nicht, aber er taucht ganz tief ins Meer.",
+      "es": "No puede volar, pero se sumerge muy hondo en el mar."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Rund 1,1–1,3 m groß, 22–45 kg",
+        "es": "de 1.1 a 1.3 m de alto, de 22 a 45 kg"
+      },
+      "status": {
+        "de": "Potenziell gefährdet (IUCN: near threatened), weil das Meereis schwindet; lebt nur in der Antarktis",
+        "es": "Casi amenazado (UICN), porque el hielo marino se reduce; vive solo en la Antártida"
+      }
+    },
+    "facts": [
+      {
+        "key": "kaiserpinguin.parent.1",
+        "hook": {
+          "de": "Brüten im dunkelsten Winter.",
+          "es": "Incubar en el invierno más oscuro."
+        },
+        "deeper": {
+          "de": "Das Weibchen legt im antarktischen Winter ein einziges Ei und geht dann fressen. Das Männchen balanciert es gut zwei Monate (64–67 Tage) auf den Füßen unter einer Bauchfalte und frisst in dieser Zeit nichts.",
+          "es": "La hembra pone un solo huevo en el invierno antártico y se va a comer al mar. El macho lo carga poco más de dos meses (de 64 a 67 días) sobre las patas, bajo un pliegue de la panza, sin comer nada."
+        },
+        "connection": null
+      },
+      {
+        "key": "kaiserpinguin.parent.2",
+        "hook": {
+          "de": "Die Kuschelgruppe.",
+          "es": "El grupo para calentarse."
+        },
+        "deeper": {
+          "de": "Bei Stürmen bis −40 °C drängen sich tausende Pinguine eng zusammen. Die Gruppe wandert langsam, so dass jeder mal innen im Warmen und mal außen im Wind steht.",
+          "es": "Con tormentas de hasta −40 °C, miles de pingüinos se juntan muy apretados. El grupo se mueve despacito, así cada uno pasa un rato adentro, al calor, y otro afuera, en el viento."
+        },
+        "connection": null
+      },
+      {
+        "key": "kaiserpinguin.parent.3",
+        "hook": {
+          "de": "Rekordtaucher.",
+          "es": "Buzo de récord."
+        },
+        "deeper": {
+          "de": "Kaiserpinguine tauchen über 500 m tief und bis zu etwa 30 Minuten lang, tiefer als jeder andere Vogel. Weil sie Meereis zum Brüten brauchen, gilt der Klimawandel als größte Gefahr für sie.",
+          "es": "Los pingüinos emperador bajan a más de 500 m y aguantan hasta unos 30 minutos, más hondo que cualquier otra ave. Como necesitan hielo marino para criar, el cambio climático es su mayor peligro."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wer wärmt dich, wenn dir kalt ist?",
+        "Kannst du watscheln wie ein Pinguin?",
+        "Wie viele Monate sind zwei Monate?"
+      ],
+      "es": [
+        "¿Quién te calienta cuando tienes frío?",
+        "¿Puedes caminar como pingüino?",
+        "¿Qué haces tú cuando hace mucho frío?"
+      ]
+    },
+    "realWorld": {
+      "de": "Kaiserpinguine leben nur rund um die Antarktis. In Zoos sieht man fast nie Kaiserpinguine, aber oft ihre Verwandten, zum Beispiel Humboldt- oder Königspinguine.",
+      "es": "Los pingüinos emperador viven solo alrededor de la Antártida. En algunos acuarios de México se pueden ver pingüinos de otras especies."
+    }
+  },
+  "links": [],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+        "title": "Wikipedia – Emperor penguin (largest penguin, 1.0–1.3 m, 22–45 kg, males incubate the single egg on their feet 64–67 days without eating, huddles in −40 °C, dives over 500 m and up to about 30 minutes, cannot fly, near threatened due to sea ice loss)",
+        "supports": [
+          "kaiserpinguin.fact.1",
+          "kaiserpinguin.fact.2",
+          "kaiserpinguin.fact.3",
+          "kaiserpinguin.fact.4",
+          "profile.size",
+          "profile.status",
+          "kaiserpinguin.parent.1",
+          "kaiserpinguin.parent.2",
+          "kaiserpinguin.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.iucnredlist.org/species/22697752/157658053",
+        "title": "IUCN Red List – Aptenodytes forsteri (Near Threatened)",
+        "supports": [
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

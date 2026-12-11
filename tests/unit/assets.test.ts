@@ -43,8 +43,8 @@ describe('sound effects', () => {
 });
 
 describe('painted art', () => {
-  it('every region has a painted scene that exists', () => {
-    for (const r of regions) {
+  it('every region has a painted scene that exists (not the Welt: its animals live on the globe)', () => {
+    for (const r of regions.filter((x) => !x.onGlobe)) {
       const p = painted.regions[r.id];
       expect(p, r.id).toBeTruthy();
       expect(has('public', p.bg), p.bg).toBe(true);
@@ -58,7 +58,7 @@ describe('painted art', () => {
         expect(has('public', sp.src), sp.src).toBe(true);
         expect(sp.box[2], pl.id).toBeGreaterThan(0);
         expect(sp.box[3], pl.id).toBeGreaterThan(0);
-        expect(painted.regions[r.id].place[pl.id], `${pl.id} not placed in painted ${r.id}`).toBeTruthy();
+        if (!r.onGlobe) expect(painted.regions[r.id].place[pl.id], `${pl.id} not placed in painted ${r.id}`).toBeTruthy();
       }
     }
   });

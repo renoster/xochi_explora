@@ -1,0 +1,86 @@
+{
+  "intro": {
+    "de": "Das ist unsere Erde! Sie hat sieben Erdteile, jeder in einer anderen Farbe. Tipp einen an! Mit dem Finger kannst du die Erde drehen.",
+    "es": "¡Esta es nuestra Tierra! Tiene siete continentes, cada uno de otro color. ¡Toca uno! Con el dedo puedes girar la Tierra."
+  },
+  "europa": {
+    "de": "Europa! Hier liegt Oberbayern. Und hier wohnt der Steinbock.",
+    "es": "¡Europa! Aquí está Baviera. Y aquí vive el íbice."
+  },
+  "nordamerika": {
+    "de": "Nordamerika! Hier liegt Mexiko. Und hier komme ich her – ein Axolotl!",
+    "es": "¡Norteamérica! Aquí está México. ¡Y de aquí vengo yo, un ajolote!"
+  },
+  "suedamerika": {
+    "de": "Südamerika! Hier wohnt das Faultier.",
+    "es": "¡Sudamérica! Aquí vive el perezoso."
+  },
+  "afrika": {
+    "de": "Afrika! Hier wohnt die Giraffe.",
+    "es": "¡África! Aquí vive la jirafa."
+  },
+  "asien": {
+    "de": "Asien! Der allergrößte Erdteil. Hier wohnt der Panda.",
+    "es": "¡Asia! El continente más grande de todos. Aquí vive el panda."
+  },
+  "australien": {
+    "de": "Australien! Hier wohnt das Känguru.",
+    "es": "¡Australia! Aquí vive el canguro."
+  },
+  "antarktis": {
+    "de": "Die Antarktis! Hier ist alles voller Eis. Hier wohnt der Kaiserpinguin.",
+    "es": "¡La Antártida! Aquí todo es hielo. Aquí vive el pingüino emperador."
+  },
+  "allSeen": {
+    "de": "Du hast alle sieben Erdteile entdeckt! Jetzt frag ich dich: Tipp auf die Lupe!",
+    "es": "¡Descubriste los siete continentes! Ahora te pregunto yo: ¡toca la lupa!"
+  },
+  "askXochi": {
+    "de": "Wo komme ich her? Ich bin ein Axolotl aus Mexiko!",
+    "es": "¿De dónde vengo yo? ¡Soy un ajolote de México!"
+  },
+  "nameEuropa": {
+    "de": "Das ist Europa.",
+    "es": "Esto es Europa."
+  },
+  "nameNordamerika": {
+    "de": "Das ist Nordamerika.",
+    "es": "Esto es Norteamérica."
+  },
+  "nameSuedamerika": {
+    "de": "Das ist Südamerika.",
+    "es": "Esto es Sudamérica."
+  },
+  "nameAfrika": {
+    "de": "Das ist Afrika.",
+    "es": "Esto es África."
+  },
+  "nameAsien": {
+    "de": "Das ist Asien.",
+    "es": "Esto es Asia."
+  },
+  "nameAustralien": {
+    "de": "Das ist Australien.",
+    "es": "Esto es Australia."
+  },
+  "nameAntarktis": {
+    "de": "Das ist die Antarktis.",
+    "es": "Esto es la Antártida."
+  },
+  "tryAgain": {
+    "de": "Such weiter!",
+    "es": "¡Sigue buscando!"
+  },
+  "turn": {
+    "de": "Dreh die Erde ein bisschen, vielleicht ist er auf der anderen Seite!",
+    "es": "Gira un poquito la Tierra, ¡a lo mejor está del otro lado!"
+  },
+  "look": {
+    "de": "Schau mal, da blinkt es!",
+    "es": "¡Mira, ahí parpadea!"
+  },
+  "done": {
+    "de": "Super! Du kennst dich auf unserer Erde richtig gut aus!",
+    "es": "¡Súper! ¡Conoces muy bien nuestra Tierra!"
+  }
+}

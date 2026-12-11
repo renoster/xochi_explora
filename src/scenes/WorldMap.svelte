@@ -105,7 +105,7 @@
     {/each}
   </div>
 
-  {#each regions as r (r.id)}
+  {#each regions.filter((r) => !r.onGlobe) as r (r.id)}
     {@const s = spots[r.id] ?? { left: 40, top: 40 }}
     {@const n = count(r)}
     <button

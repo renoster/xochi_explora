@@ -16,6 +16,7 @@ rmSync(shotDir, { recursive: true, force: true });
 
 const dist = join(root, 'dist');
 const regions = readdirSync(join(root, 'content/regions')).map((f) => readJson('content/regions', f)).sort((a, b) => a.order - b.order);
+const islands = regions.filter((r) => !r.onGlobe);
 const species = Object.fromEntries(readdirSync(join(root, 'content/species')).map((f) => readJson('content/species', f)).map((s) => [s.id, s]));
 const allIds = Object.keys(species);
 const region = (id) => regions.find((r) => r.id === id);
@@ -44,7 +45,7 @@ async function fresh({ found = [], yesterday = [], adapt, settings = {}, size = 
 async function toMap(opts) {
   await fresh(opts);
   await page.click('.start');
-  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'all islands');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 10000, 'all islands');
 }
 async function toRegion(id, opts) {
   await toMap(opts);
@@ -134,7 +135,7 @@ test('Der Startbildschirm erscheint und führt zur Karte mit 5 Inseln', async ()
   await toMap();
   await snap('map');
   const labels = await page.eval("[...document.querySelectorAll('.island-btn')].map(b=>b.getAttribute('aria-label'))");
-  if (labels.join('|') !== regions.map((r) => r.names.de).join('|')) throw new Error('islands: ' + labels);
+  if (labels.join('|') !== islands.map((r) => r.names.de).join('|')) throw new Error('islands: ' + labels);
   return labels.join(', ');
 });
 test('Die Karte zeigt die Sterne für gefundene Tiere', async () => {
@@ -149,7 +150,7 @@ test('Die Seite hat einen Titel, eine Sprache und ein Manifest für den Home-Bil
 });
 
 group('Regionen und Tiere entdecken');
-for (const r of regions) {
+for (const r of islands) {
   test(`${r.names.de}: alle ${r.species.length} Tiere erscheinen, lassen sich antippen und kommen ins Tagebuch`, async () => {
     await toRegion(r.id);
     // Regions with many animals have a second screen (page: 2) behind the arrow.
@@ -190,7 +191,7 @@ test('Gefundene Tiere bleiben nach dem Neuladen erhalten', async () => {
 });
 
 group('Suchspiel');
-for (const r of regions) {
+for (const r of islands) {
   test(`${r.names.de}: fünf Runden bis zum Ende, dann „Zurück“`, async () => {
     await toRegion(r.id, { found: all(r.id) });
     await snap(`scene-${r.id}`);
@@ -207,7 +208,7 @@ for (const r of regions) {
 }
 
 group('Geräusch-Spiel');
-for (const r of regions.filter((x) => x.id !== 'dinos' && x.id !== 'weltall')) {
+for (const r of islands.filter((x) => x.id !== 'dinos' && x.id !== 'weltall')) {
   test(`${r.names.de}: fünf Runden bis zum Ende`, async () => {
     await toRegion(r.id, { found: all(r.id) });
     await press('.game-btn.sound');
@@ -225,7 +226,7 @@ test('Dino-Zeit hat (noch) kein Geräusch-Spiel, denn kein Dino hat eine echte A
 });
 
 group('„Wer wohnt wo?“');
-for (const r of regions.filter((x) => x.sort !== 'none')) {
+for (const r of islands.filter((x) => x.sort !== 'none')) {
   test(`${r.names.de}: fünf Runden, falsche Antworten kosten nichts`, async () => {
     await toRegion(r.id, { found: all(r.id) });
     await press('.game-btn.sort');
@@ -445,6 +446,61 @@ test('Die Venus-Geschichte läuft durch alle 6 Bilder', async () => {
   await shot('venus-end');
 }, { timeout: 200000 });
 
+group('Erdteile');
+// Where a point of the globe is on screen right now (the same orthographic view as src/core/sun.ts).
+async function globeTap(lat, lon) {
+  return page.eval(`(()=>{const st=document.querySelector('.continents .stage');const [la0,lo0]=st.dataset.view.split(',').map(Number);
+    const R=Math.PI/180,r=st.getBoundingClientRect(),h=r.width/2,dl=(${lon}-lo0)*R,p=${lat}*R,p0=la0*R;
+    const x=Math.cos(p)*Math.sin(dl),y=Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(dl);
+    const cx=r.left+h+x*h,cy=r.top+h-y*h,o={bubbles:true,pointerId:1,clientX:cx,clientY:cy};
+    st.dispatchEvent(new PointerEvent('pointerdown',o));st.dispatchEvent(new PointerEvent('pointerup',o));return [Math.round(cx),Math.round(cy)]})()`);
+}
+const AT = { europa: [52, 22], asien: [44, 95], afrika: [6, 21], nordamerika: [42, -100], suedamerika: [-12, -60], australien: [-25, 134], antarktis: [-78, 20] };
+test('Erdteile: die Erde in sieben Farben, ein Tipp auf Afrika zeigt die Giraffe, die Erde dreht sich mit dem Finger', async () => {
+  await toRegion('weltall');
+  await press('.game-btn.continents');
+  await page.waitFor("!!document.querySelector('.continents .stage canvas.globe')", 10000, 'the globe');
+  await sleep(1500);
+  const colours = await page.eval("(()=>{const c=document.querySelector('canvas.globe');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;const s=new Set();for(let i=0;i<d.length;i+=4*37)if(d[i+3]===255)s.add((d[i]>>5)+','+(d[i+1]>>5)+','+(d[i+2]>>5));return s.size})()");
+  if (colours < 6) throw new Error(`only ${colours} colours on the globe`);
+  await globeTap(...AT.afrika);
+  await page.waitFor("document.querySelectorAll('.continents .animal').length === 1", 5000, 'the giraffe on Africa');
+  await snap('continents');
+  await shot('continents');
+  const log = await spoken();
+  if (!/continents\.afrika/.test(log)) throw new Error('Africa was not named');
+  const found = await page.eval("JSON.parse(localStorage.getItem('xochi.progress.v1')||'{}').found?.giraffe !== undefined");
+  if (!found) throw new Error('the giraffe did not go into the journal');
+  const before = await page.eval("document.querySelector('.continents .stage').dataset.view");
+  await page.eval(`(()=>{const st=document.querySelector('.continents .stage');const r=st.getBoundingClientRect();const o=(x)=>({bubbles:true,pointerId:1,clientX:r.left+x,clientY:r.top+r.height/2});
+    st.dispatchEvent(new PointerEvent('pointerdown',o(200)));st.dispatchEvent(new PointerEvent('pointermove',o(260)));st.dispatchEvent(new PointerEvent('pointermove',o(380)));st.dispatchEvent(new PointerEvent('pointerup',o(380)))})()`);
+  const after = await page.eval("document.querySelector('.continents .stage').dataset.view");
+  if (after === before) throw new Error('the Earth did not turn with the finger');
+  if (await page.count('.continents .animal') > 1) throw new Error('turning counted as a tap');
+}, { timeout: 60000 });
+test('Erdteile „Wo wohnt …?“: fünf Runden, die Erde dreht sich zum Erdteil, dann die Sterne', async () => {
+  await toRegion('weltall');
+  await press('.game-btn.continents');
+  await page.waitFor("!!document.querySelector('.continents .stage')", 10000, 'the globe');
+  await press('.quiz .round-btn');
+  for (let i = 0; i < 5; i++) {
+    await page.waitFor("!!document.querySelector('.wanted')", 15000, `round ${i + 1}`);
+    const t = await page.eval("document.querySelector('.wanted').dataset.target");
+    if (i === 0) {
+      await shot('continents-quiz');
+      const wrong = Object.keys(AT).find((k) => k !== t && k !== 'antarktis');
+      await sleep(1200);
+      await globeTap(...AT[wrong]);
+      await sleep(400);
+      if (!(await page.has('.wanted'))) throw new Error('a wrong continent counted');
+    }
+    await sleep(1300); // the Earth turns to it (easy level)
+    await globeTap(...AT[t]);
+    await page.waitFor(`document.querySelectorAll('.dots i.on').length === ${i + 1}`, 15000, `star ${i + 1}`);
+  }
+  await page.waitFor("!!document.querySelector('.continents .done')", 20000, 'the end');
+}, { timeout: 120000 });
+
 group('Elternbereich');
 test('Der Zugang braucht 3 Sekunden Halten: ein kurzes Tippen öffnet nichts', async () => {
   await toMap();
@@ -600,7 +656,7 @@ test('Winter: Schnee in Oberbayern, das Murmeltier schläft (Zzz) und sagt es, X
   for (const k of ['season.winterOberbayern', 'season.winterMurmeltier']) if (!log.includes(k)) throw new Error(`${k} not said`);
   // a second visit in the same season: no news again
   await back();
-  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'map');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 10000, 'map');
   await page.click(`.island-btn[aria-label="${region('oberbayern').names.de}"]`);
   await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'scene');
   await sleep(1500);
@@ -665,7 +721,7 @@ test('Gezeichneter Stil im Winter: Schnee und Walbabys gibt es auch dort, ohne F
   await toRegion('loscabos', { settings: { season: 'winter', artStyle: 'drawn' } });
   if ((await page.count('.extra.young')) !== 2) throw new Error('no calves in the drawn look');
   await back();
-  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'map');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 10000, 'map');
   await page.click(`.island-btn[aria-label="${region('oberbayern').names.de}"]`);
   await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'scene');
   if (!(await page.has('.snow'))) throw new Error('no snow in the drawn look');
@@ -748,7 +804,7 @@ test('Elternbereich: zeigt den Stand, „Zurück auf Anfang“ und der Schalter 
 group('Gemalt und Gezeichnet');
 for (const style of ['painted', 'drawn']) {
   test(`${style === 'painted' ? 'Gemalter' : 'Gezeichneter'} Stil: jede Region, jedes Spiel öffnet sich ohne Fehler`, async () => {
-    for (const r of regions) {
+    for (const r of islands) {
       await toRegion(r.id, { found: all(r.id), settings: { artStyle: style } });
       const btns = await page.eval("[...document.querySelectorAll('.game-btn:not(.pager)')].map(b=>b.className.replace(/game-btn|paper-btn|ready/g,'').trim()||'find')");
       for (let i = 0; i < btns.length; i++) {
@@ -777,7 +833,7 @@ for (const [w, h, name] of SIZES) {
     const look = async (label) => { problems.push(...(await layoutProblems(label))); };
     await toMap({ found: allIds, size: [w, h] });
     await look('Karte');
-    for (const r of regions) {
+    for (const r of islands) {
       await page.click(`.island-btn[aria-label="${r.names.de}"]`);
       await page.waitFor("document.querySelectorAll('.actor').length > 0", 8000);
       await sleep(900); // the game buttons pop in
@@ -793,7 +849,7 @@ for (const [w, h, name] of SIZES) {
         await page.waitFor("document.querySelectorAll('.actor').length > 0", 8000);
       }
       await back();
-      await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 8000);
+      await page.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 8000);
     }
     await page.click('.nav-btn.journal');
     await sleep(800);
@@ -835,8 +891,8 @@ test('Server aus, Internet weg: die App startet trotzdem und alle Spiele laufen 
     bg.errors.length = 0;
     await bg.waitFor("!!document.querySelector('.start')", 15000, 'offline splash');
     await bg.click('.start');
-    await bg.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'offline map');
-    for (const r of regions) {
+    await bg.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 10000, 'offline map');
+    for (const r of islands) {
       await bg.click(`.island-btn[aria-label="${r.names.de}"]`);
       await bg.waitFor("document.querySelectorAll('.actor').length > 0", 10000, `offline ${r.id}`);
       // pictures may still be decoding a moment after the scene shows up: give them a few seconds before calling one missing
@@ -847,7 +903,7 @@ test('Server aus, Internet weg: die App startet trotzdem und alle Spiele laufen 
       const voice = await bg.eval(`fetch('./audio/voice/de/${all(r.id)[0]}.intro.mp3').then(x=>x.ok&&x.headers.get('content-type'))`);
       if (!voice) throw new Error(`${r.id}: voice file not available offline`);
       await bg.click('.nav-btn[aria-label^="Zur"]');
-      await bg.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 8000);
+      await bg.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 8000);
     }
     const bad = bg.errors.filter((e) => !/Failed to load resource.*(ERR_INTERNET|net::)/.test(e));
     if (bad.length) throw new Error('errors offline: ' + bad.slice(0, 3).join(' | '));
@@ -862,7 +918,7 @@ group('Robustheit');
 test('Kaputter Speicher (ungültige Daten) lässt die App nicht abstürzen', async () => {
   await fresh({ raw: { progress: '{kaputt', settings: '[1,2' } });
   await page.click('.start');
-  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000, 'map after corrupt storage');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 10000, 'map after corrupt storage');
 });
 test('Wildes Drauftippen: 60 schnelle Tipps auf Tiere, Knöpfe und Xochi', async () => {
   await toRegion('oberbayern', { found: all('oberbayern') });
@@ -896,7 +952,7 @@ test('Der Elternbereich lässt sich mitten in einer Geschichte öffnen und schli
 test('Die Sitzungszeit: nach Ablauf kommt Xochis Abschied, nur Eltern können weiterspielen', async () => {
   await fresh({ settings: { sessionMinutes: 1 } });
   await page.click('.start');
-  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 10000);
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 10000);
   await page.waitFor("!!document.querySelector('.night')", 120000, 'goodbye screen after 1 minute');
   const kidButtons = await page.eval("[...document.querySelectorAll('button')].filter(b=>!b.classList.contains('gate')).length");
   if (kidButtons) throw new Error(`${kidButtons} button(s) on the goodbye screen: the child could skip it`);
@@ -905,7 +961,7 @@ test('Die Sitzungszeit: nach Ablauf kommt Xochis Abschied, nur Eltern können we
   await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
   await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
   await page.click('.btn.update');
-  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${regions.length}`, 8000, 'back on the map after the parent continues');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 8000, 'back on the map after the parent continues');
 }, { timeout: 200000 });
 
 group('Layout-Vergleich');

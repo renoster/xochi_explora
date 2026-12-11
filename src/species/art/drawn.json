@@ -241,5 +241,50 @@
       79,
       60
     ]
+  },
+  "faultier": {
+    "src": "art/faultier.webp",
+    "box": [
+      -77,
+      -150,
+      154,
+      150
+    ]
+  },
+  "giraffe": {
+    "src": "art/giraffe.webp",
+    "box": [
+      -74,
+      -230,
+      147,
+      230
+    ]
+  },
+  "panda": {
+    "src": "art/panda.webp",
+    "box": [
+      -72,
+      -140,
+      144,
+      140
+    ]
+  },
+  "kaenguru": {
+    "src": "art/kaenguru.webp",
+    "box": [
+      -77,
+      -160,
+      153,
+      160
+    ]
+  },
+  "kaiserpinguin": {
+    "src": "art/kaiserpinguin.webp",
+    "box": [
+      -32,
+      -150,
+      63,
+      150
+    ]
   }
 }

@@ -427,8 +427,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   96,
-   96
+   97,
+   97
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -713,18 +713,24 @@
    212
   ],
   "button.game-btn.paper-btn.puzzle[Puzzle / Rompe]#1": [
-   620,
+   510,
    16,
    96,
    96
   ],
   "button.game-btn.paper-btn.story[Geschichte / H]#1": [
-   730,
+   620,
    16,
    96,
    96
   ],
   "button.daynight.game-btn.paper-btn[Tag und Nacht ]#1": [
+   730,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn[Erdteile / Con]#1": [
    840,
    16,
    96,
@@ -1859,10 +1865,48 @@
    52
   ]
  },
+ "continents": {
+  "span.home#1": [
+   738,
+   211,
+   108,
+   22
+  ],
+  "span.home#2": [
+   312,
+   337,
+   77,
+   22
+  ],
+  "button.paper-btn.round-btn[Wo wohnt …? / ]#1": [
+   953,
+   677,
+   110,
+   110
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   944,
+   8,
+   212,
+   147
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
  "goodbye": {
   "div.bubble#1": [
    389,
-   149,
+   150,
    401,
    401
   ],

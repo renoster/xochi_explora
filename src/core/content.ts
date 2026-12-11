@@ -87,6 +87,8 @@ export interface Region {
   species: Placement[];
   /** "diet": the sorting game asks "plants or hunter?" instead of "who lives where?" (dinosaurs); "none": no sorting game (Weltall). */
   sort?: 'diet' | 'none';
+  /** No island and no scene: its animals are found on the globe of the Erdteile game (Welt). */
+  onGlobe?: boolean;
 }
 
 const speciesFiles = import.meta.glob<Species>('../../content/species/*.json', { eager: true, import: 'default' });

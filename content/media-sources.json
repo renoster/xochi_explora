@@ -433,5 +433,30 @@
     "photo": {
       "file": "File:Neptune - Voyager 2 (29347980845) flatten crop.jpg"
     }
+  },
+  "faultier": {
+    "photo": {
+      "file": "File:Bradypus.jpg"
+    }
+  },
+  "giraffe": {
+    "photo": {
+      "file": "File:Masai Giraffe (7513264182).jpg"
+    }
+  },
+  "panda": {
+    "photo": {
+      "file": "File:Giant Panda 2004-03-2.jpg"
+    }
+  },
+  "kaenguru": {
+    "photo": {
+      "file": "File:RedRoo.JPG"
+    }
+  },
+  "kaiserpinguin": {
+    "photo": {
+      "file": "File:Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg"
+    }
   }
 }

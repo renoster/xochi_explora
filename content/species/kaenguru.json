@@ -1,0 +1,175 @@
+{
+  "id": "kaenguru",
+  "region": "welt",
+  "kind": "animal",
+  "habitats": [
+    "desert"
+  ],
+  "status": "least-concern",
+  "names": {
+    "de": "Känguru",
+    "es": "Canguro",
+    "sci": "Osphranter rufus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "stomp"
+  },
+  "anim": [
+    "hop"
+  ],
+  "attributes": {
+    "size": "big",
+    "colors": [
+      "red",
+      "brown"
+    ],
+    "diet": "plants",
+    "active": "night"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist das Känguru!",
+      "es": "¡Es el canguro!"
+    },
+    "hint": {
+      "de": "Es hüpft auf zwei großen Füßen und hat einen Beutel!",
+      "es": "¡Brinca con dos patas grandes y tiene una bolsa!"
+    },
+    "where": {
+      "de": "Wo wohnt das Känguru?",
+      "es": "¿Dónde vive el canguro?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "kaenguru.fact.1",
+      "de": "Das Känguru hüpft auf seinen zwei großen Füßen – hopp, hopp, hopp!",
+      "es": "El canguro brinca con sus dos patas grandes: ¡hop, hop, hop!"
+    },
+    {
+      "stage": 1,
+      "key": "kaenguru.fact.2",
+      "de": "Das Baby wohnt im Beutel am Bauch der Mama.",
+      "es": "El bebé vive en la bolsa de la panza de su mamá."
+    },
+    {
+      "stage": 1,
+      "key": "kaenguru.fact.3",
+      "de": "Ein neugeborenes Känguru ist so klein wie ein Gummibärchen!",
+      "es": "¡Un canguro recién nacido es tan chiquito como una gomita!"
+    },
+    {
+      "stage": 1,
+      "key": "kaenguru.fact.4",
+      "de": "Mit dem dicken Schwanz stützt es sich ab, wie mit einem fünften Bein.",
+      "es": "Con su cola gruesa se apoya, como si fuera una quinta pata."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Rotes Riesenkänguru: Männchen bis 1,6 m Kopf-Rumpf-Länge plus 1 m Schwanz, bis 90 kg",
+        "es": "Canguro rojo: los machos miden hasta 1.6 m más 1 m de cola y pesan hasta 90 kg"
+      },
+      "status": {
+        "de": "Nicht gefährdet (IUCN); lebt in den trockenen Ebenen Australiens",
+        "es": "No amenazado (UICN); vive en las llanuras secas de Australia"
+      }
+    },
+    "facts": [
+      {
+        "key": "kaenguru.parent.1",
+        "hook": {
+          "de": "Hüpfen spart Kraft.",
+          "es": "Brincar ahorra fuerza."
+        },
+        "deeper": {
+          "de": "Rote Riesenkängurus springen mit etwa 20–25 km/h, kurz auch über 50 km/h; ein Sprung kann 8 m weit sein. Die Sehnen der Hinterbeine federn wie Gummibänder, darum kostet schnelles Hüpfen kaum mehr Kraft als langsames.",
+          "es": "Los canguros rojos brincan a unos 20–25 km/h, y por ratos a más de 50 km/h; un salto puede medir 8 m. Los tendones de las patas traseras rebotan como ligas, así que brincar rápido casi no les cuesta más que brincar despacio."
+        },
+        "connection": null
+      },
+      {
+        "key": "kaenguru.parent.2",
+        "hook": {
+          "de": "Ein Baby so groß wie eine Bohne.",
+          "es": "Un bebé del tamaño de un frijol."
+        },
+        "deeper": {
+          "de": "Nach nur gut einem Monat Tragzeit kommt das Junge rund 2 cm groß und unter 1 g schwer zur Welt, krabbelt allein in den Beutel und saugt sich an einer Zitze fest. Erst nach etwa acht Monaten verlässt es den Beutel endgültig.",
+          "es": "Tras poco más de un mes de gestación, la cría nace de unos 2 cm y menos de 1 g, trepa sola hasta la bolsa y se prende de una mama. Deja la bolsa para siempre hasta los ocho meses, más o menos."
+        },
+        "connection": null
+      },
+      {
+        "key": "kaenguru.parent.3",
+        "hook": {
+          "de": "Der Schwanz als fünftes Bein.",
+          "es": "La cola como quinta pata."
+        },
+        "deeper": {
+          "de": "Beim langsamen Gehen stützen sich Kängurus auf Vorderpfoten und Schwanz und schwingen die Hinterbeine nach vorn. Messungen zeigen: Der Schwanz leistet dabei so viel Arbeit wie ein Bein.",
+          "es": "Al caminar despacio, los canguros se apoyan en las patas de adelante y en la cola y avanzan las de atrás. Las mediciones muestran que la cola hace tanto trabajo como una pata."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie weit kannst du springen?",
+        "Was würdest du in einen Beutel stecken?",
+        "Wer trägt dich, wenn du müde bist?"
+      ],
+      "es": [
+        "¿Qué tan lejos puedes brincar?",
+        "¿Qué guardarías en una bolsa?",
+        "¿Quién te carga cuando estás cansada?"
+      ]
+    },
+    "realWorld": {
+      "de": "Kängurus leben frei nur in Australien und auf Neuguinea. Rote Riesenkängurus sieht man im Outback; in Deutschland gibt es Kängurus in vielen Zoos.",
+      "es": "Los canguros viven libres solo en Australia y Nueva Guinea. Los canguros rojos se ven en el desierto australiano; en México hay canguros en varios zoológicos y safaris."
+    }
+  },
+  "links": [
+    "giraffe"
+  ],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Red_kangaroo",
+        "title": "Wikipedia – Red kangaroo (size and weight, hopping speed 20–25 km/h and over 50 km/h, leaps of 8 m, elastic tendons, gestation 33 days, joey leaves the pouch for good at about 8 months, least concern, Australia)",
+        "supports": [
+          "kaenguru.fact.1",
+          "kaenguru.fact.2",
+          "profile.size",
+          "profile.status",
+          "kaenguru.parent.1",
+          "kaenguru.parent.2"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Kangaroo",
+        "title": "Wikipedia – Kangaroo (newborn about 2 cm and under 1 g, crawls into the pouch; pentapedal walking, the tail does as much work as a leg)",
+        "supports": [
+          "kaenguru.fact.3",
+          "kaenguru.fact.4",
+          "kaenguru.parent.2",
+          "kaenguru.parent.3"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "panda",
+  "region": "welt",
+  "kind": "animal",
+  "habitats": [
+    "forest"
+  ],
+  "status": "vulnerable",
+  "names": {
+    "de": "Panda",
+    "es": "Panda",
+    "sci": "Ailuropoda melanoleuca"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "wiggle"
+  ],
+  "attributes": {
+    "size": "big",
+    "colors": [
+      "black",
+      "white"
+    ],
+    "diet": "plants",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Panda!",
+      "es": "¡Es el panda!"
+    },
+    "hint": {
+      "de": "Ein schwarz-weißer Bär, der Bambus knabbert!",
+      "es": "¡Un oso blanco y negro que mastica bambú!"
+    },
+    "where": {
+      "de": "Wo wohnt der Panda?",
+      "es": "¿Dónde vive el panda?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "panda.fact.1",
+      "de": "Der Panda frisst fast nur Bambus – den halben Tag lang!",
+      "es": "¡El panda come casi solo bambú, la mitad del día!"
+    },
+    {
+      "stage": 1,
+      "key": "panda.fact.2",
+      "de": "Ein Pandababy ist bei der Geburt kleiner als ein Stück Butter.",
+      "es": "Un bebé panda al nacer es más pequeño que una barra de mantequilla."
+    },
+    {
+      "stage": 1,
+      "key": "panda.fact.3",
+      "de": "Er hat einen extra Knubbel an der Pfote, wie einen Daumen, zum Festhalten.",
+      "es": "Tiene una bolita extra en la pata, como un pulgar, para agarrar."
+    },
+    {
+      "stage": 1,
+      "key": "panda.fact.4",
+      "de": "Der Panda wohnt in den Bergwäldern von China.",
+      "es": "El panda vive en los bosques de las montañas de China."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "1,2–1,9 m lang, 70–125 kg",
+        "es": "de 1.2 a 1.9 m de largo, de 70 a 125 kg"
+      },
+      "status": {
+        "de": "Gefährdet (IUCN: vulnerable seit 2016, vorher stark gefährdet); rund 1.860 Tiere leben frei in China",
+        "es": "Vulnerable (UICN, desde 2016; antes en peligro); unos 1,860 viven libres en China"
+      }
+    },
+    "facts": [
+      {
+        "key": "panda.parent.1",
+        "hook": {
+          "de": "Ein Bär, der Pflanzen frisst.",
+          "es": "Un oso que come plantas."
+        },
+        "deeper": {
+          "de": "Pandas gehören zu den Bären, fressen aber zu über 99 % Bambus. Weil ihr Darm wie bei einem Fleischfresser gebaut ist, verwerten sie ihn schlecht und fressen 10–14 Stunden am Tag, oft 12–38 kg.",
+          "es": "Los pandas son osos, pero más del 99 % de lo que comen es bambú. Como su intestino es el de un carnívoro, lo aprovechan mal y comen de 10 a 14 horas al día, muchas veces de 12 a 38 kg."
+        },
+        "connection": null
+      },
+      {
+        "key": "panda.parent.2",
+        "hook": {
+          "de": "Ein Daumen, der keiner ist.",
+          "es": "Un pulgar que no es pulgar."
+        },
+        "deeper": {
+          "de": "Der „Pandadaumen“ ist ein verlängerter Handwurzelknochen. Mit ihm und den fünf Fingern greift der Panda Bambusstangen wie mit einer Zange.",
+          "es": "El “pulgar del panda” es un hueso de la muñeca alargado. Con él y sus cinco dedos agarra las cañas de bambú como con unas pinzas."
+        },
+        "connection": null
+      },
+      {
+        "key": "panda.parent.3",
+        "hook": {
+          "de": "Winzige Babys.",
+          "es": "Bebés diminutos."
+        },
+        "deeper": {
+          "de": "Ein neugeborener Panda wiegt nur 90–130 g, etwa ein Neunhundertstel seiner Mutter, und ist fast nackt und blind. Dank Schutzgebieten ist der Bestand gewachsen, so dass er 2016 von „stark gefährdet“ auf „gefährdet“ herabgestuft wurde.",
+          "es": "Un panda recién nacido pesa solo de 90 a 130 g, más o menos la novecientava parte de su mamá, y nace casi sin pelo y ciego. Gracias a las reservas su número creció, y en 2016 pasó de “en peligro” a “vulnerable”."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Was isst du am allerliebsten?",
+        "Welche Tiere sind auch schwarz und weiß?",
+        "Wie hältst du einen Stift fest?"
+      ],
+      "es": [
+        "¿Qué es lo que más te gusta comer?",
+        "¿Qué otros animales son blanco y negro?",
+        "¿Cómo agarras un lápiz?"
+      ]
+    },
+    "realWorld": {
+      "de": "Große Pandas leben frei nur in den Bergen Zentralchinas (Sichuan, Shaanxi, Gansu). In Deutschland gibt es Pandas im Zoo Berlin.",
+      "es": "Los pandas gigantes viven libres solo en las montañas del centro de China (Sichuan, Shaanxi, Gansu). Al zoológico de Chapultepec, en la Ciudad de México, llegaron los primeros pandas en 1975."
+    }
+  },
+  "links": [],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Giant_panda",
+        "title": "Wikipedia – Giant panda (bamboo over 99 % of diet, feeds 10–16 h a day, 12–38 kg, pseudo-thumb from the radial sesamoid, newborn 90–130 g, central China mountains, vulnerable since 2016, about 1,864 in the wild)",
+        "supports": [
+          "panda.fact.1",
+          "panda.fact.2",
+          "panda.fact.3",
+          "panda.fact.4",
+          "profile.size",
+          "profile.status",
+          "panda.parent.1",
+          "panda.parent.2",
+          "panda.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.iucnredlist.org/species/712/121745669",
+        "title": "IUCN Red List – Ailuropoda melanoleuca (Vulnerable)",
+        "supports": [
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

@@ -770,6 +770,31 @@
       "src": "D:/AI/xochi/out/sp-neptun-33-cutout.png",
       "height": 92,
       "center": true
+    },
+    "faultier": {
+      "src": "D:/AI/xochi/out/wd-faultier-33-cutout.png",
+      "height": 150,
+      "drawn": true
+    },
+    "giraffe": {
+      "src": "D:/AI/xochi/out/wd-giraffe-22-cutout.png",
+      "height": 230,
+      "drawn": true
+    },
+    "panda": {
+      "src": "D:/AI/xochi/out/wd-panda-11-cutout.png",
+      "height": 140,
+      "drawn": true
+    },
+    "kaenguru": {
+      "src": "D:/AI/xochi/out/wd-kaenguru2-303-cutout.png",
+      "height": 160,
+      "drawn": true
+    },
+    "kaiserpinguin": {
+      "src": "D:/AI/xochi/out/wd-kaiserpinguin-44-cutout.png",
+      "height": 150,
+      "drawn": true
     }
   }
 }

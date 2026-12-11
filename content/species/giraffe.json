@@ -1,0 +1,175 @@
+{
+  "id": "giraffe",
+  "region": "welt",
+  "kind": "animal",
+  "habitats": [
+    "desert"
+  ],
+  "status": "vulnerable",
+  "names": {
+    "de": "Giraffe",
+    "es": "Jirafa",
+    "sci": "Giraffa camelopardalis"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "sway"
+  ],
+  "attributes": {
+    "size": "big",
+    "colors": [
+      "yellow",
+      "brown"
+    ],
+    "diet": "plants",
+    "active": "day"
+  },
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist die Giraffe!",
+      "es": "¡Es la jirafa!"
+    },
+    "hint": {
+      "de": "Sie hat den allerlängsten Hals!",
+      "es": "¡Tiene el cuello más largo de todos!"
+    },
+    "where": {
+      "de": "Wo wohnt die Giraffe?",
+      "es": "¿Dónde vive la jirafa?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "giraffe.fact.1",
+      "de": "Die Giraffe ist das größte Tier der Welt – so hoch wie ein Haus mit zwei Stockwerken!",
+      "es": "¡La jirafa es el animal más alto del mundo, tan alta como una casa de dos pisos!"
+    },
+    {
+      "stage": 1,
+      "key": "giraffe.fact.2",
+      "de": "Ihr langer Hals hat genauso viele Knochen wie deiner: sieben!",
+      "es": "¡Su cuello largo tiene los mismos huesos que el tuyo: siete!"
+    },
+    {
+      "stage": 1,
+      "key": "giraffe.fact.3",
+      "de": "Ihre Zunge ist dunkelblau und ganz lang.",
+      "es": "Su lengua es azul oscuro y muy larga."
+    },
+    {
+      "stage": 1,
+      "key": "giraffe.fact.4",
+      "de": "Sie frisst Blätter ganz oben aus den Bäumen.",
+      "es": "Come hojas de lo más alto de los árboles."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Bis 5,7 m hoch (Bullen), davon fast 2 m Hals; 800–1.200 kg",
+        "es": "hasta 5.7 m de alto (machos), casi 2 m son cuello; de 800 a 1,200 kg"
+      },
+      "status": {
+        "de": "Gefährdet (IUCN: gefährdet/vulnerable seit 2016), lebt in den Savannen Afrikas",
+        "es": "Vulnerable (UICN, desde 2016); vive en las sabanas de África"
+      }
+    },
+    "facts": [
+      {
+        "key": "giraffe.parent.1",
+        "hook": {
+          "de": "Sieben Halswirbel, aber riesig.",
+          "es": "Siete vértebras, pero enormes."
+        },
+        "deeper": {
+          "de": "Wie fast alle Säugetiere hat die Giraffe sieben Halswirbel; jeder ist über 25 cm lang. Ein besonderes Herz mit dicker Wand pumpt das Blut bis hinauf zum Kopf.",
+          "es": "Como casi todos los mamíferos, la jirafa tiene siete vértebras en el cuello; cada una mide más de 25 cm. Un corazón especial de pared gruesa bombea la sangre hasta la cabeza."
+        },
+        "connection": null
+      },
+      {
+        "key": "giraffe.parent.2",
+        "hook": {
+          "de": "Eine Zunge wie ein Greifarm.",
+          "es": "Una lengua que agarra."
+        },
+        "deeper": {
+          "de": "Die Zunge wird 45–50 cm lang und ist dunkel gefärbt, vermutlich als Schutz vor Sonnenbrand. Damit zupft die Giraffe Blätter zwischen den Dornen von Akazien hervor.",
+          "es": "La lengua mide de 45 a 50 cm y es oscura, quizá para protegerse del sol. Con ella arranca hojas de entre las espinas de las acacias."
+        },
+        "connection": null
+      },
+      {
+        "key": "giraffe.parent.3",
+        "hook": {
+          "de": "Ein Sturz zum Start.",
+          "es": "Una caída para empezar."
+        },
+        "deeper": {
+          "de": "Giraffen werden im Stehen geboren: Das Junge fällt rund 2 m tief und steht nach etwa einer Stunde schon auf den Beinen. Es ist bei der Geburt schon etwa 1,8 m groß.",
+          "es": "Las jirafas nacen con la mamá de pie: la cría cae unos 2 m y en más o menos una hora ya se para. Al nacer ya mide alrededor de 1.8 m."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wer ist bei uns der Größte?",
+        "Wie viele Kinder müssten aufeinander stehen, um so groß wie eine Giraffe zu sein?",
+        "Kannst du deine Zunge herausstrecken? Welche Farbe hat sie?"
+      ],
+      "es": [
+        "¿Quién es el más alto de la casa?",
+        "¿Cuántos niños tendrían que pararse uno encima del otro para ser tan altos como una jirafa?",
+        "¿Puedes sacar la lengua? ¿De qué color es?"
+      ]
+    },
+    "realWorld": {
+      "de": "Giraffen leben frei in Afrika, etwa in Kenia, Tansania oder Namibia. In Deutschland sieht man sie in vielen Zoos.",
+      "es": "Las jirafas viven libres en África, por ejemplo en Kenia, Tanzania o Namibia. En México se pueden ver en muchos zoológicos y safaris."
+    }
+  },
+  "links": [
+    "kaenguru"
+  ],
+  "factChecked": {
+    "by": "Claude, from general references – parent review pending",
+    "date": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Giraffe",
+        "title": "Wikipedia – Giraffe (tallest land animal, males up to 5.7 m, 7 neck vertebrae over 25 cm each, tongue 45–50 cm and dark, browses high leaves, born standing with a 2 m fall, calves about 1.8 m tall, vulnerable since 2016)",
+        "supports": [
+          "giraffe.fact.1",
+          "giraffe.fact.2",
+          "giraffe.fact.3",
+          "giraffe.fact.4",
+          "profile.size",
+          "profile.status",
+          "giraffe.parent.1",
+          "giraffe.parent.2",
+          "giraffe.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.iucnredlist.org/species/9194/136266699",
+        "title": "IUCN Red List – Giraffa camelopardalis (Vulnerable)",
+        "supports": [
+          "profile.status"
+        ]
+      }
+    ]
+  }
+}

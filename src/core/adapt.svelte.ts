@@ -6,7 +6,7 @@ import { progress } from './progress.svelte';
 const KEY = 'xochi.adapt.v1';
 type Store = Record<AdaptGame, AdaptState>;
 
-const fresh = (): Store => ({ find: startState('find'), sound: startState('sound') });
+const fresh = (): Store => ({ find: startState('find'), sound: startState('sound'), globe: startState('globe') });
 
 function load(): Store {
   try {

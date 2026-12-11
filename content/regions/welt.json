@@ -1,0 +1,44 @@
+{
+  "id": "welt",
+  "order": 6,
+  "flag": "🌍",
+  "sort": "none",
+  "onGlobe": true,
+  "names": {
+    "de": "Welt",
+    "es": "El mundo"
+  },
+  "lines": {},
+  "species": [
+    {
+      "id": "faultier",
+      "x": 0,
+      "y": 0,
+      "scale": 1
+    },
+    {
+      "id": "giraffe",
+      "x": 0,
+      "y": 0,
+      "scale": 1
+    },
+    {
+      "id": "panda",
+      "x": 0,
+      "y": 0,
+      "scale": 1
+    },
+    {
+      "id": "kaenguru",
+      "x": 0,
+      "y": 0,
+      "scale": 1
+    },
+    {
+      "id": "kaiserpinguin",
+      "x": 0,
+      "y": 0,
+      "scale": 1
+    }
+  ]
+}

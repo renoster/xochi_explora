@@ -36,7 +36,8 @@
     ondig,
     onstory,
     onsize = () => {},
-    ondaynight = () => {}
+    ondaynight = () => {},
+    oncontinents = () => {}
   }: {
     region: Region;
     paused?: boolean;
@@ -50,6 +51,7 @@
     /** Weltall: "Wer ist größer?" and the day-and-night globe. */
     onsize?: () => void;
     ondaynight?: () => void;
+    oncontinents?: () => void;
   } = $props();
 
   const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg, dinos: DinoBg, weltall: SpaceBg };
@@ -262,6 +264,7 @@
     {/if}
     {#if space}
       <button class="game-btn paper-btn daynight" onclick={ondaynight} aria-label="Tag und Nacht / Día y noche"><Icon name="globe" emoji="🌍" /></button>
+      <button class="game-btn paper-btn continents" onclick={oncontinents} aria-label="Erdteile / Continentes"><Icon name="continents" emoji="🗺️" /></button>
     {/if}
     {#if space && foundCount >= 3}
       <button class="game-btn paper-btn size" onclick={onsize} aria-label="Wer ist größer? / ¿Quién es más grande?"><Icon name="scale" emoji="⚖️" /></button>
@@ -334,6 +337,9 @@
   }
   .game-btn.daynight {
     background: #8fb9f0;
+  }
+  .game-btn.continents {
+    background: #a8d69a;
   }
   .game-btn.size {
     background: #f2c48a;

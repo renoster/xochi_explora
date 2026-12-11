@@ -11,6 +11,8 @@
   import Story from './games/Story.svelte';
   import SizeGame from './games/SizeGame.svelte';
   import DayNight from './games/DayNight.svelte';
+  import Continents from './games/Continents.svelte';
+  import contLines from '../content/lines/continents.json';
   import spaceLines from '../content/lines/space.json';
   import { storyOfRegion } from './games/stories';
   import storyLines from '../content/lines/story.json';
@@ -42,6 +44,7 @@
     | { name: 'story'; id: string }
     | { name: 'size'; id: string }
     | { name: 'daynight'; id: string }
+    | { name: 'continents'; id: string }
     | { name: 'goodbye' }
     | { name: 'journal'; back: Screen };
 
@@ -61,7 +64,7 @@
   let intro: Promise<boolean> = $state.raw(Promise.resolve(true));
 
   const region = $derived(
-    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight'
+    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight' || screen.name === 'continents'
       ? regionById(screen.id) : undefined
   );
   const foundTotal = $derived(Object.keys(progress.found).length);
@@ -176,10 +179,16 @@
     go({ name: 'daynight', id: screen.id }, lines('space.dnIntro', spaceLines.dnIntro));
   }
 
+  function openContinents() {
+    if (screen.name !== 'region') return;
+    void playSfx('pop');
+    go({ name: 'continents', id: screen.id }, lines('continents.intro', contLines.intro));
+  }
+
   function back() {
     void playSfx('pop');
     if (screen.name === 'journal') go(screen.back);
-    else if (screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight') go({ name: 'region', id: screen.id });
+    else if (screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight' || screen.name === 'continents') go({ name: 'region', id: screen.id });
     else go({ name: 'map' });
   }
 
@@ -196,7 +205,7 @@
     {#if screen.name === 'map'}
       <WorldMap paused={parentOpen} {intro} onpick={(id, p) => go({ name: 'region', id }, p)} />
     {:else if screen.name === 'region' && region}
-      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} onsound={openSound} onsort={openSort} ondig={openDig} onstory={openStory} onsize={openSize} ondaynight={openDayNight} />
+      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} onsound={openSound} onsort={openSort} ondig={openDig} onstory={openStory} onsize={openSize} ondaynight={openDayNight} oncontinents={openContinents} />
     {:else if screen.name === 'find' && region}
       <FindIt {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'puzzle' && region}
@@ -211,6 +220,8 @@
       <SizeGame {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'daynight' && region}
       <DayNight paused={parentOpen} {intro} />
+    {:else if screen.name === 'continents' && region}
+      <Continents paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'dig' && region}
       <Dig {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'goodbye'}
