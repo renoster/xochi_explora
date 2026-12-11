@@ -87,11 +87,11 @@ export const seasons: Record<Season, SeasonInfo> = {
         arrive: 'summerCancun',
         tap: { walhai: 'summerWalhai', karettschildkroete: 'summerKarett' },
         extras: [
-          { kind: 'young', of: 'walhai', x: 715, y: 800, scale: 0.5 },
+          { kind: 'young', of: 'walhai', x: 1320, y: 620, scale: 0.5 },
           // hatchlings: tiny copies of the hawksbill crawling over the beach towards the sea
-          { kind: 'young', of: 'karettschildkroete', x: 1110, y: 815, scale: 0.32 },
-          { kind: 'young', of: 'karettschildkroete', x: 1175, y: 830, scale: 0.28 },
-          { kind: 'young', of: 'karettschildkroete', x: 1235, y: 812, scale: 0.3 }
+          { kind: 'young', of: 'karettschildkroete', x: 715, y: 888, scale: 0.32 },
+          { kind: 'young', of: 'karettschildkroete', x: 778, y: 902, scale: 0.28 },
+          { kind: 'young', of: 'karettschildkroete', x: 840, y: 884, scale: 0.3 }
         ]
       }
     }
@@ -102,7 +102,7 @@ export const seasons: Record<Season, SeasonInfo> = {
         arrive: 'autumnCancun',
         extras: [
           { kind: 'pic', src: 'art/season-cempasuchil.webp', x: 700, y: 960, w: 150, h: 149 },
-          { kind: 'pic', src: 'art/season-cempasuchil.webp', x: 760, y: 820, w: 130, h: 129 }
+          { kind: 'pic', src: 'art/season-cempasuchil.webp', x: 1155, y: 970, w: 130, h: 129 }
         ]
       }
     },

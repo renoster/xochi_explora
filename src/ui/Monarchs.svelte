@@ -4,19 +4,20 @@
   import { paintedSpecies } from '../species/painted';
 
   const pic = $derived(settings.artStyle === 'painted' ? paintedSpecies('season-monarch')?.src : undefined);
+  // sx/sy: where each butterfly rests when the iPad asks for less motion (between the islands)
   const flock = [
-    { x: 52, dur: 14, delay: 0, size: 54 },
-    { x: 60, dur: 17, delay: -5, size: 44 },
-    { x: 46, dur: 15, delay: -9, size: 48 },
-    { x: 66, dur: 19, delay: -2, size: 40 },
-    { x: 56, dur: 16, delay: -12, size: 50 },
-    { x: 42, dur: 18, delay: -7, size: 42 }
+    { x: 52, dur: 14, delay: 0, size: 54, sx: 45, sy: 14 },
+    { x: 60, dur: 17, delay: -5, size: 44, sx: 58, sy: 22 },
+    { x: 46, dur: 15, delay: -9, size: 48, sx: 34, sy: 48 },
+    { x: 66, dur: 19, delay: -2, size: 40, sx: 64, sy: 40 },
+    { x: 56, dur: 16, delay: -12, size: 50, sx: 26, sy: 62 },
+    { x: 42, dur: 18, delay: -7, size: 42, sx: 31, sy: 78 }
   ];
 </script>
 
 <div class="monarchs" aria-hidden="true">
   {#each flock as b, i (i)}
-    <div class="fly" style="left:{b.x}%; width:{b.size}px; height:{b.size}px; animation-duration:{b.dur}s; animation-delay:{b.delay}s">
+    <div class="fly" style="--sx:{b.sx}%; --sy:{b.sy}%; left:{b.x}%; width:{b.size}px; height:{b.size}px; animation-duration:{b.dur}s; animation-delay:{b.delay}s">
       <div class="wings" style="animation-delay:{-i * 0.11}s">
         {#if pic}
           <img src={import.meta.env.BASE_URL + pic} alt="" draggable="false" />
@@ -67,6 +68,18 @@
     height: 100%;
     display: block;
     object-fit: contain;
+  }
+  /* "Reduce motion" on the iPad: the flight would end below the screen, so the butterflies rest on the map */
+  @media (prefers-reduced-motion: reduce) {
+    .fly {
+      animation: none !important;
+      left: var(--sx) !important;
+      top: var(--sy);
+      transform: rotate(-20deg);
+    }
+    .wings {
+      animation: none !important;
+    }
   }
   @keyframes beat {
     from { transform: scaleX(1); }

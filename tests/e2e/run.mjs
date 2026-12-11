@@ -586,6 +586,27 @@ test('Herbst: Monarchfalter fliegen über die Karte, Cempasúchil in Cancún', a
   const log = await spoken();
   if (!log.includes('season.autumnMonarchs')) throw new Error('monarch line not said');
 }, { timeout: 60000 });
+test('„Bewegung reduzieren“ am iPad: Falter, Noten und Schnee bleiben sichtbar stehen', async () => {
+  const reduce = (on) => page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: on ? 'reduce' : '' }] });
+  await reduce(true);
+  try {
+    const inView = (sel) => page.eval(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&+getComputedStyle(e).opacity>0.5}).length`);
+    await toMap({ settings: { season: 'autumn' } });
+    await sleep(800);
+    const flyers = await inView('.monarchs .fly');
+    if (flyers !== 6) throw new Error(`only ${flyers} of 6 butterflies on the screen`);
+    await toRegion('oberbayern', { settings: { season: 'spring' } });
+    await sleep(800);
+    const notes = await inView('.z.note');
+    if (notes !== 3) throw new Error(`${notes} of 3 notes visible`);
+    await toRegion('oberbayern', { settings: { season: 'winter' } });
+    await sleep(800);
+    const flakes = await inView('.snow i');
+    if (flakes < 30) throw new Error(`only ${flakes} snowflakes on the screen`);
+  } finally {
+    await reduce(false);
+  }
+}, { timeout: 60000 });
 test('Gezeichneter Stil im Winter: Schnee und Walbabys gibt es auch dort, ohne Fehler', async () => {
   await toRegion('loscabos', { settings: { season: 'winter', artStyle: 'drawn' } });
   if ((await page.count('.extra.young')) !== 2) throw new Error('no calves in the drawn look');

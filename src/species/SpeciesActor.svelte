@@ -128,6 +128,13 @@
     25%, 70% { opacity: 1; }
     100% { opacity: 0; transform: translateY(-14px); }
   }
+  /* "Reduce motion" on the iPad: the animation would stop at its invisible end, so show the marks still */
+  @media (prefers-reduced-motion: reduce) {
+    .z {
+      animation: none !important;
+      opacity: 1;
+    }
+  }
   .actor {
     cursor: pointer;
     outline: none;
