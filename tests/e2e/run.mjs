@@ -29,6 +29,7 @@ async function fresh({ found = [], settings = {}, size = [1180, 820], raw } = {}
   await page.viewport(...size);
   await page.goto(server.url);
   await page.eval('localStorage.clear()');
+  await page.eval("new Promise((r)=>{const q=indexedDB.deleteDatabase('xochi-family');q.onsuccess=q.onerror=q.onblocked=()=>r(1)})");
   const prog = { found: Object.fromEntries(found.map((id) => [id, { first: '2026-12-07T10:00:00.000Z', taps: 1 }])), lastSpecies: null };
   await page.eval(`localStorage.setItem('xochi.progress.v1', ${JSON.stringify(raw?.progress ?? JSON.stringify(prog))})`);
   await page.eval(`localStorage.setItem('xochi.settings.v1', ${JSON.stringify(raw?.settings ?? JSON.stringify({ sessionMinutes: 0, ...settings }))})`);
@@ -399,7 +400,7 @@ test('Nach 3 Sekunden Halten öffnet sich der Bereich; alle Reiter und beide Spr
   await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
   await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
   const tabs = await page.count('.panel nav button');
-  if (tabs !== 5) throw new Error(`${tabs} tabs, expected 5`);
+  if (tabs !== 6) throw new Error(`${tabs} tabs, expected 6`);
   for (let i = 0; i < tabs; i++) { await page.eval(`document.querySelectorAll('.panel nav button')[${i}].click()`); await sleep(250); }
   await page.eval("document.querySelectorAll('.lang-switch button')[1].click()");
   await sleep(250);
@@ -438,6 +439,76 @@ test('Die Spracheinstellung (Spanisch) wird gespeichert und überlebt das Neulad
   await page.goto(server.url);
   const s = await page.eval("JSON.parse(localStorage.getItem('xochi.settings.v1')).parentLang");
   if (s !== 'es') throw new Error('parentLang = ' + s);
+});
+
+group('Familienstimmen');
+const openFamily = async () => {
+  await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
+  await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
+  await page.eval("[...document.querySelectorAll('.panel nav button')].find(b=>b.textContent.includes('Familien')).click()");
+  await page.waitFor("!!document.querySelector('.persons')", 3000, 'family tab');
+};
+const chipNames = () => page.eval("[...document.querySelectorAll('.persons .chip')].map(c=>c.textContent.trim())");
+/** Records line i of the first language list of the selected person (the fake microphone beeps). */
+async function recordLine(i) {
+  await page.eval(`document.querySelectorAll('.lines')[0].querySelectorAll('li')[${i}].querySelector('.rec').click()`);
+  await page.waitFor("!!document.querySelector('.lines li.now')", 5000, 'recording starts');
+  await sleep(1300);
+  await page.click('.lines li.now .stop');
+  await page.waitFor(`!!document.querySelectorAll('.lines')[0].querySelectorAll('li')[${i}].classList.contains('has')`, 5000, 'recording saved');
+}
+test('Am Anfang gibt es Mama, Papa, Xochi (DE) und Xochi (MX); neue Personen lassen sich hinzufügen', async () => {
+  await toMap();
+  await openFamily();
+  const names = await chipNames();
+  if (!/Mama/.test(names[0]) || !/Papa/.test(names[1]) || !/Xochi \(DE\)/.test(names[2]) || !/Xochi \(MX\)/.test(names[3]) || names.length !== 4)
+    throw new Error('people: ' + names.join(', '));
+  await page.eval("(()=>{const i=document.querySelector('.add input');i.value='Oma';i.dispatchEvent(new Event('input',{bubbles:true}))})()");
+  await sleep(100);
+  await page.click('.add button');
+  await sleep(200);
+  const after = await chipNames();
+  if (after.length !== 5 || !/Oma/.test(after[4])) throw new Error('after adding: ' + after.join(', '));
+  // Xochi (MX) only offers Spanish lines, all of Xochi's
+  await page.eval("document.querySelectorAll('.persons .chip')[3].click()");
+  await sleep(200);
+  const lists = await page.eval("[...document.querySelectorAll('.panel h3')].map(h=>h.textContent).filter(t=>t.includes('Xochi (MX)'))");
+  const lines = await page.count('.lines li');
+  if (lists.length !== 1 || !lists[0].includes('🇲🇽') || lines < 40) throw new Error(`Xochi (MX): ${lists.join(' / ')}, ${lines} lines`);
+  await shot('family-tab');
+  return `${after.length} Personen, Xochi (MX) ${lines} Sätze`;
+});
+test('Aufnehmen, neu laden: die Aufnahmen bleiben, und Mama sagt nach Xochis Begrüßung Hallo', async () => {
+  await toMap();
+  await openFamily();
+  await recordLine(0); // Mama, Deutsch: the hello
+  await recordLine(3); // Mama, Deutsch: "Wow, toll gefunden!"
+  const n = await page.eval("document.querySelectorAll('.persons .chip')[0].textContent");
+  if (!n.includes('(2)')) throw new Error('Mama chip: ' + n);
+  await page.goto(server.url);
+  await page.waitFor("!!document.querySelector('.start')", 10000, 'splash screen');
+  await page.click('.start');
+  const ms = await page.waitFor("document.querySelector('.family-who')?.textContent.includes('Mama')", 30000, 'Mama badge after the greeting');
+  await page.waitFor("!document.querySelector('.family-who')", 10000, 'badge goes away');
+  return `Mama nach ${(ms / 1000).toFixed(1)} s`;
+}, { timeout: 90000 });
+test('Sichern und Zurückholen: gelöschte Aufnahmen kommen aus der Sicherungsdatei wieder', async () => {
+  await toMap();
+  await openFamily();
+  await recordLine(1);
+  await recordLine(2);
+  // catch the download instead of saving it
+  await page.eval("HTMLAnchorElement.prototype.click=function(){window.__backup=this.href}");
+  await page.eval("[...document.querySelectorAll('.btn-row .btn')].find(b=>b.textContent.includes('sichern')).click()");
+  await page.waitFor('!!window.__backup', 5000, 'backup file');
+  const size = await page.eval("fetch(window.__backup).then(r=>r.text()).then(t=>{window.__text=t;return t.length})");
+  await page.eval("[...document.querySelectorAll('.lines li.has button')].filter(b=>b.textContent.includes('🗑')).forEach(b=>b.click())");
+  await page.waitFor("document.querySelectorAll('.lines li.has').length === 0", 5000, 'recordings deleted');
+  await page.eval("(()=>{const i=document.querySelector('input[type=file]');const dt=new DataTransfer();dt.items.add(new File([window.__text],'b.json',{type:'application/json'}));i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}))})()");
+  await page.waitFor("document.querySelectorAll('.lines li.has').length === 2", 5000, 'recordings restored');
+  const msg = await page.eval("document.querySelector('.msg')?.textContent ?? ''");
+  if (!msg.includes('2')) throw new Error('message: ' + msg);
+  return `Sicherung ${(size / 1024).toFixed(0)} KB`;
 });
 
 group('Gemalt und Gezeichnet');

@@ -6,6 +6,7 @@
 import voiceManifest from '../../content/voice-manifest.json';
 import { settings, type Lang } from './settings.svelte';
 import { species, type Species } from './content';
+import { familyNow, familyVoiceFor } from './family.svelte';
 
 export interface Line {
   key: string;
@@ -292,6 +293,13 @@ function playVoice(url: string): Promise<void> {
 }
 
 function playLine(l: Line): Promise<void> {
+  const fam = familyVoiceFor(l.key, l.lang);
+  if (fam === 'skip') return Promise.resolve();
+  if (fam) {
+    if (!fam.person.xochi) familyNow.who = fam.person.name;
+    return playVoice(fam.url).finally(() => (familyNow.who = null));
+  }
+  if (!l.text) return Promise.resolve();
   const file = voiceFiles[`${l.lang}/${l.key}`];
   if (file) return playVoice(base + file);
   return speak(l.text, l.lang);
@@ -318,6 +326,12 @@ export async function sayAll(lines: Line[], opts: { delay?: number } = {}): Prom
     await playLine(l);
   }
   return my === token;
+}
+
+/** Plays one recording (the family voices tab: listen to what was just recorded). Call from a tap. */
+export function playRecording(url: string): Promise<void> {
+  stopAll();
+  return playVoice(url);
 }
 
 export function stopAll() {

@@ -24,6 +24,8 @@
   import { lines, xochi } from './core/i18n';
   import { regionById } from './core/content';
   import { progress } from './core/progress.svelte';
+  import { familyNow, loadRecordings } from './core/family.svelte';
+  import { HELLO_KEY } from './core/familyVoices';
 
   type Screen =
     | { name: 'map' }
@@ -58,10 +60,14 @@
   );
   const foundTotal = $derived(Object.keys(progress.found).length);
 
+  // Family voices: into memory before the first tap, so they can play inside it.
+  void loadRecordings();
+
   function start() {
     // Both must run synchronously inside the tap, or iOS blocks audio.
     unlockAudio();
-    intro = sayAll(lines('xochi.greet', xochi.greet, 'both'));
+    // After Xochi's greeting a family hello, if someone recorded one (otherwise it is skipped).
+    intro = sayAll([...lines('xochi.greet', xochi.greet, 'both'), ...lines(HELLO_KEY, { de: '', es: '' }, 'both')]);
     started = true;
   }
 
@@ -211,6 +217,10 @@
   <TogetherCard />
 {/if}
 
+{#if familyNow.who}
+  <div class="family-who" aria-live="polite">💛 {familyNow.who}</div>
+{/if}
+
 {#if !parentOpen}
   <HoldGate onopen={openParent} />
 {/if}
@@ -225,6 +235,26 @@
 </div>
 
 <style>
+  .family-who {
+    position: fixed;
+    top: max(2vh, var(--safe-top, env(safe-area-inset-top)));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(255, 253, 247, 0.92);
+    border: 4px solid #fff;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+    font-size: 30px;
+    font-weight: 800;
+    color: #6a4a38;
+    z-index: 60;
+    pointer-events: none;
+    animation: who-in 0.35s ease-out;
+  }
+  @keyframes who-in {
+    from { transform: translateX(-50%) scale(0.6); opacity: 0; }
+  }
   .nav {
     position: fixed;
     top: max(2vh, var(--safe-top, env(safe-area-inset-top)));

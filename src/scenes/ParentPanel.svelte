@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The parent area: tabs for the species cards, playing, voices, the tech check and credits.
+  // The parent area: tabs for the species cards, playing, voices, family voices, the tech check and credits.
   import { onMount } from 'svelte';
   import { settings } from '../core/settings.svelte';
   import { ui } from '../core/i18n';
@@ -12,11 +12,12 @@
   import VoiceTab from './parent/VoiceTab.svelte';
   import TechTab from './parent/TechTab.svelte';
   import CreditsTab from './parent/CreditsTab.svelte';
+  import FamilyTab from './parent/FamilyTab.svelte';
   import './parent/tabs.css';
 
   let { onclose }: { onclose: () => void } = $props();
 
-  let tab = $state<'card' | 'play' | 'voice' | 'tech' | 'credits'>(session.ended ? 'play' : 'card');
+  let tab = $state<'card' | 'play' | 'voice' | 'family' | 'tech' | 'credits'>(session.ended ? 'play' : 'card');
   const t = $derived(ui[settings.parentLang]);
   const L = $derived(settings.parentLang);
   // kept here, so the card shows the same animal when she comes back to the tab
@@ -41,6 +42,7 @@
       <button class:active={tab === 'card'} onclick={() => (tab = 'card')}>{t.tabCard}</button>
       <button class:active={tab === 'play'} onclick={() => (tab = 'play')}>{t.tabPlay}</button>
       <button class:active={tab === 'voice'} onclick={() => (tab = 'voice')}>{t.tabVoice}</button>
+      <button class:active={tab === 'family'} onclick={() => (tab = 'family')}>{t.tabFamily}</button>
       <button class:active={tab === 'tech'} onclick={() => (tab = 'tech')}>{t.tabTech}</button>
       <button class:active={tab === 'credits'} onclick={() => (tab = 'credits')}>{t.tabCredits}</button>
     </nav>
@@ -52,6 +54,8 @@
         <PlayTab {onclose} />
       {:else if tab === 'voice'}
         <VoiceTab />
+      {:else if tab === 'family'}
+        <FamilyTab />
       {:else if tab === 'tech'}
         <TechTab />
       {:else if tab === 'credits'}

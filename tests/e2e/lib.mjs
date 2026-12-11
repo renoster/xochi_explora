@@ -63,7 +63,9 @@ export async function launch({ width = 1180, height = 820 } = {}) {
   rmSync(profile, { recursive: true, force: true });
   mkdirSync(profile, { recursive: true });
   const proc = spawn(chromePath(), ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
-    `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: 'ignore' });
+    `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--autoplay-policy=no-user-gesture-required',
+    // a fake microphone (a beep) for the family voice recordings, allowed without asking
+    '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', 'about:blank'], { stdio: 'ignore' });
   let list;
   for (let i = 0; i < 100; i++) {
     try { list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); if (list.length) break; } catch { /* not up yet */ }
