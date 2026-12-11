@@ -25,12 +25,15 @@ const page = await launch({ width: 1180, height: 820 });
 
 // ---------- helpers ----------
 /** A clean start: empty storage (or the given one), then the splash screen. */
-async function fresh({ found = [], settings = {}, size = [1180, 820], raw } = {}) {
+async function fresh({ found = [], yesterday = [], adapt, settings = {}, size = [1180, 820], raw } = {}) {
   await page.viewport(...size);
   await page.goto(server.url);
   await page.eval('localStorage.clear()');
   await page.eval("new Promise((r)=>{const q=indexedDB.deleteDatabase('xochi-family');q.onsuccess=q.onerror=q.onblocked=()=>r(1)})");
   const prog = { found: Object.fromEntries(found.map((id) => [id, { first: '2026-12-07T10:00:00.000Z', taps: 1 }])), lastSpecies: null };
+  // found yesterday: due for repetition today, so the games ask for it first
+  for (const id of yesterday) prog.found[id] = { first: new Date(Date.now() - 86_400_000).toISOString(), taps: 1 };
+  if (adapt) await page.eval(`localStorage.setItem('xochi.adapt.v1', ${JSON.stringify(JSON.stringify(adapt))})`);
   await page.eval(`localStorage.setItem('xochi.progress.v1', ${JSON.stringify(raw?.progress ?? JSON.stringify(prog))})`);
   await page.eval(`localStorage.setItem('xochi.settings.v1', ${JSON.stringify(raw?.settings ?? JSON.stringify({ sessionMinutes: 0, season: 'winter', ...settings }))})`);
   await page.goto(server.url);
@@ -592,6 +595,80 @@ test('Gezeichneter Stil im Winter: Schnee und Walbabys gibt es auch dort, ohne F
   await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'scene');
   if (!(await page.has('.snow'))) throw new Error('no snow in the drawn look');
 });
+
+group('Sanfte Anpassung');
+const adaptOf = (g) => page.eval(`JSON.parse(localStorage.getItem('xochi.adapt.v1')||'{}').${g}?.choices ?? null`);
+const cardCount = () => page.eval("document.querySelectorAll('.card').length");
+/** Answer the first round (the animal found yesterday, due today), optionally with one wrong tap first. */
+async function answerDue(id, { wrongFirst = false } = {}) {
+  const name = species[id].names.de;
+  await sleep(600);
+  if (wrongFirst) {
+    await page.eval(`[...document.querySelectorAll('.card')].find(c=>c.getAttribute('aria-label')!==${JSON.stringify(name)}).click()`);
+    await sleep(800);
+  }
+  await page.click(`.card[aria-label="${name}"]`);
+  await page.waitFor("!!document.querySelector('.card.right')", 6000, 'the right card');
+  await page.waitFor("!document.querySelector('.card.right')", 30000, 'the next round');
+  await sleep(800);
+}
+const GENERIC = ['sparkle', 'pop', 'splash', 'whoosh', 'bubbles', 'stomp'];
+const cancunVoiced = all('cancun').find((id) => species[id].media.call || !GENERIC.includes(species[id].media.sound));
+test('Wo ist …? Ohne Hilfe zum dritten Mal: die nächste Runde hat 4 Bilder, alles passt auf den Bildschirm', async () => {
+  await toRegion('cancun', { found: all('cancun'), yesterday: ['walhai'], adapt: { find: { choices: 3, streak: 2, helped: 0 } } });
+  await press('.game-btn[aria-label^="Suchspiel"]');
+  await page.waitFor("document.querySelectorAll('.card').length === 3", 10000, '3 cards');
+  await answerDue('walhai'); // the animal found yesterday comes first
+  const n = await cardCount();
+  if (n !== 4) throw new Error(`${n} cards after 3 rounds without help`);
+  if ((await adaptOf('find')) !== 4) throw new Error('not stored');
+  const bad = await layoutProblems('find with 4');
+  if (bad.length) throw new Error(bad.join('; '));
+  await shot('adapt-find-4');
+}, { timeout: 90000 });
+test('Wo ist …? Zweimal hintereinander Hilfe gebraucht: die nächste Runde hat ein Bild weniger', async () => {
+  await toRegion('cancun', { found: all('cancun'), yesterday: ['walhai'], adapt: { find: { choices: 3, streak: 0, helped: 1 } } });
+  await press('.game-btn[aria-label^="Suchspiel"]');
+  await page.waitFor("document.querySelectorAll('.card').length === 3", 10000, '3 cards');
+  await answerDue('walhai', { wrongFirst: true });
+  const n = await cardCount();
+  if (n !== 2) throw new Error(`${n} cards after needing help twice`);
+}, { timeout: 90000 });
+test('Geräusche: ohne Hilfe zum dritten Mal gibt es 3 Bilder, alles passt auf den Bildschirm', async () => {
+  await toRegion('cancun', { found: all('cancun'), yesterday: [cancunVoiced], adapt: { sound: { choices: 2, streak: 2, helped: 0 } } });
+  await press('.game-btn.sound');
+  await page.waitFor("document.querySelectorAll('.card').length === 2", 10000, '2 cards');
+  await answerDue(cancunVoiced);
+  const n = await cardCount();
+  if (n !== 3) throw new Error(`${n} cards after 3 rounds without help`);
+  const bad = await layoutProblems('sound with 3');
+  if (bad.length) throw new Error(bad.join('; '));
+  await shot('adapt-sound-3');
+}, { timeout: 90000 });
+test('Elternbereich: zeigt den Stand, „Zurück auf Anfang“ und der Schalter „Aus“ wirken', async () => {
+  await toRegion('cancun', { found: all('cancun'), adapt: { find: { choices: 4, streak: 0, helped: 0 }, sound: { choices: 3, streak: 0, helped: 0 } } });
+  const openPlay = async () => {
+    await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
+    await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
+    await page.eval("[...document.querySelectorAll('.panel nav button')].find(b=>b.textContent.includes('Spiel')).click()");
+    await sleep(300);
+    return page.eval("document.querySelector('.adapt-now').textContent");
+  };
+  let now = await openPlay();
+  if (!now.includes('Wo ist …?: 4 Bilder') || !now.includes('Geräusche: 3 Bilder')) throw new Error(`shows "${now}"`);
+  await page.click('.adapt-reset');
+  await sleep(200);
+  now = await page.eval("document.querySelector('.adapt-now').textContent");
+  if (!now.includes('Wo ist …?: 3 Bilder') || !now.includes('Geräusche: 2 Bilder')) throw new Error(`after reset "${now}"`);
+  await page.eval("document.querySelector('.panel .close').click()");
+  // switched off: the start number, even with a higher stored level
+  await toRegion('cancun', { found: all('cancun'), settings: { adaptive: false }, adapt: { find: { choices: 4, streak: 0, helped: 0 } } });
+  await press('.game-btn[aria-label^="Suchspiel"]');
+  await page.waitFor("document.querySelectorAll('.card').length >= 2", 10000, 'cards');
+  await sleep(500);
+  const n = await cardCount();
+  if (n !== 3) throw new Error(`switched off, but ${n} cards`);
+}, { timeout: 90000 });
 
 group('Gemalt und Gezeichnet');
 for (const style of ['painted', 'drawn']) {

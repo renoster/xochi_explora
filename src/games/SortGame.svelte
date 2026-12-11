@@ -15,6 +15,7 @@
   import { lines, xochi } from '../core/i18n';
   import { homesOf, sortingOf, type Home, type Region, type Species } from '../core/content';
   import { isFound } from '../core/progress.svelte';
+  import { dueToday } from '../core/adapt.svelte';
   import { praise } from '../core/praise';
 
   let {
@@ -78,11 +79,13 @@
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
   const homeLine = (h: Home) => lines(`xochi.${homeLook[h].line}`, xochi[homeLook[h].line]);
 
-  /** Deal: species she already found first, so the game repeats what she knows. */
+  /** Deal: animals due for repetition (1, 3, 7 days) first, then others she found, so the game repeats what she knows. */
   function deal() {
-    const known = shuffle(pool.filter((s) => isFound(s.id)));
+    const due = dueToday();
+    const review = shuffle(pool.filter((s) => due.has(s.id)));
+    const known = shuffle(pool.filter((s) => isFound(s.id) && !due.has(s.id)));
     const rest = shuffle(pool.filter((s) => !isFound(s.id)));
-    queue = [...known, ...rest].slice(0, ROUNDS);
+    queue = [...review, ...known, ...rest].slice(0, ROUNDS);
     round = 0;
     placed = Object.fromEntries(homes.map((h) => [h, []]));
   }

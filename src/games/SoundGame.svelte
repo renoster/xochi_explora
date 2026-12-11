@@ -12,6 +12,7 @@
   import { lines, xochi } from '../core/i18n';
   import { voicedOf, type Region, type Species } from '../core/content';
   import { isFound } from '../core/progress.svelte';
+  import { choicesFor, pickTarget, recordRound } from '../core/adapt.svelte';
   import { praise } from '../core/praise';
 
   let {
@@ -22,7 +23,6 @@
   }: { region: Region; paused?: boolean; intro: Promise<boolean>; onback: () => void } = $props();
 
   const ROUNDS = 4;
-  const CHOICES = 2;
   const pool = untrack(() => voicedOf(region.id));
 
   let round = $state(0);
@@ -38,6 +38,9 @@
   let hintLevel = 0;
   let dealId = $state(0);
   let last: string | undefined;
+  let choiceCount = $state(choicesFor('sound'));
+  /** Animals asked in this game, so a due animal comes back only once. */
+  const asked = new Set<string>();
   let alive = true;
   /** Every new speech/sound sequence bumps this; an older sequence stops at its next step. */
   let seq = 0;
@@ -73,14 +76,16 @@
   }
 
   function newRound() {
+    choiceCount = choicesFor('sound');
     const known = pool.filter((s) => isFound(s.id));
-    const base = (known.length >= CHOICES ? known : pool).filter((s) => s.id !== last);
-    const t = shuffle(base.length ? base : pool)[0];
+    const base = (known.length >= choiceCount ? known : pool).filter((s) => s.id !== last);
+    const t = pickTarget(base.length ? base : pool, asked, shuffle);
     last = t.id;
+    asked.add(t.id);
     target = t;
     // Distractors must sound different from the target (both hummingbirds hum).
     const others = shuffle(pool.filter((s) => s.id !== t.id && s.media.sound !== t.media.sound));
-    choices = shuffle([t, ...others.slice(0, CHOICES - 1)]);
+    choices = shuffle([t, ...others.slice(0, choiceCount - 1)]);
     phase = 'ask';
     glowTarget = false;
     hintLevel = 0;
@@ -95,6 +100,7 @@
     if (s.id === target.id) {
       phase = 'right';
       round++;
+      recordRound('sound', wrong !== null || hintLevel > 0);
       const my = ++seq;
       void playSfx('success');
       const done = await speak([...praise(), ...lines(`${s.id}.intro`, s.kid.intro, 'both')], true);
@@ -119,6 +125,7 @@
 
   function again() {
     round = 0;
+    asked.clear();
     newRound();
   }
 
@@ -170,7 +177,7 @@
       <span class="icon"><Icon name="ear" emoji="🔊" /></span>
     </button>
 
-    <div class="cards">
+    <div class="cards" class:many={choices.length >= 3}>
       {#each choices as s (s.id + dealId)}
         <button
           class="card"
@@ -244,6 +251,12 @@
   .cards {
     display: flex;
     gap: 6vw;
+  }
+  .cards.many {
+    gap: 4vw;
+  }
+  .cards.many .card {
+    width: min(22vw, 34vh);
   }
   .card {
     width: min(26vw, 38vh);

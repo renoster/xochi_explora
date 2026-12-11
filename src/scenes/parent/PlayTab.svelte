@@ -5,6 +5,7 @@
   import { restartSession, secondsLeft, session } from '../../core/session.svelte';
   import { SIZES } from '../../games/puzzle';
   import { SEASONS, seasonOf } from '../../core/season';
+  import { choicesFor, resetAdapt } from '../../core/adapt.svelte';
 
   let { onclose }: { onclose: () => void } = $props();
 
@@ -40,6 +41,15 @@
   {/each}
 </div>
 <p class="hint">{t.seasonHint}</p>
+
+<h3>🌱 {t.adaptive}</h3>
+<div class="seg">
+  <button class:active={settings.adaptive} onclick={() => (settings.adaptive = true)}>{t.on}</button>
+  <button class:active={!settings.adaptive} onclick={() => (settings.adaptive = false)}>{t.off}</button>
+</div>
+<p class="hint adapt-now">{t.adaptFind}: {choicesFor('find')} {t.pictures} · {t.adaptSound}: {choicesFor('sound')} {t.pictures}</p>
+<button class="btn adapt-reset" onclick={resetAdapt}>↺ {t.adaptReset}</button>
+<p class="hint">{t.adaptiveHint}</p>
 
 <h3>🧩 {t.puzzleSize}</h3>
 <div class="seg">

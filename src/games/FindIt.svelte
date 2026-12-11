@@ -11,6 +11,7 @@
   import { lines, xochi } from '../core/i18n';
   import { speciesOf, type Region, type Species } from '../core/content';
   import { isFound } from '../core/progress.svelte';
+  import { choicesFor, pickTarget, recordRound } from '../core/adapt.svelte';
   import { praise } from '../core/praise';
 
   let {
@@ -21,7 +22,6 @@
   }: { region: Region; paused?: boolean; intro: Promise<boolean>; onback: () => void } = $props();
 
   const ROUNDS = 5;
-  const CHOICES = 3;
   const pool = untrack(() => speciesOf(region.id));
 
   let round = $state(0);
@@ -36,6 +36,9 @@
   let hintLevel = 0;
   let dealId = $state(0);
   let last: string | undefined;
+  let choiceCount = $state(choicesFor('find'));
+  /** Animals asked in this game, so a due animal comes back only once. */
+  const asked = new Set<string>();
 
   const shuffle = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map(([, v]) => v);
 
@@ -50,12 +53,14 @@
   }
 
   function newRound() {
+    choiceCount = choicesFor('find');
     const known = pool.filter((s) => isFound(s.id));
-    const base = (known.length >= CHOICES ? known : pool).filter((s) => s.id !== last);
-    const t = shuffle(base)[0];
+    const base = (known.length >= choiceCount ? known : pool).filter((s) => s.id !== last);
+    const t = pickTarget(base.length ? base : pool, asked, shuffle);
     last = t.id;
+    asked.add(t.id);
     target = t;
-    choices = shuffle([t, ...shuffle(pool.filter((s) => s.id !== t.id)).slice(0, CHOICES - 1)]);
+    choices = shuffle([t, ...shuffle(pool.filter((s) => s.id !== t.id)).slice(0, choiceCount - 1)]);
     phase = 'ask';
     glowTarget = false;
     hintLevel = 0;
@@ -70,6 +75,7 @@
     if (s.id === target.id) {
       phase = 'right';
       round++;
+      recordRound('find', wrong !== null || hintLevel > 0);
       void playSfx('success');
       void speak([...praise(), ...lines(`${s.id}.intro`, s.kid.intro, 'both')], true).then((d) => {
         if (!d) return;
@@ -96,6 +102,7 @@
 
   function again() {
     round = 0;
+    asked.clear();
     newRound();
   }
 
@@ -128,7 +135,7 @@
       </div>
     </div>
   {:else}
-    <div class="cards">
+    <div class="cards" class:many={choices.length >= 4}>
       {#each choices as s (s.id + dealId)}
         <button
           class="card"
@@ -165,6 +172,12 @@
     display: flex;
     gap: 4vw;
     margin-top: 4vh;
+  }
+  .cards.many {
+    gap: 2.5vw;
+  }
+  .cards.many .card {
+    width: min(20vw, 34vh);
   }
   .card {
     width: min(26vw, 40vh);

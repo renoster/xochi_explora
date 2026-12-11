@@ -24,6 +24,8 @@ export interface Settings {
   artStyle: 'painted' | 'drawn';
   /** Season of the seasonal surprises: from the iPad's date, or one the parents picked. */
   season: 'auto' | Season;
+  /** Soft adaptivity (spec §10.2): more or fewer pictures, depending on how she does. */
+  adaptive: boolean;
 }
 
 const KEY = 'xochi.settings.v1';
@@ -39,7 +41,8 @@ const defaults: Settings = {
   puzzlePieces: 6,
   sessionMinutes: 15,
   artStyle: 'painted',
-  season: 'auto'
+  season: 'auto',
+  adaptive: true
 };
 
 function load(): Settings {
