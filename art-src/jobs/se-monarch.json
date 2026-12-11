@@ -1,0 +1,23 @@
+{
+  "out": "D:/AI/xochi/out",
+  "steps": 30,
+  "cfg": 6.5,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "name": "se-monarch",
+  "template": null,
+  "width": 1024,
+  "height": 1024,
+  "denoise": 1,
+  "control": 0,
+  "cutout": true,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "prompt": "classic natural history illustration of a single monarch butterfly (Danaus plexippus) seen from directly above with wings fully spread open and symmetrical, bright orange wings with black veins and black borders with white dots, 19th century natural history plate, precise fine ink linework with delicate watercolor, scientifically accurate, whole subject visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background scenery, paper texture, aged paper, low quality, multiple butterflies, caterpillar, flowers, side view, folded wings"
+}

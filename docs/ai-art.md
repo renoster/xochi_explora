@@ -154,3 +154,12 @@ Alpine ibex for Oberbayern; biznaga, blue-footed booby, Sally Lightfoot crab, ro
 - Natural reef `mu-crowd` 11 (the snorkelers did not come out, the line tells them); workshop `mu2-workshop` 303; bare statues `mu2-bare` 606; first corals `mu2-grow` 303; the new reef `mu2-reef` 606, and 404 for the finale with karettschildkroete and walhai.
 - Button icon: `ui-coral` seed 2 (the diving mask came out as gas masks).
 - Facts: first statues 2009, more than 500 today, pH-neutral marine cement, meant to draw visitors away from the natural reefs (Wikipedia "Cancún Underwater Museum", underwatersculpture.com). The finale says only what is true of the sea off Cancún: hawksbills at reefs, whale sharks in summer (as on their parent cards), not that they visit the statues.
+
+## Seasons (spec §9.3)
+
+What each season changes is listed in `src/core/season.ts`; the pictures are exported by `scripts/paint-export.mjs` (`winter` / `winter2` in a region of `art-src/painted.json`, the cut-outs as species).
+
+- **Winter scenes:** img2img alone kept the green meadows, even at denoise 0.65 (`w-ob1`, `w-ob2`). `art-src/tools/winterize.cjs` first turns the summer scene into a rough snow template (meadows white, spruce snow-dusted, water and rocks greyer); `w2-ob1a` (seed 1, denoise 0.42, control 0.4) and `w2-ob2a` (seed 1) repaint it as watercolour snow. The layout stays, so the species keep their places; the maypole is lost in the snow.
+- **Sleeping marmot:** from words SDXL painted bears and open eyes. `se2-murmeltier-schlaf` repaints the curled-up ball of round 1 (seed 33) at 0.6; seed 2 was chosen. The eye is still open in every seed: `art-src/tools/marmot-sleep-eye.cjs` covers it with cheek fur and draws a closed lid.
+- **Monarch butterfly** `se-monarch` 11 (for the autumn map), **cempasúchil** `se-cempasuchil` 44 (Día de Muertos in Cancún).
+- **Hatchlings and calves:** SDXL painted adult turtles and eggs for "hatchlings", so the young are smaller copies of the species' own pictures (`kind: 'young'` in `season.ts`): hawksbill hatchlings, humpback and gray whale calves, a second whale shark. The capercaillie already displays with a fanned tail, so spring only adds music notes.

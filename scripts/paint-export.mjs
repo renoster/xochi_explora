@@ -8,6 +8,7 @@
 //   -> public/art/<region>.webp      scene, 2400 x 1500 (iPad retina)
 //   -> public/art/<species>.webp     cut-out, longest side 768 px, transparent around it
 //   -> public/art/fly-<n>.webp       flyers, 160 px
+//   -> public/art/<region>-winter.webp, <region>-2-winter.webp   season scenes ("winter", "winter2")
 //   -> content/painted.json          what src/species/painted.ts reads
 //
 // Cut-outs are cleaned first: white left over from the paper background where it touches the outside
@@ -41,6 +42,9 @@ for (const [id, s] of Object.entries(recipe.species ?? {})) {
 for (const [id, r] of Object.entries(recipe.regions ?? {})) {
   const file = `art/${id}.webp`;
   await sharp(r.src).resize(2400, 1500, { fit: 'cover' }).webp({ quality: 80 }).toFile(P('public', file));
+  // Season scenes (src/core/season.ts names them): the winter pictures of both screens.
+  for (const [k, name] of [['winter', `${id}-winter`], ['winter2', `${id}-2-winter`]])
+    if (r[k]) await sharp(r[k]).resize(2400, 1500, { fit: 'cover' }).webp({ quality: 80 }).toFile(P('public', `art/${name}.webp`));
   let bg2;
   if (r.src2) {
     bg2 = `art/${id}-2.webp`;

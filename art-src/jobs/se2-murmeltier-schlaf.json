@@ -1,0 +1,24 @@
+{
+  "name": "se2-murmeltier-schlaf",
+  "template": "D:/AI/xochi/out/se-murmeltier-schlaf-33-cutout.png",
+  "out": "D:/AI/xochi/out",
+  "width": 1024,
+  "height": 1024,
+  "denoise": 0.6,
+  "control": 0.35,
+  "controlEnd": 0.6,
+  "cutout": true,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "steps": 30,
+  "cfg": 6.5,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "prompt": "classic natural history illustration of a small alpine marmot (Marmota marmota) fast asleep, curled into a round ball like a sleeping cat, both eyes tightly closed, head tucked down onto its front paws, small round ears, brown-grey fur with a golden-brown belly, peaceful hibernation, 19th century natural history plate, precise fine ink linework with delicate watercolor, scientifically accurate, whole subject visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, watermark, frame, cropped, background scenery, paper texture, low quality, bear, open eyes, staring, awake, multiple animals, nest, hay"
+}

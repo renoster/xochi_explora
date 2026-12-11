@@ -160,7 +160,9 @@
           "delay": 2
         }
       ],
-      "src2": "D:/AI/xochi/out/s2-oberbayern-4.png"
+      "src2": "D:/AI/xochi/out/s2-oberbayern-4.png",
+      "winter": "D:/AI/xochi/out/w2-ob1a-1.png",
+      "winter2": "D:/AI/xochi/out/w2-ob2a-1.png"
     },
     "cancun": {
       "src": "D:/AI/xochi/out/cc606-hires-1.png",
@@ -648,6 +650,21 @@
       "height": 60,
       "center": true,
       "drawn": true
+    },
+    "season-monarch": {
+      "src": "D:/AI/xochi/out/se-monarch-11-cutout.png",
+      "height": 60,
+      "center": true
+    },
+    "season-cempasuchil": {
+      "src": "D:/AI/xochi/out/se-cempasuchil-44-cutout.png",
+      "height": 130
+    },
+    "murmeltier-schlaf": {
+      "src": "D:/AI/xochi/out/se2-murmeltier-schlaf-2-closed.png",
+      "height": 62,
+      "sink": 4,
+      "shadow": true
     }
   }
 }

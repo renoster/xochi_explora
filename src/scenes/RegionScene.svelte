@@ -19,6 +19,9 @@
   import { showPeek } from '../core/together.svelte';
   import { fossilById } from '../games/fossils';
   import { storyIcon, storyOfRegion } from '../games/stories';
+  import { seasonLine, seasonRegion } from '../core/seasonNow.svelte';
+  import { artOf, boxOf } from '../species/art';
+  import Snow from '../ui/Snow.svelte';
 
   let {
     region,
@@ -50,7 +53,11 @@
   let page = $state(1);
   const hasPage2 = $derived(region.species.some((p) => p.page === 2));
   const onPage = (p: { page?: number }) => (p.page ?? 1) === page;
-  const bgPainted = $derived(painted && page === 2 && painted.bg2 ? { ...painted, bg: painted.bg2, flyers: [] } : painted);
+  // The season: snow scenes, no butterflies in winter, extras like whale calves (core/season.ts).
+  const sr = $derived(seasonRegion(region.id));
+  const seasonal = $derived(painted ? { ...painted, bg: sr.bg ?? painted.bg, bg2: sr.bg2 ?? painted.bg2, flyers: sr.noFlyers ? [] : painted.flyers } : undefined);
+  const bgPainted = $derived(seasonal && page === 2 && seasonal.bg2 ? { ...seasonal, bg: seasonal.bg2, flyers: [] } : seasonal);
+  const extras = $derived((sr.extras ?? []).filter((e) => onPage(e) && (e.kind === 'young' || painted)));
   const hiddenOnOther = $derived(region.species.some((p) => !onPage(p) && !(p.id in progress.found)));
 
   let glowId = $state<string | null>(null);
@@ -118,13 +125,15 @@
     const sp = species[id];
     const { first, tap: n } = discover(id);
     const fact = sp.facts[n % sp.facts.length];
+    // A season line (the sleeping marmot every time, others every other tap) instead of the usual fact.
+    const seasonTap = sr.tap?.[id] && (sr.sleep?.includes(id) || n % 2 === 0) ? seasonLine(sr.tap[id]) : null;
     showPeek(id, n);
     const ls: Line[] = [
       ...(first ? praise() : []),
       ...lines(`${id}.intro`, sp.kid.intro, 'both'),
       // Dinosaurs: the photo is their skeleton in a museum, so Xochi says so the first time.
       ...(first && sp.status === 'extinct' && sp.media.photo ? lines('xochi.skeletonPhoto', xochi.skeletonPhoto) : []),
-      ...lines(fact.key, fact)
+      ...(seasonTap ?? lines(fact.key, fact))
     ];
     const completes = first && !nextHidden();
     if (completes && region.lines.allFound) {
@@ -183,6 +192,19 @@
       </radialGradient>
     </defs>
     {#if bgPainted}<PaintedBg painted={bgPainted} />{:else if Bg}<Bg />{/if}
+    {#each extras as e, i (i)}
+      {#if e.kind === 'young'}
+        {@const YoungArt = artOf(e.of)}
+        {#if YoungArt}
+          {@const b = boxOf(e.of)}
+          <g class="extra young" transform="translate({e.x} {e.y}) scale({e.flip ? -e.scale : e.scale} {e.scale})" aria-hidden="true">
+            <g class="bob" style="transform-origin: {b[0] + b[2] / 2}px {b[1] + b[3] / 2}px"><YoungArt id={e.of} /></g>
+          </g>
+        {/if}
+      {:else}
+        <image class="extra" href={import.meta.env.BASE_URL + e.src} x={e.x - e.w / 2} y={e.y - e.h} width={e.w} height={e.h} aria-hidden="true" />
+      {/if}
+    {/each}
     {#each region.species.filter(onPage) as p (p.id)}
       {#if species[p.id]}
         <SpeciesActor
@@ -190,11 +212,15 @@
           at={painted?.place[p.id] ? { ...p, ...painted.place[p.id] } : p}
           glow={glowId === p.id}
           found={p.id in progress.found}
+          artId={sr.art?.[p.id]}
+          mark={sr.sleep?.includes(p.id) ? 'zzz' : sr.sing?.includes(p.id) ? 'notes' : undefined}
           ontap={(anim) => tap(p.id, anim)}
         />
       {/if}
     {/each}
   </svg>
+
+  {#if sr.snow}<Snow />{/if}
 
   <PhotoPop sp={photo.id && !paused ? species[photo.id] : null} seq={photo.seq} delay={photo.delay} />
 
@@ -245,6 +271,16 @@
     top: max(2vh, var(--safe-top, env(safe-area-inset-top)));
     display: flex;
     gap: 14px;
+  }
+  .extra {
+    pointer-events: none;
+  }
+  .young .bob {
+    animation: young-bob 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes young-bob {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
   }
   .game-btn {
     width: 96px;

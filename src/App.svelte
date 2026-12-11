@@ -26,6 +26,7 @@
   import { progress } from './core/progress.svelte';
   import { familyNow, loadRecordings } from './core/family.svelte';
   import { HELLO_KEY } from './core/familyVoices';
+  import { seasonNews } from './core/seasonNow.svelte';
 
   type Screen =
     | { name: 'map' }
@@ -67,7 +68,8 @@
     // Both must run synchronously inside the tap, or iOS blocks audio.
     unlockAudio();
     // After Xochi's greeting a family hello, if someone recorded one (otherwise it is skipped).
-    intro = sayAll([...lines('xochi.greet', xochi.greet, 'both'), ...lines(HELLO_KEY, { de: '', es: '' }, 'both')]);
+    // The season's news on the map (monarchs in autumn), once a season.
+    intro = sayAll([...lines('xochi.greet', xochi.greet, 'both'), ...seasonNews('map'), ...lines(HELLO_KEY, { de: '', es: '' }, 'both')]);
     started = true;
   }
 

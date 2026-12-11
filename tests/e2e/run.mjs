@@ -32,7 +32,7 @@ async function fresh({ found = [], settings = {}, size = [1180, 820], raw } = {}
   await page.eval("new Promise((r)=>{const q=indexedDB.deleteDatabase('xochi-family');q.onsuccess=q.onerror=q.onblocked=()=>r(1)})");
   const prog = { found: Object.fromEntries(found.map((id) => [id, { first: '2026-12-07T10:00:00.000Z', taps: 1 }])), lastSpecies: null };
   await page.eval(`localStorage.setItem('xochi.progress.v1', ${JSON.stringify(raw?.progress ?? JSON.stringify(prog))})`);
-  await page.eval(`localStorage.setItem('xochi.settings.v1', ${JSON.stringify(raw?.settings ?? JSON.stringify({ sessionMinutes: 0, ...settings }))})`);
+  await page.eval(`localStorage.setItem('xochi.settings.v1', ${JSON.stringify(raw?.settings ?? JSON.stringify({ sessionMinutes: 0, season: 'winter', ...settings }))})`);
   await page.goto(server.url);
   page.errors.length = 0;
   page.failed.length = 0;
@@ -509,6 +509,88 @@ test('Sichern und Zurückholen: gelöschte Aufnahmen kommen aus der Sicherungsda
   const msg = await page.eval("document.querySelector('.msg')?.textContent ?? ''");
   if (!msg.includes('2')) throw new Error('message: ' + msg);
   return `Sicherung ${(size / 1024).toFixed(0)} KB`;
+});
+
+group('Jahreszeiten');
+/** What Xochi said so far (the speech log in the parent tech check), then closes the parent area again. */
+async function spoken() {
+  await page.eval("document.querySelector('.gate').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
+  await page.waitFor("!!document.querySelector('[role=dialog]')", 6000, 'parent panel');
+  await page.eval("[...document.querySelectorAll('.panel nav button')].find(b=>b.textContent.includes('Technik')).click()");
+  await sleep(300);
+  const log = await page.eval("document.querySelector('pre.log')?.textContent ?? ''");
+  await page.eval("document.querySelector('.panel .close').click()");
+  await sleep(200);
+  return log;
+}
+const tapActor = (id) => page.eval(`(()=>{const a=document.querySelector('.actor[aria-label^="${species[id].names.de} /"]');if(!a)return false;a.dispatchEvent(new MouseEvent('click',{bubbles:true}));return true})()`);
+test('Winter: Schnee in Oberbayern, das Murmeltier schläft (Zzz) und sagt es, Xochi erzählt es nur einmal', async () => {
+  await toRegion('oberbayern', { settings: { season: 'winter' } });
+  if (!(await page.has('.snow'))) throw new Error('no snow');
+  const bg = await page.eval("document.querySelector('svg.scene image').getAttribute('href')");
+  if (!bg.includes('winter')) throw new Error('background: ' + bg);
+  await shot('season-winter-oberbayern');
+  await press('.pager');
+  await page.waitFor("!!document.querySelector('.zzz')", 5000, 'sleeping marmot');
+  const bg2 = await page.eval("document.querySelector('svg.scene image').getAttribute('href')");
+  if (!bg2.includes('2-winter')) throw new Error('second screen background: ' + bg2);
+  await sleep(2000); // the new background picture loads
+  await shot('season-winter-oberbayern-2');
+  await sleep(6000);
+  if (!(await tapActor('murmeltier'))) throw new Error('marmot not found');
+  await sleep(4000);
+  const log = await spoken();
+  for (const k of ['season.winterOberbayern', 'season.winterMurmeltier']) if (!log.includes(k)) throw new Error(`${k} not said`);
+  // a second visit in the same season: no news again
+  await back();
+  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'map');
+  await page.click(`.island-btn[aria-label="${region('oberbayern').names.de}"]`);
+  await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'scene');
+  await sleep(1500);
+  const again = (await spoken()).split('season.winterOberbayern').length - 1;
+  if (again !== 1) throw new Error(`winter news said ${again} times`);
+}, { timeout: 90000 });
+test('Winter: in Los Cabos schwimmen zwei Walbabys neben Buckelwal und Grauwal', async () => {
+  await toRegion('loscabos', { settings: { season: 'winter' } });
+  const n = await page.count('.extra.young');
+  if (n !== 2) throw new Error(`${n} calves`);
+  await shot('season-winter-loscabos');
+});
+test('Frühling: kein Schnee, der Auerhahn singt (Noten)', async () => {
+  await toRegion('oberbayern', { settings: { season: 'spring' } });
+  if (await page.has('.snow')) throw new Error('snow in spring');
+  if (!(await page.has('.note'))) throw new Error('no music notes');
+  await shot('season-spring-oberbayern');
+});
+test('Sommer: in Cancún ein zweiter Walhai und Schildkrötenbabys am Strand', async () => {
+  await toRegion('cancun', { settings: { season: 'summer' } });
+  const n = await page.count('.extra.young');
+  if (n !== 4) throw new Error(`${n} extras (expected a second whale shark and three hatchlings)`);
+  await shot('season-summer-cancun');
+});
+test('Herbst: Monarchfalter fliegen über die Karte, Cempasúchil in Cancún', async () => {
+  await toMap({ settings: { season: 'autumn' } });
+  const n = await page.count('.monarchs .fly');
+  if (n !== 6) throw new Error(`${n} butterflies`);
+  await sleep(1500);
+  await shot('season-autumn-map');
+  await page.click(`.island-btn[aria-label="${region('cancun').names.de}"]`);
+  await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'scene');
+  const pics = await page.count('image.extra');
+  if (pics !== 2) throw new Error(`${pics} marigolds`);
+  await sleep(1200);
+  await shot('season-autumn-cancun');
+  const log = await spoken();
+  if (!log.includes('season.autumnMonarchs')) throw new Error('monarch line not said');
+}, { timeout: 60000 });
+test('Gezeichneter Stil im Winter: Schnee und Walbabys gibt es auch dort, ohne Fehler', async () => {
+  await toRegion('loscabos', { settings: { season: 'winter', artStyle: 'drawn' } });
+  if ((await page.count('.extra.young')) !== 2) throw new Error('no calves in the drawn look');
+  await back();
+  await page.waitFor("document.querySelectorAll('.island-btn').length === 4", 10000, 'map');
+  await page.click(`.island-btn[aria-label="${region('oberbayern').names.de}"]`);
+  await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'scene');
+  if (!(await page.has('.snow'))) throw new Error('no snow in the drawn look');
 });
 
 group('Gemalt und Gezeichnet');

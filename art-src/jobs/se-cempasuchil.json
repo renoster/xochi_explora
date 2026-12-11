@@ -1,0 +1,23 @@
+{
+  "out": "D:/AI/xochi/out",
+  "steps": 30,
+  "cfg": 6.5,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "name": "se-cempasuchil",
+  "template": null,
+  "width": 1024,
+  "height": 1024,
+  "denoise": 1,
+  "control": 0,
+  "cutout": true,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "prompt": "classic botanical illustration of a cluster of Mexican marigold plants (Tagetes erecta, cempasuchil) in full bloom, many large round bright orange pom-pom flowers, green feathery leaves and stems growing from the ground, 19th century natural history plate, precise fine ink linework with delicate watercolor, scientifically accurate, whole subject visible, isolated on a plain pure white background, no shadow, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, anime, blurry, text, letters, labels, watermark, signature, frame, border, cropped, background scenery, paper texture, aged paper, low quality, vase, pot, single flower, roses, sunflowers, people, skulls, candles"
+}

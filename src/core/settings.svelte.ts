@@ -1,3 +1,5 @@
+import type { Season } from './season';
+
 export type Lang = 'de' | 'es';
 export type Narration = Lang | 'both';
 
@@ -20,6 +22,8 @@ export interface Settings {
   sessionMinutes: number;
   /** Painted pictures (where there are some) or the simple drawn ones. */
   artStyle: 'painted' | 'drawn';
+  /** Season of the seasonal surprises: from the iPad's date, or one the parents picked. */
+  season: 'auto' | Season;
 }
 
 const KEY = 'xochi.settings.v1';
@@ -34,7 +38,8 @@ const defaults: Settings = {
   together: false,
   puzzlePieces: 6,
   sessionMinutes: 15,
-  artStyle: 'painted'
+  artStyle: 'painted',
+  season: 'auto'
 };
 
 function load(): Settings {

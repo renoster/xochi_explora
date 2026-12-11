@@ -1,0 +1,18 @@
+{
+  "out": "D:/AI/xochi/out",
+  "steps": 30,
+  "cfg": 6,
+  "vae": "sdxl-vae-fp16-fix.safetensors",
+  "controlEnd": 0.8,
+  "name": "w2-ob1a",
+  "template": "D:/AI/xochi/season/ob1-white.png",
+  "width": 2016,
+  "height": 1248,
+  "denoise": 0.42,
+  "control": 0.4,
+  "seeds": [
+    1
+  ],
+  "prompt": "classic 19th century natural history landscape painting of Upper Bavaria in deep winter, thick white snow covering the meadows and hills, snow on the spruce branches, a cold grey-blue lake, snowy roofs of the village and chapel, the brook between snowy stones, soft winter light, precise fine ink linework with delicate watercolor wash, calm natural colors, highly detailed, sharp focus",
+  "negative": "photo, photorealistic, 3d render, cartoon, blurry, text, letters, watermark, frame, border, people, animals, birds, green grass, green meadow, flowers, summer, low quality"
+}

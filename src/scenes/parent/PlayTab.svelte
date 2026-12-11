@@ -4,6 +4,7 @@
   import { ui } from '../../core/i18n';
   import { restartSession, secondsLeft, session } from '../../core/session.svelte';
   import { SIZES } from '../../games/puzzle';
+  import { SEASONS, seasonOf } from '../../core/season';
 
   let { onclose }: { onclose: () => void } = $props();
 
@@ -30,6 +31,15 @@
   <button class:active={settings.artStyle === 'drawn'} onclick={() => (settings.artStyle = 'drawn')}>{t.drawn}</button>
 </div>
 <p class="hint">{t.artStyleHint}</p>
+
+<h3>🍂 {t.season}</h3>
+<div class="seg">
+  <button class:active={settings.season === 'auto'} onclick={() => (settings.season = 'auto')}>{t.seasonAuto} ({t.seasonNames[seasonOf(new Date())]})</button>
+  {#each SEASONS as s (s)}
+    <button class:active={settings.season === s} onclick={() => (settings.season = s)}>{t.seasonNames[s]}</button>
+  {/each}
+</div>
+<p class="hint">{t.seasonHint}</p>
 
 <h3>🧩 {t.puzzleSize}</h3>
 <div class="seg">

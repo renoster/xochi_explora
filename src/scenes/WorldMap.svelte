@@ -11,6 +11,8 @@
   import { lines, xochi } from '../core/i18n';
   import { isPlayable, regions, type Region } from '../core/content';
   import { progress } from '../core/progress.svelte';
+  import { seasonMap, seasonNews } from '../core/seasonNow.svelte';
+  import Monarchs from '../ui/Monarchs.svelte';
 
   let {
     paused = false,
@@ -51,7 +53,8 @@
       return;
     }
     // Speech starts inside the tap (iOS); the scene takes over the running promise.
-    const p = sayAll(lines(`${r.id}.arrive`, r.lines.arrive));
+    // ... and the season's surprise in that region, the first time this season.
+    const p = sayAll([...lines(`${r.id}.arrive`, r.lines.arrive), ...seasonNews(r.id)]);
     talk.mood = 'happy';
     void playSfx('whoosh');
     const a = bubble?.getBoundingClientRect();
@@ -94,6 +97,7 @@
     <!-- the time-travel trip to the dinosaurs -->
     <path d="M58 72 C62 76 65 76 69 73" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
   </svg>
+  {#if seasonMap()?.monarchs}<Monarchs />{/if}
   <div class="waves" aria-hidden="true">
     {#each [[12, 70], [55, 30], [85, 75], [28, 12], [60, 88], [90, 48]] as [x, y] (x)}
       <span style="left:{x}%; top:{y}%">〰</span>

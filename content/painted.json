@@ -832,6 +832,34 @@
         79,
         60
       ]
+    },
+    "season-monarch": {
+      "src": "art/season-monarch.webp",
+      "box": [
+        -49,
+        -30,
+        98,
+        60
+      ]
+    },
+    "season-cempasuchil": {
+      "src": "art/season-cempasuchil.webp",
+      "box": [
+        -66,
+        -130,
+        131,
+        130
+      ]
+    },
+    "murmeltier-schlaf": {
+      "src": "art/murmeltier-schlaf.webp",
+      "box": [
+        -45,
+        -58,
+        89,
+        62
+      ],
+      "shadow": true
     }
   }
 }

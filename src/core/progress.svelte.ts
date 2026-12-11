@@ -11,16 +11,18 @@ interface Found {
 interface Progress {
   found: Record<string, Found>;
   lastSpecies: string | null;
+  /** Region (or 'map') → the season whose surprise Xochi last told there, so she tells it once a season. */
+  seasonHeard: Record<string, string>;
 }
 
 function load(): Progress {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { found: {}, lastSpecies: null, ...(JSON.parse(raw) as Partial<Progress>) };
+    if (raw) return { found: {}, lastSpecies: null, seasonHeard: {}, ...(JSON.parse(raw) as Partial<Progress>) };
   } catch {
     /* fall back to empty progress */
   }
-  return { found: {}, lastSpecies: null };
+  return { found: {}, lastSpecies: null, seasonHeard: {} };
 }
 
 export const progress: Progress = $state(load());
@@ -53,4 +55,5 @@ export function discover(id: string): { first: boolean; tap: number } {
 export function resetProgress() {
   progress.found = {};
   progress.lastSpecies = null;
+  progress.seasonHeard = {};
 }

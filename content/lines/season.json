@@ -1,0 +1,54 @@
+{
+  "winterOberbayern": {
+    "de": "Schau mal, es hat geschneit! Im Winter ist Oberbayern ganz weiß.",
+    "es": "¡Mira, nevó! En invierno Baviera se pone toda blanca."
+  },
+  "winterMurmeltier": {
+    "de": "Pssst! Das Murmeltier hält Winterschlaf. Es schläft fast ein halbes Jahr, bis zum Frühling.",
+    "es": "¡Shhh! La marmota está hibernando. Duerme casi medio año, hasta la primavera."
+  },
+  "winterLosCabos": {
+    "de": "Im Winter kommen die Wale nach Los Cabos. Im warmen Wasser bekommen sie ihre Babys!",
+    "es": "En invierno las ballenas llegan a Los Cabos. ¡En el agua tibia tienen a sus bebés!"
+  },
+  "winterBuckelwal": {
+    "de": "Schau, ein Walbaby! Es bleibt immer ganz nah bei seiner Mama.",
+    "es": "¡Mira, una ballenita bebé! Siempre se queda muy cerquita de su mamá."
+  },
+  "winterGrauwal": {
+    "de": "Die Grauwale schwimmen jeden Winter aus dem kalten Norden ganz weit hierher. Ihre Babys kommen in ruhigen Lagunen auf die Welt.",
+    "es": "Cada invierno las ballenas grises nadan desde el norte frío hasta aquí. Sus bebés nacen en lagunas tranquilas."
+  },
+  "springOberbayern": {
+    "de": "Es ist Frühling! Der Schnee ist weg, und im Wald tanzt der Auerhahn.",
+    "es": "¡Es primavera! Ya no hay nieve, y en el bosque baila el urogallo."
+  },
+  "springAuerhuhn": {
+    "de": "Der Auerhahn fächert seine Schwanzfedern auf wie ein Rad und singt ein Lied. So will er einer Henne gefallen.",
+    "es": "El urogallo abre su cola como un abanico y canta una canción. Así quiere gustarle a una hembra."
+  },
+  "springFrauenschuh": {
+    "de": "Am Ende vom Frühling blüht der Frauenschuh! Seine gelbe Blüte sieht aus wie ein kleiner Schuh.",
+    "es": "¡Al final de la primavera florece el zapatito de dama! Su flor amarilla parece un zapatito."
+  },
+  "summerCancun": {
+    "de": "Es ist Sommer! Jetzt kommen die Walhaie, und am Strand schlüpfen kleine Schildkröten.",
+    "es": "¡Es verano! Ahora llegan los tiburones ballena, y en la playa nacen tortuguitas."
+  },
+  "summerWalhai": {
+    "de": "Im Sommer schwimmen ganz viele Walhaie bei der Insel Holbox. Sie fressen winzig kleines Futter, das Plankton.",
+    "es": "En verano nadan muchísimos tiburones ballena cerca de la isla Holbox. Comen comida chiquitita: el plancton."
+  },
+  "summerKarett": {
+    "de": "Die Schildkröten-Mama hat ihre Eier im Sand vergraben. Jetzt schlüpfen die Babys und krabbeln schnell ins Meer!",
+    "es": "La mamá tortuga enterró sus huevos en la arena. ¡Ahora nacen los bebés y gatean rapidito al mar!"
+  },
+  "autumnCancun": {
+    "de": "Es ist Herbst! In Mexiko feiern die Familien jetzt den Día de Muertos, mit leuchtend orangen Blumen. Dann denken sie an Menschen, die sie lieb haben.",
+    "es": "¡Es otoño! En México las familias celebran el Día de Muertos con flores de cempasúchil. Así recuerdan a las personas que quieren."
+  },
+  "autumnMonarchs": {
+    "de": "Schau mal, die Monarchfalter! Jeden Herbst fliegen sie ganz weit bis nach Mexiko. Dort verbringen sie den Winter in den Bergen.",
+    "es": "¡Mira, las mariposas monarca! Cada otoño vuelan muy lejos hasta México. Allí pasan el invierno en las montañas."
+  }
+}

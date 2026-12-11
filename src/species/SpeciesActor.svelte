@@ -12,11 +12,25 @@
     at,
     glow = false,
     found = false,
+    artId,
+    mark,
     ontap
-  }: { sp: Species; at: Placement; glow?: boolean; found?: boolean; ontap: (anim: Anim) => void } = $props();
+  }: {
+    sp: Species;
+    at: Placement;
+    glow?: boolean;
+    found?: boolean;
+    /** Another picture this season (painted look only, e.g. the displaying capercaillie). */
+    artId?: string;
+    /** Season marks: 'zzz' = winter sleep (no jumping about), 'notes' = singing (courtship). */
+    mark?: 'zzz' | 'notes';
+    ontap: (anim: Anim) => void;
+  } = $props();
 
-  const Art = $derived(artOf(sp.id));
-  const box = $derived(boxOf(sp.id));
+  const sleeping = $derived(mark === 'zzz');
+  const showId = $derived(artId && artOf(artId) ? artId : sp.id);
+  const Art = $derived(artOf(showId));
+  const box = $derived(boxOf(showId));
   const shadow = $derived(paintedSpecies(sp.id)?.shadow);
   const cx = $derived(box[0] + box[2] / 2);
   const cy = $derived(box[1] + box[3] / 2);
@@ -30,7 +44,7 @@
   let n = 0;
 
   function tap() {
-    const anim = sp.anim[n % sp.anim.length] ?? 'hop';
+    const anim = sleeping ? 'wiggle' : (sp.anim[n % sp.anim.length] ?? 'hop');
     n++;
     move = anim;
     moveId++;
@@ -67,9 +81,22 @@
   {/if}
   {#key moveId}
     <g class="anim {move}">
-      {#if Art}<Art id={sp.id} />{/if}
+      {#if Art}<Art id={showId} />{/if}
     </g>
   {/key}
+  {#if mark}
+    <g class="zzz" aria-hidden="true" transform="translate({box[0] + box[2] * 0.75} {box[1] - 4})">
+      {#if mark === 'zzz'}
+        <text class="z z1" x="0" y="0">z</text>
+        <text class="z z2" x="16" y="-22">z</text>
+        <text class="z z3" x="34" y="-48">Z</text>
+      {:else}
+        <text class="z note z1" x="0" y="0">♪</text>
+        <text class="z note z2" x="22" y="-24">♫</text>
+        <text class="z note z3" x="6" y="-52">♪</text>
+      {/if}
+    </g>
+  {/if}
   {#if found}
     <g class="sparkles" aria-hidden="true" transform="translate({box[0] + box[2] * 0.15} {box[1] - 6})">
       <path d="M0 -12 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 Z" fill="#ffe14d" />
@@ -79,6 +106,28 @@
 </g>
 
 <style>
+  .zzz {
+    pointer-events: none;
+  }
+  .z {
+    font: 900 36px/1 system-ui, sans-serif;
+    fill: #2f5596;
+    stroke: #fff;
+    stroke-width: 8px;
+    paint-order: stroke;
+    opacity: 0;
+    animation: zzz 3.6s ease-in-out infinite;
+  }
+  .note {
+    fill: #c2402e;
+  }
+  .z2 { font-size: 44px; animation-delay: 0.6s; }
+  .z3 { font-size: 54px; animation-delay: 1.2s; }
+  @keyframes zzz {
+    0% { opacity: 0.15; transform: translateY(8px); }
+    25%, 70% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-14px); }
+  }
   .actor {
     cursor: pointer;
     outline: none;
