@@ -265,8 +265,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   97,
-   97
+   96,
+   96
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -739,8 +739,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   97,
-   97
+   96,
+   96
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -1862,7 +1862,7 @@
  "goodbye": {
   "div.bubble#1": [
    389,
-   150,
+   149,
    401,
    401
   ],

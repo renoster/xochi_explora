@@ -10,6 +10,7 @@
   import LosCabosBg from './bg/LosCabosBg.svelte';
   import DinoBg from './bg/DinoBg.svelte';
   import SpaceBg from './bg/SpaceBg.svelte';
+  import SpaceOrbits from './bg/SpaceOrbits.svelte';
   import PaintedBg from './bg/PaintedBg.svelte';
   import { paintedRegion } from '../species/painted';
   import { playSfx, sayAll, type Line } from '../core/audio.svelte';
@@ -199,6 +200,11 @@
       </radialGradient>
     </defs>
     {#if bgPainted}<PaintedBg painted={bgPainted} />{:else if Bg}<Bg />{/if}
+    {#if space}
+      {@const at = (id: string) => region.species.find((p) => p.id === id)}
+      {@const sun = at('sonne')}
+      {#if sun}<SpaceOrbits {sun} earth={at('erde')} />{/if}
+    {/if}
     {#each extras as e, i (i)}
       {#if e.kind === 'young'}
         {@const YoungArt = artOf(e.of)}
