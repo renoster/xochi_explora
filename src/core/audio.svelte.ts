@@ -349,15 +349,17 @@ export function stopAll() {
  * Safari 17+ navigator.audioSession. 'playback' lets audio files play even when the iPad is muted,
  * but speech synthesis may not follow it (it then stays silent while sound effects play).
  * 'auto' leaves the system default. Switchable in the parent tech check for testing.
+ * While a family voice is recorded the session must be 'play-and-record': in 'playback' iOS gives the
+ * microphone no input and the recording stays silent.
  */
-export function applyAudioSession() {
+export function applyAudioSession(type: string = settings.audioMode) {
   try {
     const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
     if (!session) {
       log('audioSession: nicht unterstützt');
       return;
     }
-    session.type = settings.audioMode;
+    session.type = type;
     log(`audioSession = ${session.type}`);
   } catch (e) {
     log(`audioSession Fehler: ${String(e)}`);

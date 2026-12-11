@@ -3,7 +3,7 @@
   // Everything stays on the iPad (IndexedDB); the backup is a file the parents save themselves.
   import { onDestroy } from 'svelte';
   import { settings, type Lang } from '../../core/settings.svelte';
-  import { applyAudioSession, playRecording, stopAll } from '../../core/audio.svelte';
+  import { applyAudioSession, log, playRecording, stopAll } from '../../core/audio.svelte';
   import {
     addPerson,
     deleteRecording,
@@ -45,7 +45,9 @@
       saved: 'Sicherung erstellt',
       loaded: (n: number) => `${n} Aufnahmen zurückgeholt`,
       badFile: 'Das ist keine Xochi-Sicherung.',
-      count: (n: number) => `${n} Aufnahmen`
+      count: (n: number) => `${n} Aufnahmen`,
+      took: (s: string, kb: string) => `Aufgenommen: ${s} s (${kb} KB)`,
+      empty: 'Die Aufnahme ist leer. Bitte nochmal versuchen.'
     },
     es: {
       intro: 'Graben sus propias frases. Las voces de la familia se turnan con Xochi al felicitar, al terminar un juego y al despedirse, y al principio saludan. Quien “habla como Xochi” reemplaza por completo la voz de Xochi (con voz disfrazada).',
@@ -74,7 +76,9 @@
       saved: 'Copia creada',
       loaded: (n: number) => `${n} grabaciones recuperadas`,
       badFile: 'Esto no es una copia de Xochi.',
-      count: (n: number) => `${n} grabaciones`
+      count: (n: number) => `${n} grabaciones`,
+      took: (s: string, kb: string) => `Grabado: ${s} s (${kb} KB)`,
+      empty: 'La grabación está vacía. Inténtalo otra vez.'
     }
   };
   const t = $derived(T[settings.parentLang]);
@@ -104,9 +108,12 @@
     stopAll();
     if (rec) stopRec();
     message = '';
+    applyAudioSession('play-and-record');
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-    } catch {
+    } catch (e) {
+      log(`🎙 kein Mikrofon: ${e instanceof Error ? e.name : String(e)}`);
+      applyAudioSession();
       message = t.noMic;
       return;
     }
@@ -120,8 +127,15 @@
     r.onstop = async () => {
       releaseMic();
       const blob = new Blob(chunks, { type: r.mimeType || mime || 'audio/mp4' });
-      if (blob.size > 0) await saveRecording(key, blob);
+      const secs = ((performance.now() - t0) / 1000).toFixed(1);
+      const kb = (blob.size / 1024).toFixed(0);
+      log(`🎙 Aufnahme: ${blob.type}, ${secs} s, ${kb} KB`);
+      if (blob.size > 0) {
+        await saveRecording(key, blob);
+        message = t.took(secs, kb);
+      } else message = t.empty;
     };
+    const t0 = performance.now();
     r.start();
     rec = { key, secs: 0 };
     tickTimer = window.setInterval(() => rec && rec.secs++, 1000);
