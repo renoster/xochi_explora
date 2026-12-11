@@ -53,7 +53,7 @@
 <style>
   .gate {
     position: fixed;
-    top: max(10px, var(--safe-top, env(safe-area-inset-top)));
+    bottom: max(10px, env(safe-area-inset-bottom));
     right: max(10px, env(safe-area-inset-right));
     width: 52px;
     height: 52px;

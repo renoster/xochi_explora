@@ -242,7 +242,7 @@
   .games {
     position: fixed;
     right: max(2vw, env(safe-area-inset-right));
-    bottom: max(2vh, env(safe-area-inset-bottom));
+    top: max(2vh, var(--safe-top, env(safe-area-inset-top)));
     display: flex;
     gap: 14px;
   }

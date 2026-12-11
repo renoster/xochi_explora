@@ -319,7 +319,7 @@
   }
   .count {
     position: absolute;
-    right: 5vw;
+    right: calc(5vw + 50px);
     bottom: 3vh;
     font-size: 22px;
     font-weight: 800;
