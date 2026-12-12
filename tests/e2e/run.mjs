@@ -511,6 +511,67 @@ test('Erdteile „Wo wohnt …?“: fünf Runden, die Erde dreht sich zum Erdtei
   }
   await page.waitFor("!!document.querySelector('.continents .done')", 20000, 'the end');
 }, { timeout: 120000 });
+test('Erdteile-Puzzle: sieben Teile an ihren Platz ziehen (einer erst falsch), dann die Meere antippen', async () => {
+  await toRegion('weltall', { settings: { adaptive: false } });
+  await press('.game-btn.continents');
+  await page.waitFor("!!document.querySelector('.continents .stage')", 10000, 'the globe');
+  await press('.earthpuzzle .round-btn');
+  await page.waitFor("document.querySelectorAll('.earth img.piece').length === 7", 10000, 'seven pieces');
+  await sleep(1500);
+  await snap('earth-puzzle');
+  await shot('earth-puzzle');
+  // a point on the globe on screen, as in globeTap
+  const onGlobe = (lat, lon) => page.eval(`(()=>{const st=document.querySelector('.earth .stage');const [la0,lo0]=st.dataset.view.split(',').map(Number);
+    const R=Math.PI/180,r=st.getBoundingClientRect(),h=r.width/2,dl=(${lon}-lo0)*R,p=${lat}*R,p0=la0*R;
+    const x=Math.cos(p)*Math.sin(dl),y=Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(dl);
+    const f=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*Math.cos(p)*Math.cos(dl)>0;return [r.left+h+x*h,r.top+h-y*h,f,r.left+h,r.top+h,h]})()`);
+  const ev = (sel, type, x, y) => page.eval(`document.querySelector(${JSON.stringify(sel)}).dispatchEvent(new PointerEvent('${type}',{bubbles:true,pointerId:1,clientX:${x},clientY:${y}}))`);
+  const ids = await page.eval("[...document.querySelectorAll('.earth img.piece')].map(i=>i.dataset.id)");
+  for (let k = 0; k < ids.length; k++) {
+    const id = ids[k];
+    const sel = `.earth img.piece[data-id="${id}"]`;
+    // grab the piece at its animal point: that point then stays under the finger
+    const [gx, gy] = await page.eval(`(()=>{const i=document.querySelector('${sel}');const r=i.getBoundingClientRect();const s=r.width/i.offsetWidth;return [r.left+(+i.dataset.ax)*s,r.top+(+i.dataset.ay)*s]})()`);
+    await ev(sel, 'pointerdown', gx, gy);
+    await sleep(1300); // the Earth turns to its place (level 1)
+    const at = AT[id];
+    if (k === 0) {
+      // first a wrong place: the opposite edge of the globe from the right one
+      const [tx, ty, , cx, cy, h] = await onGlobe(...at);
+      const wx = cx - (tx - cx) * 0.2 - h * 0.6, wy = cy + h * 0.55;
+      await ev(sel, 'pointermove', wx, wy);
+      await ev(sel, 'pointerup', wx, wy);
+      await sleep(900);
+      if ((await page.eval("document.querySelector('.earth').dataset.placed")) !== '') throw new Error('a wrong place counted');
+      if (!(await page.has(sel))) throw new Error('the piece did not come back');
+      const [hx, hy] = await page.eval(`(()=>{const i=document.querySelector('${sel}');const r=i.getBoundingClientRect();const s=r.width/i.offsetWidth;return [r.left+(+i.dataset.ax)*s,r.top+(+i.dataset.ay)*s]})()`);
+      await ev(sel, 'pointerdown', hx, hy);
+      await sleep(1300);
+    }
+    const [tx, ty, front] = await onGlobe(...at);
+    if (!front) throw new Error(`${id}: its place is on the back of the Earth`);
+    await ev(sel, 'pointermove', tx, ty);
+    if (k === 0) await shot('earth-drag');
+    await ev(sel, 'pointerup', tx, ty);
+    await page.waitFor(`document.querySelector('.earth').dataset.placed.split(',').includes('${id}')`, 4000, `${id} clicks in`);
+    await sleep(500);
+  }
+  const log = await spoken();
+  for (const k of ['puzzleIntro', 'puzzleWrong', 'nameAfrika', 'puzzleWhole']) if (!log.includes(`continents.${k}`)) throw new Error(`not said: ${k}`);
+  await page.waitFor("document.querySelector('.earth').dataset.mode === 'oceans'", 30000, 'the Earth is whole');
+  await sleep(800);
+  for (const [lat, lon, o] of [[0, -30, 'atlantik'], [-20, 70, 'indik'], [0, -150, 'pazifik'], [0, 160, 'pazifik']]) {
+    const [x, y, front] = await onGlobe(lat, lon);
+    if (!front) continue;
+    await ev('.earth .stage', 'pointerdown', x, y);
+    await ev('.earth .stage', 'pointerup', x, y);
+    await page.waitFor(`document.querySelector('.earth .bubble')?.dataset.ocean === '${o}'`, 3000, `the ${o} named`);
+    await shot('earth-oceans');
+    break;
+  }
+  await press('.earth .actions .round-btn');
+  await page.waitFor("document.querySelector('.earth')?.dataset.mode === 'play' && document.querySelectorAll('.earth img.piece').length === 7", 5000, 'again');
+}, { timeout: 180000 });
 test('Familienflug: München → Cancún mit dem Wal, weiter nach Los Cabos, zurück nach Cancún und heim nach München', async () => {
   await toRegion('weltall');
   await press('.game-btn.continents');

@@ -12,6 +12,7 @@
   import Sticker from '../ui/Sticker.svelte';
   import Xochi from '../ui/Xochi.svelte';
   import Flight from './Flight.svelte';
+  import EarthPuzzle from './EarthPuzzle.svelte';
   import { createTalker } from '../core/talker.svelte';
   import { playSfx } from '../core/audio.svelte';
   import { lines } from '../core/i18n';
@@ -46,7 +47,7 @@
   let popped = $state<ContinentId | null>(null);
 
   // quiz
-  let mode = $state<'explore' | 'quiz' | 'done' | 'fly'>('explore');
+  let mode = $state<'explore' | 'quiz' | 'done' | 'fly' | 'puzzle'>('explore');
   let round = $state(0);
   let target = $state<ContinentId | null>(null);
   let wrongs = 0;
@@ -270,6 +271,12 @@
     mode = 'fly';
   }
 
+  function startPuzzle() {
+    closeCard();
+    void playSfx('pop');
+    mode = 'puzzle';
+  }
+
   function endFlight() {
     void playSfx('pop');
     mode = 'explore';
@@ -306,6 +313,8 @@
 
   {#if mode === 'fly'}
     <Flight {paused} onback={endFlight} />
+  {:else if mode === 'puzzle'}
+    <EarthPuzzle {paused} onback={endFlight} />
   {:else if mode === 'done'}
     <div class="done">
       <div class="big-stars" aria-hidden="true">{#each [0, 1, 2] as i (i)}<span class="bs"><Icon name="star" emoji="⭐" /></span>{/each}</div>
@@ -367,13 +376,16 @@
       <div class="quiz" class:ready={seen.length === CONTINENTS.length}>
         <RoundButton onclick={startQuiz} label="Wo wohnt …? / ¿Dónde vive…?" icon="lens" emoji="🔍" size={110} />
       </div>
+      <div class="earthpuzzle">
+        <RoundButton onclick={startPuzzle} label="Erde zusammensetzen / Armar la Tierra" icon="puzzle" emoji="🧩" size={110} />
+      </div>
       <div class="fly">
         <RoundButton onclick={startFlight} label="Fliegen / Volar" icon="plane" emoji="✈️" size={110} />
       </div>
     {/if}
   {/if}
 
-  {#if mode !== 'fly'}<XochiButton mood={talk.mood} onclick={tapXochi} place="top-right" width="min(18vw, 26vh)" />{/if}
+  {#if mode !== 'fly' && mode !== 'puzzle'}<XochiButton mood={talk.mood} onclick={tapXochi} place="top-right" width="min(18vw, 26vh)" />{/if}
 </div>
 
 <style>
@@ -442,6 +454,11 @@
   .quiz {
     position: fixed;
     right: calc(4vw + 70px);
+    bottom: 4vh;
+  }
+  .earthpuzzle {
+    position: fixed;
+    right: calc(4vw + 70px + 280px);
     bottom: 4vh;
   }
   .fly {

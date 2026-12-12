@@ -427,8 +427,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   97,
-   97
+   96,
+   96
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -583,8 +583,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   97,
-   97
+   96,
+   96
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -1884,11 +1884,43 @@
    110,
    110
   ],
+  "button.paper-btn.round-btn[Erde zusammens]#1": [
+   673,
+   677,
+   110,
+   110
+  ],
   "button.paper-btn.round-btn[Fliegen / Vola]#1": [
    813,
    677,
    110,
    110
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   944,
+   8,
+   212,
+   147
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "earth-puzzle": {
+  "div.dots#1": [
+   455,
+   25,
+   270,
+   50
   ],
   "button.xochi-btn[Xochi]#1": [
    944,

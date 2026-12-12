@@ -3,13 +3,15 @@
 // - 2 rounds in a row with help (a wrong tap or a repeated question) → one picture less.
 // - Animals she discovered 1, 3 or 7 days ago come back first (spaced repetition).
 
-/** globe (Erdteile): 1 = the Earth turns to the asked continent first, 2 = she finds it herself. */
-export type AdaptGame = 'find' | 'sound' | 'globe';
+/** globe (Erdteile): 1 = the Earth turns to the asked continent first, 2 = she finds it herself.
+ *  earth (Erdteile-Puzzle): 1 = the Earth turns to the piece's place and its shadow glows, 2 = she turns it herself. */
+export type AdaptGame = 'find' | 'sound' | 'globe' | 'earth';
 
 export const RANGE: Record<AdaptGame, { min: number; start: number; max: number }> = {
   find: { min: 2, start: 3, max: 4 },
   sound: { min: 2, start: 2, max: 3 },
-  globe: { min: 1, start: 1, max: 2 }
+  globe: { min: 1, start: 1, max: 2 },
+  earth: { min: 1, start: 1, max: 2 }
 };
 
 export const UP_AFTER = 3;

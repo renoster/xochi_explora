@@ -82,5 +82,45 @@
   "done": {
     "de": "Super! Du kennst dich auf unserer Erde richtig gut aus!",
     "es": "¡Súper! ¡Conoces muy bien nuestra Tierra!"
+  },
+  "puzzleIntro": {
+    "de": "Oh, die Erdteile sind von der Erde gefallen! Hilfst du mir? Zieh jeden an seinen Platz.",
+    "es": "¡Ay, los continentes se cayeron de la Tierra! ¿Me ayudas? Arrastra cada uno a su lugar."
+  },
+  "puzzleWrong": {
+    "de": "Da passt er nicht hin. Such die Stelle, die genauso aussieht!",
+    "es": "Ahí no cabe. ¡Busca el lugar que se ve igualito!"
+  },
+  "puzzleNudge": {
+    "de": "Nimm einen Erdteil und zieh ihn auf die Erde!",
+    "es": "¡Toma un continente y llévalo a la Tierra!"
+  },
+  "puzzleWhole": {
+    "de": "Geschafft! Die Erde ist wieder ganz, mit allen sieben Erdteilen!",
+    "es": "¡Lo lograste! La Tierra está completa otra vez, ¡con sus siete continentes!"
+  },
+  "oceans": {
+    "de": "Und das ganze Blau? Das sind die Meere. Tipp mal drauf!",
+    "es": "¿Y todo lo azul? Son los océanos. ¡Tócalos!"
+  },
+  "oceanAtlantik": {
+    "de": "Der Atlantik! Über ihn fliegst du nach Mexiko.",
+    "es": "¡El océano Atlántico! Sobre él vuelas a México."
+  },
+  "oceanPazifik": {
+    "de": "Der Pazifik, das allergrößte Meer! Im Winter schwimmen die Grauwale bis nach Baja California, nah an Los Cabos.",
+    "es": "¡El océano Pacífico, el más grande de todos! En invierno las ballenas grises nadan hasta Baja California, cerca de Los Cabos."
+  },
+  "oceanIndik": {
+    "de": "Der Indische Ozean! Ein ganz warmes Meer.",
+    "es": "¡El océano Índico! Un mar muy cálido."
+  },
+  "oceanArktis": {
+    "de": "Das Nordpolarmeer, ganz oben am Nordpol. Dort schwimmt viel Eis.",
+    "es": "El océano Ártico, hasta arriba en el Polo Norte. Ahí flota mucho hielo."
+  },
+  "oceanSuedpolar": {
+    "de": "Das Südpolarmeer, rund um die Antarktis. Hier tauchen die Kaiserpinguine nach Fischen.",
+    "es": "El océano Austral, alrededor de la Antártida. Aquí los pingüinos emperador se zambullen para pescar."
   }
 }
