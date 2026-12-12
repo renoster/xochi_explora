@@ -4,7 +4,7 @@
 //   art-src/ui.json  { "icons": { "<name>": "<cut-out PNG>" or { "src", "crop": [x, y, w, h], "keep": true } }, "homes": {...}, "isles": {...},
 //                      "bg": { "<name>": "<PNG>" } }
 //                    keep: the PNG is already cut out, do not turn its paper-white edge transparent
-//   -> public/art/ui/<group>-<name>.webp   icons 256 px, homes 360 px, isles 720 px (transparent around),
+//   -> public/art/ui/<group>-<name>.webp   icons 256 px, homes 360 px, isles 720 px, pics 512 px (transparent around),
 //                                          backgrounds 2048 x 1280
 //   -> content/ui.json                     what src/ui/Icon.svelte and the screens read
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -18,8 +18,9 @@ const P = (...p) => join(root, ...p);
 const recipe = JSON.parse(await readFile(P('art-src/ui.json'), 'utf8'));
 await mkdir(P('public/art/ui'), { recursive: true });
 
-const size = { icons: 256, homes: 360, isles: 720 };
-const out = { _comment: 'Written by scripts/ui-export.mjs from art-src/ui.json. Do not edit.', icons: {}, homes: {}, isles: {}, bg: {} };
+// pics: bigger pictures that fill a game card (the Maya word and cacao games)
+const size = { icons: 256, homes: 360, isles: 720, pics: 512 };
+const out = { _comment: 'Written by scripts/ui-export.mjs from art-src/ui.json. Do not edit.', icons: {}, homes: {}, isles: {}, pics: {}, bg: {} };
 const clear = { r: 0, g: 0, b: 0, alpha: 0 };
 
 for (const [group, px] of Object.entries(size)) {

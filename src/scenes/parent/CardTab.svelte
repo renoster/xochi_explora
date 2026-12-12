@@ -6,6 +6,9 @@
   import { progress } from '../../core/progress.svelte';
   import CreditLine from '../../ui/CreditLine.svelte';
 
+  // Crops, crafts and the like (Maya & Azteken): the profile line says where they come from, not how protected they are.
+  const ORIGIN = new Set(['crop', 'native', 'craft', 'heritage', 'domestic']);
+
   let { selId = $bindable(), open = $bindable() }: { selId: string; open: number | null } = $props();
 
   const base = import.meta.env.BASE_URL;
@@ -40,7 +43,7 @@
   </div>
   <dl class="profile">
     <dt>{t.size}</dt><dd>{card.profile.size[L]}</dd>
-    <dt>{species.status === 'extinct' ? t.era : species.kind === 'body' ? t.body : t.status}</dt><dd>{card.profile.status[L]}</dd>
+    <dt>{species.status === 'extinct' ? t.era : species.kind === 'body' ? t.body : ORIGIN.has(species.status) ? t.origin : t.status}</dt><dd>{card.profile.status[L]}</dd>
   </dl>
 </div>
 

@@ -1,0 +1,169 @@
+{
+  "id": "vanille",
+  "region": "maya",
+  "kind": "plant",
+  "habitats": [
+    "jungle"
+  ],
+  "status": "crop",
+  "names": {
+    "de": "Vanille",
+    "es": "Vainilla",
+    "sci": "Vanilla planifolia"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist die Vanille!",
+      "es": "¡Es la vainilla!"
+    },
+    "hint": {
+      "de": "Hier klettert eine Pflanze mit hellen Blüten und langen grünen Schoten!",
+      "es": "¡Aquí trepa una planta con flores claras y vainas verdes largas!"
+    },
+    "where": {
+      "de": "Wo ist die Vanille?",
+      "es": "¿Dónde está la vainilla?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "vanille.fact.1",
+      "de": "Die Vanille kommt aus Mexiko!",
+      "es": "¡La vainilla viene de México!"
+    },
+    {
+      "stage": 1,
+      "key": "vanille.fact.2",
+      "de": "Sie ist eine Orchidee, die an Bäumen hochklettert.",
+      "es": "Es una orquídea que trepa por los árboles."
+    },
+    {
+      "stage": 1,
+      "key": "vanille.fact.3",
+      "de": "Ihre grünen Schoten werden braun und riechen dann süß.",
+      "es": "Sus vainas verdes se vuelven cafés y entonces huelen dulce."
+    },
+    {
+      "stage": 1,
+      "key": "vanille.fact.4",
+      "de": "Ihre Blüte ist nur einen einzigen Tag offen!",
+      "es": "¡Su flor se abre un solo día!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Kletterpflanze, viele Meter lang; Schoten 15–25 cm",
+        "es": "planta trepadora de muchos metros; vainas de 15–25 cm"
+      },
+      "status": {
+        "de": "Kulturpflanze aus Mexiko und Mittelamerika; wilde Bestände sind selten geworden",
+        "es": "Planta cultivada de México y Centroamérica; las plantas silvestres ya son raras"
+      }
+    },
+    "facts": [
+      {
+        "key": "vanille.parent.1",
+        "hook": {
+          "de": "Die Totonaken und Papantla.",
+          "es": "Los totonacas y Papantla."
+        },
+        "deeper": {
+          "de": "Die Totonaken in Veracruz gehörten zu den Ersten, die Vanille anbauten. Papantla ist bis heute ein Zentrum für Anbau und Fermentation – das Trocknen und Schwitzen der Schoten, das erst den Duft bringt.",
+          "es": "Los totonacas de Veracruz estuvieron entre los primeros en cultivar la vainilla. Papantla sigue siendo hoy un centro del cultivo y del beneficiado: secar y \"sudar\" las vainas, que es lo que les da su aroma."
+        },
+        "connection": null
+      },
+      {
+        "key": "vanille.parent.2",
+        "hook": {
+          "de": "Fast jede Vanilleblüte wird von Hand bestäubt.",
+          "es": "Casi cada flor de vainilla se poliniza a mano."
+        },
+        "deeper": {
+          "de": "In der Natur werden nur wenige Blüten bestäubt (in Yucatán etwa 5 %), und welche Bienen das tun, ist noch nicht sicher geklärt. Als die Pflanze in andere Länder kam, trug sie keine Früchte – bis 1841 der zwölfjährige Edmond Albius auf Réunion eine einfache Handbestäubung fand, die bis heute benutzt wird.",
+          "es": "En la naturaleza se polinizan pocas flores (en Yucatán, cerca del 5 %), y todavía no se sabe bien qué abejas lo hacen. Cuando la planta llegó a otros países no daba fruto, hasta que en 1841 Edmond Albius, un niño de doce años en Reunión, encontró una manera sencilla de polinizarla a mano que se usa hasta hoy."
+        },
+        "connection": null
+      },
+      {
+        "key": "vanille.parent.3",
+        "hook": {
+          "de": "Ein Gewürz im Kakao der Azteken.",
+          "es": "Una especia en el cacao de los aztecas."
+        },
+        "deeper": {
+          "de": "Die Azteken würzten ihr Kakaogetränk unter anderem mit Vanille. Ihr Nahuatl-Name war tlilxochitl, „schwarze Blume\" – nach der dunklen fertigen Schote.",
+          "es": "Los aztecas condimentaban su bebida de cacao, entre otras cosas, con vainilla. Su nombre náhuatl era tlilxóchitl, \"flor negra\", por la vaina oscura ya lista."
+        },
+        "connection": {
+          "de": "Der Kakaobaum wächst auf derselben Insel.",
+          "es": "El árbol de cacao crece en la misma isla."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Woran riecht Vanille für dich?",
+        "Was schmeckt mit Vanille am besten?",
+        "Wie würdest du eine Blüte bestäuben, wenn du eine Biene wärst?"
+      ],
+      "es": [
+        "¿A qué te huele la vainilla?",
+        "¿Qué sabe mejor con vainilla?",
+        "Si fueras abeja, ¿cómo polinizarías una flor?"
+      ]
+    },
+    "realWorld": {
+      "de": "Eine echte Vanilleschote aufschneiden, daran riechen und die winzigen schwarzen Samen anschauen.",
+      "es": "Abran una vaina de vainilla de verdad, huélanla y miren las semillitas negras."
+    }
+  },
+  "links": [
+    "kakao"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Vanilla",
+        "title": "Wikipedia – Vanilla (orchid vine, native to Mexico, Totonac and Papantla, flowers open one day, pod length, curing, Aztec tlilxochitl in cacao drink, hand pollination)",
+        "supports": [
+          "vanille.fact.1",
+          "vanille.fact.2",
+          "vanille.fact.3",
+          "vanille.fact.4",
+          "profile.size",
+          "profile.status",
+          "vanille.parent.1",
+          "vanille.parent.3"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11268612/",
+        "title": "Frequency and behavior of Melipona stingless bees and orchid bees in relation to floral characteristics of vanilla in the Yucatán region (natural pollination about 5 %, pollinator unresolved)",
+        "supports": [
+          "vanille.parent.2"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Edmond_Albius",
+        "title": "Wikipedia – Edmond Albius (hand-pollination method found in 1841 at age 12 on Réunion)",
+        "supports": [
+          "vanille.parent.2"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "mais",
+  "region": "maya",
+  "kind": "plant",
+  "habitats": [
+    "forest"
+  ],
+  "status": "crop",
+  "names": {
+    "de": "Mais",
+    "es": "Maíz",
+    "sci": "Zea mays"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "whoosh"
+  },
+  "anim": [
+    "sway"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Mais!",
+      "es": "¡Es el maíz!"
+    },
+    "hint": {
+      "de": "Hier wächst eine große Pflanze mit Kolben voller bunter Körner!",
+      "es": "¡Aquí crece una planta alta con mazorcas llenas de granitos de colores!"
+    },
+    "where": {
+      "de": "Wo ist der Mais?",
+      "es": "¿Dónde está el maíz?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "mais.fact.1",
+      "de": "Mais kommt aus Mexiko!",
+      "es": "¡El maíz viene de México!"
+    },
+    {
+      "stage": 1,
+      "key": "mais.fact.2",
+      "de": "Seine Körner können gelb, rot, blau oder fast schwarz sein.",
+      "es": "Sus granos pueden ser amarillos, rojos, azules o casi negros."
+    },
+    {
+      "stage": 1,
+      "key": "mais.fact.3",
+      "de": "Aus Mais macht man Tortillas.",
+      "es": "Con el maíz se hacen las tortillas."
+    },
+    {
+      "stage": 1,
+      "key": "mais.fact.4",
+      "de": "Eine Maya-Geschichte sagt: Die ersten Menschen wurden aus Mais gemacht!",
+      "es": "¡Una historia maya dice que las primeras personas se hicieron de maíz!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Pflanze meist 2–3 m hoch; ein Kolben trägt einige hundert Körner",
+        "es": "planta de 2–3 m de alto; una mazorca tiene unos cientos de granos"
+      },
+      "status": {
+        "de": "Kulturpflanze, vor etwa 9.000 Jahren in Südmexiko aus dem Wildgras Teosinte gezüchtet",
+        "es": "Planta cultivada, domesticada hace unos 9,000 años en el sur de México a partir del teocintle"
+      }
+    },
+    "facts": [
+      {
+        "key": "mais.parent.1",
+        "hook": {
+          "de": "Aus einem Gras wurde der Mais.",
+          "es": "El maíz nació de un pasto."
+        },
+        "deeper": {
+          "de": "Der wilde Vorfahr des Mais ist Teosinte, ein Gras mit winzigen, harten Ähren aus dem Balsas-Tal in Südwestmexiko. Über Tausende Jahre wählten Bauern die besten Pflanzen aus, bis daraus große Kolben wurden. Die ältesten Spuren sind etwa 8.700 Jahre alt.",
+          "es": "El ancestro silvestre del maíz es el teocintle, un pasto con espigas chiquitas y duras de la cuenca del Balsas, en el suroeste de México. Durante miles de años los campesinos escogieron las mejores plantas hasta lograr mazorcas grandes. Los rastros más antiguos tienen unos 8,700 años."
+        },
+        "connection": null
+      },
+      {
+        "key": "mais.parent.2",
+        "hook": {
+          "de": "Menschen aus Mais.",
+          "es": "Personas de maíz."
+        },
+        "deeper": {
+          "de": "Im Popol Vuh, dem heiligen Buch der K'iche'-Maya aus Guatemala, versuchen die Götter mehrmals, Menschen zu machen – aus Lehm, dann aus Holz. Erst mit Teig aus gelbem und weißem Mais gelingt es. Bis heute ist der Mais für viele Familien in Mexiko das wichtigste Essen.",
+          "es": "En el Popol Vuh, el libro sagrado de los mayas k'iche' de Guatemala, los dioses intentan varias veces hacer personas: de barro, luego de madera. Solo lo logran con masa de maíz amarillo y blanco. Hasta hoy el maíz es la comida más importante de muchas familias en México."
+        },
+        "connection": null
+      },
+      {
+        "key": "mais.parent.3",
+        "hook": {
+          "de": "Die „Milpa\": drei Schwestern.",
+          "es": "La milpa: tres hermanas."
+        },
+        "deeper": {
+          "de": "In der traditionellen Milpa wachsen Mais, Bohnen und Kürbis zusammen: Die Bohnen ranken am Mais hoch, der Kürbis bedeckt den Boden und hält ihn feucht.",
+          "es": "En la milpa tradicional crecen juntos maíz, frijol y calabaza: el frijol trepa por el maíz y la calabaza cubre la tierra y la mantiene húmeda."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Was isst du gern aus Mais: Popcorn, Tortilla oder Maiskolben?",
+        "Welche Farbe hätte dein Lieblingsmais?",
+        "Wie groß ist eine Maispflanze im Vergleich zu Papa?"
+      ],
+      "es": [
+        "¿Qué te gusta comer de maíz: palomitas, tortillas o elote?",
+        "¿De qué color sería tu maíz favorito?",
+        "¿Qué tan alta es una planta de maíz comparada con papá?"
+      ]
+    },
+    "realWorld": {
+      "de": "Zusammen Tortillas backen oder Popcorn machen – und dabei die Körner vorher anschauen.",
+      "es": "Hagan juntos tortillas o palomitas, y antes miren bien los granos."
+    }
+  },
+  "links": [
+    "kakao"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC122905/",
+        "title": "Matsuoka et al. 2002, PNAS – A single domestication for maize shown by multilocus microsatellite genotyping (southern Mexico, about 9,000 years ago)",
+        "supports": [
+          "mais.fact.1",
+          "profile.status",
+          "mais.parent.1"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2664021/",
+        "title": "Piperno et al. 2009, PNAS – Starch grain and phytolith evidence for early ninth millennium B.P. maize from the Central Balsas River Valley",
+        "supports": [
+          "mais.parent.1"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Popol_Vuh",
+        "title": "Wikipedia – Popol Vuh (K'iche' Maya text; humans made of mud, wood, then maize dough)",
+        "supports": [
+          "mais.fact.4",
+          "mais.parent.2"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Maize",
+        "title": "Wikipedia – Maize (plant height, kernel colours, tortillas and nixtamal, milpa with beans and squash)",
+        "supports": [
+          "mais.fact.2",
+          "mais.fact.3",
+          "profile.size",
+          "mais.parent.2",
+          "mais.parent.3"
+        ]
+      }
+    ]
+  }
+}

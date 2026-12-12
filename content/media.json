@@ -1209,5 +1209,149 @@
       "title": "Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg",
       "changes": "resized; square crop for small pictures"
     }
+  },
+  "pyramide": {
+    "photo": "photos/pyramide.webp",
+    "photoSize": [
+      1280,
+      853
+    ],
+    "photoThumb": "photos/thumb/pyramide.webp",
+    "photoCredit": {
+      "author": "Arian Zwegers from Brussels, Belgium",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza,_El_Castillo_(14180679857).jpg",
+      "title": "Chichen Itza, El Castillo (14180679857).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "quetzal": {
+    "photo": "photos/quetzal.webp",
+    "photoSize": [
+      853,
+      1280
+    ],
+    "photoThumb": "photos/thumb/quetzal.webp",
+    "photoCredit": {
+      "author": "ryanacandee",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_Resplendent_Quetzal.jpg",
+      "title": "Male Resplendent Quetzal.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "xolo": {
+    "photo": "photos/xolo.webp",
+    "photoSize": [
+      853,
+      1280
+    ],
+    "photoThumb": "photos/thumb/xolo.webp",
+    "photoCredit": {
+      "author": "Dagon Hoyohoy",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mexican_Hairless.jpg",
+      "title": "Mexican Hairless.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "kakao": {
+    "photo": "photos/kakao.webp",
+    "photoSize": [
+      853,
+      1280
+    ],
+    "photoThumb": "photos/thumb/kakao.webp",
+    "photoCredit": {
+      "author": "Luisovalles",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Matadecacao.jpg",
+      "title": "Matadecacao.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "vanille": {
+    "photo": "photos/vanille.webp",
+    "photoSize": [
+      1280,
+      960
+    ],
+    "photoThumb": "photos/thumb/vanille.webp",
+    "photoCredit": {
+      "author": "Forest and Kim Starr",
+      "license": "CC BY 3.0 us",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Starr-130312-2167-Vanilla_planifolia-flower-Pali_o_Waipio_Huelo-Maui_(24580055063).jpg",
+      "title": "Starr-130312-2167-Vanilla planifolia-flower-Pali o Waipio Huelo-Maui (24580055063).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "cempasuchil": {
+    "photo": "photos/cempasuchil.webp",
+    "photoSize": [
+      1280,
+      960
+    ],
+    "photoThumb": "photos/thumb/cempasuchil.webp",
+    "photoCredit": {
+      "author": "Yavidaxiu",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cempas%C3%BAchil_en_la_Megaofrenda.JPG",
+      "title": "Cempasúchil en la Megaofrenda.JPG",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "monarchfalter": {
+    "photo": "photos/monarchfalter.webp",
+    "photoSize": [
+      1280,
+      756
+    ],
+    "photoThumb": "photos/thumb/monarchfalter.webp",
+    "photoCredit": {
+      "author": "Thomas Bresson",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_(7).jpg",
+      "title": "Danaus plexippus (7).jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "huipil": {
+    "photo": "photos/huipil.webp",
+    "photoSize": [
+      724,
+      900
+    ],
+    "photoThumb": "photos/thumb/huipil.webp",
+    "photoCredit": {
+      "author": "museado",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Embroidered_Woman%27s_Garment_Yucatan_19th_century.jpg",
+      "title": "Embroidered Woman's Garment Yucatan 19th century.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
+  },
+  "mais": {
+    "photo": "photos/mais.webp",
+    "photoSize": [
+      853,
+      1280
+    ],
+    "photoThumb": "photos/thumb/mais.webp",
+    "photoCredit": {
+      "author": "Jack Zalium",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maize_Corn_Cultivars.jpg",
+      "title": "Maize Corn Cultivars.jpg",
+      "changes": "resized; square crop for small pictures"
+    }
   }
 }

@@ -10,6 +10,7 @@
   import LosCabosBg from './bg/LosCabosBg.svelte';
   import DinoBg from './bg/DinoBg.svelte';
   import SpaceBg from './bg/SpaceBg.svelte';
+  import MayaBg from './bg/MayaBg.svelte';
   import SpaceOrbits from './bg/SpaceOrbits.svelte';
   import PaintedBg from './bg/PaintedBg.svelte';
   import { paintedRegion } from '../species/painted';
@@ -37,7 +38,8 @@
     onstory,
     onsize = () => {},
     ondaynight = () => {},
-    oncontinents = () => {}
+    oncontinents = () => {},
+    onmaya = () => {}
   }: {
     region: Region;
     paused?: boolean;
@@ -52,10 +54,13 @@
     onsize?: () => void;
     ondaynight?: () => void;
     oncontinents?: () => void;
+    /** Maya & Azteken: the word game, the cacao steps and the pyramid. */
+    onmaya?: (game: 'words' | 'cacao' | 'pyramid') => void;
   } = $props();
 
-  const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg, dinos: DinoBg, weltall: SpaceBg };
+  const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg, dinos: DinoBg, weltall: SpaceBg, maya: MayaBg };
   const space = $derived(region.id === 'weltall');
+  const maya = $derived(region.id === 'maya');
   const Bg = $derived(backgrounds[region.id]);
   const painted = $derived(paintedRegion(region.id));
 
@@ -266,6 +271,11 @@
       <button class="game-btn paper-btn daynight" onclick={ondaynight} aria-label="Tag und Nacht / Día y noche"><Icon name="globe" emoji="🌍" /></button>
       <button class="game-btn paper-btn continents" onclick={oncontinents} aria-label="Erdteile / Continentes"><Icon name="continents" emoji="🗺️" /></button>
     {/if}
+    {#if maya}
+      <button class="game-btn paper-btn words" onclick={() => onmaya('words')} aria-label="Wörter von früher / Palabras de antes"><Icon name="avocado" emoji="🥑" /></button>
+      <button class="game-btn paper-btn cacao" onclick={() => onmaya('cacao')} aria-label="Vom Kakao zum Getränk / Del cacao a la bebida"><Icon name="cacao" emoji="🍫" /></button>
+      <button class="game-btn paper-btn pyramid" onclick={() => onmaya('pyramid')} aria-label="Pyramide bauen / Construir la pirámide"><Icon name="pyramid" emoji="🛕" /></button>
+    {/if}
     {#if space && foundCount >= 3}
       <button class="game-btn paper-btn size" onclick={onsize} aria-label="Wer ist größer? / ¿Quién es más grande?"><Icon name="scale" emoji="⚖️" /></button>
     {/if}
@@ -340,6 +350,15 @@
   }
   .game-btn.continents {
     background: #a8d69a;
+  }
+  .game-btn.words {
+    background: #b8d98a;
+  }
+  .game-btn.cacao {
+    background: #e2b48a;
+  }
+  .game-btn.pyramid {
+    background: #e6d7a8;
   }
   .game-btn.size {
     background: #f2c48a;

@@ -895,3 +895,33 @@ The story is told for a 3-year-old, so it simplifies on purpose. It contains no 
 - Wikipedia is listed twice (cardón, Xantus) only as a lead. Each of those claims also has another source.
 - Some sources are news or tourism pages: Posta (golfina season), El Financiero (orca sightings), Programa Destinos México (sea lions at El Arco), Divernet (mobula season). They are marked as such in `factChecked`. In each case they back up a scientific source or cover purely local information.
 - Other species files in `content/species/` also show changes in `git status`. Those changes are not mine: I only edited the eight files listed above.
+
+---
+
+## Maya & Azteken (M5), 2026-12-12
+
+Date: 2026-12-12 · By: Claude web research, **parent review and native es-MX review pending**. Because this island is about the family's own roots, someone from the Mexican side of the family should read the texts.
+Files: `content/species/{pyramide,quetzal,xolo,kakao,mais,vanille,cempasuchil,monarchfalter,haengematte,huipil}.json`, `content/lines/maya.json`, the `xo*` lines in `content/lines/story.json`.
+
+### Choices made on purpose
+| Topic | What the app says | Why |
+|---|---|---|
+| Living cultures | The arrival line says Maya families live in Yucatán today. The hipil and the hammock are shown as things in use now. | Spec §6.7: living cultures, not just ruins. |
+| "Schokolade" from Nahuatl | Not in the word game. The game uses cacahuatl (Kakao), tomatl, ahuacatl, coyotl, chilli and axolotl. | The origin of *chocolate* is disputed (xocolatl / chicolatl); the other six are clear (Merriam-Webster, Dictionary.com, OED list). |
+| Pyramid steps | Nine terraces (certain). "91 steps per staircase, 365 in all" is told as "it is often said" and "the counts differ by source". | NASA gives 91 × 4 + 1; UC Berkeley counts differently. |
+| Serpent of light | Light triangles on the north balustrade around the equinoxes, reaching the stone head. "Whether the Maya planned it is open." | Exploratorium: intent unknown. |
+| Xólotl story | Gods had to "go away" so the Sun could move. Xólotl hid as a maize plant, then a maguey, then became an axolotl in the water. Nobody dies. No god is painted; Xólotl appears as the Xolo dog. | Florentine Codex (via World History Encyclopedia and Wikipedia). The sources differ on who chased him and end with his death; a 3-year-old version leaves both out. |
+| "Axolotl = Wasser-Xólotl" | atl (water) + xolotl. | World History Encyclopedia. Other translations ("water dog", "water monster") exist. |
+| Xolo age | "more than 3,000 years" | Sources give 3,500, 5,500 or 7,000 years; the lowest safe figure is used. |
+| Vanilla pollinator | "Which bees do it is not settled." | 2024 studies doubt the popular *Melipona* story. |
+| Hammock | The word is Taíno (Caribbean); the Maya of Yucatán took it up and refined the weaving. | DLE / CICY. One popular source claims a Maya origin of the word; not used. |
+| Hipil | Still worn daily in many villages, in Mérida mostly for festivities. | Península (UNAM), Gaceta UNAM. |
+| Día de Muertos | Only on the parent cards of cempasúchil and monarch: an "Erinnerungsfest", petal paths, Mazahua belief about monarchs. No skulls in pictures or kid lines. | Spec §6.7: gentle; fuller seasonal event later. |
+| Maya numbers | Only as dots and bars on the pyramid terraces (1–9) and one line "a bar is five". | Spec puts full Maya numbers at the Sprout stage (5–6). |
+
+### Not verified / for the parent to check
+- Quetzal tail length: sources give 31 cm to 1 m; the card says "often up to about 65 cm, sometimes longer".
+- Monarch distance: 3,000–4,500 km depending on the start; the card gives the range.
+- Cacao drink with "Mais" and the "one bean = one tamal, 100 = a turkey" prices: one 16th-century document, quoted by Smithsonian.
+- Popol Vuh: people made of maize dough after mud and wood; Wikipedia summary only.
+- The es-MX wording ("milpa", "guajolote", "aguacatillo", "beneficiado" of vanilla) should be read by a native speaker.

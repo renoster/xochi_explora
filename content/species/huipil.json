@@ -1,0 +1,173 @@
+{
+  "id": "huipil",
+  "region": "maya",
+  "kind": "thing",
+  "habitats": [
+    "jungle"
+  ],
+  "status": "craft",
+  "names": {
+    "de": "Hipil (Maya-Kleid)",
+    "es": "Hipil yucateco",
+    "sci": "Huipil"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "sparkle"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist ein Hipil, ein Kleid der Maya-Frauen!",
+      "es": "¡Es un hipil, el vestido de las mujeres mayas!"
+    },
+    "hint": {
+      "de": "Hier ist ein weißes Kleid mit ganz vielen bunten Blumen!",
+      "es": "¡Aquí hay un vestido blanco con muchísimas flores de colores!"
+    },
+    "where": {
+      "de": "Wo ist der Hipil?",
+      "es": "¿Dónde está el hipil?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "huipil.fact.1",
+      "de": "Die Blumen darauf werden mit Nadel und Faden gestickt.",
+      "es": "Las flores se bordan con aguja e hilo."
+    },
+    {
+      "stage": 1,
+      "key": "huipil.fact.2",
+      "de": "Maya-Frauen tragen ihn schon sehr, sehr lange – und heute noch!",
+      "es": "¡Las mujeres mayas lo usan desde hace muchísimo tiempo, y todavía hoy!"
+    },
+    {
+      "stage": 1,
+      "key": "huipil.fact.3",
+      "de": "Er ist weiß und luftig, damit es nicht zu heiß wird.",
+      "es": "Es blanco y fresco para no tener tanto calor."
+    },
+    {
+      "stage": 1,
+      "key": "huipil.fact.4",
+      "de": "Zu Festen tanzt man darin!",
+      "es": "¡En las fiestas se baila con él!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "ein gerade geschnittenes Kleid, meist bis zum Knie oder länger",
+        "es": "vestido de corte recto, normalmente hasta la rodilla o más largo"
+      },
+      "status": {
+        "de": "Lebendige Tradition der Maya-Frauen auf der Halbinsel Yucatán",
+        "es": "Tradición viva de las mujeres mayas de la península de Yucatán"
+      }
+    },
+    "facts": [
+      {
+        "key": "huipil.parent.1",
+        "hook": {
+          "de": "Kreuzstich mit Maya-Namen.",
+          "es": "Punto de cruz con nombre maya."
+        },
+        "deeper": {
+          "de": "Die Blumen werden oft im Kreuzstich gestickt, auf Maya xokbil chuuy, „gezählter Faden\". Yucatán hat besonders viele verschiedene Stickarten. Ein festlicher Hipil kann viele Wochen Arbeit sein.",
+          "es": "Las flores muchas veces se bordan en punto de cruz, en maya xokbil chuuy, \"hilo contado\". Yucatán tiene muchísimos tipos de puntada. Un hipil de fiesta puede llevar muchas semanas de trabajo."
+        },
+        "connection": null
+      },
+      {
+        "key": "huipil.parent.2",
+        "hook": {
+          "de": "Hipil und Terno.",
+          "es": "Hipil y terno."
+        },
+        "deeper": {
+          "de": "Für große Feste gibt es den Terno: einen Unterrock (fustán), den Hipil und einen breiten bestickten Kragen (jubón). Darin tanzt man bei Vaquerías die Jarana, den Volkstanz Yucatáns.",
+          "es": "Para las grandes fiestas está el terno: fustán, hipil y jubón bordado. Con él se baila la jarana en las vaquerías, el baile tradicional de Yucatán."
+        },
+        "connection": null
+      },
+      {
+        "key": "huipil.parent.3",
+        "hook": {
+          "de": "Im Alltag seltener, bei Festen geliebt.",
+          "es": "Menos en el diario, muy querido en las fiestas."
+        },
+        "deeper": {
+          "de": "In Dörfern tragen ihn viele Frauen weiterhin täglich, in Städten wie Mérida heute meist zu besonderen Anlässen. Stickerinnen halten das Handwerk lebendig und geben es an Töchter und Enkelinnen weiter.",
+          "es": "En los pueblos muchas mujeres lo siguen usando a diario; en ciudades como Mérida, sobre todo en ocasiones especiales. Las bordadoras mantienen vivo el oficio y lo enseñan a hijas y nietas."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Welche Blumen würdest du auf dein Kleid sticken?",
+        "Was ziehst du an, wenn es ganz heiß ist?",
+        "Wer in deiner Familie kann nähen?"
+      ],
+      "es": [
+        "¿Qué flores bordarías en tu vestido?",
+        "¿Qué te pones cuando hace mucho calor?",
+        "¿Quién en tu familia sabe coser?"
+      ]
+    },
+    "realWorld": {
+      "de": "Auf ein weißes Blatt oder altes T-Shirt zusammen bunte Blumen malen – wie ein eigener Hipil.",
+      "es": "Pinten juntos flores de colores en una hoja blanca o una camiseta vieja, como su propio hipil."
+    }
+  },
+  "links": [
+    "haengematte",
+    "cempasuchil"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.gaceta.unam.mx/el-hipil/",
+        "title": "Gaceta UNAM – El hipil, la segunda piel de los mayas (pre-Hispanic roots, worn by Maya women of the peninsula, still today)",
+        "supports": [
+          "huipil.fact.2",
+          "huipil.fact.3",
+          "profile.status",
+          "huipil.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.posta.com.mx/yucatan/que-es-el-hipil-yucateco-y-que-significan-sus-bordados/vl2078189",
+        "title": "Posta – ¿Qué es el hipil yucateco y qué significan sus bordados? (white dress to the knee, xokbil chuuy cross-stitch, flowers, most stitch variety in Mexico)",
+        "supports": [
+          "huipil.fact.1",
+          "profile.size",
+          "huipil.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.posta.com.mx/yucatan/cuales-son-las-partes-del-terno-yucateco/vl2174065",
+        "title": "Posta – ¿Cuáles son las partes del terno yucateco? (fustán, hipil, jubón; worn for jarana at vaquerías)",
+        "supports": [
+          "huipil.fact.4",
+          "huipil.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.revistas.unam.mx/index.php/peninsula/article/view/44465",
+        "title": "Península (UNAM) – Hipiles yucatecos, flores multicolores: estética e identidad sociocultural (daily use lost in Mérida, kept in villages and for festivities)",
+        "supports": [
+          "huipil.parent.3"
+        ]
+      }
+    ]
+  }
+}

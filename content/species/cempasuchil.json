@@ -1,0 +1,176 @@
+{
+  "id": "cempasuchil",
+  "region": "maya",
+  "kind": "plant",
+  "habitats": [
+    "forest"
+  ],
+  "status": "native",
+  "names": {
+    "de": "Cempasúchil (Studentenblume)",
+    "es": "Cempasúchil",
+    "sci": "Tagetes erecta"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "sway"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist die Cempasúchil-Blume!",
+      "es": "¡Es la flor de cempasúchil!"
+    },
+    "hint": {
+      "de": "Hier leuchten runde orange Blumen wie kleine Sonnen!",
+      "es": "¡Aquí brillan flores redondas y naranjas como solecitos!"
+    },
+    "where": {
+      "de": "Wo ist die Cempasúchil?",
+      "es": "¿Dónde está el cempasúchil?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "cempasuchil.fact.1",
+      "de": "Ihre Blüten leuchten orange wie die Sonne.",
+      "es": "Sus flores brillan naranjas como el sol."
+    },
+    {
+      "stage": 1,
+      "key": "cempasuchil.fact.2",
+      "de": "Im Herbst schmücken die Familien in Mexiko damit alles.",
+      "es": "En otoño las familias en México adornan todo con ellas."
+    },
+    {
+      "stage": 1,
+      "key": "cempasuchil.fact.3",
+      "de": "Mit ihren Blüten denkt man an die Menschen, die man lieb hat.",
+      "es": "Con sus flores se recuerda a las personas que queremos."
+    },
+    {
+      "stage": 1,
+      "key": "cempasuchil.fact.4",
+      "de": "Sie riecht ganz stark!",
+      "es": "¡Huele muy fuerte!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Pflanze 0,5–1 m hoch, Blüten bis etwa 10 cm breit",
+        "es": "planta de 0.5–1 m de alto, flores de hasta unos 10 cm"
+      },
+      "status": {
+        "de": "Heimisch in Mexiko und Mittelamerika, in Mexiko viel angebaut",
+        "es": "Nativa de México y Centroamérica; en México se cultiva mucho"
+      }
+    },
+    "facts": [
+      {
+        "key": "cempasuchil.parent.1",
+        "hook": {
+          "de": "„Zwanzig Blumen\".",
+          "es": "\"Veinte flores\"."
+        },
+        "deeper": {
+          "de": "Der Name kommt aus Nahuatl: cempohualxochitl, von cempohualli (zwanzig) und xochitl (Blume) – wegen der vielen Blütenblätter, oder im Sinn von „viele Blumen\". In Xochis Namen steckt dasselbe Wort xochitl.",
+          "es": "El nombre viene del náhuatl cempohualxóchitl, de cempohualli (veinte) y xóchitl (flor), por sus muchos pétalos, o en el sentido de \"muchas flores\". En el nombre de Xochi está la misma palabra xóchitl."
+        },
+        "connection": null
+      },
+      {
+        "key": "cempasuchil.parent.2",
+        "hook": {
+          "de": "Wegweiser für den Día de Muertos.",
+          "es": "Guía para el Día de Muertos."
+        },
+        "deeper": {
+          "de": "Ende Oktober und Anfang November bauen Familien Ofrendas, kleine Altäre mit Fotos, Essen und Kerzen für ihre Verstorbenen. Aus den Blütenblättern legt man Wege, die nach dem Glauben mit Farbe und Duft den Seelen den Weg nach Hause zeigen. Es ist ein Fest des Erinnerns – oft fröhlich, mit Musik und Familie.",
+          "es": "A finales de octubre y principios de noviembre, las familias ponen ofrendas con fotos, comida y velas para sus difuntos. Con los pétalos se hacen caminos que, según la tradición, guían con su color y aroma a las almas de regreso a casa. Es una fiesta para recordar, muchas veces alegre, con música y familia."
+        },
+        "connection": {
+          "de": "Zur selben Zeit kommen die Monarchfalter in Mexiko an.",
+          "es": "Al mismo tiempo llegan las mariposas monarca a México."
+        }
+      },
+      {
+        "key": "cempasuchil.parent.3",
+        "hook": {
+          "de": "Eine alte Pflanze der Azteken.",
+          "es": "Una planta antigua de los aztecas."
+        },
+        "deeper": {
+          "de": "Der Florentiner Codex aus dem 16. Jahrhundert beschreibt mehrere Tagetes-Arten, die die Nahua kannten und nutzten. Die Blüten färben heute auch Hühnerfutter, damit Eidotter gelber werden.",
+          "es": "El Códice Florentino del siglo XVI describe varias especies de Tagetes que los nahuas conocían y usaban. Hoy las flores también se usan en el alimento de las gallinas para que las yemas salgan más amarillas."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "An wen denkst du gern?",
+        "Was ist auch so orange wie diese Blume?",
+        "Wie riecht eine Blume für dich?"
+      ],
+      "es": [
+        "¿En quién te gusta pensar?",
+        "¿Qué otra cosa es naranja como esta flor?",
+        "¿A qué te huele una flor?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Herbst ein kleines Erinnerungsbild malen: mit orangen Blumen und einem Menschen, an den ihr zusammen denkt.",
+      "es": "En otoño dibujen juntos un recuerdo: con flores naranjas y alguien en quien piensen."
+    }
+  },
+  "links": [
+    "monarchfalter"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://enciclovida.mx/especies/180679.pdf",
+        "title": "CONABIO Enciclovida – Tagetes erecta (origin Mexico and Central America, cempohualxochitl = cempohualli 20 + xochitl flower, flor de muerto)",
+        "supports": [
+          "cempasuchil.fact.1",
+          "cempasuchil.fact.4",
+          "profile.size",
+          "profile.status",
+          "cempasuchil.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.excelsior.com.mx/nacional/cempasuchil-flor-dorada-que-enlaza-dia-muertos-mexicano-con-india",
+        "title": "Excélsior – Cempasúchil, la flor dorada del Día de Muertos (petal paths guide the souls by colour and scent)",
+        "supports": [
+          "cempasuchil.fact.2",
+          "cempasuchil.fact.3",
+          "cempasuchil.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.sopitas.com/noticias/cempasuchil-mexico-historia-flor-muertos-historia-planta-tagetes/",
+        "title": "Sopitas – Historia del cempasúchil (Florentine Codex lists Tagetes species known to the Nahua; uses)",
+        "supports": [
+          "cempasuchil.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.nmas.com.mx/sociedad/para-que-sirve-cempasuchil-usos-poco-conocidos-flor-dia-muertos/",
+        "title": "N+ – Usos poco conocidos del cempasúchil (\"veinte flores\" o \"varias flores\"; pigment in poultry feed)",
+        "supports": [
+          "cempasuchil.parent.1",
+          "cempasuchil.parent.3"
+        ]
+      }
+    ]
+  }
+}

@@ -30,8 +30,8 @@ export interface ParentFact {
 export interface Species {
   id: string;
   region: string;
-  /** 'body': the Sun, a planet or the Moon (Weltall). */
-  kind: 'animal' | 'plant' | 'body';
+  /** 'body': the Sun, a planet or the Moon (Weltall). 'thing': something people made (Maya & Azteken: the pyramid, the hammock, the hipil). */
+  kind: 'animal' | 'plant' | 'body' | 'thing';
   habitats: string[];
   /** Homes for the sorting game, when the habitat mapping alone would be wrong or missing. */
   sortHomes?: Home[];

@@ -12,6 +12,10 @@
   import SizeGame from './games/SizeGame.svelte';
   import DayNight from './games/DayNight.svelte';
   import Continents from './games/Continents.svelte';
+  import WordGame from './games/WordGame.svelte';
+  import CacaoGame from './games/CacaoGame.svelte';
+  import PyramidGame from './games/PyramidGame.svelte';
+  import mayaLines from '../content/lines/maya.json';
   import contLines from '../content/lines/continents.json';
   import spaceLines from '../content/lines/space.json';
   import { storyOfRegion } from './games/stories';
@@ -45,6 +49,9 @@
     | { name: 'size'; id: string }
     | { name: 'daynight'; id: string }
     | { name: 'continents'; id: string }
+    | { name: 'words'; id: string }
+    | { name: 'cacao'; id: string }
+    | { name: 'pyramid'; id: string }
     | { name: 'goodbye' }
     | { name: 'journal'; back: Screen };
 
@@ -64,7 +71,7 @@
   let intro: Promise<boolean> = $state.raw(Promise.resolve(true));
 
   const region = $derived(
-    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight' || screen.name === 'continents'
+    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight' || screen.name === 'continents' || screen.name === 'words' || screen.name === 'cacao' || screen.name === 'pyramid'
       ? regionById(screen.id) : undefined
   );
   const foundTotal = $derived(Object.keys(progress.found).length);
@@ -185,10 +192,20 @@
     go({ name: 'continents', id: screen.id }, lines('continents.intro', contLines.intro));
   }
 
+  // Maya & Azteken: "Wörter von früher", "Vom Kakao zum Getränk", "Pyramide bauen".
+  function openMaya(name: 'words' | 'cacao' | 'pyramid') {
+    if (screen.name !== 'region') return;
+    void playSfx('pop');
+    const id = screen.id;
+    if (name === 'words') go({ name: 'words', id }, lines('maya.wordIntro', mayaLines.wordIntro));
+    else if (name === 'cacao') go({ name: 'cacao', id }, lines('maya.cacaoIntro', mayaLines.cacaoIntro));
+    else go({ name: 'pyramid', id }, lines('maya.pyIntro', mayaLines.pyIntro));
+  }
+
   function back() {
     void playSfx('pop');
     if (screen.name === 'journal') go(screen.back);
-    else if (screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight' || screen.name === 'continents') go({ name: 'region', id: screen.id });
+    else if (screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight' || screen.name === 'continents' || screen.name === 'words' || screen.name === 'cacao' || screen.name === 'pyramid') go({ name: 'region', id: screen.id });
     else go({ name: 'map' });
   }
 
@@ -205,7 +222,7 @@
     {#if screen.name === 'map'}
       <WorldMap paused={parentOpen} {intro} onpick={(id, p) => go({ name: 'region', id }, p)} />
     {:else if screen.name === 'region' && region}
-      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} onsound={openSound} onsort={openSort} ondig={openDig} onstory={openStory} onsize={openSize} ondaynight={openDayNight} oncontinents={openContinents} />
+      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} onsound={openSound} onsort={openSort} ondig={openDig} onstory={openStory} onsize={openSize} ondaynight={openDayNight} oncontinents={openContinents} onmaya={openMaya} />
     {:else if screen.name === 'find' && region}
       <FindIt {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'puzzle' && region}
@@ -222,6 +239,12 @@
       <DayNight paused={parentOpen} {intro} />
     {:else if screen.name === 'continents' && region}
       <Continents paused={parentOpen} {intro} onback={back} />
+    {:else if screen.name === 'words' && region}
+      <WordGame paused={parentOpen} {intro} onback={back} />
+    {:else if screen.name === 'cacao' && region}
+      <CacaoGame paused={parentOpen} {intro} onback={back} />
+    {:else if screen.name === 'pyramid' && region}
+      <PyramidGame paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'dig' && region}
       <Dig {region} paused={parentOpen} {intro} onback={back} />
     {:else if screen.name === 'goodbye'}

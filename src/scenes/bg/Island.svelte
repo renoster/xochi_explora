@@ -95,6 +95,30 @@
     </g>
     <circle cx="200" cy="70" r="18" fill="#3d8fd1" />
     <path d="M190 62 q8 -4 12 4 q-4 8 -10 6 Z M204 74 q6 -2 8 4 q-4 6 -8 2 Z" fill="#6fbf5a" />
+  {:else if id === 'maya'}
+    <!-- Yucatán: the stepped pyramid with its stairs, a maize plant and a cacao tree -->
+    <ellipse cx="150" cy="166" rx="128" ry="34" fill="#a9cf73" />
+    <ellipse cx="150" cy="160" rx="104" ry="24" fill="#8fbf5a" />
+    <g transform="translate(150 162)" stroke="#6b5a3a" stroke-width="2">
+      {#each [0, 1, 2, 3, 4, 5, 6, 7, 8] as i (i)}
+        <rect x={-60 + i * 5.5} y={-12 - i * 12} width={120 - i * 11} height="12" fill={i % 2 ? '#d6c9a4' : '#c9bb93'} />
+      {/each}
+      <rect x="-14" y="-130" width="28" height="22" fill="#bfae86" />
+      <rect x="-5" y="-122" width="10" height="14" fill="#5a4a33" stroke="none" />
+      <rect x="-9" y="-108" width="18" height="108" fill="#d9ccaa" />
+    </g>
+    <!-- maize -->
+    <g transform="translate(58 172)">
+      <path d="M0 0 V-74" stroke="#4f8f3a" stroke-width="5" />
+      <path d="M0 -20 q-24 -6 -30 -26 M0 -36 q22 -8 26 -30 M0 -52 q-18 -8 -20 -26" stroke="#5fa040" stroke-width="5" fill="none" stroke-linecap="round" />
+      <ellipse cx="6" cy="-44" rx="5" ry="12" fill="#e8c24a" />
+    </g>
+    <!-- cacao tree with pods on the trunk -->
+    <g transform="translate(250 172)">
+      <rect x="-5" y="-60" width="10" height="60" fill="#7a5232" />
+      <ellipse cx="0" cy="-74" rx="30" ry="22" fill="#3f8a45" />
+      <ellipse cx="-8" cy="-30" rx="6" ry="10" fill="#e98a2c" /><ellipse cx="9" cy="-44" rx="6" ry="10" fill="#d8b23a" />
+    </g>
   {/if}
   {#if sleeping}
     <g class="clouds" fill="#fff">

@@ -5,7 +5,8 @@
   import { settings } from '../core/settings.svelte';
 
   let { name, emoji }: { name: string; emoji: string } = $props();
-  const icons = ui.icons as Record<string, string>;
+  // pics: the bigger game pictures (Maya word and cacao games), looked up the same way
+  const icons = { ...(ui as { pics?: Record<string, string> }).pics, ...(ui.icons as Record<string, string>) };
   const painted = $derived(settings.artStyle === 'painted');
   /** Hand-drawn ink pictures: arrows, the pointing hand and the puzzle piece (SDXL cannot paint those well). */
   const ink: Record<string, string> = {

@@ -1,0 +1,169 @@
+{
+  "id": "haengematte",
+  "region": "maya",
+  "kind": "thing",
+  "habitats": [
+    "jungle"
+  ],
+  "status": "craft",
+  "names": {
+    "de": "Hängematte aus Yucatán",
+    "es": "Hamaca yucateca",
+    "sci": "Hamaca"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "whoosh"
+  },
+  "anim": [
+    "sway"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist eine Hängematte aus Yucatán!",
+      "es": "¡Es una hamaca yucateca!"
+    },
+    "hint": {
+      "de": "Hier hängt ein buntes Netz zum Schaukeln und Schlafen!",
+      "es": "¡Aquí cuelga una red de colores para mecerse y dormir!"
+    },
+    "where": {
+      "de": "Wo ist die Hängematte?",
+      "es": "¿Dónde está la hamaca?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "haengematte.fact.1",
+      "de": "In Yucatán schlafen viele Menschen in Hängematten statt im Bett.",
+      "es": "En Yucatán mucha gente duerme en hamaca en vez de cama."
+    },
+    {
+      "stage": 1,
+      "key": "haengematte.fact.2",
+      "de": "In der Hängematte ist es schön kühl, wenn es heiß ist.",
+      "es": "En la hamaca se está fresquito cuando hace calor."
+    },
+    {
+      "stage": 1,
+      "key": "haengematte.fact.3",
+      "de": "Sie wird von Hand aus ganz vielen Fäden geknüpft.",
+      "es": "Se teje a mano con muchísimos hilos."
+    },
+    {
+      "stage": 1,
+      "key": "haengematte.fact.4",
+      "de": "Man legt sich schräg hinein, dann ist sie ganz bequem.",
+      "es": "Uno se acuesta en diagonal y así es muy cómoda."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Eine Familienhängematte kann über 3 m lang sein und aus vielen hundert Metern Faden bestehen",
+        "es": "una hamaca matrimonial puede medir más de 3 m y llevar cientos de metros de hilo"
+      },
+      "status": {
+        "de": "Lebendiges Handwerk; Zentren sind z. B. Tixkokob, Chumayel und Teabo in Yucatán",
+        "es": "Artesanía viva; se teje por ejemplo en Tixkokob, Chumayel y Teabo, Yucatán"
+      }
+    },
+    "facts": [
+      {
+        "key": "haengematte.parent.1",
+        "hook": {
+          "de": "Das Wort kommt aus der Karibik.",
+          "es": "La palabra viene del Caribe."
+        },
+        "deeper": {
+          "de": "„Hamaca\" stammt aus der Sprache der Taíno auf den karibischen Inseln. Die Maya Yucatáns haben die Hängematte übernommen und die Webkunst weiterentwickelt – heute gelten Hängematten aus Yucatán als besonders fein.",
+          "es": "\"Hamaca\" viene de la lengua taína de las islas del Caribe. Los mayas de Yucatán la adoptaron y desarrollaron su tejido; hoy las hamacas yucatecas tienen fama de ser especialmente finas."
+        },
+        "connection": null
+      },
+      {
+        "key": "haengematte.parent.2",
+        "hook": {
+          "de": "Schlafen wie die Großeltern.",
+          "es": "Dormir como los abuelos."
+        },
+        "deeper": {
+          "de": "In vielen Häusern in Yucatán gibt es Haken in den Wänden, an denen abends die Hängematten aufgehängt werden. Bei Hitze und Feuchtigkeit ist das luftiger als ein Bett – und tagsüber ist das Zimmer wieder frei.",
+          "es": "En muchas casas de Yucatán hay ganchos en las paredes donde se cuelgan las hamacas en la noche. Con el calor y la humedad es más fresco que una cama, y en el día el cuarto queda libre."
+        },
+        "connection": null
+      },
+      {
+        "key": "haengematte.parent.3",
+        "hook": {
+          "de": "Schräg liegen ist richtig.",
+          "es": "Acostarse en diagonal es lo correcto."
+        },
+        "deeper": {
+          "de": "In einer Yucatán-Hängematte liegt man nicht längs wie in einer Banane, sondern schräg. So liegt man fast flach, und der Rücken bleibt gerade.",
+          "es": "En una hamaca yucateca no se acuesta uno a lo largo, como plátano, sino en diagonal. Así queda casi plano y la espalda derecha."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wo würdest du deine Hängematte aufhängen?",
+        "Wer schaukelt dich am liebsten?",
+        "Welche Farben hätte deine Hängematte?"
+      ],
+      "es": [
+        "¿Dónde colgarías tu hamaca?",
+        "¿Quién te mece más bonito?",
+        "¿De qué colores sería tu hamaca?"
+      ]
+    },
+    "realWorld": {
+      "de": "Ein großes Tuch an zwei Ecken halten und das Kuscheltier darin sanft schaukeln.",
+      "es": "Sostengan una tela grande de las puntas y mezan suavemente a un peluche."
+    }
+  },
+  "links": [
+    "huipil"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.cicy.mx/documentos/CICY/Sitios/Biodiversidad/pdfs/Cap2/04%20El%20heneque,%20la%20hamaca%20y%20el%20habitat.pdf",
+        "title": "CICY – El henequén, la hamaca y el hábitat (the word hamaca is Taíno, adopted and woven in Yucatán, sleeping in hammocks)",
+        "supports": [
+          "haengematte.fact.1",
+          "haengematte.fact.3",
+          "haengematte.parent.1",
+          "haengematte.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.posta.com.mx/mexico/por-que-en-yucatan-se-duerme-en-hamaca/vl1553531",
+        "title": "Posta – ¿Por qué en Yucatán se duerme en hamaca? (cooler in the heat and humidity, daily life; Tixkokob, Chumayel, Teabo)",
+        "supports": [
+          "haengematte.fact.1",
+          "haengematte.fact.2",
+          "profile.status",
+          "haengematte.parent.2"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Hammock",
+        "title": "Wikipedia – Hammock (Taíno origin of the word, Yucatán hammocks, lying diagonally, size)",
+        "supports": [
+          "haengematte.fact.3",
+          "haengematte.fact.4",
+          "profile.size",
+          "haengematte.parent.1",
+          "haengematte.parent.3"
+        ]
+      }
+    ]
+  }
+}

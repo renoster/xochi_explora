@@ -11,8 +11,11 @@ const hasText = (t: unknown) => typeof t === 'string' && t.trim().length > 1;
 const bi = (b: any) => hasText(b?.de) && hasText(b?.es);
 
 describe('species files', () => {
-  it('has the 65 species: 42 nature (14 per region), 8 dinosaurs, the Sun, 8 planets and the Moon, and 5 Erdteile animals', () => {
-    expect(all).toHaveLength(65);
+  it('has the 75 species: 42 nature (14 per region), 8 dinosaurs, the Sun, 8 planets and the Moon, 5 Erdteile animals and 10 things of the Maya & Azteken', () => {
+    expect(all).toHaveLength(75);
+    expect(all.filter((s) => s.region === 'maya').map((s) => s.id).sort()).toEqual(
+      ['cempasuchil', 'haengematte', 'huipil', 'kakao', 'mais', 'monarchfalter', 'pyramide', 'quetzal', 'vanille', 'xolo']
+    );
     expect(all.filter((s) => s.region === 'welt').map((s) => s.id).sort()).toEqual(['faultier', 'giraffe', 'kaenguru', 'kaiserpinguin', 'panda']);
     expect(all.filter((s) => s.region === 'dinos')).toHaveLength(8);
     expect(all.filter((s) => s.region === 'weltall').map((s) => s.id).sort()).toEqual(
@@ -96,9 +99,9 @@ describe('credits', () => {
 });
 
 describe('regions', () => {
-  it('there are five islands and the Welt of the Erdteile game, in order, all playable, the islands with their lines', () => {
-    expect(regions.map((r) => r.id)).toEqual(['oberbayern', 'cancun', 'loscabos', 'dinos', 'weltall', 'welt']);
-    expect(regions.map((r) => r.order)).toEqual([1, 2, 3, 4, 5, 6]);
+  it('there are six islands and the Welt of the Erdteile game, in order, all playable, the islands with their lines', () => {
+    expect(regions.map((r) => r.id)).toEqual(['oberbayern', 'cancun', 'loscabos', 'dinos', 'weltall', 'maya', 'welt']);
+    expect(regions.map((r) => r.order)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(regions.filter((r) => r.onGlobe).map((r) => r.id)).toEqual(['welt']);
     for (const r of regions) {
       expect(isPlayable(r), r.id).toBe(true);
@@ -128,7 +131,7 @@ describe('regions', () => {
 
 describe('games built from the content', () => {
   it('"Wer wohnt wo?" has at least 2 homes and 5 animals in every region that plays it (not the Weltall)', () => {
-    expect(regions.filter((r) => r.sort === 'none').map((r) => r.id)).toEqual(['weltall', 'welt']);
+    expect(regions.filter((r) => r.sort === 'none').map((r) => r.id)).toEqual(['weltall', 'maya', 'welt']);
     for (const r of regions.filter((x) => x.sort !== 'none')) {
       const { pool, homes } = sortingOf(r.id);
       expect(homes.length, r.id).toBeGreaterThanOrEqual(2);

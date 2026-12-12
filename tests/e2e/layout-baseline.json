@@ -1,34 +1,40 @@
 {
  "map": {
   "button.island-btn[Oberbayern]#1": [
-   779,
+   850,
    33,
-   319,
-   375
+   283,
+   339
   ],
   "button.island-btn[Cancún]#1": [
-   389,
+   590,
    353,
-   319,
-   375
+   283,
+   339
   ],
   "button.island-btn[Los Cabos]#1": [
-   59,
-   74,
-   319,
-   375
+   35,
+   41,
+   283,
+   339
   ],
   "button.island-btn[Dino-Zeit]#1": [
-   791,
-   424,
-   319,
-   375
+   885,
+   408,
+   283,
+   339
   ],
   "button.island-btn[Weltall]#1": [
-   425,
-   0,
-   319,
-   375
+   448,
+   -2,
+   283,
+   339
+  ],
+  "button.island-btn[Maya & Azteken]#1": [
+   283,
+   377,
+   283,
+   339
   ],
   "button.bubble[Xochi]#1": [
    35,
@@ -867,6 +873,174 @@
    52
   ]
  },
+ "scene-maya": {
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   600,
+   307,
+   212
+  ],
+  "button.game-btn.paper-btn.puzzle[Puzzle / Rompe]#1": [
+   400,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.story[Geschichte / H]#1": [
+   510,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.sound[Hörspiel / Jue]#1": [
+   620,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.words[Wörter von frü]#1": [
+   730,
+   16,
+   96,
+   96
+  ],
+  "button.cacao.game-btn.paper-btn[Vom Kakao zum ]#1": [
+   840,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.pyramid[Pyramide bauen]#1": [
+   950,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
+   1060,
+   16,
+   96,
+   96
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.journal.nav-btn.paper-btn[Forschertagebu]#1": [
+   128,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "find-maya-ask": {
+  "div.dots#1": [
+   495,
+   25,
+   190,
+   50
+  ],
+  "div.cards#1": [
+   83,
+   273,
+   1015,
+   307
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   649,
+   236,
+   163
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ],
+  "button.card#1": [
+   83,
+   273,
+   307,
+   307
+  ],
+  "button.card#2": [
+   437,
+   273,
+   307,
+   307
+  ],
+  "button.card#3": [
+   791,
+   273,
+   307,
+   307
+  ]
+ },
+ "find-maya-done": {
+  "div.dots#1": [
+   495,
+   25,
+   190,
+   50
+  ],
+  "div.big-stars#1": [
+   319,
+   223,
+   541,
+   221
+  ],
+  "div.#1": [
+   440,
+   477,
+   299,
+   120
+  ],
+  "button.paper-btn.round-btn[Nochmal / Otra]#1": [
+   440,
+   477,
+   120,
+   120
+  ],
+  "button.paper-btn.round-btn[Zurück / Regre]#1": [
+   619,
+   477,
+   120,
+   120
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   649,
+   236,
+   163
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
  "sound-oberbayern-ask": {
   "div.dots#1": [
    515,
@@ -1100,6 +1274,100 @@
   ]
  },
  "sound-loscabos-done": {
+  "div.dots#1": [
+   515,
+   25,
+   150,
+   50
+  ],
+  "div.big-stars#1": [
+   410,
+   223,
+   361,
+   221
+  ],
+  "div.#1": [
+   441,
+   477,
+   299,
+   120
+  ],
+  "button.paper-btn.round-btn[Nochmal / Otra]#1": [
+   441,
+   477,
+   120,
+   120
+  ],
+  "button.paper-btn.round-btn[Zurück / Regre]#1": [
+   620,
+   477,
+   120,
+   120
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   649,
+   236,
+   163
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "sound-maya-ask": {
+  "div.dots#1": [
+   515,
+   25,
+   150,
+   50
+  ],
+  "div.cards#1": [
+   248,
+   375,
+   684,
+   307
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   649,
+   236,
+   163
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ],
+  "button.card#1": [
+   248,
+   375,
+   307,
+   307
+  ],
+  "button.card#2": [
+   625,
+   375,
+   307,
+   307
+  ]
+ },
+ "sound-maya-done": {
   "div.dots#1": [
    515,
    25,
@@ -1967,10 +2235,300 @@
    52
   ]
  },
+ "scene-maya-games": {
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   600,
+   307,
+   212
+  ],
+  "button.game-btn.paper-btn.puzzle[Puzzle / Rompe]#1": [
+   400,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.story[Geschichte / H]#1": [
+   510,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.sound[Hörspiel / Jue]#1": [
+   620,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.words[Wörter von frü]#1": [
+   730,
+   16,
+   96,
+   96
+  ],
+  "button.cacao.game-btn.paper-btn[Vom Kakao zum ]#1": [
+   840,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn.pyramid[Pyramide bauen]#1": [
+   950,
+   16,
+   96,
+   96
+  ],
+  "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
+   1060,
+   16,
+   97,
+   97
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.journal.nav-btn.paper-btn[Forschertagebu]#1": [
+   128,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "words-ask": {
+  "div.dots#1": [
+   0,
+   25,
+   1180,
+   50
+  ],
+  "div.cards#1": [
+   244,
+   259,
+   691,
+   351
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   649,
+   236,
+   163
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ],
+  "button.card#1": [
+   244,
+   259,
+   328,
+   351
+  ],
+  "button.card#2": [
+   608,
+   259,
+   328,
+   351
+  ]
+ },
+ "words-done": {
+  "div.dots#1": [
+   0,
+   25,
+   1180,
+   50
+  ],
+  "div.#1": [
+   435,
+   444,
+   311,
+   120
+  ],
+  "button.paper-btn.round-btn[Nochmal / Otra]#1": [
+   435,
+   444,
+   120,
+   120
+  ],
+  "button.paper-btn.round-btn[Zurück / Regre]#1": [
+   625,
+   444,
+   120,
+   120
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   649,
+   236,
+   163
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "cacao-order": {
+  "div.dots#1": [
+   0,
+   25,
+   1180,
+   50
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   665,
+   212,
+   147
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ],
+  "button.card#1": [
+   298,
+   577,
+   177,
+   177
+  ],
+  "button.card#2": [
+   504,
+   577,
+   177,
+   177
+  ],
+  "button.card#3": [
+   711,
+   577,
+   177,
+   177
+  ],
+  "button.card#4": [
+   917,
+   577,
+   177,
+   177
+  ]
+ },
+ "cacao-pour": {
+  "div.dots#1": [
+   0,
+   25,
+   1180,
+   50
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   665,
+   212,
+   147
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "pyramid-build": {
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   665,
+   212,
+   147
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "pyramid-done": {
+  "div.#1": [
+   0,
+   25,
+   1180,
+   110
+  ],
+  "button.paper-btn.round-btn[Nochmal / Otra]#1": [
+   451,
+   25,
+   110,
+   110
+  ],
+  "button.paper-btn.round-btn[Zurück / Regre]#1": [
+   620,
+   25,
+   110,
+   110
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   24,
+   665,
+   212,
+   147
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
  "goodbye": {
   "div.bubble#1": [
    389,
-   150,
+   149,
    401,
    401
   ],

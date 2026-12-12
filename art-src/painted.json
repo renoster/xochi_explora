@@ -415,6 +415,61 @@
           "scale": 1
         }
       }
+    },
+    "maya": {
+      "src": "D:/AI/xochi/out/my-scene-hires-1.png",
+      "place": {
+        "pyramide": {
+          "x": 815,
+          "y": 598,
+          "scale": 1
+        },
+        "quetzal": {
+          "x": 330,
+          "y": 560,
+          "scale": 1
+        },
+        "monarchfalter": {
+          "x": 640,
+          "y": 250,
+          "scale": 1
+        },
+        "vanille": {
+          "x": 1370,
+          "y": 640,
+          "scale": 1
+        },
+        "kakao": {
+          "x": 1230,
+          "y": 830,
+          "scale": 1
+        },
+        "mais": {
+          "x": 620,
+          "y": 770,
+          "scale": 1
+        },
+        "haengematte": {
+          "x": 330,
+          "y": 770,
+          "scale": 1
+        },
+        "huipil": {
+          "x": 820,
+          "y": 735,
+          "scale": 1
+        },
+        "xolo": {
+          "x": 1010,
+          "y": 810,
+          "scale": 1
+        },
+        "cempasuchil": {
+          "x": 580,
+          "y": 905,
+          "scale": 1
+        }
+      }
     }
   },
   "species": {
@@ -794,6 +849,66 @@
     "kaiserpinguin": {
       "src": "D:/AI/xochi/out/wd-kaiserpinguin-44-cutout.png",
       "height": 150,
+      "drawn": true
+    },
+    "pyramide": {
+      "src": "D:/AI/xochi/out/my-pyramide-33-cutout.png",
+      "height": 360,
+      "sink": 6,
+      "drawn": true
+    },
+    "quetzal": {
+      "src": "D:/AI/xochi/out/my-quetzal-66-cutout.png",
+      "height": 270,
+      "drawn": true
+    },
+    "monarchfalter": {
+      "src": "D:/AI/xochi/out/my-monarch-22-cutout.png",
+      "height": 90,
+      "center": true,
+      "drawn": true
+    },
+    "vanille": {
+      "src": "D:/AI/xochi/out/my-vanille-66-cutout.png",
+      "height": 230,
+      "sink": 6,
+      "drawn": true
+    },
+    "kakao": {
+      "src": "D:/AI/xochi/out/my-kakao-66-cutout.png",
+      "height": 300,
+      "sink": 8,
+      "drawn": true
+    },
+    "mais": {
+      "src": "D:/AI/xochi/out/my-mais-33-one.png",
+      "height": 270,
+      "sink": 6,
+      "drawn": true
+    },
+    "haengematte": {
+      "src": "D:/AI/xochi/out/my-haengematte-66-cutout.png",
+      "height": 150,
+      "sink": 4,
+      "shadow": true,
+      "drawn": true
+    },
+    "huipil": {
+      "src": "D:/AI/xochi/out/my-huipil-55-cutout.png",
+      "height": 130,
+      "drawn": true
+    },
+    "xolo": {
+      "src": "D:/AI/xochi/out/my-xolo-22-cutout.png",
+      "height": 150,
+      "sink": 4,
+      "shadow": true,
+      "drawn": true
+    },
+    "cempasuchil": {
+      "src": "D:/AI/xochi/out/my-cempasuchil-22-cutout.png",
+      "height": 130,
+      "sink": 6,
       "drawn": true
     }
   }

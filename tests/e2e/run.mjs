@@ -131,7 +131,7 @@ async function layoutProblems(name) {
 
 // =====================================================================================================
 group('Start und Karte');
-test('Der Startbildschirm erscheint und führt zur Karte mit 5 Inseln', async () => {
+test('Der Startbildschirm erscheint und führt zur Karte mit 6 Inseln', async () => {
   await toMap();
   await snap('map');
   const labels = await page.eval("[...document.querySelectorAll('.island-btn')].map(b=>b.getAttribute('aria-label'))");
@@ -614,6 +614,105 @@ test('Familienflug: München → Cancún mit dem Wal, weiter nach Los Cabos, zur
   await press('.flight .back .round-btn');
   await page.waitFor("!document.querySelector('.flight') && !!document.querySelector('.continents .stage')", 5000, 'back to the Earth');
 }, { timeout: 300000 });
+
+group('Maya & Azteken');
+const TAP = `${PE}window.tap=(sel)=>{const e=document.querySelector(sel);if(!e)return 0;const r=e.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;pe(e,'pointerdown',x,y);pe(e,'pointerup',x,y);return 1};`;
+test('Wörter von früher: sechs Nahuatl-Wörter (eins erst falsch), dann alle Wörter auf einen Blick', async () => {
+  await toRegion('maya', { found: all('maya'), settings: { adaptive: false } });
+  await snap('scene-maya-games');
+  await press('.game-btn.words');
+  await page.waitFor("document.querySelector('.game')?.dataset.target", 15000, 'first word');
+  await snap('words-ask');
+  await shot('maya-words-ask');
+  let wrongDone = false;
+  for (let k = 0; k < 6; k++) {
+    await page.waitFor("document.querySelector('.game')?.dataset.phase === 'ask' && document.querySelector('.game').dataset.target", 20000, `word ${k + 1}`);
+    const target = await page.eval("document.querySelector('.game').dataset.target");
+    if (!wrongDone) {
+      await page.eval(`[...document.querySelectorAll('.card[data-word]')].find(c=>c.dataset.word!=='${target}').click()`);
+      await sleep(500);
+      if ((await dots()) !== 0) throw new Error('a wrong picture counted');
+      wrongDone = true;
+    }
+    await page.eval(`document.querySelector('.card[data-word="${target}"]').click()`);
+    await page.waitFor(`document.querySelectorAll('.dots i.on').length === ${k + 1}`, 15000, `star ${k + 1}`);
+  }
+  await page.waitFor("!!document.querySelector('.done')", 30000, 'end');
+  const words = await page.eval("[...document.querySelectorAll('.done .words span')].map(s=>s.textContent).join(', ')");
+  if (!words.includes('ahuacatl') || !words.includes('axolotl')) throw new Error('words: ' + words);
+  await snap('words-done');
+  await shot('maya-words');
+  return words;
+}, { timeout: 180000 });
+test('Vom Kakao zum Getränk: ein Bild zu früh fliegt zurück, vier Bilder in die Reihe, dann dreimal schäumen', async () => {
+  await toRegion('maya', { found: all('maya') });
+  await press('.game-btn.cacao');
+  await page.waitFor("document.querySelectorAll('.card[data-step]').length === 4", 15000, 'four pictures');
+  await page.eval(TAP);
+  await snap('cacao-order');
+  await page.waitFor("document.querySelector('.game').dataset.busy === 'false'", 15000, 'ready');
+  await page.eval("tap('.card[data-step=\"drink\"]')");
+  await sleep(500);
+  if ((await page.eval("document.querySelector('.game').dataset.placed")) !== '0') throw new Error('the drink was accepted first');
+  for (const [i, step] of ['tree', 'pod', 'beans', 'drink'].entries()) {
+    await page.waitFor("document.querySelector('.game').dataset.busy === 'false'", 20000, `ready for ${step}`);
+    await page.eval(`tap('.card[data-step="${step}"]')`);
+    await page.waitFor(`document.querySelector('.game').dataset.placed === '${i + 1}'`, 8000, `${step} placed`);
+    if (i === 2) await shot('maya-cacao-row');
+  }
+  await page.waitFor("document.querySelector('.game').dataset.mode === 'pour'", 30000, 'pouring');
+  await snap('cacao-pour');
+  for (let i = 1; i <= 3; i++) {
+    await page.click('.pourer');
+    await page.waitFor(`document.querySelector('.game').dataset.pours === '${i}'`, 8000, `pour ${i}`);
+    await sleep(300);
+  }
+  await page.waitFor("document.querySelector('.game').dataset.mode === 'done' && !!document.querySelector('.actions')", 20000, 'done');
+  const foam = await page.count('.foam i');
+  if (foam < 20) throw new Error(`only ${foam} foam bubbles`);
+  await shot('maya-cacao-done');
+  return `${foam} Schaumblasen`;
+}, { timeout: 150000 });
+test('Pyramide bauen: neun Stufen mit Maya-Zahlen, der Tempel, die Treppe, die Lichtschlange und Kukulcán', async () => {
+  await toRegion('maya', { found: all('maya') });
+  await press('.game-btn.pyramid');
+  await page.waitFor("!!document.querySelector('g.tray')", 15000, 'first stone');
+  await page.eval(TAP);
+  await snap('pyramid-build');
+  for (let i = 1; i <= 10; i++) {
+    await page.waitFor("document.querySelector('.game').dataset.busy === 'false' && !!document.querySelector('g.tray')", 20000, `stone ${i} ready`);
+    await page.eval("tap('g.tray')");
+    await page.waitFor(`document.querySelector('.game').dataset.built === '${i}'`, 8000, `stone ${i} placed`);
+    if (i === 5) await shot('maya-pyramid-half');
+  }
+  const terraces = await page.count('g.terrace[data-terrace]');
+  if (terraces !== 9) throw new Error(`${terraces} terraces`);
+  const digits = await page.eval("[...document.querySelectorAll('g.terrace[data-terrace] .digit')].map(g=>g.querySelectorAll('rect').length*5+g.querySelectorAll('circle').length).join(',')");
+  if (digits !== '1,2,3,4,5,6,7,8,9') throw new Error('Maya numbers: ' + digits);
+  await page.waitFor("document.querySelector('.game').dataset.lit === '8' && document.querySelector('.game').dataset.busy === 'false'", 60000, 'the serpent of light');
+  const lit = await page.count('.light.on');
+  if (lit !== 7) throw new Error(`${lit} triangles of light`);
+  await shot('maya-pyramid-serpent');
+  await page.eval("document.querySelector('g.head').dispatchEvent(new MouseEvent('click',{bubbles:true}))");
+  await page.waitFor("document.querySelector('.game').dataset.mode === 'done' && !!document.querySelector('.actions')", 30000, 'done');
+  await snap('pyramid-done');
+  return `Zahlen ${digits}`;
+}, { timeout: 200000 });
+test('Die Xólotl-Geschichte läuft durch alle 7 Bilder, der Xolo spielt mit', async () => {
+  await toRegion('maya');
+  await press('.game-btn.story');
+  await page.waitFor("document.querySelectorAll('.dots span').length === 7", 20000, '7 pages');
+  let actors = 0;
+  for (let i = 0; i < 400 && (await page.count('.dots span.on')) < 7; i++) {
+    actors = Math.max(actors, await page.count('.pic .actor'));
+    await sleep(300);
+  }
+  await page.waitFor("!!document.querySelector('.actions')", 60000, 'final buttons');
+  const broken = await page.eval("[...document.querySelectorAll('.pic img')].filter(i=>!i.naturalWidth).length");
+  if (broken) throw new Error(`${broken} picture(s) did not load`);
+  if (!actors) throw new Error('the Xolo never appeared');
+  await shot('xolotl-end');
+}, { timeout: 200000 });
 
 group('Elternbereich');
 test('Der Zugang braucht 3 Sekunden Halten: ein kurzes Tippen öffnet nichts', async () => {

@@ -1,0 +1,82 @@
+{
+  "id": "maya",
+  "order": 6,
+  "flag": "🌽",
+  "sort": "none",
+  "names": {
+    "de": "Maya & Azteken",
+    "es": "Mayas y aztecas"
+  },
+  "lines": {
+    "arrive": {
+      "de": "Wir sind in Yucatán, bei den Maya! Hier leben Maya-Familien bis heute, und dahinten steht eine uralte Pyramide. Was entdecken wir?",
+      "es": "¡Llegamos a Yucatán, con los mayas! Aquí viven familias mayas hasta hoy, y allá atrás hay una pirámide antiquísima. ¿Qué descubrimos?"
+    },
+    "allFound": {
+      "de": "Juhu! Du hast alles bei den Maya und Azteken entdeckt!",
+      "es": "¡Yupi! ¡Descubriste todo de los mayas y los aztecas!"
+    }
+  },
+  "species": [
+    {
+      "id": "pyramide",
+      "x": 815,
+      "y": 640,
+      "scale": 1
+    },
+    {
+      "id": "quetzal",
+      "x": 330,
+      "y": 560,
+      "scale": 1
+    },
+    {
+      "id": "kakao",
+      "x": 1230,
+      "y": 830,
+      "scale": 1
+    },
+    {
+      "id": "mais",
+      "x": 620,
+      "y": 770,
+      "scale": 1
+    },
+    {
+      "id": "vanille",
+      "x": 1370,
+      "y": 640,
+      "scale": 1
+    },
+    {
+      "id": "haengematte",
+      "x": 330,
+      "y": 770,
+      "scale": 1
+    },
+    {
+      "id": "huipil",
+      "x": 820,
+      "y": 735,
+      "scale": 1
+    },
+    {
+      "id": "xolo",
+      "x": 1010,
+      "y": 810,
+      "scale": 1
+    },
+    {
+      "id": "cempasuchil",
+      "x": 580,
+      "y": 905,
+      "scale": 1
+    },
+    {
+      "id": "monarchfalter",
+      "x": 640,
+      "y": 250,
+      "scale": 1
+    }
+  ]
+}

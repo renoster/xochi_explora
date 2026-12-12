@@ -190,3 +190,15 @@ Jobs from `art-src/tools/flight-jobs.cjs`. Exported as UI icons (`art-src/ui.jso
 - **Plane from the side** (the button): `fl-plane-side` 44 (22 had lettering, 11 a logo-like tail).
 - No airline livery, no logos. In the "Zeichnungen" look the plane is a small SVG outline in `src/games/Flight.svelte`.
 - The whale over the Atlantic is the humpback species painting (`buckelwal`).
+
+## Maya & Azteken (M5)
+
+Jobs from `art-src/tools/maya-jobs.cjs` (`my-*`, second round `my-kk2-*`). The island is cut from the scene by `art-src/tools/maya-isle.cjs`.
+
+- **Scene:** `my-scene` 33 (a grey step pyramid with a temple in a jungle clearing, open grass, a sandy path), hi-res pass `my-scene-hires` 1. The pyramid cut-out `my-pyramide` 33 stands exactly on the painted one.
+- **Chosen cut-outs:** Kakao 66, Mais 33 (stray bits removed with `keep-largest.cjs`), Vanille 66, Cempasúchil 22, Monarch 22, Quetzal 66, Xolo 22, Hängematte 66 (with posts), Huipil 55 (the closest to a Yucatec hipil), Pyramide 33.
+- **Word pictures** (exported as `pics`, 512 px, for the big game cards): Tomate 22, Avocado 22, Kojote 22, Chili 22. "Schokolade" was painted but is not used (its Nahuatl origin is disputed).
+- **Cacao steps:** with "cacao pod" SDXL painted papayas and oranges, and the drink came out in European porcelain cups with latte art. Round 2 (`my-kk2-*`) asks for a ribbed cacao pod and a rustic clay bowl with porcelain, saucer and handle in the negative. Chosen: tree = Kakao 66, fruit `my-kk2-frucht` 66 (button `cacao`: 22), beans `my-kk-bohnen` 55, drink `my-kk2-trinken` 55.
+- **Pyramid plaza:** `my-py-bg` 33 (open grass between trees). The game draws the pyramid itself in SVG.
+- **Xólotl story:** maize `my-xo-mais` 22, agave `my-xo-agave` 22, Lake Xochimilco with the volcano `my-xo-lake` 22, today's trajineras `my-xo-today` 66. The dawn picture: from words SDXL painted smooth Egyptian pyramids or terraced hills (`my-xo-sun`, `my-xo2-sun`), and img2img lost the pyramid or the dawn. `my-xo-sun-dawn.png` is the hi-res scene with a warm soft-light tint and a painted sun glow above the temple (sharp, no SDXL).
+- **No hammock photo:** Commons had no free photo of a Yucatán hammock without people, so the card shows only the painting.

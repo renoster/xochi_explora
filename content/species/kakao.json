@@ -1,0 +1,176 @@
+{
+  "id": "kakao",
+  "region": "maya",
+  "kind": "plant",
+  "habitats": [
+    "jungle"
+  ],
+  "status": "crop",
+  "names": {
+    "de": "Kakaobaum",
+    "es": "Árbol de cacao",
+    "sci": "Theobroma cacao"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "pop"
+  },
+  "anim": [
+    "sway"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Kakaobaum!",
+      "es": "¡Es el árbol de cacao!"
+    },
+    "hint": {
+      "de": "An einem Baum wachsen dicke bunte Früchte direkt am Stamm!",
+      "es": "¡En un árbol crecen frutas gordas y de colores, pegaditas al tronco!"
+    },
+    "where": {
+      "de": "Wo ist der Kakaobaum?",
+      "es": "¿Dónde está el árbol de cacao?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "kakao.fact.1",
+      "de": "Seine Früchte wachsen direkt am Stamm!",
+      "es": "¡Sus frutas crecen directo en el tronco!"
+    },
+    {
+      "stage": 1,
+      "key": "kakao.fact.2",
+      "de": "Aus seinen Bohnen macht man Schokolade.",
+      "es": "Con sus semillas se hace el chocolate."
+    },
+    {
+      "stage": 1,
+      "key": "kakao.fact.3",
+      "de": "Die Maya und Azteken tranken Kakao mit viel Schaum.",
+      "es": "Los mayas y los aztecas tomaban cacao con mucha espuma."
+    },
+    {
+      "stage": 1,
+      "key": "kakao.fact.4",
+      "de": "Früher konnte man mit Kakaobohnen bezahlen!",
+      "es": "¡Antes se podía pagar con semillas de cacao!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Baum meist 4–8 m hoch; Früchte 15–30 cm lang mit 20–60 Bohnen",
+        "es": "árbol de 4–8 m de alto; frutos de 15–30 cm con 20–60 semillas"
+      },
+      "status": {
+        "de": "Kulturpflanze; stammt aus Südamerika, in Mexiko und Mittelamerika seit Jahrtausenden angebaut",
+        "es": "Planta cultivada; viene de Sudamérica y se cultiva en México y Centroamérica desde hace milenios"
+      }
+    },
+    "facts": [
+      {
+        "key": "kakao.parent.1",
+        "hook": {
+          "de": "„Speise der Götter\".",
+          "es": "\"Alimento de los dioses\"."
+        },
+        "deeper": {
+          "de": "Der Gattungsname Theobroma bedeutet auf Griechisch „Speise der Götter\". Die Früchte wachsen direkt aus Stamm und dicken Ästen (Stammblütigkeit), weil dort auch die winzigen Blüten sitzen, die von kleinen Mücken bestäubt werden.",
+          "es": "El nombre Theobroma significa en griego \"alimento de los dioses\". Los frutos salen directo del tronco y de las ramas gruesas, porque ahí también están las florecitas, que polinizan unos mosquitos diminutos."
+        },
+        "connection": null
+      },
+      {
+        "key": "kakao.parent.2",
+        "hook": {
+          "de": "Ein bitteres Getränk mit Schaum.",
+          "es": "Una bebida amarga con espuma."
+        },
+        "deeper": {
+          "de": "Maya und Azteken tranken Kakao nicht süß, sondern bitter, oft mit Chili, Vanille oder Mais. Der Schaum galt als das Beste – man goss den Kakao von hoch oben von einem Gefäß ins andere, damit er schäumte.",
+          "es": "Mayas y aztecas no lo tomaban dulce sino amargo, a menudo con chile, vainilla o maíz. La espuma era lo mejor: vertían el cacao desde muy alto de un recipiente a otro para que espumara."
+        },
+        "connection": {
+          "de": "Im Kakao-Spiel darf Xochi selbst umgießen und schäumen.",
+          "es": "En el juego del cacao se puede verter y hacer espuma."
+        }
+      },
+      {
+        "key": "kakao.parent.3",
+        "hook": {
+          "de": "Kakaobohnen als Geld.",
+          "es": "Semillas de cacao como dinero."
+        },
+        "deeper": {
+          "de": "Bei den Azteken waren Kakaobohnen Zahlungsmittel. Eine Quelle aus dem 16. Jahrhundert nennt: eine Bohne für einen Tamal, hundert für einen Truthahn. Es gab sogar Fälschungen aus Ton oder mit Sand gefüllte Schalen.",
+          "es": "Con los aztecas las semillas de cacao servían para pagar. Un documento del siglo XVI dice: una semilla por un tamal, cien por un guajolote. ¡Hasta había falsificaciones de barro o cáscaras rellenas de arena!"
+        },
+        "connection": {
+          "de": "Das Wort Kakao kommt aus Nahuatl (cacahuatl) – im Wörterspiel.",
+          "es": "La palabra cacao viene del náhuatl (cacahuatl): está en el juego de palabras."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Magst du Schokolade? Wie schmeckt sie?",
+        "Was würdest du mit Kakaobohnen kaufen?",
+        "Wie macht man Schaum?"
+      ],
+      "es": [
+        "¿Te gusta el chocolate? ¿A qué sabe?",
+        "¿Qué comprarías con semillas de cacao?",
+        "¿Cómo se hace espuma?"
+      ]
+    },
+    "realWorld": {
+      "de": "Zusammen heißen Kakao machen und mit einem Quirl schaumig schlagen – oder vorsichtig von einem Becher in den anderen gießen.",
+      "es": "Preparen juntos chocolate caliente y hagan espuma con un molinillo, o viértanlo con cuidado de una taza a otra."
+    }
+  },
+  "links": [
+    "vanille",
+    "mais"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Theobroma_cacao",
+        "title": "Wikipedia – Theobroma cacao (cauliflory, tree height, pod size and bean count, native to South America, pollinated by midges, name means food of the gods)",
+        "supports": [
+          "kakao.fact.1",
+          "kakao.fact.2",
+          "profile.size",
+          "profile.status",
+          "kakao.parent.1"
+        ]
+      },
+      {
+        "url": "https://www.worldhistory.org/Chocolate_in_Mesoamerica/",
+        "title": "World History Encyclopedia – Chocolate in Mesoamerica (bitter frothy drink with chile, vanilla, maize; froth valued; beans as money)",
+        "supports": [
+          "kakao.fact.3",
+          "kakao.fact.4",
+          "kakao.parent.2",
+          "kakao.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.smithsonianmag.com/history/a-brief-history-of-chocolate-21860917/",
+        "title": "Smithsonian – A brief history of chocolate (pouring for foam, beans as currency, one bean for a tamale, 100 for a turkey hen, counterfeits)",
+        "supports": [
+          "kakao.fact.3",
+          "kakao.fact.4",
+          "kakao.parent.2",
+          "kakao.parent.3"
+        ]
+      }
+    ]
+  }
+}

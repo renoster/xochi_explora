@@ -153,8 +153,22 @@
     { bg: bg['venus-today'], line: 'venusToday', sfx: 'sparkle' }
   ];
 
+  // "Xólotl und der Axolotl" (Maya & Azteken): the Aztec story (Florentine Codex) of why the axolotl has its name.
+  // The Sun stood still and the gods had to go so it could move; only Xólotl did not want to. He hid as a maize
+  // plant, then as a maguey (agave), then jumped into the water and became the axolotl. Told gently: nobody dies,
+  // and no god is painted (Xólotl is shown as the Xolo dog named after him). Ends in Xochimilco today.
+  const xolotl: Page[] = [
+    { bg: painted.regions.maya.bg, line: 'xoPlace', sfx: 'chirp' },
+    { bg: bg['xolotl-sun'], line: 'xoSun', sfx: 'sparkle' },
+    { bg: bg['xolotl-sun'], line: 'xoXolotl', sfx: 'bark', actors: [{ id: 'xolo', x: 900, y: 920, h: 300, delay: 0.3 }] },
+    { bg: bg['xolotl-mais'], line: 'xoMais', sfx: 'whoosh', actors: [{ id: 'xolo', x: 1180, y: 960, h: 170, delay: 0.6 }] },
+    { bg: bg['xolotl-agave'], line: 'xoAgave', sfx: 'whoosh', actors: [{ id: 'xolo', x: 520, y: 940, h: 190, delay: 0.6 }] },
+    { bg: bg['xolotl-lake'], line: 'xoLake', sfx: 'splash' },
+    { bg: bg['xolotl-today'], line: 'xoToday', sfx: 'sparkle' }
+  ];
+
   // svelte-ignore state_referenced_locally (a story never changes while it is open)
-  const pages: Page[] = { asteroid, pulmo, geier, musa, venus }[story];
+  const pages: Page[] = { asteroid, pulmo, geier, musa, venus, xolotl }[story];
 
   let page = $state(0);
   let done = $state(false);

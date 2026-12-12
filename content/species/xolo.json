@@ -1,0 +1,176 @@
+{
+  "id": "xolo",
+  "region": "maya",
+  "kind": "animal",
+  "habitats": [
+    "forest"
+  ],
+  "status": "domestic",
+  "names": {
+    "de": "Xolo (Mexikanischer Nackthund)",
+    "es": "Xoloitzcuintle",
+    "sci": "Canis familiaris (Xoloitzcuintle)"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "bark"
+  },
+  "anim": [
+    "hop"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist ein Xolo, ein Hund ohne Fell!",
+      "es": "¡Es un xolo, un perro sin pelo!"
+    },
+    "hint": {
+      "de": "Hier steht ein Hund mit ganz glatter Haut und großen Ohren!",
+      "es": "¡Aquí hay un perro con la piel lisita y orejas grandes!"
+    },
+    "where": {
+      "de": "Wo ist der Xolo?",
+      "es": "¿Dónde está el xolo?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "xolo.fact.1",
+      "de": "Er hat fast keine Haare – seine Haut fühlt sich warm an.",
+      "es": "Casi no tiene pelo: su piel se siente calientita."
+    },
+    {
+      "stage": 1,
+      "key": "xolo.fact.2",
+      "de": "Schon die Azteken hatten solche Hunde.",
+      "es": "Los aztecas ya tenían perros así."
+    },
+    {
+      "stage": 1,
+      "key": "xolo.fact.3",
+      "de": "Sein Name kommt von Xólotl – davon erzählt die Geschichte hier!",
+      "es": "¡Su nombre viene de Xólotl! La historia de aquí lo cuenta."
+    },
+    {
+      "stage": 1,
+      "key": "xolo.fact.4",
+      "de": "Er ist ein Hund aus Mexiko, genau wie ich ein Tier aus Mexiko bin!",
+      "es": "¡Es un perro de México, igual que yo soy un animal de México!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "drei Größen: klein (25–35 cm), mittel (36–45 cm) und groß (46–60 cm Schulterhöhe)",
+        "es": "tres tamaños: chico (25–35 cm), mediano (36–45 cm) y grande (46–60 cm a la cruz)"
+      },
+      "status": {
+        "de": "Uralte Hunderasse Mexikos; seit 2016 Kulturerbe und Symbol von Mexiko-Stadt",
+        "es": "Raza antigua de México; desde 2016 patrimonio cultural y símbolo de la Ciudad de México"
+      }
+    },
+    "facts": [
+      {
+        "key": "xolo.parent.1",
+        "hook": {
+          "de": "Ein Name aus zwei Nahuatl-Wörtern.",
+          "es": "Un nombre hecho de dos palabras náhuatl."
+        },
+        "deeper": {
+          "de": "Xoloitzcuintle setzt sich zusammen aus Xólotl, einem aztekischen Gott, der oft mit Hundekopf dargestellt wurde, und itzcuintli, Hund. Er galt als Begleiter auf dem Weg ins Totenreich – eine Rolle, an die heute auch Día-de-Muertos-Bilder erinnern.",
+          "es": "Xoloitzcuintle viene de Xólotl, un dios azteca que a menudo se representaba con cabeza de perro, e itzcuintli, perro. Se le consideraba acompañante en el camino al Mictlán, algo que hoy recuerdan también las imágenes de Día de Muertos."
+        },
+        "connection": {
+          "de": "Die Geschichte „Xólotl und der Axolotl\" erzählt von seinem Namensgeber.",
+          "es": "La historia \"Xólotl y el ajolote\" cuenta de quien le dio su nombre."
+        }
+      },
+      {
+        "key": "xolo.parent.2",
+        "hook": {
+          "de": "Seit Tausenden von Jahren in Mexiko.",
+          "es": "Miles de años en México."
+        },
+        "deeper": {
+          "de": "Xolo-Hunde sind auf alten Tongefäßen aus Westmexiko zu sehen. Wie alt die Rasse genau ist, schätzen Quellen unterschiedlich – meist werden mehr als 3.000 Jahre genannt.",
+          "es": "Los xolos aparecen en vasijas antiguas de barro del occidente de México. Las fuentes no coinciden en su edad exacta; la mayoría habla de más de 3,000 años."
+        },
+        "connection": null
+      },
+      {
+        "key": "xolo.parent.3",
+        "hook": {
+          "de": "Glatt, aber nicht immer ganz nackt.",
+          "es": "Lisos, pero no siempre pelones."
+        },
+        "deeper": {
+          "de": "Die Haarlosigkeit kommt von einem einzigen Gen. Es gibt auch Xolos mit kurzem Fell im selben Wurf. Die nackten Hunde haben oft unvollständige Zähne – das hängt mit demselben Gen zusammen.",
+          "es": "La falta de pelo viene de un solo gen. En la misma camada también nacen xolos con pelo corto. Los perros sin pelo a menudo tienen dientes incompletos, por el mismo gen."
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie fühlt sich ein Hund mit Fell an – und einer ohne?",
+        "Was braucht ein Hund ohne Fell, wenn die Sonne scheint?",
+        "Wie würdest du deinen Hund nennen?"
+      ],
+      "es": [
+        "¿Cómo se siente un perro con pelo, y uno sin pelo?",
+        "¿Qué necesita un perro sin pelo cuando hace mucho sol?",
+        "¿Cómo le pondrías a tu perro?"
+      ]
+    },
+    "realWorld": {
+      "de": "Beim nächsten Spaziergang Hunde zählen: Wer hat langes Fell, wer kurzes – und sieht einer aus wie ein Xolo?",
+      "es": "En el próximo paseo cuenten perros: ¿quién tiene pelo largo, quién corto, y alguno se parece a un xolo?"
+    }
+  },
+  "links": [
+    "quetzal"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/history/article/hairless-dog-mexico-xolo-xoloitzcuintli-Aztec",
+        "title": "National Geographic – This hairless Mexican dog has a storied, ancient past (Xolotl + itzcuintli, Aztecs, guide to the underworld, more than 3,500 years)",
+        "supports": [
+          "xolo.fact.2",
+          "xolo.fact.3",
+          "xolo.fact.4",
+          "xolo.parent.1",
+          "xolo.parent.2"
+        ]
+      },
+      {
+        "url": "https://www.akc.org/expert-advice/dog-breeds/xoloitzcuintli-history/",
+        "title": "American Kennel Club – Xoloitzcuintli history (hairless and coated, three sizes, warm skin, clay figures from western Mexico)",
+        "supports": [
+          "xolo.fact.1",
+          "profile.size",
+          "xolo.parent.2",
+          "xolo.parent.3"
+        ]
+      },
+      {
+        "url": "https://www.chilango.com/noticias/cultura-en-torno-al-perro-xoloitzcuintle-ya-es-patrimonio-inmaterial-de-cdmx/",
+        "title": "Chilango – Xoloitzcuintle declared cultural heritage and symbol of Mexico City (2016) and intangible heritage (2026)",
+        "supports": [
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Xoloitzcuintle",
+        "title": "Wikipedia – Xoloitzcuintle (single gene for hairlessness, coated puppies in the same litter, missing teeth)",
+        "supports": [
+          "xolo.parent.3"
+        ]
+      }
+    ]
+  }
+}

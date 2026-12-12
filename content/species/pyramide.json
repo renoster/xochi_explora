@@ -1,0 +1,180 @@
+{
+  "id": "pyramide",
+  "region": "maya",
+  "kind": "thing",
+  "habitats": [
+    "jungle"
+  ],
+  "status": "heritage",
+  "names": {
+    "de": "Pyramide von Chichén Itzá",
+    "es": "Pirámide de Chichén Itzá",
+    "sci": "El Castillo (Templo de Kukulcán)"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "stomp"
+  },
+  "anim": [
+    "sparkle"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist die große Pyramide von Chichén Itzá!",
+      "es": "¡Es la gran pirámide de Chichén Itzá!"
+    },
+    "hint": {
+      "de": "Die Maya haben sie aus Steinen gebaut – Stufe für Stufe, bis hoch hinauf!",
+      "es": "¡Los mayas la construyeron con piedras, escalón por escalón, hasta muy arriba!"
+    },
+    "where": {
+      "de": "Wo ist die Pyramide?",
+      "es": "¿Dónde está la pirámide?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "pyramide.fact.1",
+      "de": "Die Maya haben sie vor über tausend Jahren gebaut.",
+      "es": "Los mayas la construyeron hace más de mil años."
+    },
+    {
+      "stage": 1,
+      "key": "pyramide.fact.2",
+      "de": "Sie hat neun große Stufen, wie eine Riesentreppe.",
+      "es": "Tiene nueve grandes escalones, como una escalera gigante."
+    },
+    {
+      "stage": 1,
+      "key": "pyramide.fact.3",
+      "de": "Ganz oben steht ein kleiner Tempel.",
+      "es": "Hasta arriba hay un pequeño templo."
+    },
+    {
+      "stage": 1,
+      "key": "pyramide.fact.4",
+      "de": "Im Frühling kriecht eine Schlange aus Licht die Treppe hinunter!",
+      "es": "¡En primavera una serpiente de luz baja por la escalera!"
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "etwa 24 m hoch mit Tempel (so hoch wie ein Haus mit acht Stockwerken), Seiten etwa 55 m lang",
+        "es": "unos 24 m de alto con el templo (como un edificio de ocho pisos), lados de unos 55 m"
+      },
+      "status": {
+        "de": "UNESCO-Welterbe seit 1988 (Chichén Itzá), Yucatán, Mexiko",
+        "es": "Patrimonio Mundial de la UNESCO desde 1988 (Chichén Itzá), Yucatán, México"
+      }
+    },
+    "facts": [
+      {
+        "key": "pyramide.parent.1",
+        "hook": {
+          "de": "Ein Kalender aus Stein.",
+          "es": "Un calendario de piedra."
+        },
+        "deeper": {
+          "de": "Die Pyramide hat neun Terrassen und vier Treppen. Oft wird erzählt, dass jede Treppe 91 Stufen hat: viermal 91 plus die oberste Plattform macht 365, so viele Tage wie ein Jahr. Die Zählungen der Stufen unterscheiden sich allerdings je nach Quelle.",
+          "es": "La pirámide tiene nueve terrazas y cuatro escaleras. Se cuenta que cada escalera tiene 91 escalones: cuatro por 91, más la plataforma de arriba, da 365, los días de un año. Pero el número de escalones varía según la fuente."
+        },
+        "connection": {
+          "de": "Die Maya beobachteten den Himmel sehr genau – mehr dazu in der Venus-Geschichte im Weltall.",
+          "es": "Los mayas observaban el cielo con mucho cuidado; hay más en la historia de Venus, en el espacio."
+        }
+      },
+      {
+        "key": "pyramide.parent.2",
+        "hook": {
+          "de": "Die Schlange aus Licht.",
+          "es": "La serpiente de luz."
+        },
+        "deeper": {
+          "de": "Rund um die Tagundnachtgleiche im März und September wirft die untergehende Sonne Dreiecke aus Licht und Schatten auf das Geländer der Nordtreppe. Sie sehen aus wie der Körper einer Schlange, der zum steinernen Schlangenkopf unten an der Treppe führt. Ob die Maya das genau so geplant haben, ist unter Fachleuten offen.",
+          "es": "Alrededor de los equinoccios de marzo y septiembre, el sol de la tarde forma triángulos de luz y sombra en la alfarda de la escalera norte. Parecen el cuerpo de una serpiente que llega a la cabeza de piedra al pie de la escalera. Los expertos no saben con certeza si los mayas lo planearon así."
+        },
+        "connection": null
+      },
+      {
+        "key": "pyramide.parent.3",
+        "hook": {
+          "de": "Der Tempel der gefiederten Schlange.",
+          "es": "El templo de la serpiente emplumada."
+        },
+        "deeper": {
+          "de": "Die Pyramide heißt auch Tempel des Kukulcán. Kukulcán ist der Maya-Name der gefiederten Schlange; die Azteken nannten sie Quetzalcóatl – Quetzal wie der grüne Vogel, cóatl heißt Schlange.",
+          "es": "La pirámide también se llama Templo de Kukulcán. Kukulcán es el nombre maya de la serpiente emplumada; los aztecas la llamaban Quetzalcóatl: quetzal como el ave verde, y cóatl quiere decir serpiente."
+        },
+        "connection": {
+          "de": "Der Quetzal wohnt auf derselben Insel.",
+          "es": "El quetzal vive en la misma isla."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wie viele Stufen kannst du zählen?",
+        "Was würdest du oben auf der Pyramide sehen?",
+        "Wie baut man etwas ganz Hohes aus Steinen?"
+      ],
+      "es": [
+        "¿Cuántos escalones puedes contar?",
+        "¿Qué verías desde arriba de la pirámide?",
+        "¿Cómo se construye algo muy alto con piedras?"
+      ]
+    },
+    "realWorld": {
+      "de": "Aus Bauklötzen zusammen eine Stufenpyramide bauen: unten die größten, oben die kleinsten – und oben ein kleines Haus.",
+      "es": "Construyan juntos una pirámide de escalones con bloques: abajo los más grandes, arriba los más chicos, y hasta arriba una casita."
+    }
+  },
+  "links": [
+    "quetzal",
+    "venus"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://whc.unesco.org/en/list/483/",
+        "title": "UNESCO World Heritage – Pre-Hispanic City of Chichen-Itza (inscribed 1988, Maya city, El Castillo)",
+        "supports": [
+          "pyramide.fact.1",
+          "pyramide.fact.3",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://multiverse.ssl.berkeley.edu/Calendar-in-the-Sky/Images/Photos/Places/Chichen-Itza/El-Castillo-De-Kukulkan",
+        "title": "UC Berkeley Calendar in the Sky – El Castillo de Kukulkan (nine terraces, radial pyramid, temple on top)",
+        "supports": [
+          "pyramide.fact.2",
+          "pyramide.parent.1",
+          "pyramide.parent.3"
+        ]
+      },
+      {
+        "url": "https://science.gsfc.nasa.gov/attic/sunearthday.nasa.gov/2005/locations/chichen_itza.htm",
+        "title": "NASA Sun-Earth Day – Chichén Itzá (91 steps per side, 365 with the platform, equinox serpent, height)",
+        "supports": [
+          "pyramide.fact.4",
+          "pyramide.parent.1",
+          "pyramide.parent.2",
+          "profile.size"
+        ]
+      },
+      {
+        "url": "https://annex.exploratorium.edu/ancientobs/chichen/HTML/castillo.html",
+        "title": "Exploratorium – Ancient Observatories: El Castillo (light-and-shadow serpent, intent unknown)",
+        "supports": [
+          "pyramide.parent.2"
+        ]
+      }
+    ]
+  }
+}

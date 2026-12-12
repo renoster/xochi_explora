@@ -1,0 +1,173 @@
+{
+  "id": "quetzal",
+  "region": "maya",
+  "kind": "animal",
+  "habitats": [
+    "jungle"
+  ],
+  "status": "NT",
+  "names": {
+    "de": "Quetzal",
+    "es": "Quetzal",
+    "sci": "Pharomachrus mocinno"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "chirp"
+  },
+  "anim": [
+    "swoop"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Quetzal!",
+      "es": "¡Es el quetzal!"
+    },
+    "hint": {
+      "de": "Hier sitzt ein grüner Vogel mit einem roten Bauch und einem ganz langen Schwanz!",
+      "es": "¡Aquí hay un pájaro verde con panza roja y una cola larguísima!"
+    },
+    "where": {
+      "de": "Wo ist der Quetzal?",
+      "es": "¿Dónde está el quetzal?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "quetzal.fact.1",
+      "de": "Seine Schwanzfedern sind länger als er selbst!",
+      "es": "¡Las plumas de su cola son más largas que él!"
+    },
+    {
+      "stage": 1,
+      "key": "quetzal.fact.2",
+      "de": "Seine Federn glänzen grün wie Edelsteine.",
+      "es": "Sus plumas brillan verdes como piedras preciosas."
+    },
+    {
+      "stage": 1,
+      "key": "quetzal.fact.3",
+      "de": "Für die Maya und Azteken waren seine Federn ein großer Schatz.",
+      "es": "Para los mayas y los aztecas sus plumas eran un gran tesoro."
+    },
+    {
+      "stage": 1,
+      "key": "quetzal.fact.4",
+      "de": "Er wohnt in kühlen Nebelwäldern in den Bergen.",
+      "es": "Vive en bosques de niebla, frescos, en las montañas."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Körper etwa 36–40 cm, beim Männchen kommen die Schwanzfedern dazu: oft bis etwa 65 cm, manchmal noch länger",
+        "es": "cuerpo de unos 36–40 cm; el macho además tiene plumas de cola de hasta unos 65 cm, a veces más"
+      },
+      "status": {
+        "de": "Potenziell gefährdet (IUCN), lebt von Südmexiko (Chiapas, Oaxaca) bis Panama",
+        "es": "Casi amenazado (UICN); vive del sur de México (Chiapas, Oaxaca) hasta Panamá"
+      }
+    },
+    "facts": [
+      {
+        "key": "quetzal.parent.1",
+        "hook": {
+          "de": "Federn so wertvoll wie Geld.",
+          "es": "Plumas que valían como dinero."
+        },
+        "deeper": {
+          "de": "Maya und Azteken schätzten die grün schillernden Schwanzfedern sehr; Herrscher und Priester trugen sie bei Festen. Man erzählt, dass man die Vögel fing, die Federn nahm und sie wieder freiließ – sie zu töten galt als Unrecht.",
+          "es": "Mayas y aztecas apreciaban mucho las plumas verdes y brillantes de la cola; gobernantes y sacerdotes las usaban en las fiestas. Se cuenta que capturaban a las aves, tomaban las plumas y las dejaban libres: matarlas se consideraba un crimen."
+        },
+        "connection": null
+      },
+      {
+        "key": "quetzal.parent.2",
+        "hook": {
+          "de": "Der Name kommt aus Nahuatl.",
+          "es": "El nombre viene del náhuatl."
+        },
+        "deeper": {
+          "de": "Quetzalli heißt auf Nahuatl so viel wie „lange, aufrechte Feder\" und dann „Quetzalfeder\". Er steckt auch im Namen Quetzalcóatl, der gefiederten Schlange.",
+          "es": "Quetzalli en náhuatl quiere decir algo como \"pluma larga y erguida\", y luego \"pluma de quetzal\". También está en el nombre de Quetzalcóatl, la serpiente emplumada."
+        },
+        "connection": {
+          "de": "Die gefiederte Schlange gehört zur Pyramide auf dieser Insel.",
+          "es": "La serpiente emplumada es parte de la pirámide de esta isla."
+        }
+      },
+      {
+        "key": "quetzal.parent.3",
+        "hook": {
+          "de": "Der lange Schwanz wächst erst mit den Jahren.",
+          "es": "La cola larga tarda años en crecer."
+        },
+        "deeper": {
+          "de": "Nur die Männchen haben die langen Schmuckfedern, und erst nach etwa drei Jahren. Quetzals fressen vor allem wilde Avocados und andere Früchte aus der Lorbeerfamilie und verbreiten so deren Samen im Wald.",
+          "es": "Solo los machos tienen las plumas largas, y solo después de unos tres años. Los quetzales comen sobre todo aguacatillos y otros frutos de la familia del laurel, y así esparcen sus semillas por el bosque."
+        },
+        "connection": {
+          "de": "Avocado ist auch ein Wort aus Nahuatl – im Wörterspiel.",
+          "es": "Aguacate también es una palabra náhuatl: está en el juego de palabras."
+        }
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Welche Farben hat der Quetzal?",
+        "Wie lang ist dein Schwanz? Hast du überhaupt einen?",
+        "Wo würdest du dich verstecken, wenn du ganz grün wärst?"
+      ],
+      "es": [
+        "¿De qué colores es el quetzal?",
+        "¿Qué tan larga es tu cola? ¿Tienes cola?",
+        "¿Dónde te esconderías si fueras todo verde?"
+      ]
+    },
+    "realWorld": {
+      "de": "Ein langes grünes Band an den Hosenbund stecken und wie ein Quetzal durch das Zimmer „fliegen\".",
+      "es": "Pónganse un listón verde largo en la cintura y \"vuelen\" como quetzal por el cuarto."
+    }
+  },
+  "links": [
+    "pyramide",
+    "motmot"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/animals/birds/facts/resplendent-quetzal",
+        "title": "National Geographic – Resplendent quetzal (tail feathers up to about 1 m, sacred to Maya and Aztecs, Near Threatened)",
+        "supports": [
+          "quetzal.fact.1",
+          "quetzal.fact.2",
+          "quetzal.fact.3",
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://www.floridamuseum.ufl.edu/100-years/object/resplendent-quetzal/",
+        "title": "Florida Museum – Resplendent quetzal (feathers worn by royalty and priests, catch-pluck-release, crime to kill)",
+        "supports": [
+          "quetzal.parent.1"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Resplendent_quetzal",
+        "title": "Wikipedia – Resplendent quetzal (cloud forests from southern Mexico to Panama, size, Nahuatl quetzalli, males grow plumes after 3 years, eats wild avocados of the Lauraceae)",
+        "supports": [
+          "quetzal.fact.1",
+          "quetzal.fact.4",
+          "profile.size",
+          "quetzal.parent.2",
+          "quetzal.parent.3"
+        ]
+      }
+    ]
+  }
+}

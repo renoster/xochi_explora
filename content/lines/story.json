@@ -138,5 +138,33 @@
   "venusToday": {
     "de": "Wenn du abends einen ganz hellen Stern siehst, ist es vielleicht die Venus. Wink ihr zu!",
     "es": "Si en la tarde ves una estrella muy brillante, a lo mejor es Venus. ¡Salúdala!"
+  },
+  "xoPlace": {
+    "de": "Die Azteken erzählten eine alte Geschichte. Sie erklärt, warum ich Axolotl heiße. Hör mal!",
+    "es": "Los aztecas contaban una historia antigua. Explica por qué me llamo ajolote. ¡Escucha!"
+  },
+  "xoSun": {
+    "de": "Vor langer, langer Zeit stand die Sonne still am Himmel. Damit sie wandern konnte, sollten alle Götter fortgehen.",
+    "es": "Hace mucho, mucho tiempo, el sol estaba quieto en el cielo. Para que pudiera caminar, todos los dioses tenían que irse."
+  },
+  "xoXolotl": {
+    "de": "Nur einer wollte nicht fort: Xólotl. Er sah aus wie ein Hund – so wie der Xolo.",
+    "es": "Solo uno no quería irse: Xólotl. Se parecía a un perro, como el xolo."
+  },
+  "xoMais": {
+    "de": "Xólotl lief davon und versteckte sich im Maisfeld. Er wurde selbst zu einer Maispflanze!",
+    "es": "Xólotl se fue corriendo y se escondió en la milpa. ¡Se convirtió en una planta de maíz!"
+  },
+  "xoAgave": {
+    "de": "Aber man fand ihn. Da lief er weiter und wurde zu einer Agave mit dicken Blättern.",
+    "es": "Pero lo encontraron. Entonces siguió corriendo y se convirtió en un maguey de hojas gruesas."
+  },
+  "xoLake": {
+    "de": "Und dann sprang er ins Wasser – platsch! – und wurde ein Tier mit rosa Kiemen wie Federn: ein Axolotl!",
+    "es": "Y luego saltó al agua, ¡splash!, y se convirtió en un animal con branquias rosas como plumas: ¡un ajolote!"
+  },
+  "xoToday": {
+    "de": "Axolotl heißt Wasser-Xólotl. Heute leben wir in den Kanälen von Xochimilco, und die Menschen dort helfen uns. Jetzt kennst du meine Geschichte!",
+    "es": "Ajolote quiere decir Xólotl del agua. Hoy vivimos en los canales de Xochimilco, y la gente de ahí nos ayuda. ¡Ya conoces mi historia!"
   }
 }

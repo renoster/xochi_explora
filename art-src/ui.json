@@ -24,7 +24,11 @@
     "globe": "D:/AI/xochi/out/sp-erde-22-cutout.png",
     "continents": "D:/AI/xochi/out/wd-ui-globe-33-cutout.png",
     "plane": "D:/AI/xochi/out/fl-plane-side-44-cutout.png",
-    "planeTop": "D:/AI/xochi/out/fl2-plane-top-22-cutout.png"
+    "planeTop": "D:/AI/xochi/out/fl2-plane-top-22-cutout.png",
+    "pyramid": "D:/AI/xochi/out/my-pyramide-33-cutout.png",
+    "avocado": "D:/AI/xochi/out/my-wd-avocado-22-cutout.png",
+    "xolo": "D:/AI/xochi/out/my-xolo-22-cutout.png",
+    "cacao": "D:/AI/xochi/out/my-kk2-frucht-22-cutout.png"
   },
   "homes": {
     "water": "D:/AI/xochi/out/ui-home-water3-22-cutout.png",
@@ -53,7 +57,11 @@
       "src": "D:/AI/xochi/out/isle-dinos-scene.png",
       "keep": true
     },
-    "weltall": "D:/AI/xochi/out/sp-isle-44-cutout.png"
+    "weltall": "D:/AI/xochi/out/sp-isle-44-cutout.png",
+    "maya": {
+      "src": "D:/AI/xochi/out/isle-maya-scene.png",
+      "keep": true
+    }
   },
   "bg": {
     "paper": "D:/AI/xochi/out/ui-paper-3.png",
@@ -87,6 +95,23 @@
     "venus-count": "D:/AI/xochi/out/vn-sky-55-crop.png",
     "venus-book": "D:/AI/xochi/out/vn-book-22.png",
     "venus-dresden": "D:/AI/xochi/out/vn-dresden-11.png",
-    "venus-today": "D:/AI/xochi/out/vn-today-44.png"
+    "venus-today": "D:/AI/xochi/out/vn-today-44.png",
+    "pyramid-plaza": "D:/AI/xochi/out/my-py-bg-33.png",
+    "xolotl-mais": "D:/AI/xochi/out/my-xo-mais-22.png",
+    "xolotl-agave": "D:/AI/xochi/out/my-xo-agave-22.png",
+    "xolotl-lake": "D:/AI/xochi/out/my-xo-lake-22.png",
+    "xolotl-today": "D:/AI/xochi/out/my-xo-today-66.png",
+    "xolotl-sun": "D:/AI/xochi/out/my-xo-sun-dawn.png"
+  },
+  "pics": {
+    "tomato": "D:/AI/xochi/out/my-wd-tomate-22-cutout.png",
+    "avocado": "D:/AI/xochi/out/my-wd-avocado-22-cutout.png",
+    "coyote": "D:/AI/xochi/out/my-wd-kojote-22-cutout.png",
+    "chili": "D:/AI/xochi/out/my-wd-chili-22-cutout.png",
+    "cacaoTree": "D:/AI/xochi/out/my-kakao-66-cutout.png",
+    "cacaoBeans": "D:/AI/xochi/out/my-kk-bohnen-55-cutout.png",
+    "cacao": "D:/AI/xochi/out/my-kk2-frucht-22-cutout.png",
+    "cacaoOpen": "D:/AI/xochi/out/my-kk2-frucht-66-cutout.png",
+    "cacaoCup": "D:/AI/xochi/out/my-kk2-trinken-55-cutout.png"
   }
 }

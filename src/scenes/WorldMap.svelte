@@ -20,12 +20,15 @@
     onpick
   }: { paused?: boolean; intro: Promise<boolean>; onpick: (id: string, intro: Promise<boolean>) => void } = $props();
 
+  // Two rows of three: the family places and the sky above, the Maya, Cancún and the dinosaurs below
+  // (the bubble sits bottom left, under Los Cabos).
   const spots: Record<string, { left: number; top: number }> = {
-    loscabos: { left: 5, top: 9 },
-    cancun: { left: 33, top: 44 },
-    oberbayern: { left: 66, top: 5 },
-    dinos: { left: 67, top: 52 },
-    weltall: { left: 36, top: 1 }
+    loscabos: { left: 3, top: 5 },
+    weltall: { left: 38, top: 1 },
+    oberbayern: { left: 72, top: 5 },
+    maya: { left: 24, top: 47 },
+    cancun: { left: 50, top: 44 },
+    dinos: { left: 75, top: 50 }
   };
 
   const talk = createTalker();
@@ -93,10 +96,12 @@
 
 <div class="map">
   <svg class="sea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M76 42 C68 56 62 62 56 64" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-    <path d="M40 66 C30 62 22 52 19 42" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <path d="M82 42 C78 48 72 52 68 54" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <path d="M16 42 C18 50 22 56 27 60" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <!-- Cancún and the Maya are close neighbours -->
+    <path d="M46 68 C48 70 51 70 53 68" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
     <!-- the time-travel trip to the dinosaurs -->
-    <path d="M58 72 C62 76 65 76 69 73" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <path d="M72 70 C74 74 77 74 80 72" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
   </svg>
   {#if seasonMap()?.monarchs}<Monarchs />{/if}
   <div class="waves" aria-hidden="true">
@@ -165,7 +170,7 @@
   }
   .island-btn {
     position: absolute;
-    width: min(27vw, 41vh);
+    width: min(24vw, 37vh);
     border: none;
     background: none;
     padding: 0;
@@ -179,6 +184,9 @@
   }
   .island-btn:nth-of-type(4) {
     animation-delay: -2.4s;
+  }
+  .island-btn:nth-of-type(5) {
+    animation-delay: -0.8s;
   }
   .island-btn:active {
     transform: scale(0.96);

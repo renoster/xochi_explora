@@ -1,0 +1,177 @@
+{
+  "id": "monarchfalter",
+  "region": "maya",
+  "kind": "animal",
+  "habitats": [
+    "forest"
+  ],
+  "status": "VU",
+  "names": {
+    "de": "Monarchfalter",
+    "es": "Mariposa monarca",
+    "sci": "Danaus plexippus"
+  },
+  "media": {
+    "illustration": "svg",
+    "photo": null,
+    "photoCredit": null,
+    "sound": "sparkle"
+  },
+  "anim": [
+    "swoop"
+  ],
+  "kid": {
+    "intro": {
+      "de": "Das ist der Monarchfalter!",
+      "es": "¡Es la mariposa monarca!"
+    },
+    "hint": {
+      "de": "Hier flattert ein oranger Schmetterling mit schwarzen Streifen!",
+      "es": "¡Aquí revolotea una mariposa naranja con rayas negras!"
+    },
+    "where": {
+      "de": "Wo ist der Monarchfalter?",
+      "es": "¿Dónde está la mariposa monarca?"
+    }
+  },
+  "facts": [
+    {
+      "stage": 1,
+      "key": "monarchfalter.fact.1",
+      "de": "Er fliegt jeden Herbst von ganz weit im Norden bis nach Mexiko!",
+      "es": "¡Cada otoño vuela desde muy lejos, en el norte, hasta México!"
+    },
+    {
+      "stage": 1,
+      "key": "monarchfalter.fact.2",
+      "de": "In Mexiko schlafen Millionen von ihnen zusammen in den Bäumen.",
+      "es": "En México millones de ellas duermen juntas en los árboles."
+    },
+    {
+      "stage": 1,
+      "key": "monarchfalter.fact.3",
+      "de": "Sie kommen genau zum Día de Muertos an.",
+      "es": "Llegan justo para el Día de Muertos."
+    },
+    {
+      "stage": 1,
+      "key": "monarchfalter.fact.4",
+      "de": "Seine Raupe frisst nur Seidenpflanzen.",
+      "es": "Su oruga solo come algodoncillo."
+    }
+  ],
+  "parentCard": {
+    "profile": {
+      "size": {
+        "de": "Flügelspannweite etwa 9–10 cm",
+        "es": "envergadura de unos 9–10 cm"
+      },
+      "status": {
+        "de": "Die Wanderung ist bedroht; überwintert im Biosphärenreservat Mariposa Monarca (UNESCO-Welterbe seit 2008)",
+        "es": "La migración está amenazada; inverna en la Reserva de la Biosfera Mariposa Monarca (Patrimonio Mundial desde 2008)"
+      }
+    },
+    "facts": [
+      {
+        "key": "monarchfalter.parent.1",
+        "hook": {
+          "de": "Eine Reise von 3.000 bis 4.500 Kilometern.",
+          "es": "Un viaje de 3,000 a 4,500 kilómetros."
+        },
+        "deeper": {
+          "de": "Die Monarchfalter aus Kanada und den östlichen USA fliegen im Herbst bis in die Oyamel-Tannenwälder in den Bergen von Michoacán und dem Estado de México. Dort hängen sie den Winter über in dichten Trauben an den Bäumen, um sich warm zu halten. Kein einzelner Falter macht Hin- und Rückweg: Den Weg zurück nach Norden schaffen erst ihre Enkel und Urenkel.",
+          "es": "Las monarcas de Canadá y el este de Estados Unidos vuelan en otoño hasta los bosques de oyamel en las montañas de Michoacán y el Estado de México. Ahí pasan el invierno colgadas en racimos en los árboles para mantenerse calientitas. Ninguna mariposa hace el viaje de ida y vuelta: el regreso al norte lo completan sus nietas y bisnietas."
+        },
+        "connection": null
+      },
+      {
+        "key": "monarchfalter.parent.2",
+        "hook": {
+          "de": "Seelen, die zu Besuch kommen.",
+          "es": "Almas que vienen de visita."
+        },
+        "deeper": {
+          "de": "Die Falter kommen um den 1. und 2. November an. Bei den Mazahua in Michoacán gibt es den Glauben, dass sie die Seelen der Vorfahren sind, die zum Día de Muertos heimkehren.",
+          "es": "Las mariposas llegan alrededor del 1 y 2 de noviembre. Entre los mazahuas de Michoacán existe la creencia de que son las almas de los antepasados que regresan para el Día de Muertos."
+        },
+        "connection": {
+          "de": "Die Cempasúchil-Blume gehört zum selben Fest.",
+          "es": "La flor de cempasúchil es parte de la misma fiesta."
+        }
+      },
+      {
+        "key": "monarchfalter.parent.3",
+        "hook": {
+          "de": "Giftig – und stolz darauf.",
+          "es": "Venenosa, y lo presume."
+        },
+        "deeper": {
+          "de": "Die Raupen fressen Seidenpflanzen (Asclepias) und speichern deren Gift. Die leuchtenden Farben warnen Vögel: Ich schmecke nicht!",
+          "es": "Las orugas comen algodoncillo (Asclepias) y guardan su veneno. Sus colores brillantes avisan a los pájaros: ¡no sé rico!"
+        },
+        "connection": null
+      }
+    ],
+    "talkPrompts": {
+      "de": [
+        "Wohin würdest du fliegen, wenn du ein Schmetterling wärst?",
+        "Wie schlafen so viele Schmetterlinge zusammen?",
+        "Welche Farben hat der Monarchfalter?"
+      ],
+      "es": [
+        "¿A dónde volarías si fueras mariposa?",
+        "¿Cómo duermen tantas mariposas juntas?",
+        "¿De qué colores es la monarca?"
+      ]
+    },
+    "realWorld": {
+      "de": "Im Herbst schauen, wohin die Zugvögel fliegen – auch Schmetterlinge machen solche Reisen.",
+      "es": "En otoño observen a dónde vuelan las aves migratorias: las mariposas también hacen viajes así."
+    }
+  },
+  "links": [
+    "cempasuchil"
+  ],
+  "factChecked": {
+    "by": "Claude web research – parent review and native es-MX review pending",
+    "date": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://fws.gov/story/monarchs-arrive-day-dead",
+        "title": "U.S. Fish & Wildlife Service – Monarchs arrive for the Day of the Dead (oyamel fir forests, clustering to stay warm, arrival around Nov 1–2)",
+        "supports": [
+          "monarchfalter.fact.1",
+          "monarchfalter.fact.2",
+          "monarchfalter.fact.3",
+          "monarchfalter.parent.1",
+          "monarchfalter.parent.2"
+        ]
+      },
+      {
+        "url": "https://nwf.org/Magazines/National-Wildlife/2024/Fall/Conservation/Monarch-Migration-Mexico",
+        "title": "National Wildlife Federation – A monarch migration timed to Mexico's Day of the Dead (Mazahua belief: souls of ancestors)",
+        "supports": [
+          "monarchfalter.parent.2"
+        ]
+      },
+      {
+        "url": "https://whc.unesco.org/en/list/1290/",
+        "title": "UNESCO World Heritage – Monarch Butterfly Biosphere Reserve (inscribed 2008)",
+        "supports": [
+          "profile.status"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Monarch_butterfly",
+        "title": "Wikipedia – Monarch butterfly (wingspan, milkweed-only caterpillars, toxins and warning colours, multigenerational migration of 3,000–4,500 km)",
+        "supports": [
+          "monarchfalter.fact.1",
+          "monarchfalter.fact.4",
+          "profile.size",
+          "monarchfalter.parent.1",
+          "monarchfalter.parent.3"
+        ]
+      }
+    ]
+  }
+}

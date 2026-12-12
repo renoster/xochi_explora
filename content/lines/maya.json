@@ -1,0 +1,162 @@
+{
+  "wordIntro": {
+    "de": "Die Azteken sprachen Nahuatl. Manche ihrer Wörter sagen wir heute noch! Ich sage dir ein Wort – und du findest das Bild dazu.",
+    "es": "Los aztecas hablaban náhuatl. ¡Algunas de sus palabras las decimos todavía! Yo te digo una palabra y tú encuentras el dibujo."
+  },
+  "askKakao": {
+    "de": "Die Azteken sagten: Kakawatl! Was ist das wohl?",
+    "es": "Los aztecas decían: ¡cacahuatl! ¿Qué será?"
+  },
+  "askTomate": {
+    "de": "Die Azteken sagten: Tomatl! Was ist das wohl?",
+    "es": "Los aztecas decían: ¡tomatl! ¿Qué será?"
+  },
+  "askAvocado": {
+    "de": "Die Azteken sagten: Awakatl! Was ist das wohl?",
+    "es": "Los aztecas decían: ¡ahuacatl! ¿Qué será?"
+  },
+  "askKojote": {
+    "de": "Die Azteken sagten: Kojotl! Wer ist das wohl?",
+    "es": "Los aztecas decían: ¡coyotl! ¿Quién será?"
+  },
+  "askChili": {
+    "de": "Die Azteken sagten: Tschilli! Was ist das wohl?",
+    "es": "Los aztecas decían: ¡chilli! ¿Qué será?"
+  },
+  "askAxolotl": {
+    "de": "Die Azteken sagten: Aschólotl! Wer ist das wohl?",
+    "es": "Los aztecas decían: ¡axólotl! ¿Quién será?"
+  },
+  "rightKakao": {
+    "de": "Ja! Kakawatl ist der Kakao!",
+    "es": "¡Sí! ¡Cacahuatl es el cacao!"
+  },
+  "rightTomate": {
+    "de": "Ja! Tomatl ist die Tomate!",
+    "es": "¡Sí! ¡Tomatl es el tomate!"
+  },
+  "rightAvocado": {
+    "de": "Ja! Awakatl ist die Avocado!",
+    "es": "¡Sí! ¡Ahuacatl es el aguacate!"
+  },
+  "rightKojote": {
+    "de": "Ja! Kojotl ist der Kojote!",
+    "es": "¡Sí! ¡Coyotl es el coyote!"
+  },
+  "rightChili": {
+    "de": "Ja! Tschilli ist der Chili – der ist scharf!",
+    "es": "¡Sí! ¡Chilli es el chile, y pica!"
+  },
+  "rightAxolotl": {
+    "de": "Ja! Das bin ja ich! Aschólotl ist der Axolotl!",
+    "es": "¡Sí! ¡Pues soy yo! ¡Axólotl es el ajolote!"
+  },
+  "wordAgain": {
+    "de": "Hm, das ist es nicht. Hör noch mal genau hin!",
+    "es": "Mmm, no es ese. ¡Escucha otra vez con atención!"
+  },
+  "wordDone": {
+    "de": "Juhu! All diese Wörter kommen aus Nahuatl, der Sprache der Azteken. Und auch mein Name: Xochi kommt von Xóchitl – das heißt Blume!",
+    "es": "¡Yupi! Todas estas palabras vienen del náhuatl, la lengua de los aztecas. Y mi nombre también: Xochi viene de xóchitl, que quiere decir flor."
+  },
+  "cacaoIntro": {
+    "de": "Wie wird aus Kakao ein Getränk? Leg die Bilder der Reihe nach hin – fang hier vorne an!",
+    "es": "¿Cómo se hace una bebida con el cacao? Pon los dibujos en orden. ¡Empieza aquí adelante!"
+  },
+  "cacaoTree": {
+    "de": "Zuerst wächst der Kakaobaum. Seine Früchte hängen direkt am Stamm!",
+    "es": "Primero crece el árbol de cacao. ¡Sus frutos cuelgan directo del tronco!"
+  },
+  "cacaoPod": {
+    "de": "Dann macht man die Frucht auf. Drinnen sind die Kakaobohnen!",
+    "es": "Luego se abre el fruto. ¡Adentro están las semillas de cacao!"
+  },
+  "cacaoBeans": {
+    "de": "Die Bohnen trocknen in der Sonne und werden braun.",
+    "es": "Las semillas se secan al sol y se ponen cafés."
+  },
+  "cacaoDrink": {
+    "de": "Und dann mahlt man sie und macht daraus ein Getränk!",
+    "es": "¡Y luego se muelen y se hace una bebida!"
+  },
+  "cacaoWrong": {
+    "de": "Hm, das kommt erst später. Was kommt jetzt?",
+    "es": "Mmm, eso va después. ¿Qué sigue ahora?"
+  },
+  "cacaoPour": {
+    "de": "Die Azteken gossen den Kakao von ganz hoch oben – so wird er schön schaumig. Tipp auf den Becher!",
+    "es": "Los aztecas vertían el cacao desde muy alto, así se hace espumoso. ¡Toca el vaso!"
+  },
+  "cacaoMore": {
+    "de": "Noch mal!",
+    "es": "¡Otra vez!"
+  },
+  "cacaoDone": {
+    "de": "Mmh, jetzt hat er ganz viel Schaum! Die Azteken tranken ihn bitter, ohne Zucker.",
+    "es": "¡Mmm, ya tiene muchísima espuma! Los aztecas lo tomaban amargo, sin azúcar."
+  },
+  "pyIntro": {
+    "de": "Wir bauen eine Pyramide wie die Maya! Zieh den Stein nach oben – Stufe für Stufe.",
+    "es": "¡Vamos a construir una pirámide como los mayas! Arrastra la piedra hacia arriba, escalón por escalón."
+  },
+  "pyNudge": {
+    "de": "Zieh den Stein auf die Pyramide!",
+    "es": "¡Arrastra la piedra a la pirámide!"
+  },
+  "py1": {
+    "de": "Eins!",
+    "es": "¡Uno!"
+  },
+  "py2": {
+    "de": "Zwei!",
+    "es": "¡Dos!"
+  },
+  "py3": {
+    "de": "Drei!",
+    "es": "¡Tres!"
+  },
+  "py4": {
+    "de": "Vier!",
+    "es": "¡Cuatro!"
+  },
+  "py5": {
+    "de": "Fünf! Bei den Maya ist fünf ein Strich.",
+    "es": "¡Cinco! Para los mayas, cinco es una raya."
+  },
+  "py6": {
+    "de": "Sechs!",
+    "es": "¡Seis!"
+  },
+  "py7": {
+    "de": "Sieben!",
+    "es": "¡Siete!"
+  },
+  "py8": {
+    "de": "Acht!",
+    "es": "¡Ocho!"
+  },
+  "py9": {
+    "de": "Neun! Neun Stufen, wie bei der echten Pyramide!",
+    "es": "¡Nueve! ¡Nueve escalones, como la pirámide de verdad!"
+  },
+  "pyTemple": {
+    "de": "Und ganz oben kommt der Tempel hin!",
+    "es": "¡Y hasta arriba va el templo!"
+  },
+  "pyStairs": {
+    "de": "Fertig! Und jetzt bekommt sie eine Treppe.",
+    "es": "¡Lista! Y ahora le ponemos una escalera."
+  },
+  "pyEvening": {
+    "de": "Schau mal, die Sonne geht unter. Im Frühling passiert hier etwas Besonderes …",
+    "es": "Mira, se está poniendo el sol. En primavera aquí pasa algo especial…"
+  },
+  "pySerpent": {
+    "de": "Eine Schlange aus Licht kriecht die Treppe hinunter, bis zu ihrem Kopf aus Stein! Tipp auf den Kopf!",
+    "es": "¡Una serpiente de luz baja por la escalera hasta su cabeza de piedra! ¡Toca la cabeza!"
+  },
+  "pyKukulkan": {
+    "de": "Das ist Kukulcán, die gefiederte Schlange. Die Maya erzählen von ihr bis heute.",
+    "es": "Es Kukulcán, la serpiente emplumada. Los mayas hablan de ella hasta hoy."
+  }
+}

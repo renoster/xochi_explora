@@ -458,5 +458,50 @@
     "photo": {
       "file": "File:Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg"
     }
+  },
+  "pyramide": {
+    "photo": {
+      "file": "File:Chichen Itza, El Castillo (14180679857).jpg"
+    }
+  },
+  "quetzal": {
+    "photo": {
+      "file": "File:Male Resplendent Quetzal.jpg"
+    }
+  },
+  "xolo": {
+    "photo": {
+      "file": "File:Mexican Hairless.jpg"
+    }
+  },
+  "kakao": {
+    "photo": {
+      "file": "File:Matadecacao.jpg"
+    }
+  },
+  "vanille": {
+    "photo": {
+      "file": "File:Starr-130312-2167-Vanilla planifolia-flower-Pali o Waipio Huelo-Maui (24580055063).jpg"
+    }
+  },
+  "cempasuchil": {
+    "photo": {
+      "file": "File:Cempasúchil en la Megaofrenda.JPG"
+    }
+  },
+  "monarchfalter": {
+    "photo": {
+      "file": "File:Danaus plexippus (7).jpg"
+    }
+  },
+  "huipil": {
+    "photo": {
+      "file": "File:Embroidered Woman's Garment Yucatan 19th century.jpg"
+    }
+  },
+  "mais": {
+    "photo": {
+      "file": "File:Maize Corn Cultivars.jpg"
+    }
   }
 }

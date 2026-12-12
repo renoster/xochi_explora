@@ -286,5 +286,95 @@
       63,
       150
     ]
+  },
+  "pyramide": {
+    "src": "art/pyramide.webp",
+    "box": [
+      -342,
+      -354,
+      683,
+      360
+    ]
+  },
+  "quetzal": {
+    "src": "art/quetzal.webp",
+    "box": [
+      -115,
+      -270,
+      230,
+      270
+    ]
+  },
+  "monarchfalter": {
+    "src": "art/monarchfalter.webp",
+    "box": [
+      -75,
+      -45,
+      150,
+      90
+    ]
+  },
+  "vanille": {
+    "src": "art/vanille.webp",
+    "box": [
+      -99,
+      -224,
+      197,
+      230
+    ]
+  },
+  "kakao": {
+    "src": "art/kakao.webp",
+    "box": [
+      -145,
+      -292,
+      289,
+      300
+    ]
+  },
+  "mais": {
+    "src": "art/mais.webp",
+    "box": [
+      -125,
+      -264,
+      249,
+      270
+    ]
+  },
+  "haengematte": {
+    "src": "art/haengematte.webp",
+    "box": [
+      -131,
+      -146,
+      261,
+      150
+    ]
+  },
+  "huipil": {
+    "src": "art/huipil.webp",
+    "box": [
+      -65,
+      -130,
+      129,
+      130
+    ]
+  },
+  "xolo": {
+    "src": "art/xolo.webp",
+    "box": [
+      -78,
+      -146,
+      155,
+      150
+    ]
+  },
+  "cempasuchil": {
+    "src": "art/cempasuchil.webp",
+    "box": [
+      -66,
+      -124,
+      132,
+      130
+    ]
   }
 }
