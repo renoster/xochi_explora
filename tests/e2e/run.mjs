@@ -456,7 +456,7 @@ async function globeTap(lat, lon) {
     st.dispatchEvent(new PointerEvent('pointerdown',o));st.dispatchEvent(new PointerEvent('pointerup',o));return [Math.round(cx),Math.round(cy)]})()`);
 }
 const AT = { europa: [52, 22], asien: [44, 95], afrika: [6, 21], nordamerika: [42, -100], suedamerika: [-12, -60], australien: [-25, 134], antarktis: [-78, 20] };
-test('Erdteile: die Erde in sieben Farben, ein Tipp auf Afrika zeigt die Giraffe, die Erde dreht sich mit dem Finger', async () => {
+test('Erdteile: die Erde in sieben Farben, ein Tipp auf Afrika zeigt die Giraffe, die Karte schließt sich wieder, die Erde dreht sich mit dem Finger', async () => {
   await toRegion('weltall');
   await press('.game-btn.continents');
   await page.waitFor("!!document.querySelector('.continents .stage canvas.globe')", 10000, 'the globe');
@@ -471,15 +471,26 @@ test('Erdteile: die Erde in sieben Farben, ein Tipp auf Afrika zeigt die Giraffe
   if (!/continents\.afrika/.test(log)) throw new Error('Africa was not named');
   const found = await page.eval("JSON.parse(localStorage.getItem('xochi.progress.v1')||'{}').found?.giraffe !== undefined");
   if (!found) throw new Error('the giraffe did not go into the journal');
+  // the card closes: a tap on it, a tap on the sea
+  await page.click('.continents .animal');
+  await page.waitFor("document.querySelectorAll('.continents .animal').length === 0", 3000, 'card closed by a tap on it');
+  await globeTap(...AT.afrika);
+  await page.waitFor("document.querySelectorAll('.continents .animal').length === 1", 5000, 'the giraffe again');
+  await globeTap(30, -40);
+  await page.waitFor("document.querySelectorAll('.continents .animal').length === 0", 3000, 'card closed by a tap on the sea');
+  await globeTap(...AT.afrika);
+  await page.waitFor("document.querySelectorAll('.continents .animal').length === 1", 5000, 'the giraffe once more');
+  await page.waitFor("document.querySelectorAll('.continents .animal').length === 0", 12000, 'card closes by itself');
   const before = await page.eval("document.querySelector('.continents .stage').dataset.view");
   await page.eval(`(()=>{const st=document.querySelector('.continents .stage');const r=st.getBoundingClientRect();const o=(x)=>({bubbles:true,pointerId:1,clientX:r.left+x,clientY:r.top+r.height/2});
     st.dispatchEvent(new PointerEvent('pointerdown',o(200)));st.dispatchEvent(new PointerEvent('pointermove',o(260)));st.dispatchEvent(new PointerEvent('pointermove',o(380)));st.dispatchEvent(new PointerEvent('pointerup',o(380)))})()`);
   const after = await page.eval("document.querySelector('.continents .stage').dataset.view");
   if (after === before) throw new Error('the Earth did not turn with the finger');
-  if (await page.count('.continents .animal') > 1) throw new Error('turning counted as a tap');
+  if (await page.count('.continents .animal')) throw new Error('turning counted as a tap');
 }, { timeout: 60000 });
 test('Erdteile „Wo wohnt …?“: fünf Runden, die Erde dreht sich zum Erdteil, dann die Sterne', async () => {
-  await toRegion('weltall');
+  // without soft adaptivity the Earth always turns to the asked continent (with it, after three clean rounds she turns it herself)
+  await toRegion('weltall', { settings: { adaptive: false } });
   await press('.game-btn.continents');
   await page.waitFor("!!document.querySelector('.continents .stage')", 10000, 'the globe');
   await press('.quiz .round-btn');
@@ -495,8 +506,8 @@ test('Erdteile „Wo wohnt …?“: fünf Runden, die Erde dreht sich zum Erdtei
       if (!(await page.has('.wanted'))) throw new Error('a wrong continent counted');
     }
     await sleep(1300); // the Earth turns to it (easy level)
-    await globeTap(...AT[t]);
-    await page.waitFor(`document.querySelectorAll('.dots i.on').length === ${i + 1}`, 15000, `star ${i + 1}`);
+    const at = await globeTap(...AT[t]);
+    await page.waitFor(`document.querySelectorAll('.dots i.on').length === ${i + 1}`, 15000, `star ${i + 1} (${t} tapped at ${at})`);
   }
   await page.waitFor("!!document.querySelector('.continents .done')", 20000, 'the end');
 }, { timeout: 120000 });

@@ -60,8 +60,9 @@
   const spOf = (id: ContinentId) => species[animalOf(id)];
 
   /** Animals on the globe: every continent she has seen (or solved), where it faces us. */
+  /** The animal card: only the continent tapped last, until it is closed. */
   const marks = $derived(
-    CONTINENTS.filter((c) => seen.includes(c.id)).map((c) => {
+    CONTINENTS.filter((c) => c.id === popped).map((c) => {
       const v = project(c.at.lat, c.at.lon, lat0, lon0);
       return { id: c.id, x: v.x * R, y: v.y * R, front: v.front };
     })
@@ -102,9 +103,22 @@
     if (wasDrag || !stage) return;
     const r = stage.getBoundingClientRect();
     const p = unproject((e.clientX - r.left - R) / R, (e.clientY - r.top - R) / R, lat0, lon0);
-    if (!p) return;
-    const id = continentAt(p.lat, p.lon, 4);
+    const id = p ? continentAt(p.lat, p.lon, 4) : null;
     if (id) tapContinent(id);
+    else closeCard();
+  }
+
+  // ---- the animal card: a tap on it, on the sea or beside the Earth closes it, and it goes by itself after a while ----
+  let cardTimer: ReturnType<typeof setTimeout> | undefined;
+  const CARD_MS = 8000;
+  function closeCard() {
+    if (mode !== 'explore') return;
+    clearTimeout(cardTimer);
+    popped = null;
+    lit = null;
+  }
+  function tapBackground(e: PointerEvent) {
+    if (e.target === e.currentTarget) closeCard();
   }
 
   /** Turn the Earth smoothly so a continent faces us. */
@@ -149,6 +163,8 @@
   function show(id: ContinentId) {
     if (!seen.includes(id)) seen = [...seen, id];
     popped = id;
+    clearTimeout(cardTimer);
+    if (mode === 'explore') cardTimer = setTimeout(closeCard, CARD_MS);
     const a = animalOf(id);
     if (species[a]?.region === 'welt') discover(a);
   }
@@ -258,6 +274,7 @@
   });
 
   onDestroy(() => {
+    clearTimeout(cardTimer);
     cancelAnimationFrame(raf);
     clearTimeout(hintTimer);
     stopBlink();
@@ -271,7 +288,8 @@
 
 <svelte:window bind:innerWidth={W} bind:innerHeight={H} />
 
-<div class="continents">
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div class="continents" onpointerdown={tapBackground}>
   {#if mode !== 'explore'}<StarDots {round} total={ROUNDS} />{/if}
 
   {#if mode === 'done'}
@@ -303,7 +321,14 @@
       {/each}
       {#each marks as m (m.id)}
         {#if m.front}
-          <span class="animal" class:pop={popped === m.id} style="transform: translate({m.x}px, {m.y}px)" aria-hidden="true">
+          <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
+          <span
+            class="animal pop"
+            style="transform: translate({m.x}px, {m.y}px)"
+            onpointerdown={(e) => e.stopPropagation()}
+            onpointerup={(e) => e.stopPropagation()}
+            onclick={closeCard}
+          >
             {#if animalOf(m.id) === 'xochi'}
               <Xochi mood="idle" />
             {:else if spOf(m.id)}
@@ -379,7 +404,6 @@
     width: min(11vw, 15vh);
     margin-left: calc(min(11vw, 15vh) / -2);
     margin-top: calc(min(11vw, 15vh) / -2);
-    pointer-events: none;
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
   }
   .animal.pop {
