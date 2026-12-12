@@ -181,3 +181,12 @@ Jobs from `art-src/tools/world-jobs.cjs` (`wd-*`), cut-outs like the other speci
 - **Chosen:** Faultier `wd-faultier` 33 (hanging, face to the viewer), Giraffe `wd-giraffe` 22, Panda `wd-panda` 11 (with bamboo), Kaiserpinguin `wd-kaiserpinguin` 44 (11 and 22 looked like king penguins), Erdteile button `wd-ui-globe` 33 (a school globe).
 - **Kangaroo:** with a joey in the pouch SDXL painted deer and hares. `wd-kaenguru2` asks for the classic pose (sitting up on long hind feet, leaning on the tail, no joey); seed 303 chosen.
 - **Globe outlines:** `content/world/continents.json` from Natural Earth 1:110m countries (public domain), grouped by continent; Russia is split at 60° E (the Urals), French Guiana counts as South America.
+
+## Familienflug (Erdteile)
+
+Jobs from `art-src/tools/flight-jobs.cjs`. Exported as UI icons (`art-src/ui.json`: `plane`, `planeTop`).
+
+- **Plane from above** (flies over the globe, turned to its course): from words alone SDXL painted technical plates and odd shapes (`fl-plane-top`). The script also draws an outline sketch `sk-fl-plane-top.png` (nose up, swept wings, two engines); `fl2-plane-top` follows it with ControlNet 0.6. Seed 22 chosen (blue wings, clean).
+- **Plane from the side** (the button): `fl-plane-side` 44 (22 had lettering, 11 a logo-like tail).
+- No airline livery, no logos. In the "Zeichnungen" look the plane is a small SVG outline in `src/games/Flight.svelte`.
+- The whale over the Atlantic is the humpback species painting (`buckelwal`).

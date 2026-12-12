@@ -22,7 +22,9 @@
     "scale": "D:/AI/xochi/out/sp-ui-scale-11-cutout.png",
     "venus": "D:/AI/xochi/out/sp-ui-star-11-cutout.png",
     "globe": "D:/AI/xochi/out/sp-erde-22-cutout.png",
-    "continents": "D:/AI/xochi/out/wd-ui-globe-33-cutout.png"
+    "continents": "D:/AI/xochi/out/wd-ui-globe-33-cutout.png",
+    "plane": "D:/AI/xochi/out/fl-plane-side-44-cutout.png",
+    "planeTop": "D:/AI/xochi/out/fl2-plane-top-22-cutout.png"
   },
   "homes": {
     "water": "D:/AI/xochi/out/ui-home-water3-22-cutout.png",

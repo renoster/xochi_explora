@@ -14,7 +14,9 @@
     "scale": "art/ui/icons-scale.webp",
     "venus": "art/ui/icons-venus.webp",
     "globe": "art/ui/icons-globe.webp",
-    "continents": "art/ui/icons-continents.webp"
+    "continents": "art/ui/icons-continents.webp",
+    "plane": "art/ui/icons-plane.webp",
+    "planeTop": "art/ui/icons-planeTop.webp"
   },
   "homes": {
     "water": "art/ui/homes-water.webp",

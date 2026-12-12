@@ -234,8 +234,21 @@ for (let k = 0; k < 2; k++) {
 const brush = new Float32Array(Math.floor(0.32 * RATE));
 noise(brush, 0, 0.3, 0.3, 0.55, 0.35);
 
+// Plane: a jet engine humming up and fading away (family flight): a rising low buzz with soft rushing air.
+const plane = new Float32Array(Math.floor(1.8 * RATE));
+{
+  let ph = 0;
+  for (let i = 0; i < plane.length; i++) {
+    const t = i / plane.length;
+    ph += (2 * Math.PI * (150 + 90 * t)) / RATE; // iPad speakers lose everything below ~100 Hz
+    const env = Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 0.8;
+    plane[i] = 0.16 * env * (Math.sin(ph) + 0.5 * Math.sin(2 * ph) + 0.3 * Math.sin(3 * ph) + 0.15 * Math.sin(5 * ph));
+  }
+  noise(plane, 0, 1.8, 0.4, 0.12, 0.55);
+}
+
 await mkdir(join(pub, 'audio', 'sfx'), { recursive: true });
-const sounds = { sparkle, success, unke, auerhuhn: auer, whoosh, bubbles, gobble, toh, honk, hum, song, bark, clicks, stomp, brush, 'eisvogel-chirp': chirp, splash, pop };
+const sounds = { sparkle, success, unke, auerhuhn: auer, whoosh, bubbles, gobble, toh, honk, hum, song, bark, clicks, stomp, brush, plane, 'eisvogel-chirp': chirp, splash, pop };
 for (const [name, data] of Object.entries(sounds)) {
   if (!only.length || only.includes(name)) await writeFile(join(pub, 'audio', 'sfx', `${name}.wav`), wav(data));
 }

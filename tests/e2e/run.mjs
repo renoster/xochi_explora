@@ -511,6 +511,48 @@ test('Erdteile „Wo wohnt …?“: fünf Runden, die Erde dreht sich zum Erdtei
   }
   await page.waitFor("!!document.querySelector('.continents .done')", 20000, 'the end');
 }, { timeout: 120000 });
+test('Familienflug: München → Cancún mit dem Wal, weiter nach Los Cabos, zurück nach Cancún und heim nach München', async () => {
+  await toRegion('weltall');
+  await press('.game-btn.continents');
+  await page.waitFor("!!document.querySelector('.continents .stage')", 10000, 'the globe');
+  await press('.fly .round-btn');
+  await page.waitFor("document.querySelector('.flight')?.dataset.at === 'oberbayern'", 10000, 'the plane in Munich');
+  await sleep(1200);
+  await snap('flight');
+  await shot('flight-pick');
+  const goals = async () => page.eval("[...document.querySelectorAll('.flight .pin.goal')].map(p=>p.dataset.goal).sort().join()");
+  if ((await goals()) !== 'cancun') throw new Error(`from Munich: ${await goals()}`);
+  // a tap on the parked plane hums
+  await page.eval("document.querySelector('.flight .plane').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))");
+  await sleep(300);
+  if (!/flight\.plane/.test(await spoken())) throw new Error('the plane said nothing');
+  async function flyTo(to, from, sight) {
+    await page.click(`.flight .pin.goal[data-goal="${to}"]`);
+    await page.waitFor(`document.querySelector('.flight').dataset.flying === '${from}-${to}'`, 3000, `flying ${from}-${to}`);
+    await sleep(3000);
+    const a = await page.eval("document.querySelector('.flight .plane')?.style.transform + document.querySelector('.flight .stage').dataset.view");
+    await sleep(1500);
+    const b = await page.eval("document.querySelector('.flight .plane')?.style.transform + document.querySelector('.flight .stage').dataset.view");
+    if (a === b) throw new Error(`nothing moves on ${from}-${to}`);
+    if (!(await page.count('.flight .trail .done'))) throw new Error('no path behind the plane');
+    if (sight === 'whale') {
+      await page.waitFor("!!document.querySelector('.flight .whale')", 20000, 'the whale over the Atlantic');
+      await shot('flight-whale');
+    }
+    await page.waitFor(`document.querySelector('.flight').dataset.at === '${to}' && !document.querySelector('.flight').dataset.flying`, 40000, `landed in ${to}`);
+    const log = await spoken();
+    for (const k of [`go${to[0].toUpperCase() + to.slice(1)}From${from[0].toUpperCase() + from.slice(1)}`, sight, `land${to[0].toUpperCase() + to.slice(1)}`])
+      if (!log.includes(`flight.${k}`)) throw new Error(`not said: flight.${k}`);
+    await page.waitFor("document.querySelectorAll('.flight .pin.goal').length > 0", 40000, `next goals after ${to}`);
+  }
+  await flyTo('cancun', 'oberbayern', 'whale');
+  if ((await goals()) !== 'loscabos,oberbayern') throw new Error(`from Cancún: ${await goals()}`);
+  await flyTo('loscabos', 'cancun', 'mexico');
+  await flyTo('cancun', 'loscabos', 'mexico');
+  await flyTo('oberbayern', 'cancun', 'whale');
+  await press('.flight .back .round-btn');
+  await page.waitFor("!document.querySelector('.flight') && !!document.querySelector('.continents .stage')", 5000, 'back to the Earth');
+}, { timeout: 300000 });
 
 group('Elternbereich');
 test('Der Zugang braucht 3 Sekunden Halten: ein kurzes Tippen öffnet nichts', async () => {
@@ -1019,7 +1061,8 @@ test('Größe und Ladezeit sind im Rahmen', async () => {
   const load = Date.now() - t0;
   const mb = (n) => (n / 1048576).toFixed(1);
   const info = `App ${mb(total)} MB (Offline-Paket), Programm ${(jsGz / 1024).toFixed(0)} kB gepackt, Start nach ${load} ms`;
-  if (total > 60 * 1048576) throw new Error('offline package over 60 MB: ' + info);
+  // a guard, not an iOS limit (home-screen apps may store far more): raised from 60 MB with the family flight (61 MB)
+  if (total > 80 * 1048576) throw new Error('offline package over 80 MB: ' + info);
   if (jsGz > 400 * 1024) throw new Error('program code over 400 kB gzipped: ' + info);
   if (load > 4000) throw new Error('start slower than 4 s: ' + info);
   writeFileSync(join(root, 'tests', 'e2e', 'metrics.json'), JSON.stringify({ totalBytes: total, jsGzBytes: jsGz, loadMs: load, files: files.length }, null, 2));

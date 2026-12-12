@@ -11,6 +11,7 @@
   import Icon from '../ui/Icon.svelte';
   import Sticker from '../ui/Sticker.svelte';
   import Xochi from '../ui/Xochi.svelte';
+  import Flight from './Flight.svelte';
   import { createTalker } from '../core/talker.svelte';
   import { playSfx } from '../core/audio.svelte';
   import { lines } from '../core/i18n';
@@ -45,7 +46,7 @@
   let popped = $state<ContinentId | null>(null);
 
   // quiz
-  let mode = $state<'explore' | 'quiz' | 'done'>('explore');
+  let mode = $state<'explore' | 'quiz' | 'done' | 'fly'>('explore');
   let round = $state(0);
   let target = $state<ContinentId | null>(null);
   let wrongs = 0;
@@ -263,6 +264,17 @@
     void talk.speak(say('done'), true);
   }
 
+  function startFlight() {
+    closeCard();
+    void playSfx('pop');
+    mode = 'fly';
+  }
+
+  function endFlight() {
+    void playSfx('pop');
+    mode = 'explore';
+  }
+
   function tapXochi() {
     if (mode === 'quiz' && target && !solved) void talk.speak(ask()).then((d) => d && scheduleHint());
     else void talk.speak(say('intro'));
@@ -290,9 +302,11 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="continents" onpointerdown={tapBackground}>
-  {#if mode !== 'explore'}<StarDots {round} total={ROUNDS} />{/if}
+  {#if mode === 'quiz' || mode === 'done'}<StarDots {round} total={ROUNDS} />{/if}
 
-  {#if mode === 'done'}
+  {#if mode === 'fly'}
+    <Flight {paused} onback={endFlight} />
+  {:else if mode === 'done'}
     <div class="done">
       <div class="big-stars" aria-hidden="true">{#each [0, 1, 2] as i (i)}<span class="bs"><Icon name="star" emoji="⭐" /></span>{/each}</div>
       <div class="actions">
@@ -353,10 +367,13 @@
       <div class="quiz" class:ready={seen.length === CONTINENTS.length}>
         <RoundButton onclick={startQuiz} label="Wo wohnt …? / ¿Dónde vive…?" icon="lens" emoji="🔍" size={110} />
       </div>
+      <div class="fly">
+        <RoundButton onclick={startFlight} label="Fliegen / Volar" icon="plane" emoji="✈️" size={110} />
+      </div>
     {/if}
   {/if}
 
-  <XochiButton mood={talk.mood} onclick={tapXochi} place="top-right" width="min(18vw, 26vh)" />
+  {#if mode !== 'fly'}<XochiButton mood={talk.mood} onclick={tapXochi} place="top-right" width="min(18vw, 26vh)" />{/if}
 </div>
 
 <style>
@@ -425,6 +442,11 @@
   .quiz {
     position: fixed;
     right: calc(4vw + 70px);
+    bottom: 4vh;
+  }
+  .fly {
+    position: fixed;
+    right: calc(4vw + 70px + 140px);
     bottom: 4vh;
   }
   .quiz.ready {

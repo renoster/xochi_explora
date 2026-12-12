@@ -1,0 +1,58 @@
+{
+  "pick": {
+    "de": "Wohin fliegen wir? Tipp auf ein Ziel!",
+    "es": "¿A dónde volamos? ¡Toca un destino!"
+  },
+  "goCancunFromOberbayern": {
+    "de": "Wir fliegen von München nach Cancún! So ein Flugzeug nehmt ihr auch.",
+    "es": "¡Volamos de Múnich a Cancún! En un avión así viajas tú también."
+  },
+  "goOberbayernFromCancun": {
+    "de": "Wir fliegen von Cancún zurück nach München!",
+    "es": "¡Volamos de Cancún de regreso a Múnich!"
+  },
+  "goLoscabosFromCancun": {
+    "de": "Wir fliegen von Cancún nach Los Cabos!",
+    "es": "¡Volamos de Cancún a Los Cabos!"
+  },
+  "goCancunFromLoscabos": {
+    "de": "Wir fliegen von Los Cabos zurück nach Cancún!",
+    "es": "¡Volamos de Los Cabos de regreso a Cancún!"
+  },
+  "hours11": {
+    "de": "Das dauert ungefähr elf Stunden. So lange wie eine ganze Nacht schlafen!",
+    "es": "Tarda unas once horas. ¡Tanto como dormir toda una noche!"
+  },
+  "hours10": {
+    "de": "Das dauert ungefähr zehn Stunden. Zurück geht es ein bisschen schneller, der Wind schiebt mit.",
+    "es": "Tarda unas diez horas. De regreso es un poquito más rápido: el viento nos empuja."
+  },
+  "hours3": {
+    "de": "Das dauert ungefähr drei Stunden.",
+    "es": "Tarda unas tres horas."
+  },
+  "whale": {
+    "de": "Schau, unten im Meer: ein Buckelwal! Auch Wale reisen weit. Im Winter schwimmen sie ins warme Wasser.",
+    "es": "¡Mira, abajo en el mar: una ballena jorobada! Las ballenas también viajan lejos. En invierno nadan al agua tibia."
+  },
+  "mexico": {
+    "de": "Jetzt fliegen wir quer über Mexiko, über hohe Berge.",
+    "es": "Ahora cruzamos México, sobre montañas muy altas."
+  },
+  "landCancun": {
+    "de": "Gelandet in Cancún! Hier ist es warm, und das Meer ist türkis.",
+    "es": "¡Aterrizamos en Cancún! Aquí hace calor y el mar es turquesa."
+  },
+  "landOberbayern": {
+    "de": "Gelandet in München! Jetzt ist es nicht mehr weit bis nach Hause.",
+    "es": "¡Aterrizamos en Múnich! Ya no falta mucho para llegar a casa."
+  },
+  "landLoscabos": {
+    "de": "Gelandet in Los Cabos! Hier treffen sich die Wüste und das Meer.",
+    "es": "¡Aterrizamos en Los Cabos! Aquí se juntan el desierto y el mar."
+  },
+  "plane": {
+    "de": "Brummm! Wir fliegen hoch über den Wolken.",
+    "es": "¡Brrrum! Volamos muy alto, sobre las nubes."
+  }
+}

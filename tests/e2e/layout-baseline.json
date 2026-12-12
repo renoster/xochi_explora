@@ -583,8 +583,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   96,
-   96
+   97,
+   97
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -1879,6 +1879,38 @@
    22
   ],
   "button.paper-btn.round-btn[Wo wohnt …? / ]#1": [
+   953,
+   677,
+   110,
+   110
+  ],
+  "button.paper-btn.round-btn[Fliegen / Vola]#1": [
+   813,
+   677,
+   110,
+   110
+  ],
+  "button.xochi-btn[Xochi]#1": [
+   944,
+   8,
+   212,
+   147
+  ],
+  "button.nav-btn.paper-btn[Zurück / Regre]#1": [
+   24,
+   16,
+   88,
+   88
+  ],
+  "button.gate[Elternbereich ]#1": [
+   1118,
+   758,
+   52,
+   52
+  ]
+ },
+ "flight": {
+  "button.paper-btn.round-btn[Zurück zur Erd]#1": [
    953,
    677,
    110,
