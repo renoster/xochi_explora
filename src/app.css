@@ -88,3 +88,14 @@ html.painted .paper-btn {
   box-shadow: 0 4px 0 rgba(74, 52, 40, 0.22), 0 8px 18px rgba(74, 52, 40, 0.12);
   color: var(--ink);
 }
+/* Things that ride on a turning globe (places, animals, the plane). They stay in the page when they turn behind
+   the Earth and only fade out, each on its own layer: when a moving element was taken out of the page, iPad Safari
+   did not repaint that spot and left white ghosts beside the globe. */
+.on-globe {
+  will-change: transform, opacity;
+  transition: opacity 0.2s;
+}
+.on-globe.gone {
+  opacity: 0;
+  pointer-events: none !important;
+}

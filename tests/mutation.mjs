@@ -24,7 +24,12 @@ const mutations = [
   ['Ein gemaltes Bild fehlt', 'content/painted.json', '"bg": "art/dinos.webp"', '"bg": "art/dinosX.webp"'],
   ['Eine spanische Zeile ist leer', 'content/lines/xochi.json', '"es": "¡Hola! Soy Xochi. ¿A dónde viajamos hoy? ¡Toca una isla!"', '"es": ""'],
   ['Updates würden sich selbst einspielen (statt Eltern fragen)', 'vite.config.ts', "registerType: 'prompt'", "registerType: 'autoUpdate'"],
-  ['Der Geschichten-Bildschirm ist nicht mehr erreichbar', 'src/App.svelte', "go({ name: 'story'", "go({ name: 'storyX'"],
+  ['Der Geschichten-Bildschirm ist nicht mehr erreichbar', 'src/App.svelte', "{:else if screen.name === 'story' && region}", "{:else if screen.name === 'storyX' && region}"],
+  ['Der Globus zeigt die Welt um 180° verdreht', 'src/core/globeRender.ts', '+ Math.PI; // 0', '; // 0'],
+  ['Wer „als Xochi“ spricht, sagt plötzlich auch das Familien-Hallo', 'src/core/familyVoices.ts', '(!hello || !p.xochi)', 'true'],
+  ['Die Tier-Fakten fehlen auf der Aufnahmeseite', 'src/core/spoken.ts', '...s.facts.map(', '...[].map('],
+  ['Kaputte Einträge im Tagebuch werden nicht mehr aussortiert', 'src/core/stored.ts', "|| Number.isNaN(Date.parse(f.first))", ''],
+  ['Ein Spiel öffnet mit dem falschen Satz', 'src/core/games.ts', "return lines('maya.cacaoIntro', maya.cacaoIntro);", "return lines('maya.pyIntro', maya.pyIntro);"],
   ['Ein Fakt hat keinen Schlüssel mehr', 'content/species/kolibri.json', '"key": "kolibri.fact.2"', '"key": "kolibri.fact.22"'],
   ['Der Offline-Speicher vergisst die Sprachdateien', 'vite.config.ts', 'webp,wav,mp3,m4a', 'webp,wav,m4a'],
   ['Die App lädt etwas aus dem Internet nach', 'src/games/Story.svelte', "const base = import.meta.env.BASE_URL;", "const base = import.meta.env.BASE_URL; fetch('https://example.com/x.json');"]

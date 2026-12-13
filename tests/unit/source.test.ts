@@ -1,6 +1,7 @@
 // The code and the content agree: every line the code asks for exists, and the app is wired up completely.
 import { describe, expect, it } from 'vitest';
 import { P, readJson, readText, walk } from './helpers';
+import { GAMES } from '../../src/core/games';
 
 const sources = walk('src', ['.svelte', '.ts']).map((f) => [f, readText(f)] as const);
 const xochiLines = readJson('content/lines/xochi.json');
@@ -46,16 +47,15 @@ describe('spoken lines used in the code', () => {
 
 describe('the app is wired up', () => {
   const app = readText('src/App.svelte');
-  const games = ['find', 'puzzle', 'sound', 'sort', 'dig', 'story', 'size', 'daynight', 'words', 'cacao', 'pyramid'];
   it('every game screen can be opened and left again', () => {
-    for (const g of games) {
-      expect(app, `open ${g}`).toContain(`go({ name: '${g}'`);
-      expect(app, `back from ${g}`).toContain(`screen.name === '${g}'`);
-    }
+    // App opens a game by name (core/games.ts) and every game screen is drawn and goes back to its region
+    expect(app).toContain('go({ name, id: screen.id }, gameIntro(name, region))');
+    expect(app).toContain("isGame(screen.name) && 'id' in screen) go({ name: 'region', id: screen.id })");
+    for (const g of GAMES) expect(app, `screen ${g}`).toContain(`screen.name === '${g}'`);
   });
   it('the region scene has a button for each game it offers', () => {
     const scene = readText('src/scenes/RegionScene.svelte');
-    for (const g of ['onpuzzle', 'ondig', 'onstory', 'onsound', 'onsort', 'onfind', 'onsize', 'ondaynight']) expect(scene).toContain(g);
+    for (const g of GAMES) expect(scene, g).toContain(`onopen('${g}')`);
   });
   it('the parent area is reachable only through the hold gate', () => {
     expect(app).toContain('HoldGate');

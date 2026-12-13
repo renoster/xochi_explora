@@ -128,7 +128,7 @@
     const h = Math.round(sandRect.height);
     canvas.width = w;
     canvas.height = h;
-    const g = canvas.getContext('2d')!;
+    const g = sandCtx()!;
     paintSand(g, w, h);
     // A bone peeks out already: the skull.
     const head = fossil.pieces.findIndex((p) => p.part === 'head');
@@ -186,11 +186,13 @@
   }
 
   function rub(a: Pt, b: Pt) {
-    rubSand(canvas!.getContext('2d')!, a, b, brushR());
+    rubSand(sandCtx()!, a, b, brushR());
   }
 
   /** How much of the sand is gone (0–1). */
-  const cleared = () => (canvas ? clearedFraction(canvas.getContext('2d')!, canvas.width, canvas.height) : 0);
+  const cleared = () => (canvas ? clearedFraction(sandCtx()!, canvas.width, canvas.height) : 0);
+  /** The sand is read back four times a second while she brushes: keep it in memory, not on the graphics chip. */
+  const sandCtx = () => canvas?.getContext('2d', { willReadFrequently: true });
 
   async function digDone() {
     if (phase !== 'dig' || sandGone) return;

@@ -107,8 +107,12 @@
     clearInterval(clock);
   });
 
+  // The parent area stops the turn: back to now, so the spin button and the places work again afterwards.
   $effect(() => {
-    if (paused) cancelAnimationFrame(raf);
+    if (!paused) return;
+    cancelAnimationFrame(raf);
+    extra = 0;
+    spinning = false;
   });
 </script>
 
@@ -116,10 +120,8 @@
 
 <div class="daynight">
   <div class="stage" style="width:{size}px; height:{size}px">
-    {#if !sunAt.behind}
-      <div class="sun" style="transform: translate({sunAt.x}px, {sunAt.y}px)" aria-hidden="true"></div>
-    {/if}
-    <Globe {date} lat0={LAT0} {lon0} {size} />
+    <div class="sun on-globe" class:gone={sunAt.behind} style="transform: translate({sunAt.x}px, {sunAt.y}px)" aria-hidden="true"></div>
+    <Globe {date} lat0={LAT0} {lon0} {size} rough={spinning} />
     <svg class="links" viewBox="{-size / 2} {-size / 2} {size} {size}" aria-hidden="true">
       {#each pins as p (p.id)}
         {#if p.front}
@@ -128,19 +130,22 @@
         {/if}
       {/each}
     </svg>
+    <!-- on-globe: the places only fade out behind the Earth (removing them left white ghosts on the iPad) -->
     {#each pins as p (p.id)}
-      {#if p.front}
-        <button
-          class="pin"
-          class:night={!p.day}
-          style="transform: translate({p.bx}px, {p.by}px)"
-          onclick={() => tapPlace(p.id)}
-          aria-label={names[p.id]}
-        >
-          <span class="sky" aria-hidden="true">{p.day ? '☀️' : '🌙'}</span>
-          <span class="name">{p.flag} {names[p.id]}</span>
-        </button>
-      {/if}
+      <button
+        class="pin on-globe"
+        class:night={!p.day}
+        class:gone={!p.front}
+        data-place={p.id}
+        style="transform: translate({p.bx}px, {p.by}px)"
+        onclick={() => tapPlace(p.id)}
+        aria-label={names[p.id]}
+        aria-hidden={!p.front}
+        tabindex={p.front ? 0 : -1}
+      >
+        <span class="sky" aria-hidden="true">{p.day ? '☀️' : '🌙'}</span>
+        <span class="name">{p.flag} {names[p.id]}</span>
+      </button>
     {/each}
   </div>
 

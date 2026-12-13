@@ -35,6 +35,7 @@
   const talk = createTalker();
   const speak = talk.speak;
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
+  let nextTimer: ReturnType<typeof setTimeout> | undefined;
   let hintLevel = 0;
   let used = new Set<string>();
 
@@ -79,7 +80,7 @@
       void playSfx('success');
       void speak([...praise(), ...lines(`${s.id}.intro`, s.kid.intro), ...say('sizeShow')], true).then((d) => {
         if (!d) return;
-        setTimeout(() => {
+        nextTimer = setTimeout(() => {
           if (phase !== 'show') return;
           if (round >= ROUNDS) finish();
           else newRound();
@@ -113,7 +114,11 @@
     if (await intro) newRound();
   });
 
-  onDestroy(() => clearTimeout(hintTimer));
+  // the next round must not start on a screen she has already left
+  onDestroy(() => {
+    clearTimeout(hintTimer);
+    clearTimeout(nextTimer);
+  });
 
   $effect(() => {
     if (paused) clearTimeout(hintTimer);

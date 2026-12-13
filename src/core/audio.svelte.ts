@@ -127,13 +127,16 @@ function audioEl(url: string): HTMLAudioElement {
 function playFile(url: string): Promise<void> {
   return new Promise((resolve) => {
     const a = audioEl(url);
+    // 'pause' too: stopAll() (parent area) pauses it, and a game waiting for the sound must not wait forever
     const done = () => {
       a.removeEventListener('ended', done);
       a.removeEventListener('error', done);
+      a.removeEventListener('pause', done);
       resolve();
     };
     a.addEventListener('ended', done);
     a.addEventListener('error', done);
+    a.addEventListener('pause', done);
     a.muted = false;
     a.currentTime = 0;
     a.play().catch((e: unknown) => {
@@ -294,6 +297,8 @@ function playVoice(url: string): Promise<void> {
 }
 
 function playLine(l: Line): Promise<void> {
+  // browser tests (they set __audioRate) collect every key that is spoken, to check the family can record it
+  if ((globalThis as { __audioRate?: number }).__audioRate) console.debug('xochi-line', l.key);
   const fam = familyVoiceFor(l.key, l.lang);
   if (fam === 'skip') return Promise.resolve();
   if (fam) {

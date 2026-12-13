@@ -1,18 +1,19 @@
 // Family voices (spec §4.2, M2): the rules, without storage or audio, so they can be unit-tested.
 //  - A person is a family member (Mama, Papa …) or a "Xochi voice" (a parent speaking as Xochi).
-//  - A Xochi voice may record every Xochi line; her recording always replaces the generated voice.
-//  - Family members record a few lines that fit their mouth (praise, well done, goodbye, a hello).
-//    For those lines Xochi and the family take turns, so who speaks stays a little surprise.
-import xochiLines from '../../content/lines/xochi.json';
-import type { Bi } from './i18n';
+//  - Everyone may record every line the game speaks (src/core/spoken.ts). A recording always replaces the
+//    generated voice; when several people recorded the same line, they take turns.
+//  - Only family members say the hello at the start ("Hallo, hier ist Mama!"); nobody recorded it = it is skipped.
+import { HELLO_KEY, helloText, spokenGroups } from './spoken';
 import type { Lang } from './settings.svelte';
+
+export { HELLO_KEY, helloText };
 
 export interface Person {
   id: string;
   name: string;
   /** The languages this person speaks: only these lines are offered for recording and played. */
   langs: Lang[];
-  /** Speaks as Xochi (with a disguised voice) instead of as themselves. */
+  /** Speaks as Xochi (with a disguised voice) instead of as themselves: no name badge, no hello. */
   xochi: boolean;
 }
 
@@ -23,32 +24,32 @@ export const defaultPersons: Person[] = [
   { id: 'xochi-mx', name: 'Xochi (MX)', langs: ['es'], xochi: true }
 ];
 
-/** A hello only the family says, at the start, after Xochi's greeting. Free to phrase. */
-export const HELLO_KEY = 'family.hello';
-export const helloText: Bi = {
-  de: 'Hallo, hier ist … ! Viel Spaß beim Entdecken mit Xochi!',
-  es: '¡Hola, aquí está … ! ¡Que te diviertas explorando con Xochi!'
-};
+export interface RecLine {
+  key: string;
+  text: string;
+  about?: string;
+}
+export interface RecGroup {
+  id: string;
+  title: { de: string; es: string };
+  lines: RecLine[];
+}
 
-/** The lines a family member can record, in this order. */
-export const FAMILY_KEYS = [
-  HELLO_KEY,
-  'xochi.praise',
-  'xochi.yes',
-  'xochi.wow',
-  'xochi.findDone',
-  'xochi.soundDone',
-  'xochi.sortDone',
-  'xochi.sortDoneDiet',
-  'xochi.goodbye'
-];
-
-const xochiTexts = xochiLines as Record<string, Bi>;
+/** The lines a person can record in one language, grouped (the hello first, for family members). */
+export function groupsFor(p: Person, lang: Lang): RecGroup[] {
+  const groups: RecGroup[] = spokenGroups().map((g) => ({
+    id: g.id,
+    title: g.title,
+    lines: g.lines.map((l) => ({ key: l.key, text: l.text[lang], about: l.about }))
+  }));
+  if (p.xochi) return groups;
+  const hello: RecGroup = { id: 'hello', title: { de: 'Euer Hallo', es: 'Su saludo' }, lines: [{ key: HELLO_KEY, text: helloText[lang] }] };
+  return [hello, ...groups];
+}
 
 /** Every line of a person in one language: key and the text to read out. */
-export function linesFor(p: Person, lang: Lang): { key: string; text: string }[] {
-  const keys = p.xochi ? Object.keys(xochiTexts).map((n) => `xochi.${n}`) : FAMILY_KEYS;
-  return keys.map((key) => ({ key, text: key === HELLO_KEY ? helloText[lang] : xochiTexts[key.slice(6)][lang] }));
+export function linesFor(p: Person, lang: Lang): RecLine[] {
+  return groupsFor(p, lang).flatMap((g) => g.lines);
 }
 
 /** The storage key of one recording. */
@@ -56,15 +57,13 @@ export const recKey = (personId: string, lang: Lang, key: string) => `${personId
 
 /**
  * Who speaks this line now: a person, 'default' (the generated voice / text-to-speech) or null (nobody:
- * a family-only line that nobody recorded). `turn` counts how often this line was said, for taking turns.
+ * the family hello that nobody recorded). `turn` counts how often this line was said, for taking turns.
  */
 export function pickSpeaker(key: string, lang: Lang, persons: Person[], has: (k: string) => boolean, turn: number): Person | 'default' | null {
-  const speaks = (p: Person) => p.langs.includes(lang) && has(recKey(p.id, lang, key));
-  const asXochi = persons.find((p) => p.xochi && speaks(p));
-  if (!FAMILY_KEYS.includes(key)) return asXochi ?? 'default';
-  const family = persons.filter((p) => !p.xochi && speaks(p));
-  const options: (Person | 'default')[] = key === HELLO_KEY ? family : [asXochi ?? 'default', ...family];
-  return options.length ? options[turn % options.length] : null;
+  const hello = key === HELLO_KEY;
+  const who = persons.filter((p) => p.langs.includes(lang) && (!hello || !p.xochi) && has(recKey(p.id, lang, key)));
+  if (who.length) return who[turn % who.length];
+  return hello ? null : 'default';
 }
 
 // ---------- backup file ----------
@@ -97,14 +96,20 @@ export function fromBase64(b64: string): Uint8Array {
 
 const isLang = (l: unknown): l is Lang => l === 'de' || l === 'es';
 
+/** The well-formed people of a list (from storage or a backup file); anything else is dropped. */
+export function cleanPersons(v: unknown): Person[] {
+  if (!Array.isArray(v)) return [];
+  return v.filter(
+    (p): p is Person => typeof p?.id === 'string' && typeof p.name === 'string' && Array.isArray(p.langs) && p.langs.every(isLang) && typeof p.xochi === 'boolean'
+  );
+}
+
 /** Reads a backup file; throws on anything that is not one of ours. */
 export function parseBackup(text: string): Backup {
   const b = JSON.parse(text) as Partial<Backup>;
   if (b?.app !== 'xochi-explora' || b.kind !== 'family-voices' || b.version !== 1) throw new Error('not a Xochi voice backup');
   if (!Array.isArray(b.persons) || !Array.isArray(b.recordings)) throw new Error('backup is incomplete');
-  const persons = b.persons.filter(
-    (p): p is Person => typeof p?.id === 'string' && typeof p.name === 'string' && Array.isArray(p.langs) && p.langs.every(isLang) && typeof p.xochi === 'boolean'
-  );
+  const persons = cleanPersons(b.persons);
   const recordings = b.recordings.filter(
     (r): r is BackupRecording => typeof r?.key === 'string' && r.key.split('|').length === 3 && typeof r.type === 'string' && typeof r.data === 'string'
   );

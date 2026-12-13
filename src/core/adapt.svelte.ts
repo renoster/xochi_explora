@@ -2,34 +2,23 @@
 import { RANGE, reviewDue, startState, step, type AdaptGame, type AdaptState } from './adapt';
 import { settings } from './settings.svelte';
 import { progress } from './progress.svelte';
+import { mergeTyped } from './stored';
+import { persisted } from './persisted.svelte';
 
 const KEY = 'xochi.adapt.v1';
 type Store = Record<AdaptGame, AdaptState>;
 
 const fresh = (): Store => ({ find: startState('find'), sound: startState('sound'), globe: startState('globe'), earth: startState('earth'), words: startState('words') });
 
-function load(): Store {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return { ...fresh(), ...(JSON.parse(raw) as Partial<Store>) };
-  } catch {
-    /* fall back to the start */
-  }
-  return fresh();
-}
+/** Stored levels, each game checked on its own (numbers only; a broken game starts fresh). */
+export const readAdapt = (stored: unknown): Store => {
+  const f = fresh();
+  const s = (typeof stored === 'object' && stored !== null ? stored : {}) as Record<string, unknown>;
+  for (const g of Object.keys(f) as AdaptGame[]) f[g] = mergeTyped(f[g], s[g]);
+  return f;
+};
 
-export const adapt: Store = $state(load());
-
-$effect.root(() => {
-  $effect(() => {
-    const json = JSON.stringify(adapt);
-    try {
-      localStorage.setItem(KEY, json);
-    } catch {
-      /* ignore */
-    }
-  });
-});
+export const adapt: Store = persisted(KEY, readAdapt);
 
 /** Pictures to show in the next round. */
 export function choicesFor(g: AdaptGame): number {

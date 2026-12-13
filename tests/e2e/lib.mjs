@@ -89,6 +89,8 @@ export async function launch({ width = 1180, height = 820 } = {}) {
   const page = {
     browser,
     errors: [],
+    /** Every spoken line key heard during the run (the app logs them in tests). */
+    heard: new Set(),
     failed: [],
     send,
     width,
@@ -99,7 +101,8 @@ export async function launch({ width = 1180, height = 820 } = {}) {
       await send('Network.enable');
       await send('Log.enable');
       listeners.push((d) => {
-        if (d.method === 'Runtime.exceptionThrown') page.errors.push('exception: ' + (d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text).slice(0, 300));
+        if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'debug' && d.params.args[0]?.value === 'xochi-line') page.heard.add(d.params.args[1]?.value);
+        else if (d.method === 'Runtime.exceptionThrown') page.errors.push('exception: ' + (d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text).slice(0, 300));
         else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') page.errors.push('console.error: ' + d.params.args.map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300));
         else if (d.method === 'Log.entryAdded' && d.params.entry.level === 'error') page.errors.push('log: ' + d.params.entry.text.slice(0, 200) + ' ' + (d.params.entry.url ?? ''));
         else if (d.method === 'Network.loadingFailed' && !d.params.canceled) page.failed.push(d.params.errorText + ' ' + d.params.requestId);

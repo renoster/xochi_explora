@@ -450,8 +450,8 @@
   >
     <Globe continents {lat0} {lon0} {size} {rough} {placed} {glow} />
 
-    {#if pop?.front}
-      <span class="animal" style="transform: translate({pop.x}px, {pop.y}px)" aria-hidden="true">
+    {#if pop}
+      <span class="animal on-globe" class:gone={!pop.front} style="transform: translate({pop.x}px, {pop.y}px)" aria-hidden="true">
         {#if c(pop.id).animal === 'xochi'}
           <Xochi mood="happy" />
         {:else if species[c(pop.id).animal]}

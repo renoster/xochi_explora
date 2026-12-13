@@ -20,16 +20,18 @@
     onpick
   }: { paused?: boolean; intro: Promise<boolean>; onpick: (id: string, intro: Promise<boolean>) => void } = $props();
 
-  // Two rows of three: the family places and the sky above, the Maya, Cancún and the dinosaurs below
-  // (the bubble sits bottom left, under Los Cabos).
-  const spots: Record<string, { left: number; top: number }> = {
-    loscabos: { left: 3, top: 5 },
-    weltall: { left: 38, top: 1 },
-    oberbayern: { left: 72, top: 5 },
-    maya: { left: 24, top: 47 },
-    cancun: { left: 50, top: 44 },
-    dinos: { left: 75, top: 50 }
+  // A calm grid of equal islands, Xochi's bubble on the left: nature on top (the family's places),
+  // adventures below (time travel and the sky). An island not listed here gets the next free cell.
+  const GRID: Record<string, [row: number, col: number]> = {
+    oberbayern: [1, 1],
+    cancun: [1, 2],
+    loscabos: [1, 3],
+    maya: [2, 1],
+    dinos: [2, 2],
+    weltall: [2, 3]
   };
+  const shown = regions.filter((r) => !r.onGlobe);
+  const cells = shown.map((r, i) => GRID[r.id] ?? [3 + Math.floor(i / 3), (i % 3) + 1]);
 
   const talk = createTalker();
   const speak = (ls: Line[]) => talk.speak(ls);
@@ -95,14 +97,6 @@
 </script>
 
 <div class="map">
-  <svg class="sea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M82 42 C78 48 72 52 68 54" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-    <path d="M16 42 C18 50 22 56 27 60" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-    <!-- Cancún and the Maya are close neighbours -->
-    <path d="M46 68 C48 70 51 70 53 68" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-    <!-- the time-travel trip to the dinosaurs -->
-    <path d="M72 70 C74 74 77 74 80 72" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-  </svg>
   {#if seasonMap()?.monarchs}<Monarchs />{/if}
   <div class="waves" aria-hidden="true">
     {#each [[12, 70], [55, 30], [85, 75], [28, 12], [60, 88], [90, 48]] as [x, y] (x)}
@@ -110,13 +104,14 @@
     {/each}
   </div>
 
-  {#each regions.filter((r) => !r.onGlobe) as r (r.id)}
-    {@const s = spots[r.id] ?? { left: 40, top: 40 }}
+  <div class="islands">
+  {#each shown as r, i (r.id)}
     {@const n = count(r)}
     <button
       class="island-btn"
       class:sleeping={!isPlayable(r)}
-      style="left:{s.left}%; top:{s.top}%"
+      data-region={r.id}
+      style="grid-area: {cells[i][0]} / {cells[i][1]}; animation-delay: {-((i * 1.7) % 5)}s"
       bind:this={islandEls[r.id]}
       onclick={() => pick(r)}
       aria-label={r.names.de}
@@ -135,6 +130,7 @@
       {/if}
     </button>
   {/each}
+  </div>
 
   <button
     class="bubble"
@@ -155,12 +151,18 @@
     background: radial-gradient(circle at 50% 45%, #5fd0d8 0%, #2bb5b8 45%, #1d8fa3 100%);
     overflow: hidden;
   }
-  .sea {
+  /* the islands: three columns right of Xochi's bubble, rows as high as the screen allows */
+  .islands {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.8;
+    left: calc(max(3vw, env(safe-area-inset-left)) + min(19vw, 28vh) + 2vw);
+    right: max(3vw, env(safe-area-inset-right));
+    top: max(3vh, env(safe-area-inset-top));
+    bottom: max(4vh, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    place-items: center;
+    pointer-events: none;
   }
   .waves span {
     position: absolute;
@@ -169,24 +171,14 @@
     animation: bob 4s ease-in-out infinite alternate;
   }
   .island-btn {
-    position: absolute;
-    width: min(24vw, 37vh);
+    position: relative;
+    /* one size for all: fits three across and two rows with name and dots below */
+    width: min(21vw, 33vh);
     border: none;
     background: none;
     padding: 0;
+    pointer-events: auto;
     animation: float 5s ease-in-out infinite;
-  }
-  .island-btn:nth-of-type(2) {
-    animation-delay: -1.6s;
-  }
-  .island-btn:nth-of-type(3) {
-    animation-delay: -3.2s;
-  }
-  .island-btn:nth-of-type(4) {
-    animation-delay: -2.4s;
-  }
-  .island-btn:nth-of-type(5) {
-    animation-delay: -0.8s;
   }
   .island-btn:active {
     transform: scale(0.96);
@@ -208,16 +200,19 @@
     color: #22343a;
     font-size: min(2.2vw, 20px);
     font-weight: 700;
+    white-space: nowrap;
   }
+  /* always one row: 14 dots fit under the island */
   .stars {
     display: flex;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
     margin-top: 6px;
   }
   .stars i {
-    width: 14px;
-    height: 14px;
+    flex: none;
+    width: clamp(8px, 1.1vw, 13px);
+    height: clamp(8px, 1.1vw, 13px);
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.4);
   }
@@ -238,7 +233,8 @@
   .bubble {
     position: absolute;
     left: max(3vw, env(safe-area-inset-left));
-    bottom: max(3vh, env(safe-area-inset-bottom));
+    top: 50%;
+    margin-top: calc(min(19vw, 28vh) / -2);
     width: min(19vw, 28vh);
     aspect-ratio: 1;
     border-radius: 50%;
@@ -268,9 +264,6 @@
   /* painted look (app.css) */
   :global(html.painted) .map {
     background: #cfe3df var(--sea-img, none) center / cover no-repeat;
-  }
-  :global(html.painted) .sea path {
-    stroke: rgba(74, 52, 40, 0.55);
   }
   :global(html.painted) .waves {
     display: none;

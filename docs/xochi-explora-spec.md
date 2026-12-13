@@ -89,6 +89,8 @@ The design follows the research on how young children learn through play. Each p
 
 **Key rule:** every spoken line has an **audio key** (e.g. `eisvogel.fact.1`). The app checks for a recorded file first and falls back to text-to-speech. This way family voices can be added later without changing the content.
 
+*Built (2026-12-13):* every line the game speaks is listed in `src/core/spoken.ts` (grouped: Xochi, each region with its animals, games, stories) and can be recorded by every person in the parent area. A recording always replaces the generated voice; when several people recorded the same line, they take turns. Only family members say the hello. A unit test keeps the list and the generated voice files identical, and the browser test checks that every line heard while playing is on the list.
+
 ---
 
 ## 5. The Mascot: Xochi

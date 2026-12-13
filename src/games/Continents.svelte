@@ -55,13 +55,13 @@
   let solved = $state(false);
   let asked = new Set<ContinentId>();
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
+  let nextTimer: ReturnType<typeof setTimeout> | undefined;
   let blinkTimer: ReturnType<typeof setInterval> | undefined;
   let raf = 0;
 
   const animalOf = (id: ContinentId) => continentById[id].animal;
   const spOf = (id: ContinentId) => species[animalOf(id)];
 
-  /** Animals on the globe: every continent she has seen (or solved), where it faces us. */
   /** The animal card: only the continent tapped last, until it is closed. */
   const marks = $derived(
     CONTINENTS.filter((c) => c.id === popped).map((c) => {
@@ -121,6 +121,17 @@
   }
   function tapBackground(e: PointerEvent) {
     if (e.target === e.currentTarget) closeCard();
+  }
+  let cardPress: number | null = null;
+  function cardDown(e: PointerEvent) {
+    e.stopPropagation();
+    cardPress = e.pointerId;
+  }
+  function cardUp(e: PointerEvent) {
+    e.stopPropagation();
+    if (cardPress !== e.pointerId) return;
+    cardPress = null;
+    closeCard();
   }
 
   /** Turn the Earth smoothly so a continent faces us. */
@@ -243,7 +254,7 @@
       void playSfx('success');
       void talk.speak([...praise(), ...say(id)], true).then((d) => {
         if (!d || mode !== 'quiz') return;
-        setTimeout(() => {
+        nextTimer = setTimeout(() => {
           if (mode !== 'quiz') return;
           if (round >= ROUNDS) finish();
           else void nextRound();
@@ -292,7 +303,9 @@
     await intro;
   });
 
+  // the next round must not start on a screen she has already left
   onDestroy(() => {
+    clearTimeout(nextTimer);
     clearTimeout(cardTimer);
     cancelAnimationFrame(raf);
     clearTimeout(hintTimer);
@@ -338,27 +351,26 @@
     >
       <Globe continents {lat0} {lon0} {size} {lit} {rough} />
       {#each homes as h (h.id)}
-        {#if h.front}
-          <span class="home" style="transform: translate({h.x}px, {h.y}px)" aria-hidden="true"><i></i>{h.label}</span>
-        {/if}
+        <span class="home on-globe" class:gone={!h.front} style="transform: translate({h.x}px, {h.y}px)" aria-hidden="true"><i></i>{h.label}</span>
       {/each}
       {#each marks as m (m.id)}
-        {#if m.front}
-          <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
-          <span
-            class="animal pop"
-            style="transform: translate({m.x}px, {m.y}px)"
-            onpointerdown={(e) => e.stopPropagation()}
-            onpointerup={(e) => e.stopPropagation()}
-            onclick={closeCard}
-          >
-            {#if animalOf(m.id) === 'xochi'}
-              <Xochi mood="idle" />
-            {:else if spOf(m.id)}
-              <Sticker sp={spOf(m.id)} />
-            {/if}
-          </span>
-        {/if}
+        <!-- A tap on the card closes it, but only a tap that also started on it: on the iPad the tap that opened
+             the card is sent once more as a click to whatever lies under the finger, which is now the card. -->
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <span
+          class="animal pop on-globe"
+          class:gone={!m.front}
+          data-animal={m.id}
+          style="transform: translate({m.x}px, {m.y}px)"
+          onpointerdown={cardDown}
+          onpointerup={cardUp}
+        >
+          {#if animalOf(m.id) === 'xochi'}
+            <Xochi mood="idle" />
+          {:else if spOf(m.id)}
+            <Sticker sp={spOf(m.id)} />
+          {/if}
+        </span>
       {/each}
     </div>
 

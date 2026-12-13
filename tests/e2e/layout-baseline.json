@@ -1,44 +1,44 @@
 {
  "map": {
   "button.island-btn[Oberbayern]#1": [
-   850,
-   33,
-   283,
-   339
+   303,
+   56,
+   248,
+   303
   ],
   "button.island-btn[Cancún]#1": [
    590,
-   353,
-   283,
-   339
+   57,
+   248,
+   303
   ],
   "button.island-btn[Los Cabos]#1": [
-   35,
-   41,
-   283,
-   339
+   877,
+   64,
+   248,
+   303
   ],
   "button.island-btn[Dino-Zeit]#1": [
-   885,
-   408,
-   283,
-   339
+   590,
+   437,
+   248,
+   303
   ],
   "button.island-btn[Weltall]#1": [
-   448,
-   -2,
-   283,
-   339
+   877,
+   439,
+   248,
+   303
   ],
   "button.island-btn[Maya & Azteken]#1": [
-   283,
-   377,
-   283,
-   339
+   303,
+   445,
+   248,
+   303
   ],
   "button.bubble[Xochi]#1": [
    35,
-   566,
+   293,
    224,
    224
   ],
@@ -751,8 +751,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   96,
-   96
+   97,
+   97
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -2281,8 +2281,8 @@
   "button.game-btn.paper-btn[Suchspiel / Ju]#1": [
    1060,
    16,
-   97,
-   97
+   96,
+   96
   ],
   "button.nav-btn.paper-btn[Zurück / Regre]#1": [
    24,
@@ -2342,9 +2342,9 @@
   ],
   "button.card#2": [
    608,
-   259,
+   271,
    328,
-   351
+   328
   ]
  },
  "words-done": {
@@ -2528,7 +2528,7 @@
  "goodbye": {
   "div.bubble#1": [
    389,
-   149,
+   150,
    401,
    401
   ],

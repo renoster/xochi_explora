@@ -210,27 +210,35 @@
       </svg>
     {/if}
 
+    <!-- on-globe: places, whale and plane only fade out behind the Earth (removing them left ghosts on the iPad) -->
     {#each pins as p (p.id)}
-      {#if p.front}
-        {#if p.goal}
-          <button class="pin goal" data-goal={p.id} style="transform: translate({p.x}px, {p.y}px)" onclick={() => fly(p.id)} aria-label={LABEL[p.id]}>
-            <i></i><span>{LABEL[p.id]}</span>
-          </button>
-        {:else}
-          <span class="pin" style="transform: translate({p.x}px, {p.y}px)" aria-hidden="true"><i></i><span>{LABEL[p.id]}</span></span>
-        {/if}
+      {#if p.goal}
+        <button
+          class="pin goal on-globe"
+          class:gone={!p.front}
+          data-goal={p.id}
+          style="transform: translate({p.x}px, {p.y}px)"
+          onclick={() => fly(p.id)}
+          aria-label={LABEL[p.id]}
+          aria-hidden={!p.front}
+          tabindex={p.front ? 0 : -1}
+        >
+          <i></i><span>{LABEL[p.id]}</span>
+        </button>
+      {:else}
+        <span class="pin on-globe" class:gone={!p.front} style="transform: translate({p.x}px, {p.y}px)" aria-hidden="true"><i></i><span>{LABEL[p.id]}</span></span>
       {/if}
     {/each}
 
-    {#if whale?.front && Whale}
-      <span class="whale" style="transform: translate({whale.x}px, {whale.y}px)" aria-hidden="true">
+    {#if whale && Whale}
+      <span class="whale on-globe" class:gone={!whale.front} style="transform: translate({whale.x}px, {whale.y}px)" aria-hidden="true">
         <svg viewBox={frame('buckelwal', 0.04)}><Whale id="buckelwal" /></svg>
       </span>
     {/if}
 
-    {#if plane.front}
+    {#if plane}
       <!-- svelte-ignore a11y_no_static_element_interactions -->
-      <span class="plane" class:parked={!route} style="transform: translate({plane.x}px, {plane.y - (route ? 0 : 34)}px) rotate({heading}deg)" onpointerdown={tapPlane}>
+      <span class="plane on-globe" class:gone={!plane.front} class:parked={!route} style="transform: translate({plane.x}px, {plane.y - (route ? 0 : 34)}px) rotate({heading}deg)" onpointerdown={tapPlane}>
         {#if painted}
           <img src={import.meta.env.BASE_URL + icons.planeTop} alt="" draggable="false" />
         {:else}

@@ -1,5 +1,6 @@
 <script lang="ts">
   // A region scene: tap to discover every species (spec §8 "Discover"), Xochi hints after idle time.
+  import type { GameName } from '../core/games';
   import { onDestroy, onMount, untrack, type Component } from 'svelte';
   import XochiButton from '../ui/XochiButton.svelte';
   import Icon from '../ui/Icon.svelte';
@@ -14,7 +15,8 @@
   import SpaceOrbits from './bg/SpaceOrbits.svelte';
   import PaintedBg from './bg/PaintedBg.svelte';
   import { paintedRegion } from '../species/painted';
-  import { playSfx, sayAll, type Line } from '../core/audio.svelte';
+  import { playSfx, type Line } from '../core/audio.svelte';
+  import { createTalker, type SpeakOptions } from '../core/talker.svelte';
   import { lines, xochi } from '../core/i18n';
   import { species, voicedOf, type Anim, type Region } from '../core/content';
   import { discover, isFound, progress } from '../core/progress.svelte';
@@ -30,32 +32,13 @@
     region,
     paused = false,
     intro,
-    onfind,
-    onpuzzle,
-    onsound,
-    onsort,
-    ondig,
-    onstory,
-    onsize = () => {},
-    ondaynight = () => {},
-    oncontinents = () => {},
-    onmaya = () => {}
+    onopen
   }: {
     region: Region;
     paused?: boolean;
     intro: Promise<boolean>;
-    onfind: () => void;
-    onpuzzle: () => void;
-    onsound: () => void;
-    onsort: () => void;
-    ondig: () => void;
-    onstory: () => void;
-    /** Weltall: "Wer ist größer?" and the day-and-night globe. */
-    onsize?: () => void;
-    ondaynight?: () => void;
-    oncontinents?: () => void;
-    /** Maya & Azteken: the word game, the cacao steps and the pyramid. */
-    onmaya?: (game: 'words' | 'cacao' | 'pyramid') => void;
+    /** A game button was tapped (App starts the game with Xochi's intro). */
+    onopen: (game: GameName) => void;
   } = $props();
 
   const backgrounds: Record<string, Component> = { oberbayern: OberbayernBg, cancun: CancunBg, loscabos: LosCabosBg, dinos: DinoBg, weltall: SpaceBg, maya: MayaBg };
@@ -77,10 +60,8 @@
 
   let glowId = $state<string | null>(null);
   let photo = $state<{ id: string | null; seq: number; delay: number }>({ id: null, seq: 0, delay: 700 });
-  let mood = $state<'idle' | 'talk' | 'happy'>('idle');
   let hintTimer: ReturnType<typeof setTimeout> | undefined;
   let alive = true;
-  let moodTimer: ReturnType<typeof setTimeout> | undefined;
 
   const foundCount = $derived(region.species.filter((p) => p.id in progress.found).length);
   const allFound = $derived(foundCount === region.species.length);
@@ -90,23 +71,8 @@
   const story = $derived(storyOfRegion[region.id]);
   const voicedFound = $derived(voicedOf(region.id).filter((s) => s.id in progress.found).length);
 
-  async function speak(ls: Line[], opts: { delay?: number; happyFirst?: boolean } = {}) {
-    clearTimeout(moodTimer);
-    if (opts.happyFirst) {
-      mood = 'happy';
-      moodTimer = setTimeout(() => {
-        if (mood === 'happy') mood = 'talk';
-      }, 1200);
-    } else {
-      mood = 'talk';
-    }
-    const completed = await sayAll(ls, { delay: opts.delay });
-    if (completed) {
-      clearTimeout(moodTimer);
-      mood = 'idle';
-    }
-    return completed;
-  }
+  const talk = createTalker();
+  const speak = (ls: Line[], opts: SpeakOptions = {}) => talk.speak(ls, opts);
 
   const nextHidden = () => region.species.find((p) => !isFound(p.id));
 
@@ -170,23 +136,21 @@
   }
 
   onMount(async () => {
-    mood = 'talk';
-    const completed = await intro;
-    if (completed) mood = 'idle';
+    talk.mood = 'talk';
+    if (await intro) talk.mood = 'idle';
     scheduleHint();
   });
 
   onDestroy(() => {
     alive = false;
     clearTimeout(hintTimer);
-    clearTimeout(moodTimer);
+    talk.mood = 'idle';
   });
 
   $effect(() => {
     if (paused) {
       clearTimeout(hintTimer);
-      clearTimeout(moodTimer);
-      mood = 'idle';
+      talk.mood = 'idle';
     } else {
       untrack(() => scheduleHint());
     }
@@ -244,7 +208,7 @@
 
   <PhotoPop sp={photo.id && !paused ? species[photo.id] : null} seq={photo.seq} delay={photo.delay} />
 
-  <XochiButton {mood} onclick={tapXochi} width="min(26vw, 40vh)" />
+  <XochiButton mood={talk.mood} onclick={tapXochi} width="min(26vw, 40vh)" />
 
   {#if hasPage2}
     <button
@@ -257,33 +221,33 @@
   {/if}
 
   <div class="games">
-    <button class="game-btn paper-btn puzzle" onclick={onpuzzle} aria-label="Puzzle / Rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
+    <button class="game-btn paper-btn puzzle" onclick={() => onopen('puzzle')} aria-label="Puzzle / Rompecabezas"><Icon name="puzzle" emoji="🧩" /></button>
     {#if story}
-      <button class="game-btn paper-btn story" onclick={onstory} aria-label="Geschichte / Historia"><Icon name={storyIcon[story].name} emoji={storyIcon[story].emoji} /></button>
+      <button class="game-btn paper-btn story" onclick={() => onopen('story')} aria-label="Geschichte / Historia"><Icon name={storyIcon[story].name} emoji={storyIcon[story].emoji} /></button>
     {/if}
     {#if canDig}
-      <button class="game-btn paper-btn dig" onclick={ondig} aria-label="Ausgraben / Excavar"><Icon name="brush" emoji="🖌️" /></button>
+      <button class="game-btn paper-btn dig" onclick={() => onopen('dig')} aria-label="Ausgraben / Excavar"><Icon name="brush" emoji="🖌️" /></button>
     {/if}
     {#if voicedFound >= 2}
-      <button class="game-btn paper-btn sound" onclick={onsound} aria-label="Hörspiel / Juego de sonidos"><Icon name="ear" emoji="👂" /></button>
+      <button class="game-btn paper-btn sound" onclick={() => onopen('sound')} aria-label="Hörspiel / Juego de sonidos"><Icon name="ear" emoji="👂" /></button>
     {/if}
     {#if space}
-      <button class="game-btn paper-btn daynight" onclick={ondaynight} aria-label="Tag und Nacht / Día y noche"><Icon name="globe" emoji="🌍" /></button>
-      <button class="game-btn paper-btn continents" onclick={oncontinents} aria-label="Erdteile / Continentes"><Icon name="continents" emoji="🗺️" /></button>
+      <button class="game-btn paper-btn daynight" onclick={() => onopen('daynight')} aria-label="Tag und Nacht / Día y noche"><Icon name="globe" emoji="🌍" /></button>
+      <button class="game-btn paper-btn continents" onclick={() => onopen('continents')} aria-label="Erdteile / Continentes"><Icon name="continents" emoji="🗺️" /></button>
     {/if}
     {#if maya}
-      <button class="game-btn paper-btn words" onclick={() => onmaya('words')} aria-label="Wörter von früher / Palabras de antes"><Icon name="avocado" emoji="🥑" /></button>
-      <button class="game-btn paper-btn cacao" onclick={() => onmaya('cacao')} aria-label="Vom Kakao zum Getränk / Del cacao a la bebida"><Icon name="cacao" emoji="🍫" /></button>
-      <button class="game-btn paper-btn pyramid" onclick={() => onmaya('pyramid')} aria-label="Pyramide bauen / Construir la pirámide"><Icon name="pyramid" emoji="🛕" /></button>
+      <button class="game-btn paper-btn words" onclick={() => onopen('words')} aria-label="Wörter von früher / Palabras de antes"><Icon name="avocado" emoji="🥑" /></button>
+      <button class="game-btn paper-btn cacao" onclick={() => onopen('cacao')} aria-label="Vom Kakao zum Getränk / Del cacao a la bebida"><Icon name="cacao" emoji="🍫" /></button>
+      <button class="game-btn paper-btn pyramid" onclick={() => onopen('pyramid')} aria-label="Pyramide bauen / Construir la pirámide"><Icon name="pyramid" emoji="🛕" /></button>
     {/if}
     {#if space && foundCount >= 3}
-      <button class="game-btn paper-btn size" onclick={onsize} aria-label="Wer ist größer? / ¿Quién es más grande?"><Icon name="scale" emoji="⚖️" /></button>
+      <button class="game-btn paper-btn size" onclick={() => onopen('size')} aria-label="Wer ist größer? / ¿Quién es más grande?"><Icon name="scale" emoji="⚖️" /></button>
     {/if}
     {#if foundCount >= 3 && region.sort !== 'none'}
-      <button class="game-btn paper-btn sort" onclick={onsort} aria-label="Wer wohnt wo? / ¿Quién vive dónde?"><Icon name="house" emoji="🏡" /></button>
+      <button class="game-btn paper-btn sort" onclick={() => onopen('sort')} aria-label="Wer wohnt wo? / ¿Quién vive dónde?"><Icon name="house" emoji="🏡" /></button>
     {/if}
     {#if foundCount >= 3}
-      <button class="game-btn paper-btn" class:ready={allFound} onclick={onfind} aria-label="Suchspiel / Juego de buscar"><Icon name="lens" emoji="🔍" /></button>
+      <button class="game-btn paper-btn" class:ready={allFound} onclick={() => onopen('find')} aria-label="Suchspiel / Juego de buscar"><Icon name="lens" emoji="🔍" /></button>
     {/if}
   </div>
 </div>

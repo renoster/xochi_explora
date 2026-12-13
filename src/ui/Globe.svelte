@@ -2,11 +2,10 @@
   import land from '../../content/world/land.json';
   import continentData from '../../content/world/continents.json';
   import { CONTINENTS, type ContinentId } from '../core/continents';
+  import { MW, MH, geometry, lookup } from '../core/globeRender';
 
   // The land as a picture in plate carrée (longitude right, latitude up), drawn once from Natural Earth outlines.
   // Every globe pixel then looks up "land or sea" here: no clipping of polygons at the globe's edge needed.
-  const MW = 2048;
-  const MH = 1024;
   let mask: Uint8Array | null = null;
   function landMask(): Uint8Array {
     if (mask) return mask;
@@ -109,27 +108,20 @@
     const sp0 = Math.sin(lat0 * RD);
     const cp0 = Math.cos(lat0 * RD);
     const R = S / 2 - 1;
+    const geo = geometry(S);
+    const idx = lookup(geo, lat0, lon0, new Int32Array(geo.n));
     const hit = new Uint8Array(S * S);
     let x0 = S, y0 = S, x1 = -1, y1 = -1;
-    for (let j = 0; j < S; j++) {
-      const yv = -(j + 0.5 - S / 2) / R;
-      for (let i = 0; i < S; i++) {
-        const xv = (i + 0.5 - S / 2) / R;
-        const rr = xv * xv + yv * yv;
-        if (rr > 1) continue;
-        const z = Math.sqrt(1 - rr);
-        const lat = Math.asin(z * sp0 + yv * cp0) / RD;
-        let lon = lon0 + Math.atan2(xv, z * cp0 - yv * sp0) / RD;
-        lon = ((((lon + 180) % 360) + 360) % 360) - 180;
-        const mx = Math.min(MW - 1, Math.floor(lx(lon)));
-        const my = Math.min(MH - 1, Math.floor(ly(lat)));
-        if (m[my * MW + mx] !== want) continue;
-        hit[j * S + i] = Math.round((0.72 + 0.28 * z) * 255);
-        if (i < x0) x0 = i;
-        if (i > x1) x1 = i;
-        if (j < y0) y0 = j;
-        if (j > y1) y1 = j;
-      }
+    for (let k = 0; k < geo.n; k++) {
+      if (m[idx[k]] !== want) continue;
+      const p = geo.at[k] / 4;
+      const j = Math.floor(p / S);
+      const i = p - j * S;
+      hit[p] = Math.round(geo.shade[k] * 255);
+      if (i < x0) x0 = i;
+      if (i > x1) x1 = i;
+      if (j < y0) y0 = j;
+      if (j > y1) y1 = j;
     }
     const c = CONTINENTS[want - 1].at;
     const dl = (c.lon - lon0) * RD;
@@ -160,11 +152,13 @@
 
 <script lang="ts">
   // The Earth as a ball (orthographic view), lit by the Sun from where it really stands at `date`:
-  // day side bright, night side dark blue, a soft band of dusk between. Drawn pixel by pixel on a canvas.
+  // day side bright, night side dark blue, a soft band of dusk between. Drawn pixel by pixel on a canvas
+  // (the fast drawing itself is in src/core/globeRender.ts).
   import { subsolar, toVec } from '../core/sun';
+  import { paintContinents, paintDay, type RGB } from '../core/globeRender';
 
   // With `continents` the globe is painted by continent instead (no day and night): each one its own colour,
-  // `lit` brighter and the others paler. `rough` draws at one pixel per screen point (while it is being turned).
+  // `lit` brighter and the others paler. `rough` draws at a lower resolution (while it is being turned).
   // With `placed` (the Erdteile-Puzzle) only those continents are painted; the others are pale shadows with a light
   // rim in the sea, and the shadow `glow` shines (the place where the piece in her hand belongs).
   let {
@@ -190,86 +184,38 @@
   } = $props();
 
   let canvas: HTMLCanvasElement | undefined = $state();
-  const RAD = Math.PI / 180;
-
-  // day and night colours: sea, land, ice
-  const DAY = { sea: [86, 164, 214], land: [138, 190, 104], ice: [240, 244, 246] };
-  const NIGHT = { sea: [22, 38, 88], land: [34, 58, 70], ice: [70, 84, 112] };
+  /** Canvas pixels per screen point: sharp at rest (up to 2), lighter while turning. */
+  const ROUGH = 0.75;
+  const colours: RGB[] = CONTINENTS.map((c) => c.color as unknown as RGB);
+  // reused between pictures: no new 2–8 MB buffer for every frame
+  let img: ImageData | null = null;
+  let idx = new Int32Array(0);
 
   function draw() {
     if (!canvas || size <= 0) return;
-    const dpr = rough ? 1 : Math.min(2, window.devicePixelRatio || 1);
-    const S = Math.round(size * dpr);
-    if (canvas.width !== S) {
+    const dpr = rough ? ROUGH : Math.min(2, window.devicePixelRatio || 1);
+    const S = Math.max(8, Math.round(size * dpr));
+    const g = canvas.getContext('2d')!;
+    if (canvas.width !== S || !img || img.width !== S) {
       canvas.width = S;
       canvas.height = S;
+      img = g.createImageData(S, S);
     }
-    const g = canvas.getContext('2d')!;
-    const img = g.createImageData(S, S);
-    const d = img.data;
-    const m = continents ? continentMask() : landMask();
-    const litIdx = lit ? CONTINENTS.findIndex((c) => c.id === lit) + 1 : 0;
-    const glowIdx = glow ? CONTINENTS.findIndex((c) => c.id === glow) + 1 : 0;
-    const isPlaced = placed ? CONTINENTS.map((c) => placed.includes(c.id)) : null;
-    const E = 3; // rim width in mask pixels
-    const sun = subsolar(date);
-    const [sx, sy, sz] = toVec(sun.lat, sun.lon);
-    const sp0 = Math.sin(lat0 * RAD);
-    const cp0 = Math.cos(lat0 * RAD);
-    const R = S / 2 - 1;
-    for (let j = 0; j < S; j++) {
-      const yv = -(j + 0.5 - S / 2) / R; // up = positive
-      for (let i = 0; i < S; i++) {
-        const xv = (i + 0.5 - S / 2) / R;
-        const rr = xv * xv + yv * yv;
-        if (rr > 1) continue;
-        const z = Math.sqrt(1 - rr);
-        const lat = Math.asin(z * sp0 + yv * cp0);
-        const lon = lon0 * RAD + Math.atan2(xv, z * cp0 - yv * sp0);
-        let lonDeg = lon / RAD;
-        lonDeg = ((((lonDeg + 180) % 360) + 360) % 360) - 180;
-        const latDeg = lat / RAD;
-        const mx = Math.min(MW - 1, Math.floor(((lonDeg + 180) / 360) * MW));
-        const my = Math.min(MH - 1, Math.floor(((90 - latDeg) / 180) * MH));
-        const shade = 0.72 + 0.28 * z; // a little darker towards the rim: it looks round
-        const k = (j * S + i) * 4;
-        d[k + 3] = rr > 0.985 ? Math.max(0, (1 - rr) / 0.015) * 255 : 255;
-        if (continents) {
-          const v = m[my * MW + mx];
-          let c = v ? CONTINENTS[v - 1].color : DAY.sea;
-          if (isPlaced && v && !isPlaced[v - 1]) {
-            // an empty place: a pale shadow in the sea, with a light rim (brighter where the piece in her hand goes)
-            const rim =
-              m[my * MW + Math.min(MW - 1, mx + E)] !== v ||
-              m[my * MW + Math.max(0, mx - E)] !== v ||
-              m[Math.min(MH - 1, my + E) * MW + mx] !== v ||
-              m[Math.max(0, my - E) * MW + mx] !== v;
-            const on = v === glowIdx;
-            const f = rim ? (on ? 0.85 : 0.6) : on ? 0.5 : 0.18;
-            const t = on ? [255, 236, 140] : [255, 255, 255];
-            c = [DAY.sea[0] + (t[0] - DAY.sea[0]) * f, DAY.sea[1] + (t[1] - DAY.sea[1]) * f, DAY.sea[2] + (t[2] - DAY.sea[2]) * f];
-          } else if (litIdx && v) {
-            // the lit continent shines, the others fade towards grey
-            c = v === litIdx ? [c[0] + (255 - c[0]) * 0.25, c[1] + (255 - c[1]) * 0.25, c[2] + (255 - c[2]) * 0.25] : [c[0] * 0.55 + 90, c[1] * 0.55 + 90, c[2] * 0.55 + 90];
-          }
-          d[k] = c[0] * shade;
-          d[k + 1] = c[1] * shade;
-          d[k + 2] = c[2] * shade;
-          continue;
-        }
-        const isLand = m[my * MW + mx] === 1;
-        const kind = isLand ? (latDeg < -60 || latDeg > 72 ? 'ice' : 'land') : 'sea';
-        // light: how high the Sun stands over this point (dot product of the two directions)
-        const cl = Math.cos(lat);
-        const dot = cl * Math.sin(lon) * sx + Math.sin(lat) * sy + cl * Math.cos(lon) * sz;
-        let t = (dot + 0.06) / 0.16;
-        t = t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
-        const a = DAY[kind];
-        const b = NIGHT[kind];
-        d[k] = (b[0] + (a[0] - b[0]) * t) * shade;
-        d[k + 1] = (b[1] + (a[1] - b[1]) * t) * shade;
-        d[k + 2] = (b[2] + (a[2] - b[2]) * t) * shade;
-      }
+    const geo = geometry(S);
+    if (idx.length < geo.n) idx = new Int32Array(geo.n);
+    lookup(geo, lat0, lon0, idx);
+    if (continents) {
+      const num = (id: ContinentId | null) => (id ? CONTINENTS.findIndex((c) => c.id === id) + 1 : 0);
+      paintContinents(img.data, geo, idx, {
+        mask: continentMask(),
+        colours,
+        lit: num(lit),
+        glow: num(glow),
+        placed: placed ? CONTINENTS.map((c) => placed.includes(c.id)) : null
+      });
+    } else {
+      const sun = subsolar(date);
+      paintDay(img.data, geo, idx, landMask(), lat0, lon0, toVec(sun.lat, sun.lon) as [number, number, number]);
     }
     g.putImageData(img, 0, 0);
   }

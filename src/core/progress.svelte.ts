@@ -1,4 +1,6 @@
 // What the child has discovered (spec §9.1). Stays on the device (localStorage).
+import { cleanFound, cleanStrings } from './stored';
+import { persisted } from './persisted.svelte';
 const KEY = 'xochi.progress.v1';
 
 interface Found {
@@ -15,28 +17,17 @@ interface Progress {
   seasonHeard: Record<string, string>;
 }
 
-function load(): Progress {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return { found: {}, lastSpecies: null, seasonHeard: {}, ...(JSON.parse(raw) as Partial<Progress>) };
-  } catch {
-    /* fall back to empty progress */
-  }
-  return { found: {}, lastSpecies: null, seasonHeard: {} };
+/** Stored progress, checked entry by entry (a broken entry is dropped, never the whole journal). */
+export function readProgress(stored: unknown): Progress {
+  const s = (typeof stored === 'object' && stored !== null ? stored : {}) as Record<string, unknown>;
+  return {
+    found: cleanFound(s.found),
+    lastSpecies: typeof s.lastSpecies === 'string' ? s.lastSpecies : null,
+    seasonHeard: cleanStrings(s.seasonHeard)
+  };
 }
 
-export const progress: Progress = $state(load());
-
-$effect.root(() => {
-  $effect(() => {
-    const json = JSON.stringify(progress);
-    try {
-      localStorage.setItem(KEY, json);
-    } catch {
-      /* ignore */
-    }
-  });
-});
+export const progress: Progress = persisted(KEY, readProgress);
 
 export const isFound = (id: string) => id in progress.found;
 

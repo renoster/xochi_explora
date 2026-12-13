@@ -1,4 +1,6 @@
-import type { Season } from './season';
+import { SEASONS, type Season } from './season';
+import { mergeTyped } from './stored';
+import { persisted } from './persisted.svelte';
 
 export type Lang = 'de' | 'es';
 export type Narration = Lang | 'both';
@@ -45,31 +47,20 @@ const defaults: Settings = {
   adaptive: true
 };
 
-function load(): Settings {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const p = JSON.parse(raw) as Partial<Settings>;
-      return { ...defaults, ...p, voiceURI: { ...defaults.voiceURI, ...(p.voiceURI ?? {}) } };
-    }
-  } catch {
-    /* corrupted or unavailable storage: fall back to defaults */
-  }
-  return structuredClone(defaults);
-}
+/** The values a choice may take; anything else stored (an old or broken value) falls back to the default. */
+const ALLOWED = {
+  narration: ['de', 'es', 'both'],
+  primary: ['de', 'es'],
+  parentLang: ['de', 'es'],
+  audioMode: ['playback', 'auto'],
+  artStyle: ['painted', 'drawn'],
+  season: ['auto', ...SEASONS]
+} as const;
 
-export const settings: Settings = $state(load());
+/** Stored settings, each value checked (wrong types and unknown choices fall back to the defaults). */
+export const readSettings = (stored: unknown): Settings => mergeTyped(defaults, stored, ALLOWED);
 
-// Persist every change (stays on the device only).
-$effect.root(() => {
-  $effect(() => {
-    const json = JSON.stringify(settings);
-    try {
-      localStorage.setItem(KEY, json);
-    } catch {
-      /* ignore quota / private mode errors */
-    }
-  });
-});
+// Saved after every change (stays on the device only).
+export const settings: Settings = persisted(KEY, readSettings);
 
 export const otherLang = (l: Lang): Lang => (l === 'de' ? 'es' : 'de');

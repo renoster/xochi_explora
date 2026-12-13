@@ -1,7 +1,8 @@
 <script lang="ts">
   // Family voices: people (Mama, Papa, Xochi spoken by a parent …), their languages, recording each line, backup.
   // Everything stays on the iPad (IndexedDB); the backup is a file the parents save themselves.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, tick } from 'svelte';
+  import { SvelteSet } from 'svelte/reactivity';
   import { settings, type Lang } from '../../core/settings.svelte';
   import { applyAudioSession, log, playRecording, stopAll } from '../../core/audio.svelte';
   import {
@@ -15,11 +16,13 @@
     removePerson,
     saveRecording
   } from '../../core/family.svelte';
-  import { linesFor, recKey } from '../../core/familyVoices';
+  import { groupsFor, recKey, type RecGroup } from '../../core/familyVoices';
 
   const T = {
     de: {
-      intro: 'Nehmt eigene Sätze auf. Familienstimmen wechseln sich mit Xochi ab, beim Lob, wenn ein Spiel geschafft ist, beim Abschied, und am Anfang sagen sie Hallo. Wer „spricht als Xochi“ ist, ersetzt Xochis Stimme ganz (mit verstellter Stimme).',
+      intro: 'Nehmt eigene Sätze auf: jeden Satz, den das Spiel spricht. Eine Aufnahme ersetzt immer die Computerstimme. Haben mehrere denselben Satz aufgenommen, wechseln sie sich ab. Bei Familienstimmen erscheint beim Sprechen ihr Name, wer „spricht als Xochi“ ist, spricht ohne Namen (mit verstellter Stimme). Euer Hallo kommt am Anfang.',
+      next: 'Nächster Satz ohne Aufnahme',
+      allDone: 'Alle Sätze sind aufgenommen!',
       add: 'Person hinzufügen',
       newName: 'Name',
       name: 'Name',
@@ -50,7 +53,9 @@
       empty: 'Die Aufnahme ist leer. Bitte nochmal versuchen.'
     },
     es: {
-      intro: 'Graben sus propias frases. Las voces de la familia se turnan con Xochi al felicitar, al terminar un juego y al despedirse, y al principio saludan. Quien “habla como Xochi” reemplaza por completo la voz de Xochi (con voz disfrazada).',
+      intro: 'Graben sus propias frases: cualquier frase que dice el juego. Una grabación siempre reemplaza la voz de la computadora. Si varios grabaron la misma frase, se turnan. Con las voces de la familia aparece su nombre al hablar; quien “habla como Xochi” habla sin nombre (con voz disfrazada). Su saludo suena al principio.',
+      next: 'Siguiente frase sin grabar',
+      allDone: '¡Todas las frases están grabadas!',
       add: 'Agregar persona',
       newName: 'Nombre',
       name: 'Nombre',
@@ -91,6 +96,33 @@
   let confirmRemove = $state(false);
   let message = $state('');
   let fileInput: HTMLInputElement | undefined = $state();
+
+  // ---------- the lines, grouped (about 750 per language: only open groups are drawn) ----------
+  const groups = $derived.by(() => {
+    const out: Partial<Record<Lang, RecGroup[]>> = {};
+    if (sel) for (const l of sel.langs) out[l] = groupsFor(sel, l);
+    return out;
+  });
+  const open = new SvelteSet<string>();
+  const has = (lang: Lang, key: string) => !!sel && recordings.has(recKey(sel.id, lang, key));
+  const doneIn = (lang: Lang, g: RecGroup) => g.lines.filter((l) => has(lang, l.key)).length;
+  const lineId = (lang: Lang, key: string) => `rec-${lang}-${key.replace(/[^\w-]/g, '_')}`;
+  let flash = $state('');
+
+  /** Opens the group of the first line nobody recorded yet and scrolls to it. */
+  async function nextFree(lang: Lang) {
+    message = '';
+    for (const g of groups[lang] ?? []) {
+      const l = g.lines.find((x) => !has(lang, x.key));
+      if (!l) continue;
+      open.add(`${lang}|${g.id}`);
+      await tick();
+      flash = lineId(lang, l.key);
+      document.getElementById(flash)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+    message = t.allDone;
+  }
 
   // ---------- recording ----------
   let rec = $state<{ key: string; secs: number } | null>(null);
@@ -279,28 +311,41 @@
   {/if}
 
   {#each sel.langs as lang (lang)}
-    <h3>{flag[lang]} {sel.name}</h3>
-    {#if !sel.xochi}<p class="note">{t.helloHint}</p>{/if}
-    <ul class="lines">
-      {#each linesFor(sel, lang) as line (line.key)}
-        {@const k = recKey(sel.id, lang, line.key)}
-        {@const url = recordings.get(k)}
-        {@const now = rec?.key === k}
-        <li class:has={!!url} class:now>
-          <span class="text">{line.text}</span>
-          {#if now}
-            <span class="live">● {t.recording} {rec?.secs}s</span>
-            <button class="btn stop" onclick={stopRec}>⏹ {t.stop}</button>
-          {:else}
-            <button class="btn rec" onclick={() => startRec(k)} aria-label={t.rec}>🔴</button>
-            {#if url}
-              <button class="btn" onclick={() => playRecording(url)} aria-label={t.play}>▶</button>
-              <button class="btn" onclick={() => deleteRecording(k)} aria-label={t.del}>🗑</button>
-            {/if}
-          {/if}
-        </li>
-      {/each}
-    </ul>
+    {@const gs = groups[lang] ?? []}
+    {@const total = gs.reduce((n, g) => n + g.lines.length, 0)}
+    {@const done = gs.reduce((n, g) => n + doneIn(lang, g), 0)}
+    <h3>{flag[lang]} {sel.name} <small class="count">{done} / {total}</small></h3>
+    <button class="btn next" onclick={() => nextFree(lang)}>⏭ {t.next}</button>
+    {#each gs as g (g.id)}
+      {@const gid = `${lang}|${g.id}`}
+      {@const n = doneIn(lang, g)}
+      <details class="group" data-group={g.id} open={open.has(gid)} ontoggle={(e) => (e.currentTarget.open ? open.add(gid) : open.delete(gid))}>
+        <summary>{g.title[settings.parentLang]} <small class="count" class:full={n === g.lines.length}>{n} / {g.lines.length}</small></summary>
+        {#if open.has(gid)}
+          {#if g.id === 'hello'}<p class="note">{t.helloHint}</p>{/if}
+          <ul class="lines">
+            {#each g.lines as line (line.key)}
+              {@const k = recKey(sel.id, lang, line.key)}
+              {@const url = recordings.get(k)}
+              {@const now = rec?.key === k}
+              <li id={lineId(lang, line.key)} data-key={line.key} class:has={!!url} class:now class:flash={flash === lineId(lang, line.key)}>
+                <span class="text">{#if line.about}<small class="about">{line.about}</small>{/if}{line.text}</span>
+                {#if now}
+                  <span class="live">● {t.recording} {rec?.secs}s</span>
+                  <button class="btn stop" onclick={stopRec}>⏹ {t.stop}</button>
+                {:else}
+                  <button class="btn rec" onclick={() => startRec(k)} aria-label={t.rec}>🔴</button>
+                  {#if url}
+                    <button class="btn" onclick={() => playRecording(url)} aria-label={t.play}>▶</button>
+                    <button class="btn" onclick={() => deleteRecording(k)} aria-label={t.del}>🗑</button>
+                  {/if}
+                {/if}
+              </li>
+            {/each}
+          </ul>
+        {/if}
+      </details>
+    {/each}
   {/each}
 
   <button class="btn danger" onclick={remove}>🗑 {confirmRemove ? t.removeConfirm : t.remove}</button>
@@ -372,6 +417,42 @@
   }
   .text {
     flex: 1;
+  }
+  .about {
+    display: block;
+    font-size: 13px;
+    color: #6a7d80;
+  }
+  .count {
+    font-weight: 400;
+    color: #6a7d80;
+  }
+  .count.full {
+    color: #2e8b57;
+    font-weight: 700;
+  }
+  .next {
+    margin-bottom: 8px;
+  }
+  .group {
+    margin: 6px 0;
+    border: 2px solid #e6eeee;
+    border-radius: 12px;
+    padding: 4px 10px;
+  }
+  .group summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .group[open] summary {
+    margin-bottom: 6px;
+  }
+  .lines li.flash {
+    outline: 3px solid #ffd34d;
   }
   .live {
     color: #c0392b;

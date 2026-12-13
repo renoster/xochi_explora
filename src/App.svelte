@@ -3,26 +3,10 @@
   import WorldMap from './scenes/WorldMap.svelte';
   import RegionScene from './scenes/RegionScene.svelte';
   import Journal from './scenes/Journal.svelte';
-  import FindIt from './games/FindIt.svelte';
-  import Puzzle from './games/Puzzle.svelte';
-  import SoundGame from './games/SoundGame.svelte';
-  import SortGame from './games/SortGame.svelte';
-  import Dig from './games/Dig.svelte';
-  import Story from './games/Story.svelte';
-  import SizeGame from './games/SizeGame.svelte';
-  import DayNight from './games/DayNight.svelte';
-  import Continents from './games/Continents.svelte';
-  import WordGame from './games/WordGame.svelte';
-  import CacaoGame from './games/CacaoGame.svelte';
-  import PyramidGame from './games/PyramidGame.svelte';
-  import mayaLines from '../content/lines/maya.json';
-  import contLines from '../content/lines/continents.json';
-  import spaceLines from '../content/lines/space.json';
   import { storyOfRegion } from './games/stories';
-  import storyLines from '../content/lines/story.json';
+  import { gameIntro, isGame, type GameName } from './core/games';
   import Goodbye from './scenes/Goodbye.svelte';
   import TogetherCard from './ui/TogetherCard.svelte';
-  import ParentPanel from './scenes/ParentPanel.svelte';
   import HoldGate from './ui/HoldGate.svelte';
   import Icon from './ui/Icon.svelte';
   import ui from '../content/ui.json';
@@ -37,23 +21,25 @@
   import { HELLO_KEY } from './core/familyVoices';
   import { seasonNews } from './core/seasonNow.svelte';
 
-  type Screen =
-    | { name: 'map' }
-    | { name: 'region'; id: string }
-    | { name: 'find'; id: string }
-    | { name: 'puzzle'; id: string }
-    | { name: 'sound'; id: string }
-    | { name: 'sort'; id: string }
-    | { name: 'dig'; id: string }
-    | { name: 'story'; id: string }
-    | { name: 'size'; id: string }
-    | { name: 'daynight'; id: string }
-    | { name: 'continents'; id: string }
-    | { name: 'words'; id: string }
-    | { name: 'cacao'; id: string }
-    | { name: 'pyramid'; id: string }
-    | { name: 'goodbye' }
-    | { name: 'journal'; back: Screen };
+  // The games and the parent area load when they are first opened, so the app starts with less code to read
+  // (all of it is still kept for offline use by the service worker).
+  const games = {
+    find: () => import('./games/FindIt.svelte'),
+    puzzle: () => import('./games/Puzzle.svelte'),
+    sound: () => import('./games/SoundGame.svelte'),
+    sort: () => import('./games/SortGame.svelte'),
+    dig: () => import('./games/Dig.svelte'),
+    story: () => import('./games/Story.svelte'),
+    size: () => import('./games/SizeGame.svelte'),
+    daynight: () => import('./games/DayNight.svelte'),
+    continents: () => import('./games/Continents.svelte'),
+    words: () => import('./games/WordGame.svelte'),
+    cacao: () => import('./games/CacaoGame.svelte'),
+    pyramid: () => import('./games/PyramidGame.svelte')
+  } satisfies Record<GameName, () => Promise<unknown>>;
+  const parentPanel = () => import('./scenes/ParentPanel.svelte');
+
+  type Screen = { name: 'map' } | { name: 'region' | GameName; id: string } | { name: 'goodbye' } | { name: 'journal'; back: Screen };
 
   // The painted look (app.css html.painted): paper, ink and the painted backgrounds as CSS variables.
   $effect(() => {
@@ -70,10 +56,7 @@
   let screen = $state<Screen>({ name: 'map' });
   let intro: Promise<boolean> = $state.raw(Promise.resolve(true));
 
-  const region = $derived(
-    screen.name === 'region' || screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight' || screen.name === 'continents' || screen.name === 'words' || screen.name === 'cacao' || screen.name === 'pyramid'
-      ? regionById(screen.id) : undefined
-  );
+  const region = $derived('id' in screen ? regionById(screen.id) : undefined);
   const foundTotal = $derived(Object.keys(progress.found).length);
 
   // Family voices: into memory before the first tap, so they can play inside it.
@@ -137,75 +120,17 @@
     go({ name: 'journal', back: screen.name === 'journal' ? screen.back : screen }, lines('xochi.journal', xochi.journal));
   }
 
-  function openPuzzle() {
-    if (screen.name !== 'region') return;
+  /** A game button in a region: Xochi's intro starts inside the tap. */
+  function openGame(name: GameName) {
+    if (screen.name !== 'region' || !region) return;
     void playSfx('pop');
-    go({ name: 'puzzle', id: screen.id }, lines('xochi.puzzleIntro', xochi.puzzleIntro));
-  }
-
-  function openFind() {
-    if (screen.name !== 'region') return;
-    void playSfx('pop');
-    go({ name: 'find', id: screen.id }, lines('xochi.findIntro', xochi.findIntro));
-  }
-
-  function openSound() {
-    if (screen.name !== 'region') return;
-    void playSfx('pop');
-    go({ name: 'sound', id: screen.id }, lines('xochi.soundIntro', xochi.soundIntro));
-  }
-
-  function openSort() {
-    if (screen.name !== 'region') return;
-    void playSfx('pop');
-    const diet = regionById(screen.id)?.sort === 'diet';
-    go({ name: 'sort', id: screen.id }, diet ? lines('xochi.sortIntroDiet', xochi.sortIntroDiet) : lines('xochi.sortIntro', xochi.sortIntro));
-  }
-
-  function openDig() {
-    if (screen.name !== 'region') return;
-    void playSfx('pop');
-    go({ name: 'dig', id: screen.id }, lines('xochi.digIntro', xochi.digIntro));
-  }
-
-  function openStory() {
-    if (screen.name !== 'region') return;
-    void playSfx('pop');
-    go({ name: 'story', id: screen.id }, lines('story.intro', storyLines.intro));
-  }
-
-  function openSize() {
-    if (screen.name !== 'region') return;
-    void playSfx('pop');
-    go({ name: 'size', id: screen.id }, lines('space.sizeIntro', spaceLines.sizeIntro));
-  }
-
-  function openDayNight() {
-    if (screen.name !== 'region') return;
-    void playSfx('pop');
-    go({ name: 'daynight', id: screen.id }, lines('space.dnIntro', spaceLines.dnIntro));
-  }
-
-  function openContinents() {
-    if (screen.name !== 'region') return;
-    void playSfx('pop');
-    go({ name: 'continents', id: screen.id }, lines('continents.intro', contLines.intro));
-  }
-
-  // Maya & Azteken: "Wörter von früher", "Vom Kakao zum Getränk", "Pyramide bauen".
-  function openMaya(name: 'words' | 'cacao' | 'pyramid') {
-    if (screen.name !== 'region') return;
-    void playSfx('pop');
-    const id = screen.id;
-    if (name === 'words') go({ name: 'words', id }, lines('maya.wordIntro', mayaLines.wordIntro));
-    else if (name === 'cacao') go({ name: 'cacao', id }, lines('maya.cacaoIntro', mayaLines.cacaoIntro));
-    else go({ name: 'pyramid', id }, lines('maya.pyIntro', mayaLines.pyIntro));
+    go({ name, id: screen.id }, gameIntro(name, region));
   }
 
   function back() {
     void playSfx('pop');
     if (screen.name === 'journal') go(screen.back);
-    else if (screen.name === 'find' || screen.name === 'puzzle' || screen.name === 'sound' || screen.name === 'sort' || screen.name === 'dig' || screen.name === 'story' || screen.name === 'size' || screen.name === 'daynight' || screen.name === 'continents' || screen.name === 'words' || screen.name === 'cacao' || screen.name === 'pyramid') go({ name: 'region', id: screen.id });
+    else if (isGame(screen.name) && 'id' in screen) go({ name: 'region', id: screen.id });
     else go({ name: 'map' });
   }
 
@@ -222,31 +147,31 @@
     {#if screen.name === 'map'}
       <WorldMap paused={parentOpen} {intro} onpick={(id, p) => go({ name: 'region', id }, p)} />
     {:else if screen.name === 'region' && region}
-      <RegionScene {region} paused={parentOpen} {intro} onfind={openFind} onpuzzle={openPuzzle} onsound={openSound} onsort={openSort} ondig={openDig} onstory={openStory} onsize={openSize} ondaynight={openDayNight} oncontinents={openContinents} onmaya={openMaya} />
+      <RegionScene {region} paused={parentOpen} {intro} onopen={openGame} />
     {:else if screen.name === 'find' && region}
-      <FindIt {region} paused={parentOpen} {intro} onback={back} />
+      {#await games.find() then { default: FindIt }}<FindIt {region} paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'puzzle' && region}
-      <Puzzle {region} paused={parentOpen} {intro} onback={back} />
+      {#await games.puzzle() then { default: Puzzle }}<Puzzle {region} paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'sound' && region}
-      <SoundGame {region} paused={parentOpen} {intro} onback={back} />
+      {#await games.sound() then { default: SoundGame }}<SoundGame {region} paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'sort' && region}
-      <SortGame {region} paused={parentOpen} {intro} onback={back} />
+      {#await games.sort() then { default: SortGame }}<SortGame {region} paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'story' && region}
-      <Story story={storyOfRegion[region.id]} paused={parentOpen} {intro} onback={back} />
+      {#await games.story() then { default: Story }}<Story story={storyOfRegion[region.id]} paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'size' && region}
-      <SizeGame {region} paused={parentOpen} {intro} onback={back} />
+      {#await games.size() then { default: SizeGame }}<SizeGame {region} paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'daynight' && region}
-      <DayNight paused={parentOpen} {intro} />
+      {#await games.daynight() then { default: DayNight }}<DayNight paused={parentOpen} {intro} />{/await}
     {:else if screen.name === 'continents' && region}
-      <Continents paused={parentOpen} {intro} onback={back} />
+      {#await games.continents() then { default: Continents }}<Continents paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'words' && region}
-      <WordGame paused={parentOpen} {intro} onback={back} />
+      {#await games.words() then { default: WordGame }}<WordGame paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'cacao' && region}
-      <CacaoGame paused={parentOpen} {intro} onback={back} />
+      {#await games.cacao() then { default: CacaoGame }}<CacaoGame paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'pyramid' && region}
-      <PyramidGame paused={parentOpen} {intro} onback={back} />
+      {#await games.pyramid() then { default: PyramidGame }}<PyramidGame paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'dig' && region}
-      <Dig {region} paused={parentOpen} {intro} onback={back} />
+      {#await games.dig() then { default: Dig }}<Dig {region} paused={parentOpen} {intro} onback={back} />{/await}
     {:else if screen.name === 'goodbye'}
       <Goodbye />
     {:else if screen.name === 'journal'}
@@ -283,7 +208,7 @@
 {/if}
 
 {#if parentOpen}
-  <ParentPanel onclose={() => (parentOpen = false)} />
+  {#await parentPanel() then { default: ParentPanel }}<ParentPanel onclose={() => (parentOpen = false)} />{/await}
 {/if}
 
 <div class="rotate" aria-hidden="true">

@@ -2,7 +2,9 @@
 // Recordings are loaded into memory as blob URLs at start, so playing one can start right inside a tap (iOS rule).
 import { SvelteMap } from 'svelte/reactivity';
 import type { Lang } from './settings.svelte';
+import { parseStored } from './stored';
 import {
+  cleanPersons,
   defaultPersons,
   fromBase64,
   mergePersons,
@@ -16,16 +18,15 @@ import {
 const KEY = 'xochi.family.v1';
 
 function load(): Person[] {
+  let raw: string | null = null;
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const p = JSON.parse(raw) as Person[];
-      if (Array.isArray(p)) return p;
-    }
+    raw = localStorage.getItem(KEY);
   } catch {
-    /* corrupted storage: start with the default people */
+    /* no storage */
   }
-  return structuredClone(defaultPersons);
+  const stored = parseStored(raw);
+  // a list (even an empty one: the parents removed everyone) is kept, minus broken entries
+  return Array.isArray(stored) ? cleanPersons(stored) : structuredClone(defaultPersons);
 }
 
 export const family = $state({ persons: load() });

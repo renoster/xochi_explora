@@ -138,6 +138,32 @@ test('Der Startbildschirm erscheint und führt zur Karte mit 6 Inseln', async ()
   if (labels.join('|') !== islands.map((r) => r.names.de).join('|')) throw new Error('islands: ' + labels);
   return labels.join(', ');
 });
+test('Die Karte ist aufgeräumt: gleich große Inseln in 2 Reihen, nichts überlappt, in vier iPad-Größen', async () => {
+  const notes = [];
+  for (const size of [[1180, 820], [1366, 1024], [1024, 768], [1210, 834]]) {
+    await toMap({ size, found: all('cancun') });
+    await sleep(600);
+    const r = await page.eval(`(()=>{const box=(e)=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width}};
+      const isl=[...document.querySelectorAll('.island-btn')].map(b=>({id:b.dataset.region,isle:box(b.querySelector('.isle,svg')),label:box(b.querySelector('.label')),stars:(()=>{const d=[...b.querySelectorAll('.stars i')].map(box);return d.length?{l:Math.min(...d.map(x=>x.l)),t:Math.min(...d.map(x=>x.t)),r:Math.max(...d.map(x=>x.r)),b:Math.max(...d.map(x=>x.b))}:null})(),dots:[...b.querySelectorAll('.stars i')].map(i=>box(i).t)}));
+      const fixed=[...document.querySelectorAll('.bubble,.nav-btn,.gate')].map(box);return {isl,fixed,W:innerWidth,H:innerHeight}})()`);
+    const W = size.join('x');
+    const over = (a, b) => a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1;
+    const parts = r.isl.flatMap((i) => [['isle', i.isle], ['label', i.label], ...(i.stars ? [['dots', i.stars]] : [])].map(([k, b]) => ({ name: `${i.id} ${k}`, own: i.id, b })));
+    for (const a of parts) {
+      if (a.b.l < 0 || a.b.t < 0 || a.b.r > r.W || a.b.b > r.H) throw new Error(`${W}: ${a.name} sticks out of the screen`);
+      for (const b of parts) if (a.own < b.own && over(a.b, b.b)) throw new Error(`${W}: ${a.name} overlaps ${b.name}`);
+      for (const f of r.fixed) if (over(a.b, f)) throw new Error(`${W}: ${a.name} lies under a button`);
+    }
+    const widths = new Set(r.isl.map((i) => Math.round(i.isle.w)));
+    if (widths.size !== 1) throw new Error(`${W}: islands of different sizes ${[...widths]}`);
+    for (const i of r.isl) if (new Set(i.dots.map(Math.round)).size > 1) throw new Error(`${W}: the dots of ${i.id} wrap into a second row`);
+    const tops = r.isl.map((i) => i.isle.t).sort((x, y) => x - y);
+    const rows = { size: 1 + tops.filter((t, k) => k && t - tops[k - 1] > 80).length };
+    if (rows.size !== 2) throw new Error(`${W}: islands in ${rows.size} rows`);
+    notes.push(`${W} ok (Inseln ${[...widths][0]} px)`);
+  }
+  return notes.join(', ');
+}, { timeout: 90000 });
 test('Die Karte zeigt die Sterne für gefundene Tiere', async () => {
   await toMap({ found: all('oberbayern') });
   if (!(await page.has('.island-btn .stars, .island-btn .crown'))) throw new Error('no stars on the island');
@@ -430,7 +456,18 @@ test('Tag und Nacht: die Erde mit drei Orten, ein Tipp sagt Tag oder Nacht, die 
   if (!/space\.dn(Day|Night)Oberbayern/.test(log)) throw new Error('no day/night line for Oberbayern');
   const before = await page.eval("[...document.querySelectorAll('.pin')].map(p=>p.style.transform).join()");
   await page.click('.spin .round-btn');
-  await sleep(3000);
+  // while the Earth turns, the places that go behind it stay in the page and only fade out (iPad ghost bug)
+  let sawGone = false;
+  for (let i = 0; i < 30 && !sawGone; i++) {
+    await sleep(100);
+    const st = await page.eval("({n:document.querySelectorAll('.pin').length,gone:document.querySelectorAll('.pin.gone').length})");
+    if (st.n !== 3) throw new Error(`a place was taken out of the page while turning (${st.n} left)`);
+    sawGone = st.gone > 0;
+  }
+  if (!sawGone) throw new Error('no place went behind the Earth during the turn');
+  await sleep(400);
+  const faded = await page.eval("[...document.querySelectorAll('.pin.gone')].every(p=>getComputedStyle(p).opacity==='0'&&getComputedStyle(p).pointerEvents==='none')");
+  if (!faded) throw new Error('a place behind the Earth is still visible or tappable');
   const during = await page.eval("[...document.querySelectorAll('.pin')].map(p=>p.style.transform).join()");
   if (during === before) throw new Error('the Earth does not turn');
   await page.waitFor(`[...document.querySelectorAll('.pin')].map(p=>p.style.transform).join() === ${JSON.stringify(before)}`, 15000, 'back to now after one turn');
@@ -471,8 +508,13 @@ test('Erdteile: die Erde in sieben Farben, ein Tipp auf Afrika zeigt die Giraffe
   if (!/continents\.afrika/.test(log)) throw new Error('Africa was not named');
   const found = await page.eval("JSON.parse(localStorage.getItem('xochi.progress.v1')||'{}').found?.giraffe !== undefined");
   if (!found) throw new Error('the giraffe did not go into the journal');
-  // the card closes: a tap on it, a tap on the sea
+  // iPad: the tap that opened the card arrives once more as a click on the card now under the finger; it must stay
   await page.click('.continents .animal');
+  await sleep(500);
+  if ((await page.count('.continents .animal')) !== 1) throw new Error('the card closed itself (the click of the opening tap)');
+  // the card closes: a real tap on it (finger down and up on the card), a tap on the sea
+  await page.eval(`(()=>{const a=document.querySelector('.continents .animal');const r=a.getBoundingClientRect();const o={bubbles:true,pointerId:2,clientX:r.left+r.width/2,clientY:r.top+r.height/2};
+    a.dispatchEvent(new PointerEvent('pointerdown',o));a.dispatchEvent(new PointerEvent('pointerup',o));a.click()})()`);
   await page.waitFor("document.querySelectorAll('.continents .animal').length === 0", 3000, 'card closed by a tap on it');
   await globeTap(...AT.afrika);
   await page.waitFor("document.querySelectorAll('.continents .animal').length === 1", 5000, 'the giraffe again');
@@ -775,13 +817,16 @@ const openFamily = async () => {
   await page.waitFor("!!document.querySelector('.persons')", 3000, 'family tab');
 };
 const chipNames = () => page.eval("[...document.querySelectorAll('.persons .chip')].map(c=>c.textContent.trim())");
-/** Records line i of the first language list of the selected person (the fake microphone beeps). */
-async function recordLine(i) {
-  await page.eval(`document.querySelectorAll('.lines')[0].querySelectorAll('li')[${i}].querySelector('.rec').click()`);
+/** Records one line of the selected person's first language (the fake microphone beeps); opens its group first. */
+async function recordLine(group, key) {
+  const li = `.group[data-group="${group}"] li[data-key="${key}"]`;
+  await page.eval(`(()=>{const d=document.querySelector('.group[data-group="${group}"]');if(!d.open){d.open=true;d.dispatchEvent(new Event('toggle'))}})()`);
+  await page.waitFor(`!!document.querySelector(${JSON.stringify(li)})`, 3000, `line ${key} shown`);
+  await page.click(`${li} .rec`);
   await page.waitFor("!!document.querySelector('.lines li.now')", 5000, 'recording starts');
   await sleep(1300);
   await page.click('.lines li.now .stop');
-  await page.waitFor(`!!document.querySelectorAll('.lines')[0].querySelectorAll('li')[${i}].classList.contains('has')`, 5000, 'recording saved');
+  await page.waitFor(`document.querySelector(${JSON.stringify(li)}).classList.contains('has')`, 5000, 'recording saved');
 }
 test('Am Anfang gibt es Mama, Papa, Xochi (DE) und Xochi (MX); neue Personen lassen sich hinzufügen', async () => {
   await toMap();
@@ -799,16 +844,20 @@ test('Am Anfang gibt es Mama, Papa, Xochi (DE) und Xochi (MX); neue Personen las
   await page.eval("document.querySelectorAll('.persons .chip')[3].click()");
   await sleep(200);
   const lists = await page.eval("[...document.querySelectorAll('.panel h3')].map(h=>h.textContent).filter(t=>t.includes('Xochi (MX)'))");
-  const lines = await page.count('.lines li');
-  if (lists.length !== 1 || !lists[0].includes('🇲🇽') || lines < 40) throw new Error(`Xochi (MX): ${lists.join(' / ')}, ${lines} lines`);
+  const lines = +(/\/\s*(\d+)/.exec(lists[0] ?? '')?.[1] ?? 0);
+  if (lists.length !== 1 || !lists[0].includes('🇲🇽') || lines < 500) throw new Error(`Xochi (MX): ${lists.join(' / ')}, ${lines} lines`);
+  // groups start closed (hundreds of lines), the first is Xochi's own, then the regions; no hello for a Xochi voice
+  const groups = await page.eval("[...document.querySelectorAll('.group')].map(g=>g.dataset.group)");
+  if (groups[0] !== 'xochi' || !groups.includes('region.oberbayern') || !groups.includes('story') || groups.includes('hello')) throw new Error('groups: ' + groups.join(', '));
+  if (await page.count('.lines li')) throw new Error('closed groups draw their lines');
   await shot('family-tab');
   return `${after.length} Personen, Xochi (MX) ${lines} Sätze`;
 });
 test('Aufnehmen, neu laden: die Aufnahmen bleiben, und Mama sagt nach Xochis Begrüßung Hallo', async () => {
   await toMap();
   await openFamily();
-  await recordLine(0); // Mama, Deutsch: the hello
-  await recordLine(3); // Mama, Deutsch: "Wow, toll gefunden!"
+  await recordLine('hello', 'family.hello'); // Mama, Deutsch
+  await recordLine('xochi', 'xochi.wow');
   const n = await page.eval("document.querySelectorAll('.persons .chip')[0].textContent");
   if (!n.includes('(2)')) throw new Error('Mama chip: ' + n);
   await page.goto(server.url);
@@ -821,8 +870,8 @@ test('Aufnehmen, neu laden: die Aufnahmen bleiben, und Mama sagt nach Xochis Beg
 test('Sichern und Zurückholen: gelöschte Aufnahmen kommen aus der Sicherungsdatei wieder', async () => {
   await toMap();
   await openFamily();
-  await recordLine(1);
-  await recordLine(2);
+  await recordLine('xochi', 'xochi.praise');
+  await recordLine('xochi', 'xochi.yes');
   // catch the download instead of saving it
   await page.eval("HTMLAnchorElement.prototype.click=function(){window.__backup=this.href}");
   await page.eval("[...document.querySelectorAll('.btn-row .btn')].find(b=>b.textContent.includes('sichern')).click()");
@@ -836,6 +885,24 @@ test('Sichern und Zurückholen: gelöschte Aufnahmen kommen aus der Sicherungsda
   if (!msg.includes('2')) throw new Error('message: ' + msg);
   return `Sicherung ${(size / 1024).toFixed(0)} KB`;
 });
+
+test('Mama spricht einen Tier-Satz ein: im Spiel spricht dann sie (mit Namen), „Nächster Satz“ findet den ersten freien', async () => {
+  await toMap();
+  await openFamily();
+  await page.eval("[...document.querySelectorAll('.btn.next')][0].click()");
+  await page.waitFor("!!document.querySelector('.group[data-group=hello][open] li.flash[data-key=\"family.hello\"]')", 4000, 'next free line = the hello');
+  await recordLine('region.oberbayern', 'eisvogel.intro');
+  const count = await page.eval("document.querySelector('.group[data-group=\"region.oberbayern\"] summary .count').textContent");
+  if (!count.startsWith('1 /')) throw new Error('group count: ' + count);
+  await page.eval("document.querySelector('.panel .close').click()");
+  await sleep(300);
+  await page.click(`.island-btn[aria-label="${region('oberbayern').names.de}"]`);
+  await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'animals in the scene');
+  await sleep(2500);
+  if (!(await tapActor('eisvogel'))) throw new Error('no kingfisher in the scene');
+  const ms = await page.waitFor("document.querySelector('.family-who')?.textContent.includes('Mama')", 15000, 'Mama speaks about the kingfisher');
+  return `Mama nach ${(ms / 1000).toFixed(1)} s`;
+}, { timeout: 90000 });
 
 group('Jahreszeiten');
 /** What Xochi said so far (the speech log in the parent tech check), then closes the parent area again. */
@@ -1133,6 +1200,21 @@ test('Kaputter Speicher (ungültige Daten) lässt die App nicht abstürzen', asy
   await page.click('.start');
   await page.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 10000, 'map after corrupt storage');
 });
+test('Falsch aufgebauter Speicher (gültiges JSON, falsche Typen) lässt die App nicht abstürzen, Tiere lassen sich entdecken', async () => {
+  await fresh({ raw: { progress: '{"found":null,"seasonHeard":[1]}', settings: '{"narration":"fr","sessionMinutes":"viel","voiceURI":3}' } });
+  await page.eval("localStorage.setItem('xochi.adapt.v1','{\"find\":\"x\"}');localStorage.setItem('xochi.family.v1','[{\"id\":1}]')");
+  await page.goto(server.url);
+  await page.waitFor("!!document.querySelector('.start')", 10000, 'splash screen');
+  await page.click('.start');
+  await page.waitFor(`document.querySelectorAll('.island-btn').length === ${islands.length}`, 10000, 'map');
+  await page.click(`.island-btn[aria-label="${region('oberbayern').names.de}"]`);
+  await page.waitFor("document.querySelectorAll('.actor').length > 0", 10000, 'animals');
+  await sleep(1500);
+  await tapActor('eisvogel');
+  await page.waitFor("JSON.parse(localStorage.getItem('xochi.progress.v1')).found.eisvogel?.taps === 1", 5000, 'the kingfisher is saved');
+  const st = await page.eval("JSON.parse(localStorage.getItem('xochi.settings.v1'))");
+  if (st.narration !== 'de' || st.sessionMinutes !== 15) throw new Error('settings not repaired: ' + JSON.stringify(st));
+});
 test('Wildes Drauftippen: 60 schnelle Tipps auf Tiere, Knöpfe und Xochi', async () => {
   await toRegion('oberbayern', { found: all('oberbayern') });
   for (let i = 0; i < 60; i++) {
@@ -1214,19 +1296,35 @@ test('Größe und Ladezeit sind im Rahmen', async () => {
   const total = files.filter((f) => !f.includes('voice-samples')).reduce((s, f) => s + size(f), 0);
   const js = files.filter((f) => f.endsWith('.js') && f.includes('assets'));
   const jsGz = js.reduce((s, f) => s + gzipSync(readFileSync(f)).length, 0);
+  // the code read at start (the entry file): the games and the parent area load when they are opened
+  const entry = js.find((f) => /[\\/]index-[^\\/]+\.js$/.test(f));
+  const startGz = entry ? gzipSync(readFileSync(entry)).length : jsGz;
   await fresh();
   const t0 = Date.now();
   await page.goto(server.url);
   await page.waitFor("!!document.querySelector('.start')", 10000);
   const load = Date.now() - t0;
   const mb = (n) => (n / 1048576).toFixed(1);
-  const info = `App ${mb(total)} MB (Offline-Paket), Programm ${(jsGz / 1024).toFixed(0)} kB gepackt, Start nach ${load} ms`;
+  const info = `App ${mb(total)} MB (Offline-Paket), Programm ${(jsGz / 1024).toFixed(0)} kB gepackt (davon beim Start ${(startGz / 1024).toFixed(0)} kB), Start nach ${load} ms`;
   // a guard, not an iOS limit (home-screen apps may store far more): raised from 60 MB with the family flight (61 MB)
   if (total > 80 * 1048576) throw new Error('offline package over 80 MB: ' + info);
   if (jsGz > 400 * 1024) throw new Error('program code over 400 kB gzipped: ' + info);
+  if (startGz > 320 * 1024) throw new Error('start code over 320 kB gzipped (games should load when opened): ' + info);
+  if (js.length < 10) throw new Error('the games are not split from the start code: ' + js.length + ' files');
   if (load > 4000) throw new Error('start slower than 4 s: ' + info);
-  writeFileSync(join(root, 'tests', 'e2e', 'metrics.json'), JSON.stringify({ totalBytes: total, jsGzBytes: jsGz, loadMs: load, files: files.length }, null, 2));
+  writeFileSync(join(root, 'tests', 'e2e', 'metrics.json'), JSON.stringify({ totalBytes: total, jsGzBytes: jsGz, startJsGzBytes: startGz, loadMs: load, files: files.length }, null, 2));
   return info;
+});
+
+group('Familienstimmen: alles einsprechbar');
+test('Jeder Satz, der in diesem Testlauf gesprochen wurde, hat eine Sprachdatei und steht auf der Aufnahmeseite', async () => {
+  // the app logs every spoken key in tests (audio.svelte.ts playLine); the manifest lists exactly the recordable lines
+  const manifest = readJson('content', 'voice-manifest.json');
+  const heard = [...page.heard].filter(Boolean);
+  const missing = heard.filter((k) => !manifest[`de/${k}`] && !manifest[`es/${k}`] && k !== 'family.hello');
+  if (missing.length) throw new Error('gesprochen, aber nicht einsprechbar: ' + missing.join(', '));
+  if (!only && heard.length < 150) throw new Error(`nur ${heard.length} verschiedene Sätze gehört: wird noch mitgeschrieben?`);
+  return `${heard.length} verschiedene Sätze gehört, alle einsprechbar`;
 });
 
 // ---------- run ----------

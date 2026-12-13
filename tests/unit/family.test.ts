@@ -2,8 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   defaultPersons,
-  FAMILY_KEYS,
   fromBase64,
+  groupsFor,
   HELLO_KEY,
   linesFor,
   mergePersons,
@@ -14,6 +14,7 @@ import {
   type Person
 } from '../../src/core/familyVoices';
 import xochi from '../../content/lines/xochi.json';
+import { spokenTexts } from '../../src/core/spoken';
 
 const mama: Person = { id: 'mama', name: 'Mama', langs: ['de', 'es'], xochi: false };
 const papa: Person = { id: 'papa', name: 'Papa', langs: ['de'], xochi: false };
@@ -31,54 +32,70 @@ describe('the people at the start', () => {
 });
 
 describe('which lines a person records', () => {
-  it('a Xochi voice gets every Xochi line, with the text in her language', () => {
-    const ls = linesFor(xde, 'de');
-    expect(ls).toHaveLength(Object.keys(xochi).length);
-    expect(ls.find((l) => l.key === 'xochi.greet')?.text).toBe(xochi.greet.de);
+  const allKeys = [...spokenTexts().keys()];
+  it('everyone can record every line the game speaks (several hundred per language)', () => {
+    expect(allKeys.length).toBeGreaterThan(500);
+    for (const p of [mama, xde]) {
+      const keys = linesFor(p, 'de').map((l) => l.key);
+      for (const k of allKeys) expect(keys, k).toContain(k);
+    }
   });
-  it('a family member gets the hello, the praise, the well-done lines and the goodbye, not "I am Xochi"', () => {
-    const ls = linesFor(mama, 'es');
-    expect(ls.map((l) => l.key)).toEqual(FAMILY_KEYS);
-    expect(ls.map((l) => l.key)).not.toContain('xochi.greet');
-    expect(ls[0].text).toMatch(/Hola/);
+  it('the texts are in the asked language and never empty', () => {
+    const de = linesFor(xde, 'de');
+    const es = linesFor(xde, 'es');
+    expect(de.find((l) => l.key === 'xochi.greet')?.text).toBe(xochi.greet.de);
+    expect(es.find((l) => l.key === 'xochi.greet')?.text).toBe(xochi.greet.es);
+    for (const l of [...de, ...es]) expect(l.text.trim().length, l.key).toBeGreaterThan(0);
   });
-  it('every family line except the hello exists as a Xochi line', () => {
-    for (const k of FAMILY_KEYS) if (k !== HELLO_KEY) expect(xochi, k).toHaveProperty(k.slice(6));
+  it('family members get their own hello first; someone speaking as Xochi does not', () => {
+    expect(groupsFor(mama, 'es')[0]).toMatchObject({ id: 'hello', lines: [{ key: HELLO_KEY }] });
+    expect(linesFor(mama, 'es')[0].text).toMatch(/Hola/);
+    expect(linesFor(xde, 'de').map((l) => l.key)).not.toContain(HELLO_KEY);
+  });
+  it('the groups: Xochi first, then every region with its animals, then games and stories', () => {
+    const ids = groupsFor(xde, 'de').map((g) => g.id);
+    expect(ids[0]).toBe('xochi');
+    expect(ids).toEqual(expect.arrayContaining(['region.oberbayern', 'region.cancun', 'region.maya', 'region.welt', 'story', 'continents', 'flight']));
+    expect(ids.indexOf('region.oberbayern')).toBeLessThan(ids.indexOf('story'));
+    const ob = groupsFor(xde, 'de').find((g) => g.id === 'region.oberbayern')!;
+    expect(ob.lines.map((l) => l.key)).toEqual(expect.arrayContaining(['oberbayern.arrive', 'eisvogel.intro', 'eisvogel.where']));
+    expect(ob.lines.find((l) => l.key === 'eisvogel.intro')?.about).toBe('Eisvogel');
+  });
+  it('every key is offered exactly once', () => {
+    const keys = linesFor(mama, 'de').map((l) => l.key);
+    expect(new Set(keys).size).toBe(keys.length);
   });
 });
 
 describe('who speaks a line', () => {
   it('nobody recorded anything: the generated voice speaks, the family hello is skipped', () => {
     expect(pickSpeaker('xochi.wow', 'de', persons, hasOnly(), 0)).toBe('default');
-    expect(pickSpeaker('xochi.greet', 'de', persons, hasOnly(), 0)).toBe('default');
+    expect(pickSpeaker('eisvogel.intro', 'de', persons, hasOnly(), 0)).toBe('default');
     expect(pickSpeaker(HELLO_KEY, 'de', persons, hasOnly(), 0)).toBeNull();
   });
-  it('a Xochi voice replaces the generated voice every time, in her language only', () => {
+  it('a recording always replaces the generated voice, in its language only', () => {
     const has = hasOnly(recKey('xochi-de', 'de', 'xochi.greet'));
     for (const turn of [0, 1, 2]) expect(name(pickSpeaker('xochi.greet', 'de', persons, has, turn))).toBe('Xochi (DE)');
     expect(pickSpeaker('xochi.greet', 'es', persons, has, 0)).toBe('default');
   });
-  it('family praise takes turns with Xochi', () => {
-    const has = hasOnly(recKey('mama', 'de', 'xochi.wow'), recKey('papa', 'de', 'xochi.wow'));
+  it('a family member may record any line, also animal facts and stories', () => {
+    const has = hasOnly(recKey('mama', 'de', 'eisvogel.fact.1'), recKey('papa', 'de', 'story.intro'));
+    for (const turn of [0, 1, 2]) expect(name(pickSpeaker('eisvogel.fact.1', 'de', persons, has, turn))).toBe('Mama');
+    expect(name(pickSpeaker('story.intro', 'de', persons, has, 0))).toBe('Papa');
+  });
+  it('several people recorded the same line: they take turns, the generated voice does not join', () => {
+    const has = hasOnly(recKey('mama', 'de', 'xochi.wow'), recKey('papa', 'de', 'xochi.wow'), recKey('xochi-de', 'de', 'xochi.wow'));
     const order = [0, 1, 2, 3].map((t) => name(pickSpeaker('xochi.wow', 'de', persons, has, t)));
-    expect(order).toEqual(['default', 'Mama', 'Papa', 'default']);
+    expect(order).toEqual(['Mama', 'Papa', 'Xochi (DE)', 'Mama']);
   });
-  it('in the turns, Xochi is the recorded Xochi voice if there is one', () => {
-    const has = hasOnly(recKey('xochi-de', 'de', 'xochi.wow'), recKey('mama', 'de', 'xochi.wow'));
-    expect([0, 1].map((t) => name(pickSpeaker('xochi.wow', 'de', persons, has, t)))).toEqual(['Xochi (DE)', 'Mama']);
-  });
-  it('the hello is family only: recorded hellos take turns, Xochi does not join', () => {
-    const has = hasOnly(recKey('mama', 'es', HELLO_KEY), recKey('papa', 'de', HELLO_KEY));
+  it('the hello is family only: recorded hellos take turns, a Xochi voice does not join', () => {
+    const has = hasOnly(recKey('mama', 'es', HELLO_KEY), recKey('papa', 'de', HELLO_KEY), recKey('xochi-de', 'de', HELLO_KEY));
     expect([0, 1].map((t) => name(pickSpeaker(HELLO_KEY, 'es', persons, has, t)))).toEqual(['Mama', 'Mama']);
-    expect(name(pickSpeaker(HELLO_KEY, 'de', persons, has, 0))).toBe('Papa');
+    expect([0, 1].map((t) => name(pickSpeaker(HELLO_KEY, 'de', persons, has, t)))).toEqual(['Papa', 'Papa']);
   });
   it('a person no longer marked for a language is not played in it', () => {
     const has = hasOnly(recKey('papa', 'es', 'xochi.wow'));
     expect(pickSpeaker('xochi.wow', 'es', persons, has, 1)).toBe('default');
-  });
-  it('a line only family members may say is not taken over by Xochi lines that are not on the family list', () => {
-    const has = hasOnly(recKey('mama', 'de', 'xochi.greet'));
-    expect(pickSpeaker('xochi.greet', 'de', persons, has, 1)).toBe('default');
   });
 });
 
