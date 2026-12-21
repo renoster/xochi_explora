@@ -5,7 +5,7 @@
 //  - iOS needs a user gesture before any audio: the first line must start inside a tap.
 import voiceManifest from '../../content/voice-manifest.json';
 import { settings, type Lang } from './settings.svelte';
-import { species, type Species } from './content';
+import type { Species } from './content';
 import { familyNow, familyVoiceFor } from './family.svelte';
 
 export interface Line {
@@ -112,49 +112,70 @@ function pickVoice(lang: Lang): SpeechSynthesisVoice | null {
 }
 
 // ---------- audio files ----------
-const pool = new Map<string, HTMLAudioElement>();
+// A small set of reusable elements instead of one element per file (there are ~40 effects and animal calls):
+// iOS lets an element that was started by a tap keep playing new sources later, and nothing is loaded until it is needed.
+interface Slot {
+  el: HTMLAudioElement;
+  /** Ends the sound that is playing on this element (resolves its promise), if any. */
+  finish: (() => void) | null;
+}
+const SLOTS = 4;
+const slots: Slot[] = [];
+let nextSlot = 0;
 
-function audioEl(url: string): HTMLAudioElement {
-  let a = pool.get(url);
-  if (!a) {
-    a = new Audio(url);
-    a.preload = 'auto';
-    pool.set(url, a);
+function slot(): Slot {
+  if (slots.length < SLOTS) {
+    const s: Slot = { el: new Audio(), finish: null };
+    slots.push(s);
+    return s;
   }
-  return a;
+  // the next one in turn (the one that has been playing longest)
+  const s = slots[nextSlot++ % SLOTS];
+  s.finish?.();
+  return s;
 }
 
-function playFile(url: string): Promise<void> {
+/** Resolves when the sound ended, failed, was paused – or after `maxMs`, so nothing can wait for ever. */
+function playOn(el: HTMLAudioElement, url: string, maxMs: number, claim: (finish: () => void) => void): Promise<void> {
   return new Promise((resolve) => {
-    const a = audioEl(url);
-    // 'pause' too: stopAll() (parent area) pauses it, and a game waiting for the sound must not wait forever
+    let over = false;
     const done = () => {
-      a.removeEventListener('ended', done);
-      a.removeEventListener('error', done);
-      a.removeEventListener('pause', done);
+      if (over) return;
+      over = true;
+      clearTimeout(watchdog);
+      el.removeEventListener('ended', done);
+      el.removeEventListener('error', done);
+      el.removeEventListener('pause', done);
       resolve();
     };
-    a.addEventListener('ended', done);
-    a.addEventListener('error', done);
-    a.addEventListener('pause', done);
-    a.muted = false;
-    a.currentTime = 0;
-    a.play().catch((e: unknown) => {
+    const watchdog = setTimeout(() => {
+      log(`⏱ Ton zu lang, weiter: ${url.split('/').pop()}`);
+      done();
+    }, maxMs);
+    claim(done);
+    el.addEventListener('ended', done);
+    el.addEventListener('error', done);
+    // 'pause' too: stopAll() (parent area) pauses it, and a game waiting for the sound must not wait forever
+    el.addEventListener('pause', done);
+    el.muted = false;
+    el.src = url;
+    el.currentTime = 0;
+    el.play().catch((e: unknown) => {
       log(`✖ Audiodatei: ${e instanceof Error ? e.name : String(e)}`);
       done();
     });
   });
 }
 
+function playFile(url: string): Promise<void> {
+  const s = slot();
+  return playOn(s.el, url, 30_000, (f) => (s.finish = f));
+}
+
 /** Plays a sound effect by name (species JSON media.sound); unknown names fall back to "pop". */
 export function playSfx(name: Sfx | string): Promise<void> {
   return playFile(base + (SFX[name as Sfx] ?? SFX.pop));
 }
-
-/** Real recordings of the animals (species JSON media.call). */
-const CALLS = Object.values(species)
-  .map((s) => s.media.call)
-  .filter((c): c is string => !!c);
 
 /** The species' own voice: the real recording if there is one, otherwise its placeholder sound. */
 export function playCall(sp: Species): Promise<void> {
@@ -270,30 +291,13 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // playing new sources afterwards, but may block a brand-new element started outside a tap.
 let voiceEl: HTMLAudioElement | null = null;
 
+let voiceDone: (() => void) | null = null;
+
 function playVoice(url: string): Promise<void> {
   voiceEl ??= new Audio();
-  const a = voiceEl;
-  return new Promise((resolve) => {
-    const done = () => {
-      a.removeEventListener('ended', done);
-      a.removeEventListener('error', fail);
-      a.removeEventListener('pause', done);
-      resolve();
-    };
-    const fail = () => {
-      log(`✖ Sprachdatei fehlt/defekt: ${url.split('/').pop()}`);
-      done();
-    };
-    a.addEventListener('ended', done);
-    a.addEventListener('error', fail);
-    a.addEventListener('pause', done); // stopAll() pauses -> resolve
-    a.src = url;
-    log(`♪ ${url.split('/').slice(-2).join('/')}`);
-    a.play().catch((e: unknown) => {
-      log(`✖ Sprachdatei: ${e instanceof Error ? e.name : String(e)}`);
-      done();
-    });
-  });
+  voiceDone?.(); // the line that was playing on this element ends here, even if the browser drops its 'pause' event
+  log(`♪ ${url.split('/').slice(-2).join('/')}`);
+  return playOn(voiceEl, url, 90_000, (f) => (voiceDone = f)).then(() => {});
 }
 
 function playLine(l: Line): Promise<void> {
@@ -346,7 +350,11 @@ export function stopAll() {
     log('⏹ App stoppt Sprache (Elternbereich)');
     speechSynthesis.cancel();
   }
-  for (const a of pool.values()) if (!a.paused) a.pause();
+  for (const s of slots) {
+    s.finish?.();
+    if (!s.el.paused) s.el.pause();
+  }
+  voiceDone?.();
   if (voiceEl && !voiceEl.paused) voiceEl.pause();
 }
 
@@ -376,12 +384,15 @@ export function applyAudioSession(type: string = settings.audioMode) {
 /** Unlocks the audio files. Speech is unlocked by speaking the first real line in the same tap (see App). */
 export function unlockAudio() {
   applyAudioSession();
-  // iOS: every element must be started once inside a tap before it may play later on its own.
-  for (const path of [...Object.values(SFX), ...CALLS]) {
-    const a = audioEl(base + path);
+  // iOS: an element must be started once inside a tap before it may play later on its own. A few reusable
+  // elements are enough (they play any source afterwards), so nothing is downloaded or decoded up front.
+  for (let i = 0; i < SLOTS; i++) {
+    const a = slot().el;
     a.muted = true;
+    a.src = base + SFX.pop;
     a.play()
       .then(() => {
+        if (!a.muted) return; // a real sound took this element meanwhile
         a.pause();
         a.currentTime = 0;
         a.muted = false;

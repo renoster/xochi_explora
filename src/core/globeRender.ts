@@ -160,22 +160,27 @@ export interface ContinentPaint {
 }
 
 /** Rim width of an empty place, in map pixels. */
-const E = 3;
+export const E = 3;
 
-/** The Earth painted by continent (Erdteile, the puzzle, the flight). */
-export function paintContinents(px: Uint8ClampedArray, g: Geometry, idx: Int32Array, p: ContinentPaint) {
-  const { mask, colours, lit, placed, glow } = p;
+/** Every colour a continent pixel can get, worked out once: normal (lit / faded), pale shadow, shadow rim (glowing or not). */
+export function continentLook(colours: readonly RGB[], lit: number, placed: readonly boolean[] | null, glow: number) {
   const sea = DAY.sea;
-  // every colour a pixel can get, worked out once: [sea, then per continent: normal, lit, faded, shadow, shadow rim, glow, glow rim]
   const tone = (c: RGB, f: number, t: RGB): RGB => [c[0] + (t[0] - c[0]) * f, c[1] + (t[1] - c[1]) * f, c[2] + (t[2] - c[2]) * f];
   const white: RGB = [255, 255, 255];
   const gold: RGB = [255, 236, 140];
-  const look = colours.map((c, i) => {
+  return colours.map((c, i) => {
     const v = i + 1;
     const normal: RGB = lit ? (v === lit ? tone(c, 0.25, white) : [c[0] * 0.55 + 90, c[1] * 0.55 + 90, c[2] * 0.55 + 90]) : c;
     const on = v === glow;
     return { normal, shadow: tone(sea, on ? 0.5 : 0.18, on ? gold : white), rim: tone(sea, on ? 0.85 : 0.6, on ? gold : white), empty: !!placed && !placed[i] };
   });
+}
+
+/** The Earth painted by continent (Erdteile, the puzzle, the flight). */
+export function paintContinents(px: Uint8ClampedArray, g: Geometry, idx: Int32Array, p: ContinentPaint) {
+  const { mask, colours, lit, placed, glow } = p;
+  const sea = DAY.sea;
+  const look = continentLook(colours, lit, placed, glow);
   const { shade, alpha, at, n } = g;
   for (let k = 0; k < n; k++) {
     const m = idx[k];

@@ -446,7 +446,7 @@ test('Tag und Nacht: die Erde mit drei Orten, ein Tipp sagt Tag oder Nacht, die 
   await press('.game-btn.daynight');
   await page.waitFor("document.querySelectorAll('.pin').length === 3", 10000, 'three places');
   await sleep(1500);
-  const filled = await page.eval("(()=>{const c=document.querySelector('canvas.globe');const g=c.getContext('2d');const d=g.getImageData(c.width/2,c.height/2,1,1).data;return d[3]})()");
+  const filled = await page.eval("(()=>{const c=document.querySelector('canvas.globe');const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const g=t.getContext('2d');g.drawImage(c,0,0);const d=g.getImageData(c.width/2,c.height/2,1,1).data;return d[3]})()");
   if (filled !== 255) throw new Error('the globe is not drawn');
   await snap('daynight');
   await shot('daynight');
@@ -498,7 +498,7 @@ test('Erdteile: die Erde in sieben Farben, ein Tipp auf Afrika zeigt die Giraffe
   await press('.game-btn.continents');
   await page.waitFor("!!document.querySelector('.continents .stage canvas.globe')", 10000, 'the globe');
   await sleep(1500);
-  const colours = await page.eval("(()=>{const c=document.querySelector('canvas.globe');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;const s=new Set();for(let i=0;i<d.length;i+=4*37)if(d[i+3]===255)s.add((d[i]>>5)+','+(d[i+1]>>5)+','+(d[i+2]>>5));return s.size})()");
+  const colours = await page.eval("(()=>{const c=document.querySelector('canvas.globe');const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const g=t.getContext('2d');g.drawImage(c,0,0);const d=g.getImageData(0,0,c.width,c.height).data;const s=new Set();for(let i=0;i<d.length;i+=4*37)if(d[i+3]===255)s.add((d[i]>>5)+','+(d[i+1]>>5)+','+(d[i+2]>>5));return s.size})()");
   if (colours < 6) throw new Error(`only ${colours} colours on the globe`);
   await globeTap(...AT.afrika);
   await page.waitFor("document.querySelectorAll('.continents .animal').length === 1", 5000, 'the giraffe on Africa');

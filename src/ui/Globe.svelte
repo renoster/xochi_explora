@@ -1,79 +1,7 @@
 <script lang="ts" module>
-  import land from '../../content/world/land.json';
-  import continentData from '../../content/world/continents.json';
   import { CONTINENTS, type ContinentId } from '../core/continents';
   import { MW, MH, geometry, lookup } from '../core/globeRender';
-
-  // The land as a picture in plate carrée (longitude right, latitude up), drawn once from Natural Earth outlines.
-  // Every globe pixel then looks up "land or sea" here: no clipping of polygons at the globe's edge needed.
-  let mask: Uint8Array | null = null;
-  function landMask(): Uint8Array {
-    if (mask) return mask;
-    const c = document.createElement('canvas');
-    c.width = MW;
-    c.height = MH;
-    const g = c.getContext('2d')!;
-    g.fillStyle = '#fff';
-    for (const ring of (land as { rings: number[][][] }).rings) {
-      g.beginPath();
-      ring.forEach(([lon, lat], i) => {
-        const x = ((lon + 180) / 360) * MW;
-        const y = ((90 - lat) / 180) * MH;
-        if (i) g.lineTo(x, y);
-        else g.moveTo(x, y);
-      });
-      g.closePath();
-      g.fill();
-    }
-    const px = g.getImageData(0, 0, MW, MH).data;
-    mask = new Uint8Array(MW * MH);
-    for (let i = 0; i < mask.length; i++) mask[i] = px[i * 4] > 127 ? 1 : 0;
-    return mask;
-  }
-
-  type Ring = number[][];
-  const lx = (lon: number) => ((lon + 180) / 360) * MW;
-  const ly = (lat: number) => ((90 - lat) / 180) * MH;
-  function fillRings(g: CanvasRenderingContext2D, rings: Ring[]) {
-    g.beginPath();
-    for (const ring of rings) {
-      ring.forEach(([lon, lat], i) => (i ? g.lineTo(lx(lon), ly(lat)) : g.moveTo(lx(lon), ly(lat))));
-      g.closePath();
-    }
-    g.fill('evenodd');
-  }
-
-  // The continents as a picture of numbers: 0 = sea, i = CONTINENTS[i - 1]. Each continent is drawn alone
-  // and read back, so the soft edges of one never mix into another's number.
-  let cmask: Uint8Array | null = null;
-  function continentMask(): Uint8Array {
-    if (cmask) return cmask;
-    const c = document.createElement('canvas');
-    c.width = MW;
-    c.height = MH;
-    const g = c.getContext('2d', { willReadFrequently: true })!;
-    const data = continentData as { continents: Record<string, Ring[]>; split: { lon: number; west: ContinentId; east: ContinentId; rings: Ring[] } };
-    cmask = new Uint8Array(MW * MH);
-    CONTINENTS.forEach((ct, k) => {
-      g.clearRect(0, 0, MW, MH);
-      g.fillStyle = '#fff';
-      fillRings(g, data.continents[ct.id] ?? []);
-      // Russia: west of the Urals is Europe, east of them Asia
-      const sp = data.split;
-      if (ct.id === sp.west || ct.id === sp.east) {
-        g.save();
-        g.beginPath();
-        if (ct.id === sp.west) g.rect(0, 0, lx(sp.lon), MH);
-        else g.rect(lx(sp.lon), 0, MW - lx(sp.lon), MH);
-        g.clip();
-        fillRings(g, sp.rings);
-        g.restore();
-      }
-      const px = g.getImageData(0, 0, MW, MH).data;
-      for (let i = 0; i < cmask!.length; i++) if (px[i * 4 + 3] > 127) cmask![i] = k + 1;
-    });
-    return cmask;
-  }
+  import { continentMask, landMask, lx, ly } from '../core/globeMasks';
 
   /** The continent at a point; with `tol` (degrees) a tap just beside the coast still counts. */
   export function continentAt(lat: number, lon: number, tol = 0): ContinentId | null {
@@ -156,6 +84,8 @@
   // (the fast drawing itself is in src/core/globeRender.ts).
   import { subsolar, toVec } from '../core/sun';
   import { paintContinents, paintDay, type RGB } from '../core/globeRender';
+  import { createGlobeGL, type GlobeGL } from '../core/globeGL';
+  import { onDestroy } from 'svelte';
 
   // With `continents` the globe is painted by continent instead (no day and night): each one its own colour,
   // `lit` brighter and the others paler. `rough` draws at a lower resolution (while it is being turned).
@@ -191,10 +121,32 @@
   let img: ImageData | null = null;
   let idx = new Int32Array(0);
 
+  // The graphics chip paints the ball (src/core/globeGL.ts); without WebGL the CPU does it, as before.
+  let gl: GlobeGL | null | undefined; // undefined = not tried yet
+  let lost = $state(0);
+  onDestroy(() => gl?.dispose());
+
   function draw() {
     if (!canvas || size <= 0) return;
-    const dpr = rough ? ROUGH : Math.min(2, window.devicePixelRatio || 1);
+    void lost;
+    if (gl === undefined) gl = createGlobeGL(canvas, () => { gl = undefined; lost++; });
+    // the graphics chip stays sharp while turning; only the CPU fallback draws coarser then
+    const dpr = rough && !gl ? ROUGH : Math.min(2, window.devicePixelRatio || 1);
     const S = Math.max(8, Math.round(size * dpr));
+    if (gl) {
+      if (canvas.width !== S) {
+        canvas.width = S;
+        canvas.height = S;
+      }
+      if (continents) {
+        const num = (id: ContinentId | null) => (id ? CONTINENTS.findIndex((c) => c.id === id) + 1 : 0);
+        gl.paint({ S, lat0, lon0, sun: null, colours, lit: num(lit), glow: num(glow), placed: placed ? CONTINENTS.map((c) => placed.includes(c.id)) : null }, continentMask(), 'c');
+      } else {
+        const sun = subsolar(date);
+        gl.paint({ S, lat0, lon0, sun: toVec(sun.lat, sun.lon) }, landMask(), 'l');
+      }
+      return;
+    }
     const g = canvas.getContext('2d')!;
     if (canvas.width !== S || !img || img.width !== S) {
       canvas.width = S;
