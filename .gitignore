@@ -17,3 +17,6 @@ tests/unit/results.json
 coverage/
 tests/.mut.json
 tests/mutation-results.json
+
+# persönliche Claude-Code-Einstellungen
+.claude/settings.local.json
